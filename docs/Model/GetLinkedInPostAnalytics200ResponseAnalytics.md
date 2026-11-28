@@ -11,7 +11,9 @@ Name | Type | Description | Notes
 **shares** | **int** | Reshares of the post | [optional]
 **saves** | **int** | Times the post was saved (personal accounts only; 0 for organization accounts) | [optional]
 **sends** | **int** | Times the post was sent via LinkedIn messaging (personal accounts only; 0 for organization accounts) | [optional]
-**clicks** | **int** | Clicks on the post (organization accounts only) | [optional]
+**clicks** | **int** | Organization accounts: all clicks on the post (LinkedIn clickCount). Personal accounts: clicks on links in the post. | [optional]
+**profile_views** | **int** | Profile views that came from the post (personal accounts only; 0 for organization accounts) | [optional]
+**follows** | **int** | Follows gained from the post (personal accounts only; 0 for organization accounts) | [optional]
 **views** | **int** | Video views (video posts only) | [optional]
 **engagement_rate** | **float** | Engagement rate, as a percentage rounded to 2 decimals: (likes + comments + shares + clicks + saves + sends) / impressions * 100.  Unlike PostAnalytics.engagementRate on GET /v1/analytics, this one DOES count clicks and has no fallback denominator, so it is 0 whenever impressions is 0.  For organization accounts the value is the rate LinkedIn returns, not one computed here. | [optional]
 

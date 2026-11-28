@@ -1555,7 +1555,7 @@ getLinkedInPostAnalytics($account_id, $urn): \Zernio\Model\GetLinkedInPostAnalyt
 
 Get LinkedIn post stats
 
-Returns analytics for a specific LinkedIn post by URN. Works for both personal and organization accounts. Saves and sends are only populated for personal accounts (LinkedIn does not expose these metrics on the organization analytics endpoint).
+Returns analytics for a specific LinkedIn post by URN. Works for both personal and organization accounts. Saves, sends, profile views and follows are only populated for personal accounts (LinkedIn does not expose these metrics on the organization analytics endpoint).
 
 ### Example
 

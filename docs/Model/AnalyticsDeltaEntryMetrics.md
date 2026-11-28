@@ -13,13 +13,13 @@ Name | Type | Description | Notes
 **sends** | **int** |  |
 **clicks** | **int** |  |
 **views** | **int** |  |
-**follows** | **int** | Follows attributed to this post (Instagram feed and stories, Facebook Reels, TikTok business lane) |
+**follows** | **int** | Follows attributed to this post (Instagram feed and stories, Facebook Reels, TikTok business lane, LinkedIn personal posts; 0 on LinkedIn organization posts) |
 **ig_reels_avg_watch_time** | **int** | Average watch time per play, in milliseconds (Instagram Reels, Facebook Reels, TikTok business videos) |
 **ig_reels_video_view_total_time** | **int** | Total watch time including replays, in milliseconds (Instagram Reels, Facebook Reels, TikTok business videos) |
 **reposts** | **int** |  |
 **reels_skip_rate** | **float** | Instagram Reels skip rate, 0 to 1 |
 **completion_rate** | **float** | TikTok business lane: share of viewers who watched to the end, 0 to 1 |
-**profile_views** | **int** | Instagram feed posts (images and carousels; 0 on Reels and Stories) and TikTok business lane: profile views attributed to the post |
+**profile_views** | **int** | Instagram feed posts (images and carousels; 0 on Reels and Stories), TikTok business lane and LinkedIn personal posts: profile views attributed to the post |
 **website_clicks** | **int** | TikTok business lane: website-link clicks attributed to the post (also inside clicks) |
 **impression_sources** | **array<string,float>** | TikTok business lane: share of views by surface (forYou, follow, search, personalProfile, sound, directMessage, other), fractions 0 to 1. Empty object elsewhere. |
 **audience_types** | **array<string,float>** | TikTok business lane: follower / nonFollower and newViewer / returnViewer shares, fractions 0 to 1. Empty object elsewhere. |
