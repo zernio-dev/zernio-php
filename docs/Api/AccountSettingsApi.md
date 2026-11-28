@@ -21,6 +21,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**getMessengerMenu()**](AccountSettingsApi.md#getMessengerMenu) | **GET** /v1/accounts/{accountId}/messenger-menu | Get persistent menu |
 | [**getTelegramCommands()**](AccountSettingsApi.md#getTelegramCommands) | **GET** /v1/accounts/{accountId}/telegram-commands | Get TG bot commands |
 | [**getWechatServerConfig()**](AccountSettingsApi.md#getWechatServerConfig) | **GET** /v1/accounts/{accountId}/wechat-server-config | Get WeChat server config |
+| [**listFacebookAlbums()**](AccountSettingsApi.md#listFacebookAlbums) | **GET** /v1/accounts/{accountId}/facebook-albums | List a Facebook Page&#39;s photo albums |
 | [**listFacebookBlockedUsers()**](AccountSettingsApi.md#listFacebookBlockedUsers) | **GET** /v1/accounts/{accountId}/facebook-blocked-users | List the people blocked on a Facebook Page |
 | [**setInstagramIceBreakers()**](AccountSettingsApi.md#setInstagramIceBreakers) | **PUT** /v1/accounts/{accountId}/instagram-ice-breakers | Set IG ice breakers |
 | [**setMessengerGetStarted()**](AccountSettingsApi.md#setMessengerGetStarted) | **PUT** /v1/accounts/{accountId}/messenger-get-started | Set FB Get Started button |
@@ -917,6 +918,70 @@ try {
 ### Return type
 
 [**\Zernio\Model\GetWechatServerConfig200Response**](../Model/GetWechatServerConfig200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listFacebookAlbums()`
+
+```php
+listFacebookAlbums($account_id, $limit, $cursor): \Zernio\Model\ListFacebookAlbums200Response
+```
+
+List a Facebook Page's photo albums
+
+Returns the photo albums of the Page selected on a `facebook` account, as Meta returns them from the Page's `albums` edge.  Cursor-paginated: pass `nextCursor` from the previous response as `cursor` to read the next page. `nextCursor` is null when there are no more pages. Meta does not say whether a page is the last one, so the final page can come back empty with `nextCursor` null.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AccountSettingsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ID of a connected Facebook account.
+$limit = 25; // int | Page size.
+$cursor = 'cursor_example'; // string | The `nextCursor` of the previous page.
+
+try {
+    $result = $apiInstance->listFacebookAlbums($account_id, $limit, $cursor);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountSettingsApi->listFacebookAlbums: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ID of a connected Facebook account. | |
+| **limit** | **int**| Page size. | [optional] [default to 25] |
+| **cursor** | **string**| The &#x60;nextCursor&#x60; of the previous page. | [optional] |
+
+### Return type
+
+[**\Zernio\Model\ListFacebookAlbums200Response**](../Model/ListFacebookAlbums200Response.md)
 
 ### Authorization
 

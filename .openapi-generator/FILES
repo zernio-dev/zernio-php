@@ -1527,6 +1527,7 @@ docs/Model/ExternalPostMediaItem.md
 docs/Model/ExternalPostSummary.md
 docs/Model/ExternalPostSummaryAnalytics.md
 docs/Model/ExternalPostWebhookPost.md
+docs/Model/FacebookAlbum.md
 docs/Model/FacebookBlockedUser.md
 docs/Model/FacebookBlockedUserRef.md
 docs/Model/FacebookOrInstagramPost.md
@@ -2590,6 +2591,7 @@ docs/Model/ListEventNames200ResponseNamesInner.md
 docs/Model/ListEvents200Response.md
 docs/Model/ListEvents200ResponseEventsInner.md
 docs/Model/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.md
+docs/Model/ListFacebookAlbums200Response.md
 docs/Model/ListFacebookBlockedUsers200Response.md
 docs/Model/ListFacebookPages200Response.md
 docs/Model/ListFacebookPages200ResponsePagesInner.md
@@ -5871,6 +5873,7 @@ lib/Model/ExternalPostMediaItem.php
 lib/Model/ExternalPostSummary.php
 lib/Model/ExternalPostSummaryAnalytics.php
 lib/Model/ExternalPostWebhookPost.php
+lib/Model/FacebookAlbum.php
 lib/Model/FacebookBlockedUser.php
 lib/Model/FacebookBlockedUserRef.php
 lib/Model/FacebookOrInstagramPost.php
@@ -6934,6 +6937,7 @@ lib/Model/ListEventNames200ResponseNamesInner.php
 lib/Model/ListEvents200Response.php
 lib/Model/ListEvents200ResponseEventsInner.php
 lib/Model/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.php
+lib/Model/ListFacebookAlbums200Response.php
 lib/Model/ListFacebookBlockedUsers200Response.php
 lib/Model/ListFacebookPages200Response.php
 lib/Model/ListFacebookPages200ResponsePagesInner.php
@@ -8689,3 +8693,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/FacebookAlbumTest.php
+test/Model/ListFacebookAlbums200ResponseTest.php
