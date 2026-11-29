@@ -1304,6 +1304,7 @@ docs/Model/CreatorCampaignAdResultsTotals.md
 docs/Model/CreatorCampaignAutoPayout.md
 docs/Model/CreatorCampaignBranding.md
 docs/Model/CreatorCampaignCaps.md
+docs/Model/CreatorCampaignCapsInput.md
 docs/Model/CreatorCampaignCommissionTerms.md
 docs/Model/CreatorCampaignEconomics.md
 docs/Model/CreatorCampaignEconomicsAdPerformance.md
@@ -5650,6 +5651,7 @@ lib/Model/CreatorCampaignAdResultsTotals.php
 lib/Model/CreatorCampaignAutoPayout.php
 lib/Model/CreatorCampaignBranding.php
 lib/Model/CreatorCampaignCaps.php
+lib/Model/CreatorCampaignCapsInput.php
 lib/Model/CreatorCampaignCommissionTerms.php
 lib/Model/CreatorCampaignEconomics.php
 lib/Model/CreatorCampaignEconomicsAdPerformance.php
@@ -8693,3 +8695,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/CreatorCampaignCapsInputTest.php
