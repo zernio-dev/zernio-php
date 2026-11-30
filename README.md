@@ -115,6 +115,7 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**getGohighlevelSettings**](docs/Api/AccountsApi.md#getgohighlevelsettings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings
 *AccountsApi* | [**getHubSpotSettings**](docs/Api/AccountsApi.md#gethubspotsettings) | **GET** /v1/accounts/{accountId}/hubspot-settings | Get HubSpot account settings
 *AccountsApi* | [**getInstagramFollowStatus**](docs/Api/AccountsApi.md#getinstagramfollowstatus) | **GET** /v1/accounts/{accountId}/follow-status/{userId} | Check whether an Instagram user follows the account
+*AccountsApi* | [**getPaddleSettings**](docs/Api/AccountsApi.md#getpaddlesettings) | **GET** /v1/accounts/{accountId}/paddle-settings | Get Paddle sales settings
 *AccountsApi* | [**getSalesforceSettings**](docs/Api/AccountsApi.md#getsalesforcesettings) | **GET** /v1/accounts/{accountId}/salesforce-settings | Get Salesforce account settings
 *AccountsApi* | [**getSlackSettings**](docs/Api/AccountsApi.md#getslacksettings) | **GET** /v1/accounts/{accountId}/slack-settings | Get Slack account settings
 *AccountsApi* | [**getStoreSettings**](docs/Api/AccountsApi.md#getstoresettings) | **GET** /v1/accounts/{accountId}/store-settings | Get Shopify or WooCommerce store settings
@@ -136,6 +137,7 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**updateBlueskySettings**](docs/Api/AccountsApi.md#updateblueskysettings) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings
 *AccountsApi* | [**updateGohighlevelSettings**](docs/Api/AccountsApi.md#updategohighlevelsettings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings
 *AccountsApi* | [**updateHubSpotSettings**](docs/Api/AccountsApi.md#updatehubspotsettings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings
+*AccountsApi* | [**updatePaddleSettings**](docs/Api/AccountsApi.md#updatepaddlesettings) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings
 *AccountsApi* | [**updateSalesforceSettings**](docs/Api/AccountsApi.md#updatesalesforcesettings) | **PATCH** /v1/accounts/{accountId}/salesforce-settings | Update Salesforce account settings
 *AccountsApi* | [**updateSlackSettings**](docs/Api/AccountsApi.md#updateslacksettings) | **PATCH** /v1/accounts/{accountId}/slack-settings | Update Slack account settings
 *AccountsApi* | [**updateStoreSettings**](docs/Api/AccountsApi.md#updatestoresettings) | **PATCH** /v1/accounts/{accountId}/store-settings | Update Shopify or WooCommerce store settings
@@ -684,6 +686,7 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**connectMailchimpCredentials**](docs/Api/ConnectApi.md#connectmailchimpcredentials) | **POST** /v1/connect/mailchimp/credentials | Connect a Mailchimp account
 *ConnectApi* | [**connectOpenAIAdsCredentials**](docs/Api/ConnectApi.md#connectopenaiadscredentials) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account
 *ConnectApi* | [**connectOutbrainAdsCredentials**](docs/Api/ConnectApi.md#connectoutbrainadscredentials) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer
+*ConnectApi* | [**connectPaddleCredentials**](docs/Api/ConnectApi.md#connectpaddlecredentials) | **POST** /v1/connect/paddle/credentials | Connect a Paddle account
 *ConnectApi* | [**connectShopifyWithToken**](docs/Api/ConnectApi.md#connectshopifywithtoken) | **POST** /v1/connect/shopify/token | Connect a Shopify store with a custom-app Admin token
 *ConnectApi* | [**connectSlackChannel**](docs/Api/ConnectApi.md#connectslackchannel) | **POST** /v1/connect/slack | Connect a Slack channel
 *ConnectApi* | [**connectSnapchatAdsCredentials**](docs/Api/ConnectApi.md#connectsnapchatadscredentials) | **POST** /v1/connect/snapchat-ads/credentials | Connect a Snapchat Ads pixel
@@ -1767,6 +1770,7 @@ Class | Method | HTTP request | Description
 - [AttachNumberToSipTrunkRequest](docs/Model/AttachNumberToSipTrunkRequest.md)
 - [AudienceUploadUser](docs/Model/AudienceUploadUser.md)
 - [AudienceUploadUserConsent](docs/Model/AudienceUploadUserConsent.md)
+- [AuthProviderError](docs/Model/AuthProviderError.md)
 - [AutoRecharge](docs/Model/AutoRecharge.md)
 - [AutocompleteContacts200Response](docs/Model/AutocompleteContacts200Response.md)
 - [AutocompleteContacts200ResponseDataInner](docs/Model/AutocompleteContacts200ResponseDataInner.md)
@@ -2239,6 +2243,8 @@ Class | Method | HTTP request | Description
 - [ConnectOpenAIAdsCredentialsRequest](docs/Model/ConnectOpenAIAdsCredentialsRequest.md)
 - [ConnectOutbrainAdsCredentials200Response](docs/Model/ConnectOutbrainAdsCredentials200Response.md)
 - [ConnectOutbrainAdsCredentialsRequest](docs/Model/ConnectOutbrainAdsCredentialsRequest.md)
+- [ConnectPaddleCredentials200Response](docs/Model/ConnectPaddleCredentials200Response.md)
+- [ConnectPaddleCredentialsRequest](docs/Model/ConnectPaddleCredentialsRequest.md)
 - [ConnectShopifyWithToken200Response](docs/Model/ConnectShopifyWithToken200Response.md)
 - [ConnectShopifyWithToken200ResponseAccount](docs/Model/ConnectShopifyWithToken200ResponseAccount.md)
 - [ConnectShopifyWithTokenRequest](docs/Model/ConnectShopifyWithTokenRequest.md)
@@ -3361,6 +3367,7 @@ Class | Method | HTTP request | Description
 - [GetMessengerIceBreakers200Response](docs/Model/GetMessengerIceBreakers200Response.md)
 - [GetMessengerMenu200Response](docs/Model/GetMessengerMenu200Response.md)
 - [GetMetaSavedAudience200Response](docs/Model/GetMetaSavedAudience200Response.md)
+- [GetPaddleSettings200Response](docs/Model/GetPaddleSettings200Response.md)
 - [GetPageWebhookSubscription200Response](docs/Model/GetPageWebhookSubscription200Response.md)
 - [GetPayoutBatch200Response](docs/Model/GetPayoutBatch200Response.md)
 - [GetPendingOAuthData200Response](docs/Model/GetPendingOAuthData200Response.md)
@@ -4331,6 +4338,7 @@ Class | Method | HTTP request | Description
 - [OwnedPhoneNumberFeatures](docs/Model/OwnedPhoneNumberFeatures.md)
 - [OwnedPhoneNumberProfileId](docs/Model/OwnedPhoneNumberProfileId.md)
 - [OwnedPhoneNumberProfileIdOneOf](docs/Model/OwnedPhoneNumberProfileIdOneOf.md)
+- [PaddleSettings](docs/Model/PaddleSettings.md)
 - [Pagination](docs/Model/Pagination.md)
 - [PauseWorkflow200Response](docs/Model/PauseWorkflow200Response.md)
 - [PayoutBatch](docs/Model/PayoutBatch.md)
@@ -5229,6 +5237,8 @@ Class | Method | HTTP request | Description
 - [UpdateLinkedInOrganizationRequest](docs/Model/UpdateLinkedInOrganizationRequest.md)
 - [UpdateOAuthAppRequest](docs/Model/UpdateOAuthAppRequest.md)
 - [UpdateOrgConnectionRequest](docs/Model/UpdateOrgConnectionRequest.md)
+- [UpdatePaddleSettings200Response](docs/Model/UpdatePaddleSettings200Response.md)
+- [UpdatePaddleSettingsRequest](docs/Model/UpdatePaddleSettingsRequest.md)
 - [UpdatePinterestBoardsRequest](docs/Model/UpdatePinterestBoardsRequest.md)
 - [UpdatePostMetadata200Response](docs/Model/UpdatePostMetadata200Response.md)
 - [UpdatePostMetadataRequest](docs/Model/UpdatePostMetadataRequest.md)
@@ -5768,6 +5778,6 @@ support@zernio.com
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.885.1`
+- API version: `1.886.0`
     - Generator version: `7.19.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

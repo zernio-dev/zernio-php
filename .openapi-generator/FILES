@@ -376,6 +376,7 @@ docs/Model/AttachNumberToSipTrunk200Response.md
 docs/Model/AttachNumberToSipTrunkRequest.md
 docs/Model/AudienceUploadUser.md
 docs/Model/AudienceUploadUserConsent.md
+docs/Model/AuthProviderError.md
 docs/Model/AutoRecharge.md
 docs/Model/AutocompleteContacts200Response.md
 docs/Model/AutocompleteContacts200ResponseDataInner.md
@@ -848,6 +849,8 @@ docs/Model/ConnectOpenAIAdsCredentials200Response.md
 docs/Model/ConnectOpenAIAdsCredentialsRequest.md
 docs/Model/ConnectOutbrainAdsCredentials200Response.md
 docs/Model/ConnectOutbrainAdsCredentialsRequest.md
+docs/Model/ConnectPaddleCredentials200Response.md
+docs/Model/ConnectPaddleCredentialsRequest.md
 docs/Model/ConnectShopifyWithToken200Response.md
 docs/Model/ConnectShopifyWithToken200ResponseAccount.md
 docs/Model/ConnectShopifyWithTokenRequest.md
@@ -1970,6 +1973,7 @@ docs/Model/GetMessengerGreeting200Response.md
 docs/Model/GetMessengerIceBreakers200Response.md
 docs/Model/GetMessengerMenu200Response.md
 docs/Model/GetMetaSavedAudience200Response.md
+docs/Model/GetPaddleSettings200Response.md
 docs/Model/GetPageWebhookSubscription200Response.md
 docs/Model/GetPayoutBatch200Response.md
 docs/Model/GetPendingOAuthData200Response.md
@@ -2940,6 +2944,7 @@ docs/Model/OwnedPhoneNumber.md
 docs/Model/OwnedPhoneNumberFeatures.md
 docs/Model/OwnedPhoneNumberProfileId.md
 docs/Model/OwnedPhoneNumberProfileIdOneOf.md
+docs/Model/PaddleSettings.md
 docs/Model/Pagination.md
 docs/Model/PauseWorkflow200Response.md
 docs/Model/PayoutBatch.md
@@ -3838,6 +3843,8 @@ docs/Model/UpdateLinkedInOrganization200Response.md
 docs/Model/UpdateLinkedInOrganizationRequest.md
 docs/Model/UpdateOAuthAppRequest.md
 docs/Model/UpdateOrgConnectionRequest.md
+docs/Model/UpdatePaddleSettings200Response.md
+docs/Model/UpdatePaddleSettingsRequest.md
 docs/Model/UpdatePinterestBoardsRequest.md
 docs/Model/UpdatePostMetadata200Response.md
 docs/Model/UpdatePostMetadataRequest.md
@@ -4723,6 +4730,7 @@ lib/Model/AttachNumberToSipTrunk200Response.php
 lib/Model/AttachNumberToSipTrunkRequest.php
 lib/Model/AudienceUploadUser.php
 lib/Model/AudienceUploadUserConsent.php
+lib/Model/AuthProviderError.php
 lib/Model/AutoRecharge.php
 lib/Model/AutocompleteContacts200Response.php
 lib/Model/AutocompleteContacts200ResponseDataInner.php
@@ -5195,6 +5203,8 @@ lib/Model/ConnectOpenAIAdsCredentials200Response.php
 lib/Model/ConnectOpenAIAdsCredentialsRequest.php
 lib/Model/ConnectOutbrainAdsCredentials200Response.php
 lib/Model/ConnectOutbrainAdsCredentialsRequest.php
+lib/Model/ConnectPaddleCredentials200Response.php
+lib/Model/ConnectPaddleCredentialsRequest.php
 lib/Model/ConnectShopifyWithToken200Response.php
 lib/Model/ConnectShopifyWithToken200ResponseAccount.php
 lib/Model/ConnectShopifyWithTokenRequest.php
@@ -6317,6 +6327,7 @@ lib/Model/GetMessengerGreeting200Response.php
 lib/Model/GetMessengerIceBreakers200Response.php
 lib/Model/GetMessengerMenu200Response.php
 lib/Model/GetMetaSavedAudience200Response.php
+lib/Model/GetPaddleSettings200Response.php
 lib/Model/GetPageWebhookSubscription200Response.php
 lib/Model/GetPayoutBatch200Response.php
 lib/Model/GetPendingOAuthData200Response.php
@@ -7288,6 +7299,7 @@ lib/Model/OwnedPhoneNumber.php
 lib/Model/OwnedPhoneNumberFeatures.php
 lib/Model/OwnedPhoneNumberProfileId.php
 lib/Model/OwnedPhoneNumberProfileIdOneOf.php
+lib/Model/PaddleSettings.php
 lib/Model/Pagination.php
 lib/Model/PauseWorkflow200Response.php
 lib/Model/PayoutBatch.php
@@ -8186,6 +8198,8 @@ lib/Model/UpdateLinkedInOrganization200Response.php
 lib/Model/UpdateLinkedInOrganizationRequest.php
 lib/Model/UpdateOAuthAppRequest.php
 lib/Model/UpdateOrgConnectionRequest.php
+lib/Model/UpdatePaddleSettings200Response.php
+lib/Model/UpdatePaddleSettingsRequest.php
 lib/Model/UpdatePinterestBoardsRequest.php
 lib/Model/UpdatePostMetadata200Response.php
 lib/Model/UpdatePostMetadataRequest.php
@@ -8695,3 +8709,10 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/AuthProviderErrorTest.php
+test/Model/ConnectPaddleCredentials200ResponseTest.php
+test/Model/ConnectPaddleCredentialsRequestTest.php
+test/Model/GetPaddleSettings200ResponseTest.php
+test/Model/PaddleSettingsTest.php
+test/Model/UpdatePaddleSettings200ResponseTest.php
+test/Model/UpdatePaddleSettingsRequestTest.php
