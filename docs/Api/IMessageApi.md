@@ -1190,7 +1190,7 @@ updateImessageSender($sender_id, $update_imessage_sender_request): \Zernio\Model
 
 Update an iMessage sender
 
-Display name (inbox and API responses) and the contact card (vCard) recipients see when they save the sender. The contact card is what a contactCard send shares.
+Updates what the sender shows and where its calls go:  - Display name, used in the inbox and API responses. - Contact card (vCard) recipients see when they save the sender. It is also what a contactCard send shares. - Call forwarding number. Available on phone senders ordered through Zernio (`callForwardingAvailable: true`); it must be in the same country as the sender.
 
 ### Example
 

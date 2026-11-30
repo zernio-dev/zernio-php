@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **display_name** | **string** |  | [optional]
 **failure_reason** | **string** |  | [optional]
 **account_id** | **string** | The messaging account created at activation | [optional]
+**call_forwarding_available** | **bool** | Whether callForwardingNumber can be set: true on phone senders ordered through Zernio, false on email senders and senders registered from your own provider account. | [optional]
+**call_forwarding_number** | **string** | E.164 number that calls to this sender are forwarded to; null when forwarding is off. | [optional]
 **created_at** | **\DateTime** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
