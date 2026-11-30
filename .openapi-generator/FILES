@@ -8717,8 +8717,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/ConnectChargebeeCredentials200ResponseTest.php
-test/Model/ConnectChargebeeCredentialsRequestTest.php
-test/Model/SalesSettingsTest.php
-test/Model/UpdateChargebeeSettingsRequestTest.php
-test/Model/UpdateWhopSettingsRequestTest.php
