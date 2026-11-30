@@ -2163,6 +2163,8 @@ docs/Model/GohighlevelFunnelTracking.md
 docs/Model/GohighlevelFunnelTrackingFunnelsInner.md
 docs/Model/GohighlevelFunnelTrackingVerified.md
 docs/Model/GohighlevelSettings.md
+docs/Model/GohighlevelSettingsAdsSetup.md
+docs/Model/GohighlevelSettingsAdsSetupAdAccountsToChooseInner.md
 docs/Model/GoogleAdLabel.md
 docs/Model/GoogleAdLabelAssignments.md
 docs/Model/GoogleAdsAccessRole.md
@@ -6521,6 +6523,8 @@ lib/Model/GohighlevelFunnelTracking.php
 lib/Model/GohighlevelFunnelTrackingFunnelsInner.php
 lib/Model/GohighlevelFunnelTrackingVerified.php
 lib/Model/GohighlevelSettings.php
+lib/Model/GohighlevelSettingsAdsSetup.php
+lib/Model/GohighlevelSettingsAdsSetupAdAccountsToChooseInner.php
 lib/Model/GoogleAdLabel.php
 lib/Model/GoogleAdLabelAssignments.php
 lib/Model/GoogleAdsAccessRole.php
@@ -8717,3 +8721,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/GohighlevelSettingsAdsSetupAdAccountsToChooseInnerTest.php
+test/Model/GohighlevelSettingsAdsSetupTest.php
