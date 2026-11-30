@@ -110,6 +110,7 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**getAccountPosts**](docs/Api/AccountsApi.md#getaccountposts) | **GET** /v1/accounts/{accountId}/posts | List posts published on the platform
 *AccountsApi* | [**getAllAccountsHealth**](docs/Api/AccountsApi.md#getallaccountshealth) | **GET** /v1/accounts/health | Check accounts health
 *AccountsApi* | [**getBlueskySettings**](docs/Api/AccountsApi.md#getblueskysettings) | **GET** /v1/accounts/{accountId}/bluesky-settings | Get Bluesky account settings
+*AccountsApi* | [**getChargebeeSettings**](docs/Api/AccountsApi.md#getchargebeesettings) | **GET** /v1/accounts/{accountId}/chargebee-settings | Get Chargebee sales settings
 *AccountsApi* | [**getFollowerStats**](docs/Api/AccountsApi.md#getfollowerstats) | **GET** /v1/accounts/follower-stats | Get follower stats
 *AccountsApi* | [**getGohighlevelFunnelTracking**](docs/Api/AccountsApi.md#getgohighlevelfunneltracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get HighLevel funnel tracking
 *AccountsApi* | [**getGohighlevelSettings**](docs/Api/AccountsApi.md#getgohighlevelsettings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings
@@ -121,6 +122,7 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**getStoreSettings**](docs/Api/AccountsApi.md#getstoresettings) | **GET** /v1/accounts/{accountId}/store-settings | Get Shopify or WooCommerce store settings
 *AccountsApi* | [**getStripeSettings**](docs/Api/AccountsApi.md#getstripesettings) | **GET** /v1/accounts/{accountId}/stripe-settings | Get Stripe account settings
 *AccountsApi* | [**getTikTokCreatorInfo**](docs/Api/AccountsApi.md#gettiktokcreatorinfo) | **GET** /v1/accounts/{accountId}/tiktok/creator-info | Get TikTok creator info
+*AccountsApi* | [**getWhopSettings**](docs/Api/AccountsApi.md#getwhopsettings) | **GET** /v1/accounts/{accountId}/whop-settings | Get Whop sales settings
 *AccountsApi* | [**grantBusinessPartner**](docs/Api/AccountsApi.md#grantbusinesspartner) | **POST** /v1/accounts/{accountId}/business-partners | Share the Page with a partner business
 *AccountsApi* | [**listAccounts**](docs/Api/AccountsApi.md#listaccounts) | **GET** /v1/accounts | List accounts
 *AccountsApi* | [**listBusinessPartners**](docs/Api/AccountsApi.md#listbusinesspartners) | **GET** /v1/accounts/{accountId}/business-partners | List partner businesses of the Page
@@ -135,6 +137,7 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**stopGohighlevelAudienceSync**](docs/Api/AccountsApi.md#stopgohighlevelaudiencesync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a HighLevel tag audience sync
 *AccountsApi* | [**updateAccount**](docs/Api/AccountsApi.md#updateaccount) | **PUT** /v1/accounts/{accountId} | Update account
 *AccountsApi* | [**updateBlueskySettings**](docs/Api/AccountsApi.md#updateblueskysettings) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings
+*AccountsApi* | [**updateChargebeeSettings**](docs/Api/AccountsApi.md#updatechargebeesettings) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings
 *AccountsApi* | [**updateGohighlevelSettings**](docs/Api/AccountsApi.md#updategohighlevelsettings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings
 *AccountsApi* | [**updateHubSpotSettings**](docs/Api/AccountsApi.md#updatehubspotsettings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings
 *AccountsApi* | [**updatePaddleSettings**](docs/Api/AccountsApi.md#updatepaddlesettings) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings
@@ -142,6 +145,7 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**updateSlackSettings**](docs/Api/AccountsApi.md#updateslacksettings) | **PATCH** /v1/accounts/{accountId}/slack-settings | Update Slack account settings
 *AccountsApi* | [**updateStoreSettings**](docs/Api/AccountsApi.md#updatestoresettings) | **PATCH** /v1/accounts/{accountId}/store-settings | Update Shopify or WooCommerce store settings
 *AccountsApi* | [**updateStripeSettings**](docs/Api/AccountsApi.md#updatestripesettings) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings
+*AccountsApi* | [**updateWhopSettings**](docs/Api/AccountsApi.md#updatewhopsettings) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings
 *AccountsApi* | [**verifyGohighlevelFunnelTracking**](docs/Api/AccountsApi.md#verifygohighlevelfunneltracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page
 *AdAccountsApi* | [**addAccountCallouts**](docs/Api/AdAccountsApi.md#addaccountcallouts) | **POST** /v1/ads/accounts/callouts | Add account callouts
 *AdAccountsApi* | [**addAccountSitelinks**](docs/Api/AdAccountsApi.md#addaccountsitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks
@@ -679,6 +683,7 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**connectAttentiveCredentials**](docs/Api/ConnectApi.md#connectattentivecredentials) | **POST** /v1/connect/attentive/credentials | Connect an Attentive company
 *ConnectApi* | [**connectAwinCredentials**](docs/Api/ConnectApi.md#connectawincredentials) | **POST** /v1/connect/awin/credentials | Connect an Awin advertiser
 *ConnectApi* | [**connectBlueskyCredentials**](docs/Api/ConnectApi.md#connectblueskycredentials) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account
+*ConnectApi* | [**connectChargebeeCredentials**](docs/Api/ConnectApi.md#connectchargebeecredentials) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site
 *ConnectApi* | [**connectDiscordChannel**](docs/Api/ConnectApi.md#connectdiscordchannel) | **POST** /v1/connect/discord | Connect a Discord channel
 *ConnectApi* | [**connectImpactCredentials**](docs/Api/ConnectApi.md#connectimpactcredentials) | **POST** /v1/connect/impact/credentials | Connect an Impact program
 *ConnectApi* | [**connectKlaviyoCredentials**](docs/Api/ConnectApi.md#connectklaviyocredentials) | **POST** /v1/connect/klaviyo/credentials | Connect a Klaviyo account
@@ -2223,6 +2228,8 @@ Class | Method | HTTP request | Description
 - [ConnectAwinCredentialsRequest](docs/Model/ConnectAwinCredentialsRequest.md)
 - [ConnectBlueskyCredentials200Response](docs/Model/ConnectBlueskyCredentials200Response.md)
 - [ConnectBlueskyCredentialsRequest](docs/Model/ConnectBlueskyCredentialsRequest.md)
+- [ConnectChargebeeCredentials200Response](docs/Model/ConnectChargebeeCredentials200Response.md)
+- [ConnectChargebeeCredentialsRequest](docs/Model/ConnectChargebeeCredentialsRequest.md)
 - [ConnectCustomDomain](docs/Model/ConnectCustomDomain.md)
 - [ConnectCustomDomainRecordsInner](docs/Model/ConnectCustomDomainRecordsInner.md)
 - [ConnectDiscordChannelRequest](docs/Model/ConnectDiscordChannelRequest.md)
@@ -4338,7 +4345,6 @@ Class | Method | HTTP request | Description
 - [OwnedPhoneNumberFeatures](docs/Model/OwnedPhoneNumberFeatures.md)
 - [OwnedPhoneNumberProfileId](docs/Model/OwnedPhoneNumberProfileId.md)
 - [OwnedPhoneNumberProfileIdOneOf](docs/Model/OwnedPhoneNumberProfileIdOneOf.md)
-- [PaddleSettings](docs/Model/PaddleSettings.md)
 - [Pagination](docs/Model/Pagination.md)
 - [PauseWorkflow200Response](docs/Model/PauseWorkflow200Response.md)
 - [PayoutBatch](docs/Model/PayoutBatch.md)
@@ -4621,6 +4627,7 @@ Class | Method | HTTP request | Description
 - [RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner](docs/Model/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner.md)
 - [RunGoogleAnalyticsReportRequest](docs/Model/RunGoogleAnalyticsReportRequest.md)
 - [RunGoogleAnalyticsReportRequestAllOfDateRangesInner](docs/Model/RunGoogleAnalyticsReportRequestAllOfDateRangesInner.md)
+- [SalesSettings](docs/Model/SalesSettings.md)
 - [SalesforceSettings](docs/Model/SalesforceSettings.md)
 - [SalesforceSettingsSyncIssue](docs/Model/SalesforceSettingsSyncIssue.md)
 - [SavedTargetingAudience](docs/Model/SavedTargetingAudience.md)
@@ -5135,6 +5142,7 @@ Class | Method | HTTP request | Description
 - [UpdateCampaignTargetingRequestTargetingLocationsOneOf](docs/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOf.md)
 - [UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInner](docs/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInner.md)
 - [UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf](docs/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf.md)
+- [UpdateChargebeeSettingsRequest](docs/Model/UpdateChargebeeSettingsRequest.md)
 - [UpdateCommentAutomation200Response](docs/Model/UpdateCommentAutomation200Response.md)
 - [UpdateCommentAutomation200ResponseAutomation](docs/Model/UpdateCommentAutomation200ResponseAutomation.md)
 - [UpdateCommentAutomationRequest](docs/Model/UpdateCommentAutomationRequest.md)
@@ -5286,6 +5294,7 @@ Class | Method | HTTP request | Description
 - [UpdateWhatsAppTemplateById200ResponseTemplate](docs/Model/UpdateWhatsAppTemplateById200ResponseTemplate.md)
 - [UpdateWhatsAppTemplateByIdRequest](docs/Model/UpdateWhatsAppTemplateByIdRequest.md)
 - [UpdateWhatsAppTemplateRequest](docs/Model/UpdateWhatsAppTemplateRequest.md)
+- [UpdateWhopSettingsRequest](docs/Model/UpdateWhopSettingsRequest.md)
 - [UpdateWorkflow200Response](docs/Model/UpdateWorkflow200Response.md)
 - [UpdateWorkflow200ResponseWorkflow](docs/Model/UpdateWorkflow200ResponseWorkflow.md)
 - [UpdateWorkflowRequest](docs/Model/UpdateWorkflowRequest.md)
@@ -5778,6 +5787,6 @@ support@zernio.com
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.886.0`
+- API version: `1.887.0`
     - Generator version: `7.19.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

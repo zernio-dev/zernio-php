@@ -829,6 +829,8 @@ docs/Model/ConnectAwinCredentials200Response.md
 docs/Model/ConnectAwinCredentialsRequest.md
 docs/Model/ConnectBlueskyCredentials200Response.md
 docs/Model/ConnectBlueskyCredentialsRequest.md
+docs/Model/ConnectChargebeeCredentials200Response.md
+docs/Model/ConnectChargebeeCredentialsRequest.md
 docs/Model/ConnectCustomDomain.md
 docs/Model/ConnectCustomDomainRecordsInner.md
 docs/Model/ConnectDiscordChannelRequest.md
@@ -2944,7 +2946,6 @@ docs/Model/OwnedPhoneNumber.md
 docs/Model/OwnedPhoneNumberFeatures.md
 docs/Model/OwnedPhoneNumberProfileId.md
 docs/Model/OwnedPhoneNumberProfileIdOneOf.md
-docs/Model/PaddleSettings.md
 docs/Model/Pagination.md
 docs/Model/PauseWorkflow200Response.md
 docs/Model/PayoutBatch.md
@@ -3227,6 +3228,7 @@ docs/Model/RunGoogleAnalyticsRealtimeReportRequest.md
 docs/Model/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner.md
 docs/Model/RunGoogleAnalyticsReportRequest.md
 docs/Model/RunGoogleAnalyticsReportRequestAllOfDateRangesInner.md
+docs/Model/SalesSettings.md
 docs/Model/SalesforceSettings.md
 docs/Model/SalesforceSettingsSyncIssue.md
 docs/Model/SavedTargetingAudience.md
@@ -3741,6 +3743,7 @@ docs/Model/UpdateCampaignTargetingRequestTargetingLocations.md
 docs/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOf.md
 docs/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInner.md
 docs/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf.md
+docs/Model/UpdateChargebeeSettingsRequest.md
 docs/Model/UpdateCommentAutomation200Response.md
 docs/Model/UpdateCommentAutomation200ResponseAutomation.md
 docs/Model/UpdateCommentAutomationRequest.md
@@ -3892,6 +3895,7 @@ docs/Model/UpdateWhatsAppTemplateById200Response.md
 docs/Model/UpdateWhatsAppTemplateById200ResponseTemplate.md
 docs/Model/UpdateWhatsAppTemplateByIdRequest.md
 docs/Model/UpdateWhatsAppTemplateRequest.md
+docs/Model/UpdateWhopSettingsRequest.md
 docs/Model/UpdateWorkflow200Response.md
 docs/Model/UpdateWorkflow200ResponseWorkflow.md
 docs/Model/UpdateWorkflowRequest.md
@@ -5183,6 +5187,8 @@ lib/Model/ConnectAwinCredentials200Response.php
 lib/Model/ConnectAwinCredentialsRequest.php
 lib/Model/ConnectBlueskyCredentials200Response.php
 lib/Model/ConnectBlueskyCredentialsRequest.php
+lib/Model/ConnectChargebeeCredentials200Response.php
+lib/Model/ConnectChargebeeCredentialsRequest.php
 lib/Model/ConnectCustomDomain.php
 lib/Model/ConnectCustomDomainRecordsInner.php
 lib/Model/ConnectDiscordChannelRequest.php
@@ -7299,7 +7305,6 @@ lib/Model/OwnedPhoneNumber.php
 lib/Model/OwnedPhoneNumberFeatures.php
 lib/Model/OwnedPhoneNumberProfileId.php
 lib/Model/OwnedPhoneNumberProfileIdOneOf.php
-lib/Model/PaddleSettings.php
 lib/Model/Pagination.php
 lib/Model/PauseWorkflow200Response.php
 lib/Model/PayoutBatch.php
@@ -7582,6 +7587,7 @@ lib/Model/RunGoogleAnalyticsRealtimeReportRequest.php
 lib/Model/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner.php
 lib/Model/RunGoogleAnalyticsReportRequest.php
 lib/Model/RunGoogleAnalyticsReportRequestAllOfDateRangesInner.php
+lib/Model/SalesSettings.php
 lib/Model/SalesforceSettings.php
 lib/Model/SalesforceSettingsSyncIssue.php
 lib/Model/SavedTargetingAudience.php
@@ -8096,6 +8102,7 @@ lib/Model/UpdateCampaignTargetingRequestTargetingLocations.php
 lib/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOf.php
 lib/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInner.php
 lib/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf.php
+lib/Model/UpdateChargebeeSettingsRequest.php
 lib/Model/UpdateCommentAutomation200Response.php
 lib/Model/UpdateCommentAutomation200ResponseAutomation.php
 lib/Model/UpdateCommentAutomationRequest.php
@@ -8247,6 +8254,7 @@ lib/Model/UpdateWhatsAppTemplateById200Response.php
 lib/Model/UpdateWhatsAppTemplateById200ResponseTemplate.php
 lib/Model/UpdateWhatsAppTemplateByIdRequest.php
 lib/Model/UpdateWhatsAppTemplateRequest.php
+lib/Model/UpdateWhopSettingsRequest.php
 lib/Model/UpdateWorkflow200Response.php
 lib/Model/UpdateWorkflow200ResponseWorkflow.php
 lib/Model/UpdateWorkflowRequest.php
@@ -8709,10 +8717,8 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/AuthProviderErrorTest.php
-test/Model/ConnectPaddleCredentials200ResponseTest.php
-test/Model/ConnectPaddleCredentialsRequestTest.php
-test/Model/GetPaddleSettings200ResponseTest.php
-test/Model/PaddleSettingsTest.php
-test/Model/UpdatePaddleSettings200ResponseTest.php
-test/Model/UpdatePaddleSettingsRequestTest.php
+test/Model/ConnectChargebeeCredentials200ResponseTest.php
+test/Model/ConnectChargebeeCredentialsRequestTest.php
+test/Model/SalesSettingsTest.php
+test/Model/UpdateChargebeeSettingsRequestTest.php
+test/Model/UpdateWhopSettingsRequestTest.php
