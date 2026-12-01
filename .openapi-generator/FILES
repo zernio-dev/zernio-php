@@ -8747,11 +8747,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/CreatePartnershipAdCode201ResponseTest.php
-test/Model/CreatePartnershipAdCodeRequestTest.php
-test/Model/DeletePartnershipAdCode200ResponseTest.php
-test/Model/ListPartnershipBoostAccess200ResponseTest.php
-test/Model/ListPartnershipCreatorPosts200ResponsePostsInnerTest.php
-test/Model/ListPartnershipCreatorPosts200ResponseTest.php
-test/Model/SetPartnershipBoostAccess200ResponseTest.php
-test/Model/SetPartnershipBoostAccessRequestTest.php
