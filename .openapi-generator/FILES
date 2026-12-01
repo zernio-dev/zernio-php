@@ -2552,6 +2552,8 @@ docs/Model/ListCampaignOrders200ResponseReferralsInner.md
 docs/Model/ListCampaignParticipants200Response.md
 docs/Model/ListCampaignPayables200Response.md
 docs/Model/ListCampaignPayoutBatches200Response.md
+docs/Model/ListCampaignResultConversionActions200Response.md
+docs/Model/ListCampaignResultConversionActions200ResponseConversionActionsInner.md
 docs/Model/ListCampaignResultMetrics200Response.md
 docs/Model/ListCampaignResults200Response.md
 docs/Model/ListCampaignResults200ResponseCampaignsInner.md
@@ -6940,6 +6942,8 @@ lib/Model/ListCampaignOrders200ResponseReferralsInner.php
 lib/Model/ListCampaignParticipants200Response.php
 lib/Model/ListCampaignPayables200Response.php
 lib/Model/ListCampaignPayoutBatches200Response.php
+lib/Model/ListCampaignResultConversionActions200Response.php
+lib/Model/ListCampaignResultConversionActions200ResponseConversionActionsInner.php
 lib/Model/ListCampaignResultMetrics200Response.php
 lib/Model/ListCampaignResults200Response.php
 lib/Model/ListCampaignResults200ResponseCampaignsInner.php
@@ -8777,3 +8781,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ListCampaignResultConversionActions200ResponseConversionActionsInnerTest.php
+test/Model/ListCampaignResultConversionActions200ResponseTest.php
