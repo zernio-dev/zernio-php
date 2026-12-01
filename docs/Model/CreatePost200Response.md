@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **tiktok** | [**\Zernio\Model\TikTokDryRunVerdictTiktokInner[]**](TikTokDryRunVerdictTiktokInner.md) | One verdict per &#x60;tiktok&#x60; entry in the request, in request order |
 **message** | **string** |  | [optional]
 **post** | [**\Zernio\Model\Post**](Post.md) |  | [optional]
-**warnings** | **string[]** | Advisory notices about a post that was still created: media truncated for a platform, a recycling caveat, or a field that was ignored because it sat outside platforms[].platformSpecificData. Absent when there are none. | [optional]
+**warnings** | **string[]** | Advisory notices about a post that was still created: truncated media, a recycling caveat, a field outside platforms[].platformSpecificData, or another platform&#39;s name for an option (e.g. &#x60;madeWithAi&#x60; on Instagram, which reads &#x60;isAiGenerated&#x60;). Absent when there are none. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
