@@ -1264,6 +1264,7 @@ docs/Model/CreateVerificationRequest.md
 docs/Model/CreateVoiceCall200Response.md
 docs/Model/CreateVoiceCallRequest.md
 docs/Model/CreateVoiceWebInboundSession200Response.md
+docs/Model/CreateVoiceWebInboundSessionRequest.md
 docs/Model/CreateVoiceWebSession200Response.md
 docs/Model/CreateWebhookSettingsRequest.md
 docs/Model/CreateWhatsAppDataset200Response.md
@@ -5624,6 +5625,7 @@ lib/Model/CreateVerificationRequest.php
 lib/Model/CreateVoiceCall200Response.php
 lib/Model/CreateVoiceCallRequest.php
 lib/Model/CreateVoiceWebInboundSession200Response.php
+lib/Model/CreateVoiceWebInboundSessionRequest.php
 lib/Model/CreateVoiceWebSession200Response.php
 lib/Model/CreateWebhookSettingsRequest.php
 lib/Model/CreateWhatsAppDataset200Response.php
@@ -8721,3 +8723,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/CreateVoiceWebInboundSessionRequestTest.php
