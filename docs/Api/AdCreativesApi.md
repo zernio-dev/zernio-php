@@ -808,7 +808,7 @@ listPartnershipAdContent($account_id, $creator_username, $post_url, $only_allowl
 
 List partnership ad content
 
-Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account.
+Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account whose Facebook Page belongs to a Meta business portfolio. Returns up to 50 posts.
 
 ### Example
 
@@ -830,7 +830,7 @@ $apiInstance = new Zernio\Api\AdCreativesApi(
 $account_id = 'account_id_example'; // string | Zernio SocialAccount ID.
 $creator_username = 'creator_username_example'; // string | Creator username. Required unless postUrl is supplied.
 $post_url = 'post_url_example'; // string | Instagram post permalink. Required unless creatorUsername is supplied.
-$only_allowlisted = True; // bool | Return only creators with account-level permission.
+$only_allowlisted = True; // bool | With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl.
 
 try {
     $result = $apiInstance->listPartnershipAdContent($account_id, $creator_username, $post_url, $only_allowlisted);
@@ -847,7 +847,7 @@ try {
 | **account_id** | **string**| Zernio SocialAccount ID. | |
 | **creator_username** | **string**| Creator username. Required unless postUrl is supplied. | [optional] |
 | **post_url** | **string**| Instagram post permalink. Required unless creatorUsername is supplied. | [optional] |
-| **only_allowlisted** | **bool**| Return only creators with account-level permission. | [optional] |
+| **only_allowlisted** | **bool**| With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl. | [optional] |
 
 ### Return type
 
