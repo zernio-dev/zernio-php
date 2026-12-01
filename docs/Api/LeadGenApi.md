@@ -11,6 +11,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**createLead()**](LeadGenApi.md#createLead) | **POST** /v1/leads | Create a lead from your own form |
 | [**createLeadForm()**](LeadGenApi.md#createLeadForm) | **POST** /v1/ads/lead-forms | Create a lead form |
 | [**createTestLead()**](LeadGenApi.md#createTestLead) | **POST** /v1/ads/lead-forms/{formId}/test-leads | Create a test lead |
+| [**deleteLead()**](LeadGenApi.md#deleteLead) | **DELETE** /v1/ads/leads/{id} | Delete a Meta lead |
 | [**deleteTestLead()**](LeadGenApi.md#deleteTestLead) | **DELETE** /v1/ads/lead-forms/{formId}/test-leads | Delete a test lead |
 | [**getLeadForm()**](LeadGenApi.md#getLeadForm) | **GET** /v1/ads/lead-forms/{formId} | Get a lead form |
 | [**listFormLeads()**](LeadGenApi.md#listFormLeads) | **GET** /v1/ads/lead-forms/{formId}/leads | List leads for a single form |
@@ -321,6 +322,68 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deleteLead()`
+
+```php
+deleteLead($id, $account_id): \Zernio\Model\DeleteLead200Response
+```
+
+Delete a Meta lead
+
+Permanently erases one Meta lead from Zernio, with its answers, consent responses and status, and asks Meta to delete it too. Use it for a data erasure request.  Zernio's copy is erased whatever Meta answers. `metaDeletion` says what happened on Meta:  - `deleted`: Meta removed the lead. - `not_found`: Meta no longer has the lead, or the connection can no longer read it. - `kept`: Meta refused and still holds the lead. Meta deletes test leads through the API but can keep real ones until its own retention expires them. Delete it in Meta's Leads Center too. Until then, a lead among the form's newest can be stored again by the next lead sync. - `failed`: Meta could not be reached (an expired token or a disconnected Page, for example). `metaError` carries the reason. The lead may still be on Meta, so a later lead sync can store it again, as with `kept`.  Contacts, conversations and conversion events created from the lead are not erased. `lead.received` webhooks already delivered stay with their receiver.  `{id}` is the Zernio lead id or the Meta `leadgenId` together with the `accountId` query parameter. Only Meta leads (`platform: facebook`) can be deleted; any other lead is a 400. Requires the Ads add-on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\LeadGenApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Zernio lead id, or the Meta leadgenId (then accountId is required).
+$account_id = 'account_id_example'; // string | Required when `{id}` is a Meta leadgenId: the facebook or metaads account that received the lead.
+
+try {
+    $result = $apiInstance->deleteLead($id, $account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling LeadGenApi->deleteLead: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Zernio lead id, or the Meta leadgenId (then accountId is required). | |
+| **account_id** | **string**| Required when &#x60;{id}&#x60; is a Meta leadgenId: the facebook or metaads account that received the lead. | [optional] |
+
+### Return type
+
+[**\Zernio\Model\DeleteLead200Response**](../Model/DeleteLead200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

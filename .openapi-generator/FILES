@@ -1412,6 +1412,8 @@ docs/Model/DeleteInboxConversation200Response.md
 docs/Model/DeleteInboxConversation200ResponseData.md
 docs/Model/DeleteInboxReviewReply200Response.md
 docs/Model/DeleteInboxReviewReplyRequest.md
+docs/Model/DeleteLead200Response.md
+docs/Model/DeleteLead200ResponseDeleted.md
 docs/Model/DeleteOAuthApp200Response.md
 docs/Model/DeleteOrgConnection200Response.md
 docs/Model/DeleteOrgConnection200ResponseData.md
@@ -5786,6 +5788,8 @@ lib/Model/DeleteInboxConversation200Response.php
 lib/Model/DeleteInboxConversation200ResponseData.php
 lib/Model/DeleteInboxReviewReply200Response.php
 lib/Model/DeleteInboxReviewReplyRequest.php
+lib/Model/DeleteLead200Response.php
+lib/Model/DeleteLead200ResponseDeleted.php
 lib/Model/DeleteOAuthApp200Response.php
 lib/Model/DeleteOrgConnection200Response.php
 lib/Model/DeleteOrgConnection200ResponseData.php
@@ -8749,3 +8753,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/DeleteLead200ResponseDeletedTest.php
+test/Model/DeleteLead200ResponseTest.php
