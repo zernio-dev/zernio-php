@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **zip** | **string** |  | [optional]
 **country** | **string** | ISO 3166-1 alpha-2 code. | [optional]
 **external_id** | **string** | Your own id for the person. Meta only. | [optional]
+**x_handle** | **string** | The person&#39;s X @handle (with or without the @), or SHA-256 of it without the @ and lowercased. X only. | [optional]
 **region** | **string** | Where the person is (ISO country, or US-CA). With no granted consent, EEA, UK and CH people are dropped before upload. | [optional]
 **consent** | [**\Zernio\Model\AudienceUploadUserConsent**](AudienceUploadUserConsent.md) |  | [optional]
 

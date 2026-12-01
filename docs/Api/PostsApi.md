@@ -564,7 +564,7 @@ reviewPost($post_id, $review_post_request): \Zernio\Model\PostGetResponse
 
 Approve or reject a post
 
-Approves or rejects a post saved with `requiresApproval: true` (status `pending_approval`). `approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes. `reject` returns the post to `draft`. Returns 409 when the post is not `pending_approval`.
+Approves or rejects a post saved with `requiresApproval: true` (status `pending_approval`). `approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes. `reject` returns the post to `draft`.  The decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`. Returns 409 when the post is not `pending_approval`.
 
 ### Example
 
@@ -584,7 +584,7 @@ $apiInstance = new Zernio\Api\PostsApi(
     $config
 );
 $post_id = 'post_id_example'; // string
-$review_post_request = {"decision":"approve"}; // \Zernio\Model\ReviewPostRequest
+$review_post_request = {"decision":"reject","comment":"Swap the cover image before this goes out"}; // \Zernio\Model\ReviewPostRequest
 
 try {
     $result = $apiInstance->reviewPost($post_id, $review_post_request);
