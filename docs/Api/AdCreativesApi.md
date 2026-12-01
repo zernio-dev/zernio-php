@@ -9,8 +9,10 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**approvePartnershipCreator()**](AdCreativesApi.md#approvePartnershipCreator) | **POST** /v1/ads/partnership-approved-creators | Approve a creator |
 | [**checkPartnershipApprovedCreators()**](AdCreativesApi.md#checkPartnershipApprovedCreators) | **GET** /v1/ads/partnership-approved-creators | Check approved creators |
 | [**createAdCreative()**](AdCreativesApi.md#createAdCreative) | **POST** /v1/ads/creatives | Create a standalone creative |
+| [**createPartnershipAdCode()**](AdCreativesApi.md#createPartnershipAdCode) | **POST** /v1/ads/partnership-ad-codes | Create a partnership ad code |
 | [**deleteAdCreative()**](AdCreativesApi.md#deleteAdCreative) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative |
 | [**deleteAdVideo()**](AdCreativesApi.md#deleteAdVideo) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video |
+| [**deletePartnershipAdCode()**](AdCreativesApi.md#deletePartnershipAdCode) | **DELETE** /v1/ads/partnership-ad-codes | Delete a partnership ad code |
 | [**generateAdPreviews()**](AdCreativesApi.md#generateAdPreviews) | **POST** /v1/ads/preview | Render pre-create ad previews |
 | [**getAdCreative()**](AdCreativesApi.md#getAdCreative) | **GET** /v1/ads/creatives/{creativeId} | Creative details |
 | [**getAdMedia()**](AdCreativesApi.md#getAdMedia) | **GET** /v1/ads/{adId}/media | Direct video and image URLs for an ad |
@@ -22,8 +24,11 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**listAdsTikTokIdentities()**](AdCreativesApi.md#listAdsTikTokIdentities) | **GET** /v1/ads/tiktok-identities | List TikTok ad identities |
 | [**listPartnershipAdContent()**](AdCreativesApi.md#listPartnershipAdContent) | **GET** /v1/ads/partnership-content | List partnership ad content |
 | [**listPartnershipAdPermissions()**](AdCreativesApi.md#listPartnershipAdPermissions) | **GET** /v1/ads/partnership-permissions | List partnership permissions |
+| [**listPartnershipBoostAccess()**](AdCreativesApi.md#listPartnershipBoostAccess) | **GET** /v1/ads/partnership-boost-access | List brands allowed to boost a post |
+| [**listPartnershipCreatorPosts()**](AdCreativesApi.md#listPartnershipCreatorPosts) | **GET** /v1/ads/partnership-creator-posts | List creator posts |
 | [**removePartnershipApprovedCreator()**](AdCreativesApi.md#removePartnershipApprovedCreator) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator |
 | [**setPartnershipAdPermission()**](AdCreativesApi.md#setPartnershipAdPermission) | **POST** /v1/ads/partnership-permissions | Set partnership permission |
+| [**setPartnershipBoostAccess()**](AdCreativesApi.md#setPartnershipBoostAccess) | **POST** /v1/ads/partnership-boost-access | Allow or stop a brand boosting a post |
 | [**updateAdCreative()**](AdCreativesApi.md#updateAdCreative) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative |
 | [**uploadAdImage()**](AdCreativesApi.md#uploadAdImage) | **POST** /v1/ads/images | Upload an ad image from base64 |
 | [**uploadAdVideo()**](AdCreativesApi.md#uploadAdVideo) | **POST** /v1/ads/videos | Upload an ad video |
@@ -211,6 +216,66 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `createPartnershipAdCode()`
+
+```php
+createPartnershipAdCode($create_partnership_ad_code_request): \Zernio\Model\CreatePartnershipAdCode201Response
+```
+
+Create a partnership ad code
+
+Creates a partnership ad code for one of the creator's Instagram posts (private beta).  The creator shares the code with a brand, which can then run the post as a Partnership Ad. Instagram shows the code only when it is created. Requires instagram_branded_content_creator permission.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdCreativesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_partnership_ad_code_request = {"accountId":"507f1f77bcf86cd799439011","mediaId":"17900000000000000"}; // \Zernio\Model\CreatePartnershipAdCodeRequest
+
+try {
+    $result = $apiInstance->createPartnershipAdCode($create_partnership_ad_code_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdCreativesApi->createPartnershipAdCode: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **create_partnership_ad_code_request** | [**\Zernio\Model\CreatePartnershipAdCodeRequest**](../Model/CreatePartnershipAdCodeRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\CreatePartnershipAdCode201Response**](../Model/CreatePartnershipAdCode201Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `deleteAdCreative()`
 
 ```php
@@ -327,6 +392,68 @@ try {
 ### Return type
 
 [**\Zernio\Model\DeleteAdVideo200Response**](../Model/DeleteAdVideo200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deletePartnershipAdCode()`
+
+```php
+deletePartnershipAdCode($account_id, $media_id): \Zernio\Model\DeletePartnershipAdCode200Response
+```
+
+Delete a partnership ad code
+
+Deletes the partnership ad code of one of the creator's Instagram posts, so brands can no longer use it for new ads (private beta).  Requires instagram_branded_content_creator permission.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdCreativesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | Zernio SocialAccount ID.
+$media_id = 'media_id_example'; // string | Instagram media ID of one of the creator account posts.
+
+try {
+    $result = $apiInstance->deletePartnershipAdCode($account_id, $media_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdCreativesApi->deletePartnershipAdCode: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| Zernio SocialAccount ID. | |
+| **media_id** | **string**| Instagram media ID of one of the creator account posts. | |
+
+### Return type
+
+[**\Zernio\Model\DeletePartnershipAdCode200Response**](../Model/DeletePartnershipAdCode200Response.md)
 
 ### Authorization
 
@@ -1053,6 +1180,128 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listPartnershipBoostAccess()`
+
+```php
+listPartnershipBoostAccess($account_id, $media_id): \Zernio\Model\ListPartnershipBoostAccess200Response
+```
+
+List brands allowed to boost a post
+
+Lists the brands a creator allows to boost one of their branded content posts (private beta).  Brands come back as Instagram account IDs. Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdCreativesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | Zernio SocialAccount ID.
+$media_id = 'media_id_example'; // string | Instagram media ID of one of the creator account posts.
+
+try {
+    $result = $apiInstance->listPartnershipBoostAccess($account_id, $media_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdCreativesApi->listPartnershipBoostAccess: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| Zernio SocialAccount ID. | |
+| **media_id** | **string**| Instagram media ID of one of the creator account posts. | |
+
+### Return type
+
+[**\Zernio\Model\ListPartnershipBoostAccess200Response**](../Model/ListPartnershipBoostAccess200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listPartnershipCreatorPosts()`
+
+```php
+listPartnershipCreatorPosts($account_id): \Zernio\Model\ListPartnershipCreatorPosts200Response
+```
+
+List creator posts
+
+Lists the latest posts of a creator's own Instagram account, to pick the one a brand may run as a Partnership Ad (private beta).  Returns up to 25 posts, newest first. Use a post id with the ad code and boost access endpoints. Requires instagram_branded_content_creator permission.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdCreativesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | Zernio SocialAccount ID.
+
+try {
+    $result = $apiInstance->listPartnershipCreatorPosts($account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdCreativesApi->listPartnershipCreatorPosts: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| Zernio SocialAccount ID. | |
+
+### Return type
+
+[**\Zernio\Model\ListPartnershipCreatorPosts200Response**](../Model/ListPartnershipCreatorPosts200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `removePartnershipApprovedCreator()`
 
 ```php
@@ -1161,6 +1410,66 @@ try {
 ### Return type
 
 [**\Zernio\Model\SetPartnershipAdPermission200Response**](../Model/SetPartnershipAdPermission200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `setPartnershipBoostAccess()`
+
+```php
+setPartnershipBoostAccess($set_partnership_boost_access_request): \Zernio\Model\SetPartnershipBoostAccess200Response
+```
+
+Allow or stop a brand boosting a post
+
+Lets a creator allow a brand to boost one of their branded content posts, or withdraw that (private beta).  Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdCreativesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$set_partnership_boost_access_request = {"accountId":"507f1f77bcf86cd799439011","mediaId":"17900000000000000","brandUsername":"example_brand","allowed":true}; // \Zernio\Model\SetPartnershipBoostAccessRequest
+
+try {
+    $result = $apiInstance->setPartnershipBoostAccess($set_partnership_boost_access_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdCreativesApi->setPartnershipBoostAccess: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **set_partnership_boost_access_request** | [**\Zernio\Model\SetPartnershipBoostAccessRequest**](../Model/SetPartnershipBoostAccessRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\SetPartnershipBoostAccess200Response**](../Model/SetPartnershipBoostAccess200Response.md)
 
 ### Authorization
 

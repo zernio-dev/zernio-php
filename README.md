@@ -322,8 +322,10 @@ Class | Method | HTTP request | Description
 *AdCreativesApi* | [**approvePartnershipCreator**](docs/Api/AdCreativesApi.md#approvepartnershipcreator) | **POST** /v1/ads/partnership-approved-creators | Approve a creator
 *AdCreativesApi* | [**checkPartnershipApprovedCreators**](docs/Api/AdCreativesApi.md#checkpartnershipapprovedcreators) | **GET** /v1/ads/partnership-approved-creators | Check approved creators
 *AdCreativesApi* | [**createAdCreative**](docs/Api/AdCreativesApi.md#createadcreative) | **POST** /v1/ads/creatives | Create a standalone creative
+*AdCreativesApi* | [**createPartnershipAdCode**](docs/Api/AdCreativesApi.md#createpartnershipadcode) | **POST** /v1/ads/partnership-ad-codes | Create a partnership ad code
 *AdCreativesApi* | [**deleteAdCreative**](docs/Api/AdCreativesApi.md#deleteadcreative) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative
 *AdCreativesApi* | [**deleteAdVideo**](docs/Api/AdCreativesApi.md#deleteadvideo) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video
+*AdCreativesApi* | [**deletePartnershipAdCode**](docs/Api/AdCreativesApi.md#deletepartnershipadcode) | **DELETE** /v1/ads/partnership-ad-codes | Delete a partnership ad code
 *AdCreativesApi* | [**generateAdPreviews**](docs/Api/AdCreativesApi.md#generateadpreviews) | **POST** /v1/ads/preview | Render pre-create ad previews
 *AdCreativesApi* | [**getAdCreative**](docs/Api/AdCreativesApi.md#getadcreative) | **GET** /v1/ads/creatives/{creativeId} | Creative details
 *AdCreativesApi* | [**getAdMedia**](docs/Api/AdCreativesApi.md#getadmedia) | **GET** /v1/ads/{adId}/media | Direct video and image URLs for an ad
@@ -335,8 +337,11 @@ Class | Method | HTTP request | Description
 *AdCreativesApi* | [**listAdsTikTokIdentities**](docs/Api/AdCreativesApi.md#listadstiktokidentities) | **GET** /v1/ads/tiktok-identities | List TikTok ad identities
 *AdCreativesApi* | [**listPartnershipAdContent**](docs/Api/AdCreativesApi.md#listpartnershipadcontent) | **GET** /v1/ads/partnership-content | List partnership ad content
 *AdCreativesApi* | [**listPartnershipAdPermissions**](docs/Api/AdCreativesApi.md#listpartnershipadpermissions) | **GET** /v1/ads/partnership-permissions | List partnership permissions
+*AdCreativesApi* | [**listPartnershipBoostAccess**](docs/Api/AdCreativesApi.md#listpartnershipboostaccess) | **GET** /v1/ads/partnership-boost-access | List brands allowed to boost a post
+*AdCreativesApi* | [**listPartnershipCreatorPosts**](docs/Api/AdCreativesApi.md#listpartnershipcreatorposts) | **GET** /v1/ads/partnership-creator-posts | List creator posts
 *AdCreativesApi* | [**removePartnershipApprovedCreator**](docs/Api/AdCreativesApi.md#removepartnershipapprovedcreator) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator
 *AdCreativesApi* | [**setPartnershipAdPermission**](docs/Api/AdCreativesApi.md#setpartnershipadpermission) | **POST** /v1/ads/partnership-permissions | Set partnership permission
+*AdCreativesApi* | [**setPartnershipBoostAccess**](docs/Api/AdCreativesApi.md#setpartnershipboostaccess) | **POST** /v1/ads/partnership-boost-access | Allow or stop a brand boosting a post
 *AdCreativesApi* | [**updateAdCreative**](docs/Api/AdCreativesApi.md#updateadcreative) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative
 *AdCreativesApi* | [**uploadAdImage**](docs/Api/AdCreativesApi.md#uploadadimage) | **POST** /v1/ads/images | Upload an ad image from base64
 *AdCreativesApi* | [**uploadAdVideo**](docs/Api/AdCreativesApi.md#uploadadvideo) | **POST** /v1/ads/videos | Upload an ad video
@@ -2563,6 +2568,8 @@ Class | Method | HTTP request | Description
 - [CreateMicrosoftOrgConnectionRequest](docs/Model/CreateMicrosoftOrgConnectionRequest.md)
 - [CreateOAuthApp201Response](docs/Model/CreateOAuthApp201Response.md)
 - [CreateOAuthAppRequest](docs/Model/CreateOAuthAppRequest.md)
+- [CreatePartnershipAdCode201Response](docs/Model/CreatePartnershipAdCode201Response.md)
+- [CreatePartnershipAdCodeRequest](docs/Model/CreatePartnershipAdCodeRequest.md)
 - [CreatePayeeOnboardingLink200Response](docs/Model/CreatePayeeOnboardingLink200Response.md)
 - [CreatePhoneNumberKycLink200Response](docs/Model/CreatePhoneNumberKycLink200Response.md)
 - [CreatePhoneNumberKycLinkRequest](docs/Model/CreatePhoneNumberKycLinkRequest.md)
@@ -2815,6 +2822,7 @@ Class | Method | HTTP request | Description
 - [DeleteOAuthApp200Response](docs/Model/DeleteOAuthApp200Response.md)
 - [DeleteOrgConnection200Response](docs/Model/DeleteOrgConnection200Response.md)
 - [DeleteOrgConnection200ResponseData](docs/Model/DeleteOrgConnection200ResponseData.md)
+- [DeletePartnershipAdCode200Response](docs/Model/DeletePartnershipAdCode200Response.md)
 - [DeleteSipTrunk200Response](docs/Model/DeleteSipTrunk200Response.md)
 - [DeleteSmsOptOut200Response](docs/Model/DeleteSmsOptOut200Response.md)
 - [DeleteSmsSenderId200Response](docs/Model/DeleteSmsSenderId200Response.md)
@@ -4114,6 +4122,9 @@ Class | Method | HTTP request | Description
 - [ListPartnershipAdContent200ResponseMediaInner](docs/Model/ListPartnershipAdContent200ResponseMediaInner.md)
 - [ListPartnershipAdPermissions200Response](docs/Model/ListPartnershipAdPermissions200Response.md)
 - [ListPartnershipAdPermissions200ResponsePermissionsInner](docs/Model/ListPartnershipAdPermissions200ResponsePermissionsInner.md)
+- [ListPartnershipBoostAccess200Response](docs/Model/ListPartnershipBoostAccess200Response.md)
+- [ListPartnershipCreatorPosts200Response](docs/Model/ListPartnershipCreatorPosts200Response.md)
+- [ListPartnershipCreatorPosts200ResponsePostsInner](docs/Model/ListPartnershipCreatorPosts200ResponsePostsInner.md)
 - [ListPayees200Response](docs/Model/ListPayees200Response.md)
 - [ListPhoneNumberCountries200Response](docs/Model/ListPhoneNumberCountries200Response.md)
 - [ListPhoneNumberCountries200ResponseCountriesInner](docs/Model/ListPhoneNumberCountries200ResponseCountriesInner.md)
@@ -4853,6 +4864,8 @@ Class | Method | HTTP request | Description
 - [SetMessengerMenuRequest](docs/Model/SetMessengerMenuRequest.md)
 - [SetPartnershipAdPermission200Response](docs/Model/SetPartnershipAdPermission200Response.md)
 - [SetPartnershipAdPermissionRequest](docs/Model/SetPartnershipAdPermissionRequest.md)
+- [SetPartnershipBoostAccess200Response](docs/Model/SetPartnershipBoostAccess200Response.md)
+- [SetPartnershipBoostAccessRequest](docs/Model/SetPartnershipBoostAccessRequest.md)
 - [SetPostCommentsEnabledRequest](docs/Model/SetPostCommentsEnabledRequest.md)
 - [SetPostCommentsEnabledResponse](docs/Model/SetPostCommentsEnabledResponse.md)
 - [SetRedditPostFlairRequest](docs/Model/SetRedditPostFlairRequest.md)
@@ -5797,6 +5810,6 @@ support@zernio.com
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.897.0`
+- API version: `1.898.0`
     - Generator version: `7.19.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

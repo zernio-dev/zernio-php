@@ -1161,6 +1161,8 @@ docs/Model/CreateMetaAdAccountRequest.md
 docs/Model/CreateMicrosoftOrgConnectionRequest.md
 docs/Model/CreateOAuthApp201Response.md
 docs/Model/CreateOAuthAppRequest.md
+docs/Model/CreatePartnershipAdCode201Response.md
+docs/Model/CreatePartnershipAdCodeRequest.md
 docs/Model/CreatePayeeOnboardingLink200Response.md
 docs/Model/CreatePhoneNumberKycLink200Response.md
 docs/Model/CreatePhoneNumberKycLinkRequest.md
@@ -1413,6 +1415,7 @@ docs/Model/DeleteInboxReviewReplyRequest.md
 docs/Model/DeleteOAuthApp200Response.md
 docs/Model/DeleteOrgConnection200Response.md
 docs/Model/DeleteOrgConnection200ResponseData.md
+docs/Model/DeletePartnershipAdCode200Response.md
 docs/Model/DeleteSipTrunk200Response.md
 docs/Model/DeleteSmsOptOut200Response.md
 docs/Model/DeleteSmsSenderId200Response.md
@@ -2712,6 +2715,9 @@ docs/Model/ListPartnershipAdContent200Response.md
 docs/Model/ListPartnershipAdContent200ResponseMediaInner.md
 docs/Model/ListPartnershipAdPermissions200Response.md
 docs/Model/ListPartnershipAdPermissions200ResponsePermissionsInner.md
+docs/Model/ListPartnershipBoostAccess200Response.md
+docs/Model/ListPartnershipCreatorPosts200Response.md
+docs/Model/ListPartnershipCreatorPosts200ResponsePostsInner.md
 docs/Model/ListPayees200Response.md
 docs/Model/ListPhoneNumberCountries200Response.md
 docs/Model/ListPhoneNumberCountries200ResponseCountriesInner.md
@@ -3451,6 +3457,8 @@ docs/Model/SetMessengerIceBreakersRequest.md
 docs/Model/SetMessengerMenuRequest.md
 docs/Model/SetPartnershipAdPermission200Response.md
 docs/Model/SetPartnershipAdPermissionRequest.md
+docs/Model/SetPartnershipBoostAccess200Response.md
+docs/Model/SetPartnershipBoostAccessRequest.md
 docs/Model/SetPostCommentsEnabledRequest.md
 docs/Model/SetPostCommentsEnabledResponse.md
 docs/Model/SetRedditPostFlairRequest.md
@@ -5526,6 +5534,8 @@ lib/Model/CreateMetaAdAccountRequest.php
 lib/Model/CreateMicrosoftOrgConnectionRequest.php
 lib/Model/CreateOAuthApp201Response.php
 lib/Model/CreateOAuthAppRequest.php
+lib/Model/CreatePartnershipAdCode201Response.php
+lib/Model/CreatePartnershipAdCodeRequest.php
 lib/Model/CreatePayeeOnboardingLink200Response.php
 lib/Model/CreatePhoneNumberKycLink200Response.php
 lib/Model/CreatePhoneNumberKycLinkRequest.php
@@ -5778,6 +5788,7 @@ lib/Model/DeleteInboxReviewReplyRequest.php
 lib/Model/DeleteOAuthApp200Response.php
 lib/Model/DeleteOrgConnection200Response.php
 lib/Model/DeleteOrgConnection200ResponseData.php
+lib/Model/DeletePartnershipAdCode200Response.php
 lib/Model/DeleteSipTrunk200Response.php
 lib/Model/DeleteSmsOptOut200Response.php
 lib/Model/DeleteSmsSenderId200Response.php
@@ -7077,6 +7088,9 @@ lib/Model/ListPartnershipAdContent200Response.php
 lib/Model/ListPartnershipAdContent200ResponseMediaInner.php
 lib/Model/ListPartnershipAdPermissions200Response.php
 lib/Model/ListPartnershipAdPermissions200ResponsePermissionsInner.php
+lib/Model/ListPartnershipBoostAccess200Response.php
+lib/Model/ListPartnershipCreatorPosts200Response.php
+lib/Model/ListPartnershipCreatorPosts200ResponsePostsInner.php
 lib/Model/ListPayees200Response.php
 lib/Model/ListPhoneNumberCountries200Response.php
 lib/Model/ListPhoneNumberCountries200ResponseCountriesInner.php
@@ -7817,6 +7831,8 @@ lib/Model/SetMessengerIceBreakersRequest.php
 lib/Model/SetMessengerMenuRequest.php
 lib/Model/SetPartnershipAdPermission200Response.php
 lib/Model/SetPartnershipAdPermissionRequest.php
+lib/Model/SetPartnershipBoostAccess200Response.php
+lib/Model/SetPartnershipBoostAccessRequest.php
 lib/Model/SetPostCommentsEnabledRequest.php
 lib/Model/SetPostCommentsEnabledResponse.php
 lib/Model/SetRedditPostFlairRequest.php
@@ -8731,7 +8747,11 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/ApprovePartnershipCreator201ResponseTest.php
-test/Model/ApprovePartnershipCreatorRequestTest.php
-test/Model/CheckPartnershipApprovedCreators200ResponseCreatorsInnerTest.php
-test/Model/CheckPartnershipApprovedCreators200ResponseTest.php
+test/Model/CreatePartnershipAdCode201ResponseTest.php
+test/Model/CreatePartnershipAdCodeRequestTest.php
+test/Model/DeletePartnershipAdCode200ResponseTest.php
+test/Model/ListPartnershipBoostAccess200ResponseTest.php
+test/Model/ListPartnershipCreatorPosts200ResponsePostsInnerTest.php
+test/Model/ListPartnershipCreatorPosts200ResponseTest.php
+test/Model/SetPartnershipBoostAccess200ResponseTest.php
+test/Model/SetPartnershipBoostAccessRequestTest.php
