@@ -760,7 +760,7 @@ $apiInstance = new Zernio\Api\AccountsApi(
 );
 $account_id = 'account_id_example'; // string | Instagram account ID
 $user_id = 'user_id_example'; // string | Instagram-scoped user id (IGSID) from a webhook payload
-$refresh = True; // bool | Bypass the cache and re-query Meta
+$refresh = True; // bool | Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live.
 
 try {
     $result = $apiInstance->getInstagramFollowStatus($account_id, $user_id, $refresh);
@@ -776,7 +776,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**| Instagram account ID | |
 | **user_id** | **string**| Instagram-scoped user id (IGSID) from a webhook payload | |
-| **refresh** | **bool**| Bypass the cache and re-query Meta | [optional] |
+| **refresh** | **bool**| Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live. | [optional] |
 
 ### Return type
 
