@@ -1675,6 +1675,11 @@ docs/Model/GetAdReview200ResponseReviewReviewFeedback.md
 docs/Model/GetAdRuleHourlyWindows200Response.md
 docs/Model/GetAdSetDetails200Response.md
 docs/Model/GetAdSetTargeting200Response.md
+docs/Model/GetAdSetTargeting200ResponseCreativesInner.md
+docs/Model/GetAdSetTargeting200ResponseCreativesInnerCreative.md
+docs/Model/GetAdSetTargeting200ResponseUnmappedTargeting.md
+docs/Model/GetAdSetTargeting200ResponseUnmappedTargetingInclude.md
+docs/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.md
 docs/Model/GetAdTrackingTags200Response.md
 docs/Model/GetAdTree202Response.md
 docs/Model/GetAdVideoStatus200Response.md
@@ -6056,6 +6061,11 @@ lib/Model/GetAdReview200ResponseReviewReviewFeedback.php
 lib/Model/GetAdRuleHourlyWindows200Response.php
 lib/Model/GetAdSetDetails200Response.php
 lib/Model/GetAdSetTargeting200Response.php
+lib/Model/GetAdSetTargeting200ResponseCreativesInner.php
+lib/Model/GetAdSetTargeting200ResponseCreativesInnerCreative.php
+lib/Model/GetAdSetTargeting200ResponseUnmappedTargeting.php
+lib/Model/GetAdSetTargeting200ResponseUnmappedTargetingInclude.php
+lib/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.php
 lib/Model/GetAdTrackingTags200Response.php
 lib/Model/GetAdTree202Response.php
 lib/Model/GetAdVideoStatus200Response.php
@@ -8763,6 +8773,8 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerScheduleTest.php
-test/Model/MetaMessageExtensionsInnerTest.php
-test/Model/TikTokAdsPlatformDataTest.php
+test/Model/GetAdSetTargeting200ResponseCreativesInnerCreativeTest.php
+test/Model/GetAdSetTargeting200ResponseCreativesInnerTest.php
+test/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInnerTest.php
+test/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeTest.php
+test/Model/GetAdSetTargeting200ResponseUnmappedTargetingTest.php
