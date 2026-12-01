@@ -666,7 +666,7 @@ getAdPreviews($ad_id, $account_id, $formats, $product_item_ids): \Zernio\Model\G
 
 Render previews of an existing ad
 
-Shows how an existing Meta ad looks in each placement, as embeddable previews.  Renders an EXISTING ad per placement via Meta's `/{ad_id}/previews`. Each preview is an HTML `<iframe>` snippet embeddable directly. Unknown `formats` values return Meta's 400 verbatim.  **Meta ads that are not synced yet.** Pass `accountId` with a Meta platform ad id that is not in Zernio's store to render it live through that connection; the response carries `synced: false`.
+Shows how an existing Meta, LinkedIn, Pinterest or X ad looks, as embeddable previews.  Each preview's `html` is an `<iframe>` snippet you can embed directly. Each network renders it with its own preview API:  | Network | Platform API | `format` values | Notes | |---|---|---|---| | Meta | `/{ad_id}/previews` | the `formats` you ask for (Meta `ad_format`) | Unknown `formats` values return Meta's 400 verbatim. | | LinkedIn | `/rest/adPreviews` (`q=creative`) | `{placementName}_{contentPresentationType}`, e.g. `FEED_DESKTOP_WEBSITE`, `FEED_MOBILE_WEBSITE` | One preview per placement. The iframes expire after 3 hours. | | Pinterest | `/ad_accounts/{id}/ad_previews`, from the ad's Pin | `PIN` | `url` carries the preview page, which expires after 7 days. | | X | `/accounts/{id}/tweet_previews`, from the promoted post | `TWEET` | |  `formats` applies to Meta only; LinkedIn, Pinterest and X ignore it. Other ad networks (Google, TikTok, ...) answer 501.  **Meta ads that are not synced yet.** Pass `accountId` with a Meta platform ad id that is not in Zernio's store to render it live through that connection; the response carries `synced: false`. LinkedIn, Pinterest and X ads must be in Zernio's store.
 
 ### Example
 
@@ -685,10 +685,10 @@ $apiInstance = new Zernio\Api\AdCreativesApi(
     new GuzzleHttp\Client(),
     $config
 );
-$ad_id = 'ad_id_example'; // string | Zernio ad id (24-char hex) or Meta platform ad id.
+$ad_id = 'ad_id_example'; // string | Zernio ad id (24-char hex), or a numeric Meta, LinkedIn or Pinterest platform ad id. X ads take the Zernio id.
 $account_id = 'account_id_example'; // string | Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when `{adId}` is a Meta ad not in Zernio's synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.  The ad is then read live from Meta through that connection, and the response carries `synced: false`. Ads Meta reports as DELETED are returned too, with their status.  Same rules as GET /v1/ads/campaigns/{campaignId}:  - Connection on a profile the API key cannot access: 404. - Ad on an ad account outside the connection's selected ad accounts: 403 `ad_account_not_selected`. - Id Meta cannot read through the connection, or not an ad (e.g. a campaign or ad set id): 404 `ad_not_found`. - Connection that is not Meta: 501.  Ignored when the ad is in the store (its own connection is used). Without it, an unsynced ad answers 404 `ad_not_found`. Writes (PUT, DELETE, status) still need the ad in the store.
-$formats = 'formats_example'; // string | Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD.
-$product_item_ids = 'product_item_ids_example'; // string | Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set.
+$formats = 'formats_example'; // string | Meta only. Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD.
+$product_item_ids = 'product_item_ids_example'; // string | Meta only. Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set.
 
 try {
     $result = $apiInstance->getAdPreviews($ad_id, $account_id, $formats, $product_item_ids);
@@ -702,10 +702,10 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **ad_id** | **string**| Zernio ad id (24-char hex) or Meta platform ad id. | |
+| **ad_id** | **string**| Zernio ad id (24-char hex), or a numeric Meta, LinkedIn or Pinterest platform ad id. X ads take the Zernio id. | |
 | **account_id** | **string**| Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when &#x60;{adId}&#x60; is a Meta ad not in Zernio&#39;s synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.  The ad is then read live from Meta through that connection, and the response carries &#x60;synced: false&#x60;. Ads Meta reports as DELETED are returned too, with their status.  Same rules as GET /v1/ads/campaigns/{campaignId}:  - Connection on a profile the API key cannot access: 404. - Ad on an ad account outside the connection&#39;s selected ad accounts: 403 &#x60;ad_account_not_selected&#x60;. - Id Meta cannot read through the connection, or not an ad (e.g. a campaign or ad set id): 404 &#x60;ad_not_found&#x60;. - Connection that is not Meta: 501.  Ignored when the ad is in the store (its own connection is used). Without it, an unsynced ad answers 404 &#x60;ad_not_found&#x60;. Writes (PUT, DELETE, status) still need the ad in the store. | [optional] |
-| **formats** | **string**| Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD. | [optional] |
-| **product_item_ids** | **string**| Comma-separated Meta catalog product item ids or &#x60;catalog_id:base64url(retailer_id)&#x60; values (max 50) to render in a catalog ad, forwarded as Meta&#39;s &#x60;product_item_ids&#x60;. Without it Meta picks products from the ad&#39;s product set. | [optional] |
+| **formats** | **string**| Meta only. Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD. | [optional] |
+| **product_item_ids** | **string**| Meta only. Comma-separated Meta catalog product item ids or &#x60;catalog_id:base64url(retailer_id)&#x60; values (max 50) to render in a catalog ad, forwarded as Meta&#39;s &#x60;product_item_ids&#x60;. Without it Meta picks products from the ad&#39;s product set. | [optional] |
 
 ### Return type
 

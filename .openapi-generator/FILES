@@ -268,7 +268,6 @@ docs/Model/AddUsersToAdAudienceRequest.md
 docs/Model/AddWhatsAppGroupParticipantsRequest.md
 docs/Model/AdjustConversions200Response.md
 docs/Model/AdjustConversions200ResponseFailuresInner.md
-docs/Model/AdjustConversions200ResponseFailuresInnerCode.md
 docs/Model/AdjustConversionsRequest.md
 docs/Model/AdjustConversionsRequestAdjustmentsInner.md
 docs/Model/AdjustConversionsRequestAdjustmentsInnerUser.md
@@ -1664,6 +1663,7 @@ docs/Model/GetAdMedia200ResponseMediaInner.md
 docs/Model/GetAdNegativeKeywordList200Response.md
 docs/Model/GetAdNegativeKeywordList200ResponseList.md
 docs/Model/GetAdPreviews200Response.md
+docs/Model/GetAdPreviews200ResponsePreviewsInner.md
 docs/Model/GetAdReview200Response.md
 docs/Model/GetAdReview200ResponseReview.md
 docs/Model/GetAdReview200ResponseReviewAssetGroup.md
@@ -3336,6 +3336,8 @@ docs/Model/SendCommerceDraftOrderInvoiceRequest.md
 docs/Model/SendConversions200Response.md
 docs/Model/SendConversions200ResponseFailuresInner.md
 docs/Model/SendConversions200ResponseFailuresInnerCode.md
+docs/Model/SendConversions200ResponseQueuedInner.md
+docs/Model/SendConversions200ResponseQueuedInnerCode.md
 docs/Model/SendConversionsRequest.md
 docs/Model/SendDiscordDirectMessage200Response.md
 docs/Model/SendDiscordDirectMessage200ResponseAccount.md
@@ -4644,7 +4646,6 @@ lib/Model/AddUsersToAdAudienceRequest.php
 lib/Model/AddWhatsAppGroupParticipantsRequest.php
 lib/Model/AdjustConversions200Response.php
 lib/Model/AdjustConversions200ResponseFailuresInner.php
-lib/Model/AdjustConversions200ResponseFailuresInnerCode.php
 lib/Model/AdjustConversionsRequest.php
 lib/Model/AdjustConversionsRequestAdjustmentsInner.php
 lib/Model/AdjustConversionsRequestAdjustmentsInnerUser.php
@@ -6040,6 +6041,7 @@ lib/Model/GetAdMedia200ResponseMediaInner.php
 lib/Model/GetAdNegativeKeywordList200Response.php
 lib/Model/GetAdNegativeKeywordList200ResponseList.php
 lib/Model/GetAdPreviews200Response.php
+lib/Model/GetAdPreviews200ResponsePreviewsInner.php
 lib/Model/GetAdReview200Response.php
 lib/Model/GetAdReview200ResponseReview.php
 lib/Model/GetAdReview200ResponseReviewAssetGroup.php
@@ -7713,6 +7715,8 @@ lib/Model/SendCommerceDraftOrderInvoiceRequest.php
 lib/Model/SendConversions200Response.php
 lib/Model/SendConversions200ResponseFailuresInner.php
 lib/Model/SendConversions200ResponseFailuresInnerCode.php
+lib/Model/SendConversions200ResponseQueuedInner.php
+lib/Model/SendConversions200ResponseQueuedInnerCode.php
 lib/Model/SendConversionsRequest.php
 lib/Model/SendDiscordDirectMessage200Response.php
 lib/Model/SendDiscordDirectMessage200ResponseAccount.php
@@ -8753,5 +8757,6 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/DeleteLead200ResponseDeletedTest.php
-test/Model/DeleteLead200ResponseTest.php
+test/Model/GetAdPreviews200ResponsePreviewsInnerTest.php
+test/Model/SendConversions200ResponseQueuedInnerCodeTest.php
+test/Model/SendConversions200ResponseQueuedInnerTest.php
