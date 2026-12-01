@@ -12,7 +12,8 @@ Name | Type | Description | Notes
 **countries** | **string[]** | ISO 3166-1 alpha-2 codes. On Google this is the FULL new country set for the campaign (same contract as &#x60;locations&#x60;); on LinkedIn it replaces the campaign&#39;s geo criteria. | [optional]
 **locations** | [**\Zernio\Model\UpdateAdRequestTargetingLocations**](UpdateAdRequestTargetingLocations.md) |  | [optional]
 **languages** | **string[]** | Google only. The FULL new language set for the campaign, as Google language codes (ISO 639-1, plus variants such as &#x60;zh_CN&#x60;). An unknown code returns 400. | [optional]
-**interests** | [**\Zernio\Model\UpdateAdRequestTargetingInterestsInner[]**](UpdateAdRequestTargetingInterestsInner.md) | Interest objects from /v1/ads/interests. Each must include id and name. | [optional]
+**interests** | [**\Zernio\Model\UpdateAdRequestTargetingInterestsInner[]**](UpdateAdRequestTargetingInterestsInner.md) | Interests from GET /v1/ads/targeting/search, as &#x60;{ id, name? }&#x60; or a bare id. Empty or null clears them. A malformed entry returns 400. | [optional]
+**behaviors** | [**\Zernio\Model\UpdateAdRequestTargetingInterestsInner[]**](UpdateAdRequestTargetingInterestsInner.md) | Behaviors from GET /v1/ads/targeting/search, as &#x60;{ id, name? }&#x60; or a bare id. Empty or null clears them. A malformed entry returns 400. | [optional]
 **advantage_audience** | [**\Zernio\Model\UpdateAdRequestTargetingAdvantageAudience**](UpdateAdRequestTargetingAdvantageAudience.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

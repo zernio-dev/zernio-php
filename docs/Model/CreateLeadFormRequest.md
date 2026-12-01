@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **stage** | **bool** | Send true to store this write as a staged change instead of applying it. The response is &#x60;202&#x60; with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. Cannot be combined with &#x60;validateOnly&#x60;. | [optional]
 **account_id** | **string** |  |
+**page_id** | **string** | Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages (a 400 otherwise). Omit it to use the default Page. | [optional]
 **name** | **string** |  |
 **questions** | [**\Zernio\Model\CreateLeadFormRequestQuestionsInner[]**](CreateLeadFormRequestQuestionsInner.md) | Deprecated (Meta legacy shape): use platformSpecificData.questions. | [optional]
 **privacy_policy_url** | **string** |  |

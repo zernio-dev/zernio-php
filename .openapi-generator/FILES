@@ -556,6 +556,7 @@ docs/Model/BoostPostRequestTargeting.md
 docs/Model/BoostPostRequestTargetingAdvantageAudience.md
 docs/Model/BoostPostRequestTargetingCitiesInner.md
 docs/Model/BoostPostRequestTargetingCustomLocationsInner.md
+docs/Model/BoostPostRequestTargetingInterestsInner.md
 docs/Model/BoostPostRequestTracking.md
 docs/Model/BoostPostRequestTrackingUrlTagsInner.md
 docs/Model/BrandedCallingAddress.md
@@ -3702,6 +3703,7 @@ docs/Model/UpdateAdRequestTargetingAdvantageAudience.md
 docs/Model/UpdateAdRequestTargetingDevicesInner.md
 docs/Model/UpdateAdRequestTargetingDevicesInnerOneOf.md
 docs/Model/UpdateAdRequestTargetingInterestsInner.md
+docs/Model/UpdateAdRequestTargetingInterestsInnerOneOf.md
 docs/Model/UpdateAdRequestTargetingKeywordsInner.md
 docs/Model/UpdateAdRequestTargetingKeywordsInnerOneOf.md
 docs/Model/UpdateAdRequestTargetingLocations.md
@@ -4942,6 +4944,7 @@ lib/Model/BoostPostRequestTargeting.php
 lib/Model/BoostPostRequestTargetingAdvantageAudience.php
 lib/Model/BoostPostRequestTargetingCitiesInner.php
 lib/Model/BoostPostRequestTargetingCustomLocationsInner.php
+lib/Model/BoostPostRequestTargetingInterestsInner.php
 lib/Model/BoostPostRequestTracking.php
 lib/Model/BoostPostRequestTrackingUrlTagsInner.php
 lib/Model/BrandedCallingAddress.php
@@ -8089,6 +8092,7 @@ lib/Model/UpdateAdRequestTargetingAdvantageAudience.php
 lib/Model/UpdateAdRequestTargetingDevicesInner.php
 lib/Model/UpdateAdRequestTargetingDevicesInnerOneOf.php
 lib/Model/UpdateAdRequestTargetingInterestsInner.php
+lib/Model/UpdateAdRequestTargetingInterestsInnerOneOf.php
 lib/Model/UpdateAdRequestTargetingKeywordsInner.php
 lib/Model/UpdateAdRequestTargetingKeywordsInnerOneOf.php
 lib/Model/UpdateAdRequestTargetingLocations.php
@@ -8773,8 +8777,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/GetAdSetTargeting200ResponseCreativesInnerCreativeTest.php
-test/Model/GetAdSetTargeting200ResponseCreativesInnerTest.php
-test/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInnerTest.php
-test/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeTest.php
-test/Model/GetAdSetTargeting200ResponseUnmappedTargetingTest.php
+test/Model/BoostPostRequestTargetingInterestsInnerTest.php
+test/Model/UpdateAdRequestTargetingInterestsInnerOneOfTest.php
