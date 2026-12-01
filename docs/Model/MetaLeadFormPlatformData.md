@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **thank_you_enable_messenger** | **bool** | Sent as Meta thank_you_page.enable_messenger (boolean). Accepted only inside platformSpecificData: a top-level thankYouEnableMessenger is a 400. | [optional] [default to false]
 **is_optimized_for_quality** | **bool** | Set true for a higher-intent form (adds a review step before submit). | [optional]
 **is_phone_sms_verify_enabled** | **bool** | Requires the lead to verify their phone number over SMS before the form submits (Meta is_phone_sms_verify_enabled). Only meaningful on a form with a PHONE question.  Meta can restrict this parameter to apps holding a capability. When it does, the create fails with a 422 naming platformSpecificData.isPhoneSmsVerifyEnabled, and the toggle must then be set in Meta&#39;s form builder. | [optional] [default to false]
+**should_enforce_work_email** | **bool** | Requires a business-domain address on the form&#39;s email answer, so Meta rejects personal addresses such as Gmail before submit (Meta should_enforce_work_email). Pair it with a WORK_EMAIL question. Accepted only inside platformSpecificData: a top-level shouldEnforceWorkEmail is a 400.  Meta exposes no API setting to turn off autofill of email answers, so there is no field for it here. | [optional] [default to false]
 **block_display_for_non_targeted_viewer** | **bool** |  | [optional]
 **question_page_custom_headline** | **string** |  | [optional]
 **context_card** | [**\Zernio\Model\MetaLeadFormPlatformDataContextCard**](MetaLeadFormPlatformDataContextCard.md) |  | [optional]
