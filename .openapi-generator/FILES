@@ -1640,6 +1640,7 @@ docs/Model/GetAdAccountLiveEntities200ResponseAdSetsInnerBudget.md
 docs/Model/GetAdAccountLiveEntities200ResponseAdSetsInnerSchedule.md
 docs/Model/GetAdAccountLiveEntities200ResponseCampaignsInner.md
 docs/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerBudget.md
+docs/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.md
 docs/Model/GetAdAccountLiveEntities200ResponsePaging.md
 docs/Model/GetAdAnalytics202Response.md
 docs/Model/GetAdAudience200Response.md
@@ -2880,6 +2881,7 @@ docs/Model/MetaLeadFormPlatformDataCustomDisclaimer.md
 docs/Model/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.md
 docs/Model/MetaLeadFormQuestionsInner.md
 docs/Model/MetaLeadFormThankYouPage.md
+docs/Model/MetaMessageExtensionsInner.md
 docs/Model/MetaPageOwnership.md
 docs/Model/MetaPageOwnershipBusiness.md
 docs/Model/MetaPageOwnershipInstagramBusinessAccount.md
@@ -3572,6 +3574,7 @@ docs/Model/TestAutomation200Response.md
 docs/Model/TestAutomationRequest.md
 docs/Model/TestWebhookRequest.md
 docs/Model/ThreadsPlatformData.md
+docs/Model/TikTokAdsPlatformData.md
 docs/Model/TikTokAdsPlatformQueryBody.md
 docs/Model/TikTokDryRunVerdict.md
 docs/Model/TikTokDryRunVerdictTiktokInner.md
@@ -6018,6 +6021,7 @@ lib/Model/GetAdAccountLiveEntities200ResponseAdSetsInnerBudget.php
 lib/Model/GetAdAccountLiveEntities200ResponseAdSetsInnerSchedule.php
 lib/Model/GetAdAccountLiveEntities200ResponseCampaignsInner.php
 lib/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerBudget.php
+lib/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.php
 lib/Model/GetAdAccountLiveEntities200ResponsePaging.php
 lib/Model/GetAdAnalytics202Response.php
 lib/Model/GetAdAudience200Response.php
@@ -7258,6 +7262,7 @@ lib/Model/MetaLeadFormPlatformDataCustomDisclaimer.php
 lib/Model/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.php
 lib/Model/MetaLeadFormQuestionsInner.php
 lib/Model/MetaLeadFormThankYouPage.php
+lib/Model/MetaMessageExtensionsInner.php
 lib/Model/MetaPageOwnership.php
 lib/Model/MetaPageOwnershipBusiness.php
 lib/Model/MetaPageOwnershipInstagramBusinessAccount.php
@@ -7951,6 +7956,7 @@ lib/Model/TestAutomation200Response.php
 lib/Model/TestAutomationRequest.php
 lib/Model/TestWebhookRequest.php
 lib/Model/ThreadsPlatformData.php
+lib/Model/TikTokAdsPlatformData.php
 lib/Model/TikTokAdsPlatformQueryBody.php
 lib/Model/TikTokDryRunVerdict.php
 lib/Model/TikTokDryRunVerdictTiktokInner.php
@@ -8757,6 +8763,6 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/GetAdPreviews200ResponsePreviewsInnerTest.php
-test/Model/SendConversions200ResponseQueuedInnerCodeTest.php
-test/Model/SendConversions200ResponseQueuedInnerTest.php
+test/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerScheduleTest.php
+test/Model/MetaMessageExtensionsInnerTest.php
+test/Model/TikTokAdsPlatformDataTest.php
