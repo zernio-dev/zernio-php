@@ -8781,5 +8781,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/ListCampaignResultConversionActions200ResponseConversionActionsInnerTest.php
-test/Model/ListCampaignResultConversionActions200ResponseTest.php
