@@ -114,6 +114,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**onMessageDelivered()**](WebhookEventsApi.md#onMessageDelivered) | **POST** /message.delivered | Message delivered event |
 | [**onMessageEdited()**](WebhookEventsApi.md#onMessageEdited) | **POST** /message.edited | Message edited event |
 | [**onMessageFailed()**](WebhookEventsApi.md#onMessageFailed) | **POST** /message.failed | Message delivery failed event |
+| [**onMessageHeld()**](WebhookEventsApi.md#onMessageHeld) | **POST** /message.held | Message held for quality assessment event |
 | [**onMessagePlayed()**](WebhookEventsApi.md#onMessagePlayed) | **POST** /message.played | Message played event |
 | [**onMessageRead()**](WebhookEventsApi.md#onMessageRead) | **POST** /message.read | Message read event |
 | [**onMessageReceived()**](WebhookEventsApi.md#onMessageReceived) | **POST** /message.received | Message received event |
@@ -6519,6 +6520,65 @@ try {
     $apiInstance->onMessageFailed($webhook_payload_message_delivery_status);
 } catch (Exception $e) {
     echo 'Exception when calling WebhookEventsApi->onMessageFailed: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_message_delivery_status** | [**\Zernio\Model\WebhookPayloadMessageDeliveryStatus**](../Model/WebhookPayloadMessageDeliveryStatus.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onMessageHeld()`
+
+```php
+onMessageHeld($webhook_payload_message_delivery_status)
+```
+
+Message held for quality assessment event
+
+Meta is holding a WhatsApp message you sent for quality assessment (Meta's held_for_quality_assessment status: template or business portfolio pacing). It is not delivered yet: Meta later sends it (message.delivered follows) or drops it (message.failed, usually code 135000).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_message_delivery_status = {"id":"00000000-0000-4000-8000-000000000000","event":"message.held","timestamp":"2026-01-15T10:00:00Z","message":{"id":"507f1f77bcf86cd799439015","conversationId":"507f1f77bcf86cd799439014","platform":"whatsapp","platformMessageId":"wamid.SAMPLE1234567890","direction":"outgoing","text":"Yes, it is! Want me to reserve one for you?","attachments":[],"sender":{"id":"17841400000000000","name":"Sample Brand","username":"sample_brand"},"sentAt":"2026-01-15T10:00:00.000Z","isRead":true},"statusAt":"2026-01-15T10:00:00.000Z","conversation":{"id":"507f1f77bcf86cd799439014","platformConversationId":"t_10000000000000001","participantId":"17841400000000001","participantName":"Sample Customer","participantUsername":"sample_customer","participantPicture":"https://example.com/sample-avatar.jpg","status":"active","contactId":"507f1f77bcf86cd799439016"},"account":{"id":"507f1f77bcf86cd799439011","accountId":"507f1f77bcf86cd799439011","platform":"whatsapp","username":"+15555550100","displayName":"Sample Brand"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadMessageDeliveryStatus
+
+try {
+    $apiInstance->onMessageHeld($webhook_payload_message_delivery_status);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onMessageHeld: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
