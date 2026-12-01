@@ -6,6 +6,8 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**approvePartnershipCreator()**](AdCreativesApi.md#approvePartnershipCreator) | **POST** /v1/ads/partnership-approved-creators | Approve a creator |
+| [**checkPartnershipApprovedCreators()**](AdCreativesApi.md#checkPartnershipApprovedCreators) | **GET** /v1/ads/partnership-approved-creators | Check approved creators |
 | [**createAdCreative()**](AdCreativesApi.md#createAdCreative) | **POST** /v1/ads/creatives | Create a standalone creative |
 | [**deleteAdCreative()**](AdCreativesApi.md#deleteAdCreative) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative |
 | [**deleteAdVideo()**](AdCreativesApi.md#deleteAdVideo) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video |
@@ -20,11 +22,134 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**listAdsTikTokIdentities()**](AdCreativesApi.md#listAdsTikTokIdentities) | **GET** /v1/ads/tiktok-identities | List TikTok ad identities |
 | [**listPartnershipAdContent()**](AdCreativesApi.md#listPartnershipAdContent) | **GET** /v1/ads/partnership-content | List partnership ad content |
 | [**listPartnershipAdPermissions()**](AdCreativesApi.md#listPartnershipAdPermissions) | **GET** /v1/ads/partnership-permissions | List partnership permissions |
+| [**removePartnershipApprovedCreator()**](AdCreativesApi.md#removePartnershipApprovedCreator) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator |
 | [**setPartnershipAdPermission()**](AdCreativesApi.md#setPartnershipAdPermission) | **POST** /v1/ads/partnership-permissions | Set partnership permission |
 | [**updateAdCreative()**](AdCreativesApi.md#updateAdCreative) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative |
 | [**uploadAdImage()**](AdCreativesApi.md#uploadAdImage) | **POST** /v1/ads/images | Upload an ad image from base64 |
 | [**uploadAdVideo()**](AdCreativesApi.md#uploadAdVideo) | **POST** /v1/ads/videos | Upload an ad video |
 
+
+## `approvePartnershipCreator()`
+
+```php
+approvePartnershipCreator($approve_partnership_creator_request): \Zernio\Model\ApprovePartnershipCreator201Response
+```
+
+Approve a creator
+
+Adds a creator to your Instagram account's approved creators list, so they can tag your brand in branded content (private beta).  Requires instagram_branded_content_brand permission.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdCreativesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$approve_partnership_creator_request = {"accountId":"507f1f77bcf86cd799439011","creatorUsername":"example_creator"}; // \Zernio\Model\ApprovePartnershipCreatorRequest
+
+try {
+    $result = $apiInstance->approvePartnershipCreator($approve_partnership_creator_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdCreativesApi->approvePartnershipCreator: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **approve_partnership_creator_request** | [**\Zernio\Model\ApprovePartnershipCreatorRequest**](../Model/ApprovePartnershipCreatorRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\ApprovePartnershipCreator201Response**](../Model/ApprovePartnershipCreator201Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `checkPartnershipApprovedCreators()`
+
+```php
+checkPartnershipApprovedCreators($account_id, $creator_usernames): \Zernio\Model\CheckPartnershipApprovedCreators200Response
+```
+
+Check approved creators
+
+Tells which of the given creators are on your Instagram account's approved creators list, the creators allowed to tag your brand in branded content (private beta).  Instagram answers only about the creators you name, so the whole list cannot be read. A creator Instagram cannot find (private, personal or nonexistent account) comes back with a null id. Requires instagram_branded_content_brand permission.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdCreativesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | Zernio SocialAccount ID.
+$creator_usernames = 'creator_usernames_example'; // string | Comma-separated creator usernames, between 1 and 25.
+
+try {
+    $result = $apiInstance->checkPartnershipApprovedCreators($account_id, $creator_usernames);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdCreativesApi->checkPartnershipApprovedCreators: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| Zernio SocialAccount ID. | |
+| **creator_usernames** | **string**| Comma-separated creator usernames, between 1 and 25. | |
+
+### Return type
+
+[**\Zernio\Model\CheckPartnershipApprovedCreators200Response**](../Model/CheckPartnershipApprovedCreators200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `createAdCreative()`
 
@@ -914,6 +1039,68 @@ try {
 ### Return type
 
 [**\Zernio\Model\ListPartnershipAdPermissions200Response**](../Model/ListPartnershipAdPermissions200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `removePartnershipApprovedCreator()`
+
+```php
+removePartnershipApprovedCreator($account_id, $creator_username): \Zernio\Model\ApprovePartnershipCreator201Response
+```
+
+Remove an approved creator
+
+Removes a creator from your Instagram account's approved creators list (private beta).  Requires instagram_branded_content_brand permission.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdCreativesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | Zernio SocialAccount ID.
+$creator_username = 'creator_username_example'; // string | Username of the creator to remove.
+
+try {
+    $result = $apiInstance->removePartnershipApprovedCreator($account_id, $creator_username);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdCreativesApi->removePartnershipApprovedCreator: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| Zernio SocialAccount ID. | |
+| **creator_username** | **string**| Username of the creator to remove. | |
+
+### Return type
+
+[**\Zernio\Model\ApprovePartnershipCreator201Response**](../Model/ApprovePartnershipCreator201Response.md)
 
 ### Authorization
 

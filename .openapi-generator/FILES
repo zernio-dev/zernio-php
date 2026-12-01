@@ -351,6 +351,8 @@ docs/Model/ApplyGoogleRecommendationsRequestRecommendationsInner.md
 docs/Model/ApproveCampaignDraft200Response.md
 docs/Model/ApproveCampaignSample200Response.md
 docs/Model/ApproveCampaignSubmission200Response.md
+docs/Model/ApprovePartnershipCreator201Response.md
+docs/Model/ApprovePartnershipCreatorRequest.md
 docs/Model/ApproveWhatsAppGroupJoinRequestsRequest.md
 docs/Model/ArchiveLeadForm200Response.md
 docs/Model/AskSupportQuestion202Response.md
@@ -713,6 +715,8 @@ docs/Model/ChannelPicker.md
 docs/Model/ChannelPickerChannelsInner.md
 docs/Model/ChannelPickerTeam.md
 docs/Model/ChannelType.md
+docs/Model/CheckPartnershipApprovedCreators200Response.md
+docs/Model/CheckPartnershipApprovedCreators200ResponseCreatorsInner.md
 docs/Model/CheckPhoneNumberAvailability200Response.md
 docs/Model/CheckPhoneNumberAvailability200ResponseAreaAvailability.md
 docs/Model/CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInner.md
@@ -4712,6 +4716,8 @@ lib/Model/ApplyGoogleRecommendationsRequestRecommendationsInner.php
 lib/Model/ApproveCampaignDraft200Response.php
 lib/Model/ApproveCampaignSample200Response.php
 lib/Model/ApproveCampaignSubmission200Response.php
+lib/Model/ApprovePartnershipCreator201Response.php
+lib/Model/ApprovePartnershipCreatorRequest.php
 lib/Model/ApproveWhatsAppGroupJoinRequestsRequest.php
 lib/Model/ArchiveLeadForm200Response.php
 lib/Model/AskSupportQuestion202Response.php
@@ -5074,6 +5080,8 @@ lib/Model/ChannelPicker.php
 lib/Model/ChannelPickerChannelsInner.php
 lib/Model/ChannelPickerTeam.php
 lib/Model/ChannelType.php
+lib/Model/CheckPartnershipApprovedCreators200Response.php
+lib/Model/CheckPartnershipApprovedCreators200ResponseCreatorsInner.php
 lib/Model/CheckPhoneNumberAvailability200Response.php
 lib/Model/CheckPhoneNumberAvailability200ResponseAreaAvailability.php
 lib/Model/CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInner.php
@@ -8723,3 +8731,7 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ApprovePartnershipCreator201ResponseTest.php
+test/Model/ApprovePartnershipCreatorRequestTest.php
+test/Model/CheckPartnershipApprovedCreators200ResponseCreatorsInnerTest.php
+test/Model/CheckPartnershipApprovedCreators200ResponseTest.php
