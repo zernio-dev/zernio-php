@@ -8825,7 +8825,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/InstagramCollaborationInviteTest.php
-test/Model/ListInstagramCollaborationInvites200ResponseTest.php
-test/Model/RespondToInstagramCollaborationInvite200ResponseTest.php
-test/Model/RespondToInstagramCollaborationInviteRequestTest.php
