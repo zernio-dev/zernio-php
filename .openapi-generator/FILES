@@ -1091,6 +1091,8 @@ docs/Model/CreateEmailSignature201Response.md
 docs/Model/CreateEmailSignatureRequest.md
 docs/Model/CreateEventDestination201Response.md
 docs/Model/CreateEventDestinationRequest.md
+docs/Model/CreateFacebookDataset200Response.md
+docs/Model/CreateFacebookDatasetRequest.md
 docs/Model/CreateFilePickerSession201Response.md
 docs/Model/CreateFilePickerSessionRequest.md
 docs/Model/CreateFolderRequest.md
@@ -5482,6 +5484,8 @@ lib/Model/CreateEmailSignature201Response.php
 lib/Model/CreateEmailSignatureRequest.php
 lib/Model/CreateEventDestination201Response.php
 lib/Model/CreateEventDestinationRequest.php
+lib/Model/CreateFacebookDataset200Response.php
+lib/Model/CreateFacebookDatasetRequest.php
 lib/Model/CreateFilePickerSession201Response.php
 lib/Model/CreateFilePickerSessionRequest.php
 lib/Model/CreateFolderRequest.php
@@ -8783,3 +8787,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/CreateFacebookDataset200ResponseTest.php
+test/Model/CreateFacebookDatasetRequestTest.php

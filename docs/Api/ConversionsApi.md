@@ -16,6 +16,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**createConversionDestination()**](ConversionsApi.md#createConversionDestination) | **POST** /v1/accounts/{accountId}/conversion-destinations | Create a conversion destination |
 | [**createCustomConversionGoal()**](ConversionsApi.md#createCustomConversionGoal) | **POST** /v1/ads/conversions/custom-goals | Create a custom conversion goal |
 | [**createEventDestination()**](ConversionsApi.md#createEventDestination) | **POST** /v1/events/destinations | Add an event destination |
+| [**createFacebookDataset()**](ConversionsApi.md#createFacebookDataset) | **POST** /v1/facebook/dataset | Get the Page dataset for Messenger events |
 | [**createForwardingRule()**](ConversionsApi.md#createForwardingRule) | **POST** /v1/events/forwarding-rules | Add a forwarding rule |
 | [**createTrackingSite()**](ConversionsApi.md#createTrackingSite) | **POST** /v1/tracking-sites | Turn on server-side tracking for a website |
 | [**deleteAdConversionDestination()**](ConversionsApi.md#deleteAdConversionDestination) | **DELETE** /v1/ads/conversions/destinations/{destinationId} | Delete a conversion destination |
@@ -660,6 +661,66 @@ try {
 ### Return type
 
 [**\Zernio\Model\CreateEventDestination201Response**](../Model/CreateEventDestination201Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createFacebookDataset()`
+
+```php
+createFacebookDataset($create_facebook_dataset_request): \Zernio\Model\CreateFacebookDataset200Response
+```
+
+Get the Page dataset for Messenger events
+
+Returns the dataset of a connected Facebook Page (Meta creates it the first time, a Page has one). Messenger conversion events count only on this dataset: send them with `POST /v1/ads/conversions` using the Facebook Page `accountId`, this `datasetId` as `destinationId`, `actionSource` `business_messaging` and `messaging.channel` `messenger`. Requires the Ads add-on.  The Page must be connected, or reconnected, so it grants the `page_events` permission. Without it the endpoint returns 422 asking the user to reconnect the Page.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\ConversionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_facebook_dataset_request = new \Zernio\Model\CreateFacebookDatasetRequest(); // \Zernio\Model\CreateFacebookDatasetRequest
+
+try {
+    $result = $apiInstance->createFacebookDataset($create_facebook_dataset_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ConversionsApi->createFacebookDataset: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **create_facebook_dataset_request** | [**\Zernio\Model\CreateFacebookDatasetRequest**](../Model/CreateFacebookDatasetRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\CreateFacebookDataset200Response**](../Model/CreateFacebookDataset200Response.md)
 
 ### Authorization
 
