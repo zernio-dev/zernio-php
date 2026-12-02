@@ -43,6 +43,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**getYouTubeDemographics()**](AnalyticsApi.md#getYouTubeDemographics) | **GET** /v1/analytics/youtube/demographics | Get YouTube demographics |
 | [**getYouTubeVideoRetention()**](AnalyticsApi.md#getYouTubeVideoRetention) | **GET** /v1/analytics/youtube/video-retention | Get YouTube video retention curve |
 | [**inspectGoogleSearchConsoleUrl()**](AnalyticsApi.md#inspectGoogleSearchConsoleUrl) | **POST** /v1/analytics/googlesearchconsole/url-inspection | Inspect a URL in Google Search Console |
+| [**listExternalPosts()**](AnalyticsApi.md#listExternalPosts) | **GET** /v1/external-posts | List an account&#39;s synced posts |
 | [**listFacebookTaggedPosts()**](AnalyticsApi.md#listFacebookTaggedPosts) | **GET** /v1/accounts/{accountId}/facebook-tagged-posts | List the posts a Facebook Page is tagged in |
 | [**listFacebookVisitorPosts()**](AnalyticsApi.md#listFacebookVisitorPosts) | **GET** /v1/accounts/{accountId}/facebook-visitor-posts | List visitor posts on a Facebook Page |
 | [**listGoogleSearchConsoleSitemaps()**](AnalyticsApi.md#listGoogleSearchConsoleSitemaps) | **GET** /v1/analytics/googlesearchconsole/sitemaps | List Google Search Console sitemaps |
@@ -2535,6 +2536,70 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listExternalPosts()`
+
+```php
+listExternalPosts($account_id, $limit, $page): \Zernio\Model\ListExternalPosts200Response
+```
+
+List an account's synced posts
+
+Lists the posts Zernio synced from one connected account, newest first, with each post's platform ids. Deleted posts are left out. About the last 12 months are kept per account.  Use `platformPostId` wherever an endpoint asks for the platform's post id, such as `platformPostId` on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.  A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The connected account to list.
+$limit = 50; // int | Page size. Values above 200 are treated as 200.
+$page = 1; // int | 1-based page number.
+
+try {
+    $result = $apiInstance->listExternalPosts($account_id, $limit, $page);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->listExternalPosts: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The connected account to list. | |
+| **limit** | **int**| Page size. Values above 200 are treated as 200. | [optional] [default to 50] |
+| **page** | **int**| 1-based page number. | [optional] [default to 1] |
+
+### Return type
+
+[**\Zernio\Model\ListExternalPosts200Response**](../Model/ListExternalPosts200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
