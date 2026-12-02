@@ -1137,6 +1137,7 @@ docs/Model/CreateInboxConversation422Response.md
 docs/Model/CreateInboxConversation422ResponseAnyOf.md
 docs/Model/CreateInboxConversation429Response.md
 docs/Model/CreateInboxConversation429ResponseAnyOf.md
+docs/Model/CreateInboxConversation502Response.md
 docs/Model/CreateInboxConversationRequest.md
 docs/Model/CreateInboxConversationRequestHeaderLocation.md
 docs/Model/CreateInboxConversationRequestHeaderMedia.md
@@ -3379,7 +3380,6 @@ docs/Model/SendInboxMessage200ResponseDataPartialFailurePlatformError.md
 docs/Model/SendInboxMessage200ResponseWarningsInner.md
 docs/Model/SendInboxMessage400Response.md
 docs/Model/SendInboxMessage400ResponsePlatformError.md
-docs/Model/SendInboxMessage429Response.md
 docs/Model/SendInboxMessageRequest.md
 docs/Model/SendInboxMessageRequestButtonsInner.md
 docs/Model/SendInboxMessageRequestContactsInner.md
@@ -5531,6 +5531,7 @@ lib/Model/CreateInboxConversation422Response.php
 lib/Model/CreateInboxConversation422ResponseAnyOf.php
 lib/Model/CreateInboxConversation429Response.php
 lib/Model/CreateInboxConversation429ResponseAnyOf.php
+lib/Model/CreateInboxConversation502Response.php
 lib/Model/CreateInboxConversationRequest.php
 lib/Model/CreateInboxConversationRequestHeaderLocation.php
 lib/Model/CreateInboxConversationRequestHeaderMedia.php
@@ -7774,7 +7775,6 @@ lib/Model/SendInboxMessage200ResponseDataPartialFailurePlatformError.php
 lib/Model/SendInboxMessage200ResponseWarningsInner.php
 lib/Model/SendInboxMessage400Response.php
 lib/Model/SendInboxMessage400ResponsePlatformError.php
-lib/Model/SendInboxMessage429Response.php
 lib/Model/SendInboxMessageRequest.php
 lib/Model/SendInboxMessageRequestButtonsInner.php
 lib/Model/SendInboxMessageRequestContactsInner.php
@@ -8789,4 +8789,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/GoogleAssetUpdateSitelinkAssetTest.php
+test/Model/CreateInboxConversation502ResponseTest.php
