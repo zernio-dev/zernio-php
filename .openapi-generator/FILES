@@ -8813,15 +8813,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/AddAccountCallAssets201ResponseCallAssetsInnerTest.php
-test/Model/AddAccountCallAssets201ResponseTest.php
-test/Model/AddAccountCallAssetsRequestTest.php
-test/Model/GoogleCallAssetScheduleWindowTest.php
-test/Model/GoogleCallAssetTest.php
-test/Model/GoogleListedCallAssetTest.php
-test/Model/ListAccountCallAssets200ResponseCallAssetsInnerTest.php
-test/Model/ListAccountCallAssets200ResponseTest.php
-test/Model/ListAdGroupAssets200ResponseCallAssetsInnerTest.php
-test/Model/ListCampaignAssets200ResponseCallAssetsInnerTest.php
-test/Model/UpdateAccountCallAssetsRequestTest.php
-test/Model/UpdateAccountCallAssetsRequestUpdatesInnerTest.php
