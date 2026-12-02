@@ -147,6 +147,7 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**updateStripeSettings**](docs/Api/AccountsApi.md#updatestripesettings) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings
 *AccountsApi* | [**updateWhopSettings**](docs/Api/AccountsApi.md#updatewhopsettings) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings
 *AccountsApi* | [**verifyGohighlevelFunnelTracking**](docs/Api/AccountsApi.md#verifygohighlevelfunneltracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a LeadConnector funnel page
+*AdAccountsApi* | [**addAccountCallAssets**](docs/Api/AdAccountsApi.md#addaccountcallassets) | **POST** /v1/ads/accounts/call-assets | Add account call assets
 *AdAccountsApi* | [**addAccountCallouts**](docs/Api/AdAccountsApi.md#addaccountcallouts) | **POST** /v1/ads/accounts/callouts | Add account callouts
 *AdAccountsApi* | [**addAccountSitelinks**](docs/Api/AdAccountsApi.md#addaccountsitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks
 *AdAccountsApi* | [**addAccountStructuredSnippets**](docs/Api/AdAccountsApi.md#addaccountstructuredsnippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets
@@ -179,6 +180,7 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**hideAdComment**](docs/Api/AdAccountsApi.md#hideadcomment) | **POST** /v1/ads/{adId}/comments/{commentId}/hide | Hide or unhide an ad comment
 *AdAccountsApi* | [**inviteAdAccountToManager**](docs/Api/AdAccountsApi.md#inviteadaccounttomanager) | **POST** /v1/ads/accounts/manager-links | Invite a client account to a manager
 *AdAccountsApi* | [**inviteAdAccountUser**](docs/Api/AdAccountsApi.md#inviteadaccountuser) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email
+*AdAccountsApi* | [**listAccountCallAssets**](docs/Api/AdAccountsApi.md#listaccountcallassets) | **GET** /v1/ads/accounts/call-assets | List account call assets
 *AdAccountsApi* | [**listAccountCallouts**](docs/Api/AdAccountsApi.md#listaccountcallouts) | **GET** /v1/ads/accounts/callouts | List account callouts
 *AdAccountsApi* | [**listAccountSitelinks**](docs/Api/AdAccountsApi.md#listaccountsitelinks) | **GET** /v1/ads/accounts/sitelinks | List account sitelinks
 *AdAccountsApi* | [**listAccountStructuredSnippets**](docs/Api/AdAccountsApi.md#listaccountstructuredsnippets) | **GET** /v1/ads/accounts/structured-snippets | List account snippets
@@ -200,6 +202,7 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**listPageUsers**](docs/Api/AdAccountsApi.md#listpageusers) | **GET** /v1/ads/page-users | Page users of a business
 *AdAccountsApi* | [**listTikTokAdPixels**](docs/Api/AdAccountsApi.md#listtiktokadpixels) | **GET** /v1/ads/pixels | List TikTok ad pixels
 *AdAccountsApi* | [**listValueRuleSets**](docs/Api/AdAccountsApi.md#listvaluerulesets) | **GET** /v1/ads/value-rule-sets | List value rule sets
+*AdAccountsApi* | [**removeAccountCallAsset**](docs/Api/AdAccountsApi.md#removeaccountcallasset) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset
 *AdAccountsApi* | [**removeAccountCallout**](docs/Api/AdAccountsApi.md#removeaccountcallout) | **DELETE** /v1/ads/accounts/callouts | Remove account callout
 *AdAccountsApi* | [**removeAccountSitelink**](docs/Api/AdAccountsApi.md#removeaccountsitelink) | **DELETE** /v1/ads/accounts/sitelinks | Remove account sitelink
 *AdAccountsApi* | [**removeAccountStructuredSnippet**](docs/Api/AdAccountsApi.md#removeaccountstructuredsnippet) | **DELETE** /v1/ads/accounts/structured-snippets | Remove account snippet
@@ -210,6 +213,7 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**replyToAdComment**](docs/Api/AdAccountsApi.md#replytoadcomment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment
 *AdAccountsApi* | [**revokeAdAccountUserInvitation**](docs/Api/AdAccountsApi.md#revokeadaccountuserinvitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation
 *AdAccountsApi* | [**setUpAdAccountBilling**](docs/Api/AdAccountsApi.md#setupadaccountbilling) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing)
+*AdAccountsApi* | [**updateAccountCallAssets**](docs/Api/AdAccountsApi.md#updateaccountcallassets) | **PUT** /v1/ads/accounts/call-assets | Update account call assets
 *AdAccountsApi* | [**updateAccountCallouts**](docs/Api/AdAccountsApi.md#updateaccountcallouts) | **PUT** /v1/ads/accounts/callouts | Update account callouts
 *AdAccountsApi* | [**updateAccountSitelinks**](docs/Api/AdAccountsApi.md#updateaccountsitelinks) | **PUT** /v1/ads/accounts/sitelinks | Update account sitelinks
 *AdAccountsApi* | [**updateAccountStructuredSnippets**](docs/Api/AdAccountsApi.md#updateaccountstructuredsnippets) | **PUT** /v1/ads/accounts/structured-snippets | Update account snippets
@@ -1635,6 +1639,9 @@ Class | Method | HTTP request | Description
 - [AdTreeResponsePreviousRange](docs/Model/AdTreeResponsePreviousRange.md)
 - [AdWriteValidation](docs/Model/AdWriteValidation.md)
 - [AdWriteValidationResult](docs/Model/AdWriteValidationResult.md)
+- [AddAccountCallAssets201Response](docs/Model/AddAccountCallAssets201Response.md)
+- [AddAccountCallAssets201ResponseCallAssetsInner](docs/Model/AddAccountCallAssets201ResponseCallAssetsInner.md)
+- [AddAccountCallAssetsRequest](docs/Model/AddAccountCallAssetsRequest.md)
 - [AddAccountCallouts201Response](docs/Model/AddAccountCallouts201Response.md)
 - [AddAccountCallouts201ResponseCalloutsInner](docs/Model/AddAccountCallouts201ResponseCalloutsInner.md)
 - [AddAccountCalloutsRequest](docs/Model/AddAccountCalloutsRequest.md)
@@ -3634,6 +3641,8 @@ Class | Method | HTTP request | Description
 - [GoogleBusinessReview](docs/Model/GoogleBusinessReview.md)
 - [GoogleBusinessReviewReviewReply](docs/Model/GoogleBusinessReviewReviewReply.md)
 - [GoogleBusinessReviewReviewer](docs/Model/GoogleBusinessReviewReviewer.md)
+- [GoogleCallAsset](docs/Model/GoogleCallAsset.md)
+- [GoogleCallAssetScheduleWindow](docs/Model/GoogleCallAssetScheduleWindow.md)
 - [GoogleCampaignConversionGoals](docs/Model/GoogleCampaignConversionGoals.md)
 - [GoogleCampaignConversionGoalsGoalsInner](docs/Model/GoogleCampaignConversionGoalsGoalsInner.md)
 - [GoogleCustomConversionGoal](docs/Model/GoogleCustomConversionGoal.md)
@@ -3647,6 +3656,7 @@ Class | Method | HTTP request | Description
 - [GoogleDemandGenInputImages](docs/Model/GoogleDemandGenInputImages.md)
 - [GoogleDemandGenUpdate](docs/Model/GoogleDemandGenUpdate.md)
 - [GoogleDemandGenUpdateImages](docs/Model/GoogleDemandGenUpdateImages.md)
+- [GoogleListedCallAsset](docs/Model/GoogleListedCallAsset.md)
 - [GoogleListingGroupDimension](docs/Model/GoogleListingGroupDimension.md)
 - [GoogleListingGroupDimensionProductCategory](docs/Model/GoogleListingGroupDimensionProductCategory.md)
 - [GoogleListingGroupDimensionProductChannel](docs/Model/GoogleListingGroupDimensionProductChannel.md)
@@ -3839,6 +3849,8 @@ Class | Method | HTTP request | Description
 - [LinkedInPlatformDataAudience](docs/Model/LinkedInPlatformDataAudience.md)
 - [LinkedInPlatformDataAudienceInterfaceLocalesInner](docs/Model/LinkedInPlatformDataAudienceInterfaceLocalesInner.md)
 - [LinkedInPlatformDataPoll](docs/Model/LinkedInPlatformDataPoll.md)
+- [ListAccountCallAssets200Response](docs/Model/ListAccountCallAssets200Response.md)
+- [ListAccountCallAssets200ResponseCallAssetsInner](docs/Model/ListAccountCallAssets200ResponseCallAssetsInner.md)
 - [ListAccountCallouts200Response](docs/Model/ListAccountCallouts200Response.md)
 - [ListAccountCallouts200ResponseCalloutsInner](docs/Model/ListAccountCallouts200ResponseCalloutsInner.md)
 - [ListAccountGroups200Response](docs/Model/ListAccountGroups200Response.md)
@@ -3874,6 +3886,7 @@ Class | Method | HTTP request | Description
 - [ListAdCreatives200Response](docs/Model/ListAdCreatives200Response.md)
 - [ListAdCustomConversions200Response](docs/Model/ListAdCustomConversions200Response.md)
 - [ListAdGroupAssets200Response](docs/Model/ListAdGroupAssets200Response.md)
+- [ListAdGroupAssets200ResponseCallAssetsInner](docs/Model/ListAdGroupAssets200ResponseCallAssetsInner.md)
 - [ListAdGroupAssets200ResponseCalloutsInner](docs/Model/ListAdGroupAssets200ResponseCalloutsInner.md)
 - [ListAdGroupAssets200ResponseImagesInner](docs/Model/ListAdGroupAssets200ResponseImagesInner.md)
 - [ListAdGroupAssets200ResponseSitelinksInner](docs/Model/ListAdGroupAssets200ResponseSitelinksInner.md)
@@ -3950,6 +3963,7 @@ Class | Method | HTTP request | Description
 - [ListCalls200Response](docs/Model/ListCalls200Response.md)
 - [ListCalls200ResponseCallsInner](docs/Model/ListCalls200ResponseCallsInner.md)
 - [ListCampaignAssets200Response](docs/Model/ListCampaignAssets200Response.md)
+- [ListCampaignAssets200ResponseCallAssetsInner](docs/Model/ListCampaignAssets200ResponseCallAssetsInner.md)
 - [ListCampaignAssets200ResponseCalloutsInner](docs/Model/ListCampaignAssets200ResponseCalloutsInner.md)
 - [ListCampaignAssets200ResponseImagesInner](docs/Model/ListCampaignAssets200ResponseImagesInner.md)
 - [ListCampaignAssets200ResponseSitelinksInner](docs/Model/ListCampaignAssets200ResponseSitelinksInner.md)
@@ -5069,6 +5083,8 @@ Class | Method | HTTP request | Description
 - [UnpublishPostRequest](docs/Model/UnpublishPostRequest.md)
 - [UpdateAccount200Response](docs/Model/UpdateAccount200Response.md)
 - [UpdateAccount200ResponseXCapabilities](docs/Model/UpdateAccount200ResponseXCapabilities.md)
+- [UpdateAccountCallAssetsRequest](docs/Model/UpdateAccountCallAssetsRequest.md)
+- [UpdateAccountCallAssetsRequestUpdatesInner](docs/Model/UpdateAccountCallAssetsRequestUpdatesInner.md)
 - [UpdateAccountCallouts200Response](docs/Model/UpdateAccountCallouts200Response.md)
 - [UpdateAccountCalloutsRequest](docs/Model/UpdateAccountCalloutsRequest.md)
 - [UpdateAccountCalloutsRequestUpdatesInner](docs/Model/UpdateAccountCalloutsRequestUpdatesInner.md)
@@ -5835,6 +5851,6 @@ support@zernio.com
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.20261202.133813`
+- API version: `1.20261202.143141`
     - Generator version: `7.19.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

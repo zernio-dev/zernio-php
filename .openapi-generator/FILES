@@ -224,6 +224,9 @@ docs/Model/AdTreeResponse.md
 docs/Model/AdTreeResponsePreviousRange.md
 docs/Model/AdWriteValidation.md
 docs/Model/AdWriteValidationResult.md
+docs/Model/AddAccountCallAssets201Response.md
+docs/Model/AddAccountCallAssets201ResponseCallAssetsInner.md
+docs/Model/AddAccountCallAssetsRequest.md
 docs/Model/AddAccountCallouts201Response.md
 docs/Model/AddAccountCallouts201ResponseCalloutsInner.md
 docs/Model/AddAccountCalloutsRequest.md
@@ -2223,6 +2226,8 @@ docs/Model/GoogleBusinessPlatformDataOffer.md
 docs/Model/GoogleBusinessReview.md
 docs/Model/GoogleBusinessReviewReviewReply.md
 docs/Model/GoogleBusinessReviewReviewer.md
+docs/Model/GoogleCallAsset.md
+docs/Model/GoogleCallAssetScheduleWindow.md
 docs/Model/GoogleCampaignConversionGoals.md
 docs/Model/GoogleCampaignConversionGoalsGoalsInner.md
 docs/Model/GoogleCustomConversionGoal.md
@@ -2236,6 +2241,7 @@ docs/Model/GoogleDemandGenInputCarouselCardsInnerImages.md
 docs/Model/GoogleDemandGenInputImages.md
 docs/Model/GoogleDemandGenUpdate.md
 docs/Model/GoogleDemandGenUpdateImages.md
+docs/Model/GoogleListedCallAsset.md
 docs/Model/GoogleListingGroupDimension.md
 docs/Model/GoogleListingGroupDimensionProductCategory.md
 docs/Model/GoogleListingGroupDimensionProductChannel.md
@@ -2428,6 +2434,8 @@ docs/Model/LinkedInPlatformData.md
 docs/Model/LinkedInPlatformDataAudience.md
 docs/Model/LinkedInPlatformDataAudienceInterfaceLocalesInner.md
 docs/Model/LinkedInPlatformDataPoll.md
+docs/Model/ListAccountCallAssets200Response.md
+docs/Model/ListAccountCallAssets200ResponseCallAssetsInner.md
 docs/Model/ListAccountCallouts200Response.md
 docs/Model/ListAccountCallouts200ResponseCalloutsInner.md
 docs/Model/ListAccountGroups200Response.md
@@ -2463,6 +2471,7 @@ docs/Model/ListAdConversionGoals200Response.md
 docs/Model/ListAdCreatives200Response.md
 docs/Model/ListAdCustomConversions200Response.md
 docs/Model/ListAdGroupAssets200Response.md
+docs/Model/ListAdGroupAssets200ResponseCallAssetsInner.md
 docs/Model/ListAdGroupAssets200ResponseCalloutsInner.md
 docs/Model/ListAdGroupAssets200ResponseImagesInner.md
 docs/Model/ListAdGroupAssets200ResponseSitelinksInner.md
@@ -2539,6 +2548,7 @@ docs/Model/ListCalendars200Response.md
 docs/Model/ListCalls200Response.md
 docs/Model/ListCalls200ResponseCallsInner.md
 docs/Model/ListCampaignAssets200Response.md
+docs/Model/ListCampaignAssets200ResponseCallAssetsInner.md
 docs/Model/ListCampaignAssets200ResponseCalloutsInner.md
 docs/Model/ListCampaignAssets200ResponseImagesInner.md
 docs/Model/ListCampaignAssets200ResponseSitelinksInner.md
@@ -3658,6 +3668,8 @@ docs/Model/UnpublishPost200Response.md
 docs/Model/UnpublishPostRequest.md
 docs/Model/UpdateAccount200Response.md
 docs/Model/UpdateAccount200ResponseXCapabilities.md
+docs/Model/UpdateAccountCallAssetsRequest.md
+docs/Model/UpdateAccountCallAssetsRequestUpdatesInner.md
 docs/Model/UpdateAccountCallouts200Response.md
 docs/Model/UpdateAccountCalloutsRequest.md
 docs/Model/UpdateAccountCalloutsRequestUpdatesInner.md
@@ -4618,6 +4630,9 @@ lib/Model/AdTreeResponse.php
 lib/Model/AdTreeResponsePreviousRange.php
 lib/Model/AdWriteValidation.php
 lib/Model/AdWriteValidationResult.php
+lib/Model/AddAccountCallAssets201Response.php
+lib/Model/AddAccountCallAssets201ResponseCallAssetsInner.php
+lib/Model/AddAccountCallAssetsRequest.php
 lib/Model/AddAccountCallouts201Response.php
 lib/Model/AddAccountCallouts201ResponseCalloutsInner.php
 lib/Model/AddAccountCalloutsRequest.php
@@ -6617,6 +6632,8 @@ lib/Model/GoogleBusinessPlatformDataOffer.php
 lib/Model/GoogleBusinessReview.php
 lib/Model/GoogleBusinessReviewReviewReply.php
 lib/Model/GoogleBusinessReviewReviewer.php
+lib/Model/GoogleCallAsset.php
+lib/Model/GoogleCallAssetScheduleWindow.php
 lib/Model/GoogleCampaignConversionGoals.php
 lib/Model/GoogleCampaignConversionGoalsGoalsInner.php
 lib/Model/GoogleCustomConversionGoal.php
@@ -6630,6 +6647,7 @@ lib/Model/GoogleDemandGenInputCarouselCardsInnerImages.php
 lib/Model/GoogleDemandGenInputImages.php
 lib/Model/GoogleDemandGenUpdate.php
 lib/Model/GoogleDemandGenUpdateImages.php
+lib/Model/GoogleListedCallAsset.php
 lib/Model/GoogleListingGroupDimension.php
 lib/Model/GoogleListingGroupDimensionProductCategory.php
 lib/Model/GoogleListingGroupDimensionProductChannel.php
@@ -6822,6 +6840,8 @@ lib/Model/LinkedInPlatformData.php
 lib/Model/LinkedInPlatformDataAudience.php
 lib/Model/LinkedInPlatformDataAudienceInterfaceLocalesInner.php
 lib/Model/LinkedInPlatformDataPoll.php
+lib/Model/ListAccountCallAssets200Response.php
+lib/Model/ListAccountCallAssets200ResponseCallAssetsInner.php
 lib/Model/ListAccountCallouts200Response.php
 lib/Model/ListAccountCallouts200ResponseCalloutsInner.php
 lib/Model/ListAccountGroups200Response.php
@@ -6857,6 +6877,7 @@ lib/Model/ListAdConversionGoals200Response.php
 lib/Model/ListAdCreatives200Response.php
 lib/Model/ListAdCustomConversions200Response.php
 lib/Model/ListAdGroupAssets200Response.php
+lib/Model/ListAdGroupAssets200ResponseCallAssetsInner.php
 lib/Model/ListAdGroupAssets200ResponseCalloutsInner.php
 lib/Model/ListAdGroupAssets200ResponseImagesInner.php
 lib/Model/ListAdGroupAssets200ResponseSitelinksInner.php
@@ -6933,6 +6954,7 @@ lib/Model/ListCalendars200Response.php
 lib/Model/ListCalls200Response.php
 lib/Model/ListCalls200ResponseCallsInner.php
 lib/Model/ListCampaignAssets200Response.php
+lib/Model/ListCampaignAssets200ResponseCallAssetsInner.php
 lib/Model/ListCampaignAssets200ResponseCalloutsInner.php
 lib/Model/ListCampaignAssets200ResponseImagesInner.php
 lib/Model/ListCampaignAssets200ResponseSitelinksInner.php
@@ -8053,6 +8075,8 @@ lib/Model/UnpublishPost200Response.php
 lib/Model/UnpublishPostRequest.php
 lib/Model/UpdateAccount200Response.php
 lib/Model/UpdateAccount200ResponseXCapabilities.php
+lib/Model/UpdateAccountCallAssetsRequest.php
+lib/Model/UpdateAccountCallAssetsRequestUpdatesInner.php
 lib/Model/UpdateAccountCallouts200Response.php
 lib/Model/UpdateAccountCalloutsRequest.php
 lib/Model/UpdateAccountCalloutsRequestUpdatesInner.php
@@ -8789,3 +8813,15 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/AddAccountCallAssets201ResponseCallAssetsInnerTest.php
+test/Model/AddAccountCallAssets201ResponseTest.php
+test/Model/AddAccountCallAssetsRequestTest.php
+test/Model/GoogleCallAssetScheduleWindowTest.php
+test/Model/GoogleCallAssetTest.php
+test/Model/GoogleListedCallAssetTest.php
+test/Model/ListAccountCallAssets200ResponseCallAssetsInnerTest.php
+test/Model/ListAccountCallAssets200ResponseTest.php
+test/Model/ListAdGroupAssets200ResponseCallAssetsInnerTest.php
+test/Model/ListCampaignAssets200ResponseCallAssetsInnerTest.php
+test/Model/UpdateAccountCallAssetsRequestTest.php
+test/Model/UpdateAccountCallAssetsRequestUpdatesInnerTest.php
