@@ -14,8 +14,8 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**getBlueskySettings()**](AccountsApi.md#getBlueskySettings) | **GET** /v1/accounts/{accountId}/bluesky-settings | Get Bluesky account settings |
 | [**getChargebeeSettings()**](AccountsApi.md#getChargebeeSettings) | **GET** /v1/accounts/{accountId}/chargebee-settings | Get Chargebee sales settings |
 | [**getFollowerStats()**](AccountsApi.md#getFollowerStats) | **GET** /v1/accounts/follower-stats | Get follower stats |
-| [**getGohighlevelFunnelTracking()**](AccountsApi.md#getGohighlevelFunnelTracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get HighLevel funnel tracking |
-| [**getGohighlevelSettings()**](AccountsApi.md#getGohighlevelSettings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings |
+| [**getGohighlevelFunnelTracking()**](AccountsApi.md#getGohighlevelFunnelTracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get LeadConnector funnel tracking |
+| [**getGohighlevelSettings()**](AccountsApi.md#getGohighlevelSettings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get LeadConnector account settings |
 | [**getHubSpotSettings()**](AccountsApi.md#getHubSpotSettings) | **GET** /v1/accounts/{accountId}/hubspot-settings | Get HubSpot account settings |
 | [**getInstagramFollowStatus()**](AccountsApi.md#getInstagramFollowStatus) | **GET** /v1/accounts/{accountId}/follow-status/{userId} | Check whether an Instagram user follows the account |
 | [**getPaddleSettings()**](AccountsApi.md#getPaddleSettings) | **GET** /v1/accounts/{accountId}/paddle-settings | Get Paddle sales settings |
@@ -28,19 +28,19 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**grantBusinessPartner()**](AccountsApi.md#grantBusinessPartner) | **POST** /v1/accounts/{accountId}/business-partners | Share the Page with a partner business |
 | [**listAccounts()**](AccountsApi.md#listAccounts) | **GET** /v1/accounts | List accounts |
 | [**listBusinessPartners()**](AccountsApi.md#listBusinessPartners) | **GET** /v1/accounts/{accountId}/business-partners | List partner businesses of the Page |
-| [**listGohighlevelAudienceSyncs()**](AccountsApi.md#listGohighlevelAudienceSyncs) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List HighLevel tag audience syncs |
+| [**listGohighlevelAudienceSyncs()**](AccountsApi.md#listGohighlevelAudienceSyncs) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List LeadConnector tag audience syncs |
 | [**listHubSpotContactProperties()**](AccountsApi.md#listHubSpotContactProperties) | **GET** /v1/accounts/{accountId}/hubspot-settings/contact-properties | List HubSpot contact properties |
 | [**listTikTokCommercialMusic()**](AccountsApi.md#listTikTokCommercialMusic) | **GET** /v1/accounts/{accountId}/tiktok/commercial-music | List trending commercial music |
 | [**moveAccountToProfile()**](AccountsApi.md#moveAccountToProfile) | **PATCH** /v1/accounts/{accountId} | Move account to another profile |
 | [**revokeBusinessPartner()**](AccountsApi.md#revokeBusinessPartner) | **DELETE** /v1/accounts/{accountId}/business-partners | Revoke a partner business from the Page |
 | [**searchTikTokLocations()**](AccountsApi.md#searchTikTokLocations) | **GET** /v1/accounts/{accountId}/tiktok/locations | Search TikTok location tags |
-| [**sendGohighlevelPastWonDeals()**](AccountsApi.md#sendGohighlevelPastWonDeals) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past HighLevel won deals as conversions |
-| [**startGohighlevelAudienceSync()**](AccountsApi.md#startGohighlevelAudienceSync) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a HighLevel tag to ad audiences |
-| [**stopGohighlevelAudienceSync()**](AccountsApi.md#stopGohighlevelAudienceSync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a HighLevel tag audience sync |
+| [**sendGohighlevelPastWonDeals()**](AccountsApi.md#sendGohighlevelPastWonDeals) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past LeadConnector won deals as conversions |
+| [**startGohighlevelAudienceSync()**](AccountsApi.md#startGohighlevelAudienceSync) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a LeadConnector tag to ad audiences |
+| [**stopGohighlevelAudienceSync()**](AccountsApi.md#stopGohighlevelAudienceSync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a LeadConnector tag audience sync |
 | [**updateAccount()**](AccountsApi.md#updateAccount) | **PUT** /v1/accounts/{accountId} | Update account |
 | [**updateBlueskySettings()**](AccountsApi.md#updateBlueskySettings) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings |
 | [**updateChargebeeSettings()**](AccountsApi.md#updateChargebeeSettings) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings |
-| [**updateGohighlevelSettings()**](AccountsApi.md#updateGohighlevelSettings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings |
+| [**updateGohighlevelSettings()**](AccountsApi.md#updateGohighlevelSettings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update LeadConnector account settings |
 | [**updateHubSpotSettings()**](AccountsApi.md#updateHubSpotSettings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings |
 | [**updatePaddleSettings()**](AccountsApi.md#updatePaddleSettings) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings |
 | [**updateSalesforceSettings()**](AccountsApi.md#updateSalesforceSettings) | **PATCH** /v1/accounts/{accountId}/salesforce-settings | Update Salesforce account settings |
@@ -48,7 +48,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**updateStoreSettings()**](AccountsApi.md#updateStoreSettings) | **PATCH** /v1/accounts/{accountId}/store-settings | Update Shopify or WooCommerce store settings |
 | [**updateStripeSettings()**](AccountsApi.md#updateStripeSettings) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings |
 | [**updateWhopSettings()**](AccountsApi.md#updateWhopSettings) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings |
-| [**verifyGohighlevelFunnelTracking()**](AccountsApi.md#verifyGohighlevelFunnelTracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page |
+| [**verifyGohighlevelFunnelTracking()**](AccountsApi.md#verifyGohighlevelFunnelTracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a LeadConnector funnel page |
 
 
 ## `deleteAccount()`
@@ -557,9 +557,9 @@ try {
 getGohighlevelFunnelTracking($account_id): \Zernio\Model\GohighlevelFunnelTracking
 ```
 
-Get HighLevel funnel tracking
+Get LeadConnector funnel tracking
 
-Get the Zernio tag for a connected HighLevel sub-account's funnels and websites, created on the first call, and the line to paste into each funnel's tracking code (the funnel's Settings, then Head tracking code).  Each funnel and website says whether it already carries the tag, and `live` whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales HighLevel records.
+Get the Zernio tag for a connected LeadConnector sub-account's funnels and websites, created on the first call, and the line to paste into each funnel's tracking code (the funnel's Settings, then Head tracking code).  Each funnel and website says whether it already carries the tag, and `live` whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales LeadConnector records.
 
 ### Example
 
@@ -578,7 +578,7 @@ $apiInstance = new Zernio\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$account_id = 'account_id_example'; // string | The HighLevel account id from `listAccounts`.
+$account_id = 'account_id_example'; // string | The LeadConnector account id from `listAccounts`.
 
 try {
     $result = $apiInstance->getGohighlevelFunnelTracking($account_id);
@@ -592,7 +592,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **account_id** | **string**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **account_id** | **string**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 
 ### Return type
 
@@ -617,9 +617,9 @@ try {
 getGohighlevelSettings($account_id): \Zernio\Model\GetGohighlevelSettings200Response
 ```
 
-Get HighLevel account settings
+Get LeadConnector account settings
 
-Read a connected HighLevel sub-account and what Zernio relays from it and writes back to it.
+Read a connected LeadConnector sub-account and what Zernio relays from it and writes back to it.
 
 ### Example
 
@@ -1441,9 +1441,9 @@ try {
 listGohighlevelAudienceSyncs($account_id): \Zernio\Model\GohighlevelAudienceSyncOverview
 ```
 
-List HighLevel tag audience syncs
+List LeadConnector tag audience syncs
 
-List the tags of a connected HighLevel sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (`targetChoices`), and the sub-account's tags. Pass a `targetChoices` entry to `startGohighlevelAudienceSync` to start a sync.
+List the tags of a connected LeadConnector sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (`targetChoices`), and the sub-account's tags. Pass a `targetChoices` entry to `startGohighlevelAudienceSync` to start a sync.
 
 ### Example
 
@@ -1462,7 +1462,7 @@ $apiInstance = new Zernio\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$account_id = 'account_id_example'; // string | The HighLevel account id from `listAccounts`.
+$account_id = 'account_id_example'; // string | The LeadConnector account id from `listAccounts`.
 
 try {
     $result = $apiInstance->listGohighlevelAudienceSyncs($account_id);
@@ -1476,7 +1476,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **account_id** | **string**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **account_id** | **string**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 
 ### Return type
 
@@ -1809,9 +1809,9 @@ try {
 sendGohighlevelPastWonDeals($account_id): \Zernio\Model\SendGohighlevelPastWonDeals200Response
 ```
 
-Send past HighLevel won deals as conversions
+Send past LeadConnector won deals as conversions
 
-Send the opportunities a connected HighLevel sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile's ad platforms when `reportToAds` is on.  Each call sends up to 50 and skips deals Zernio already holds, so calling again goes on with the rest. `remaining` says how many are left. A deal that fails is picked again on the next call, so stop when a call sends none.  Returns `relay_off` when the conversion relay is off (`updateGohighlevelSettings`). Needs a read-write key.
+Send the opportunities a connected LeadConnector sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile's ad platforms when `reportToAds` is on.  Each call sends up to 50 and skips deals Zernio already holds, so calling again goes on with the rest. `remaining` says how many are left. A deal that fails is picked again on the next call, so stop when a call sends none.  Returns `relay_off` when the conversion relay is off (`updateGohighlevelSettings`). Needs a read-write key.
 
 ### Example
 
@@ -1830,7 +1830,7 @@ $apiInstance = new Zernio\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$account_id = 'account_id_example'; // string | The HighLevel account id from `listAccounts`.
+$account_id = 'account_id_example'; // string | The LeadConnector account id from `listAccounts`.
 
 try {
     $result = $apiInstance->sendGohighlevelPastWonDeals($account_id);
@@ -1844,7 +1844,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **account_id** | **string**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **account_id** | **string**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 
 ### Return type
 
@@ -1869,9 +1869,9 @@ try {
 startGohighlevelAudienceSync($account_id, $start_gohighlevel_audience_sync_request): \Zernio\Model\StartGohighlevelAudienceSync201Response
 ```
 
-Sync a HighLevel tag to ad audiences
+Sync a LeadConnector tag to ad audiences
 
-Keep every HighLevel contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take `targets` from `targetChoices` of `listGohighlevelAudienceSyncs`.  Zernio creates one audience per ad account and fills it within a few minutes. A contact joins or leaves as soon as the tag is added to or removed from it, and every 6 hours Zernio re-reads the tag. Emails and phones are hashed before upload.  A tag syncs once per sub-account; stop it to change its ad accounts. Needs a read-write key.
+Keep every LeadConnector contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take `targets` from `targetChoices` of `listGohighlevelAudienceSyncs`.  Zernio creates one audience per ad account and fills it within a few minutes. A contact joins or leaves as soon as the tag is added to or removed from it, and every 6 hours Zernio re-reads the tag. Emails and phones are hashed before upload.  A tag syncs once per sub-account; stop it to change its ad accounts. Needs a read-write key.
 
 ### Example
 
@@ -1890,7 +1890,7 @@ $apiInstance = new Zernio\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$account_id = 'account_id_example'; // string | The HighLevel account id from `listAccounts`.
+$account_id = 'account_id_example'; // string | The LeadConnector account id from `listAccounts`.
 $start_gohighlevel_audience_sync_request = {"tag":"hot lead","targets":[{"accountId":"6650a1b2c3d4e5f6a7b8c9d0","adAccountId":"act_123456789"}]}; // \Zernio\Model\StartGohighlevelAudienceSyncRequest
 
 try {
@@ -1905,7 +1905,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **account_id** | **string**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **account_id** | **string**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 | **start_gohighlevel_audience_sync_request** | [**\Zernio\Model\StartGohighlevelAudienceSyncRequest**](../Model/StartGohighlevelAudienceSyncRequest.md)|  | |
 
 ### Return type
@@ -1931,7 +1931,7 @@ try {
 stopGohighlevelAudienceSync($account_id, $sync_id): \Zernio\Model\DeleteAccountGroup200Response
 ```
 
-Stop a HighLevel tag audience sync
+Stop a LeadConnector tag audience sync
 
 Stop keeping a tag in sync. Its audiences stay on the ad accounts with their current members, so running ads keep their targeting; delete an audience with `deleteAdAudience`. Needs a read-write key.
 
@@ -1952,7 +1952,7 @@ $apiInstance = new Zernio\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$account_id = 'account_id_example'; // string | The HighLevel account id from `listAccounts`.
+$account_id = 'account_id_example'; // string | The LeadConnector account id from `listAccounts`.
 $sync_id = 'sync_id_example'; // string | The sync id from `listGohighlevelAudienceSyncs`.
 
 try {
@@ -1967,7 +1967,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **account_id** | **string**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **account_id** | **string**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 | **sync_id** | **string**| The sync id from &#x60;listGohighlevelAudienceSyncs&#x60;. | |
 
 ### Return type
@@ -2178,9 +2178,9 @@ try {
 updateGohighlevelSettings($account_id, $update_gohighlevel_settings_request): \Zernio\Model\UpdateGohighlevelSettings200Response
 ```
 
-Update HighLevel account settings
+Update LeadConnector account settings
 
-Turn the conversion relay, the write-back to HighLevel contacts, forwarding to the profile's ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected HighLevel sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
+Turn the conversion relay, the write-back to LeadConnector contacts, forwarding to the profile's ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected LeadConnector sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
 
 ### Example
 
@@ -2673,7 +2673,7 @@ try {
 verifyGohighlevelFunnelTracking($account_id, $verify_gohighlevel_funnel_tracking_request): \Zernio\Model\GohighlevelFunnelTracking
 ```
 
-Check the Zernio tag on a HighLevel funnel page
+Check the Zernio tag on a LeadConnector funnel page
 
 Load a live funnel or website page and report whether it carries the sub-account's Zernio tag. A page that does adds its domain to the tag's domains, so visits there are tied to the contacts who fill its forms.  Returns the same funnel tracking state as `getGohighlevelFunnelTracking`, with `verified` set. Needs a read-write key.
 
@@ -2694,7 +2694,7 @@ $apiInstance = new Zernio\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$account_id = 'account_id_example'; // string | The HighLevel account id from `listAccounts`.
+$account_id = 'account_id_example'; // string | The LeadConnector account id from `listAccounts`.
 $verify_gohighlevel_funnel_tracking_request = {"url":"https://offer.yourdomain.com/optin"}; // \Zernio\Model\VerifyGohighlevelFunnelTrackingRequest
 
 try {
@@ -2709,7 +2709,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **account_id** | **string**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **account_id** | **string**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 | **verify_gohighlevel_funnel_tracking_request** | [**\Zernio\Model\VerifyGohighlevelFunnelTrackingRequest**](../Model/VerifyGohighlevelFunnelTrackingRequest.md)|  | |
 
 ### Return type
