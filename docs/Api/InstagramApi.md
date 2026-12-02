@@ -12,10 +12,12 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**getInstagramMentionedMedia()**](InstagramApi.md#getInstagramMentionedMedia) | **GET** /v1/accounts/{accountId}/instagram/mentions/media/{mediaId} | Get a post that mentions an Instagram account in its caption |
 | [**getInstagramPublishingLimit()**](InstagramApi.md#getInstagramPublishingLimit) | **GET** /v1/accounts/{accountId}/instagram/publishing-limit | Get Instagram publishing limit |
 | [**getInstagramStoryInsights()**](InstagramApi.md#getInstagramStoryInsights) | **GET** /v1/accounts/{accountId}/instagram/stories/{storyId}/insights | Get Instagram story insights |
+| [**listInstagramCollaborationInvites()**](InstagramApi.md#listInstagramCollaborationInvites) | **GET** /v1/accounts/{accountId}/instagram/collaboration-invites | List the collaboration invites an Instagram account received |
 | [**listInstagramLiveMedia()**](InstagramApi.md#listInstagramLiveMedia) | **GET** /v1/accounts/{accountId}/instagram/live-media | List the live broadcasts of an Instagram account |
 | [**listInstagramMediaCollaborators()**](InstagramApi.md#listInstagramMediaCollaborators) | **GET** /v1/accounts/{accountId}/instagram/media/{mediaId}/collaborators | List the collaborators of an Instagram post |
 | [**listInstagramStories()**](InstagramApi.md#listInstagramStories) | **GET** /v1/accounts/{accountId}/instagram/stories | List active Instagram stories |
 | [**listInstagramTaggedMedia()**](InstagramApi.md#listInstagramTaggedMedia) | **GET** /v1/accounts/{accountId}/instagram/tags | List the posts an Instagram account is tagged in |
+| [**respondToInstagramCollaborationInvite()**](InstagramApi.md#respondToInstagramCollaborationInvite) | **POST** /v1/accounts/{accountId}/instagram/collaboration-invites/{mediaId} | Accept or decline an Instagram collaboration invite |
 | [**searchInstagramAudio()**](InstagramApi.md#searchInstagramAudio) | **GET** /v1/accounts/{accountId}/instagram/audio | Search Instagram audio |
 | [**searchInstagramHashtag()**](InstagramApi.md#searchInstagramHashtag) | **GET** /v1/accounts/{accountId}/instagram/hashtag-search | Search public Instagram media by hashtag |
 
@@ -392,6 +394,70 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listInstagramCollaborationInvites()`
+
+```php
+listInstagramCollaborationInvites($account_id, $limit, $cursor): \Zernio\Model\ListInstagramCollaborationInvites200Response
+```
+
+List the collaboration invites an Instagram account received
+
+Returns the pending invites to co-author other accounts' feed posts, Reels and carousels. Stories are not supported.  Cursor-paginated: pass `nextCursor` as `cursor` to read the next page.  Requires Facebook Login. Instagram Login accounts get a 400 (`instagram_collaboration_invites_require_facebook_login`).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\InstagramApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ID of a connected Instagram account (Facebook Login).
+$limit = 25; // int | Page size.
+$cursor = 'cursor_example'; // string | The `nextCursor` of the previous page.
+
+try {
+    $result = $apiInstance->listInstagramCollaborationInvites($account_id, $limit, $cursor);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InstagramApi->listInstagramCollaborationInvites: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ID of a connected Instagram account (Facebook Login). | |
+| **limit** | **int**| Page size. | [optional] [default to 25] |
+| **cursor** | **string**| The &#x60;nextCursor&#x60; of the previous page. | [optional] |
+
+### Return type
+
+[**\Zernio\Model\ListInstagramCollaborationInvites200Response**](../Model/ListInstagramCollaborationInvites200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `listInstagramLiveMedia()`
 
 ```php
@@ -636,6 +702,70 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `respondToInstagramCollaborationInvite()`
+
+```php
+respondToInstagramCollaborationInvite($account_id, $media_id, $respond_to_instagram_collaboration_invite_request): \Zernio\Model\RespondToInstagramCollaborationInvite200Response
+```
+
+Accept or decline an Instagram collaboration invite
+
+Accepts or declines a pending collaboration invite. Accepting shows the post on the account's profile as a co-author.  Meta allows 50 responses per account every 24 hours.  Requires Facebook Login. Instagram Login accounts get a 400 (`instagram_collaboration_invites_require_facebook_login`).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\InstagramApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ID of a connected Instagram account (Facebook Login).
+$media_id = 18063237463112345; // string | The `mediaId` of a pending invite (digits only).
+$respond_to_instagram_collaboration_invite_request = {"action":"accept"}; // \Zernio\Model\RespondToInstagramCollaborationInviteRequest
+
+try {
+    $result = $apiInstance->respondToInstagramCollaborationInvite($account_id, $media_id, $respond_to_instagram_collaboration_invite_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InstagramApi->respondToInstagramCollaborationInvite: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ID of a connected Instagram account (Facebook Login). | |
+| **media_id** | **string**| The &#x60;mediaId&#x60; of a pending invite (digits only). | |
+| **respond_to_instagram_collaboration_invite_request** | [**\Zernio\Model\RespondToInstagramCollaborationInviteRequest**](../Model/RespondToInstagramCollaborationInviteRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\RespondToInstagramCollaborationInvite200Response**](../Model/RespondToInstagramCollaborationInvite200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

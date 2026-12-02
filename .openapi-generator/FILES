@@ -2360,6 +2360,7 @@ docs/Model/InstagramBusinessDiscovery.md
 docs/Model/InstagramBusinessDiscoveryMediaInner.md
 docs/Model/InstagramBusinessDiscoveryMediaInnerChildrenInner.md
 docs/Model/InstagramBusinessDiscoveryProfile.md
+docs/Model/InstagramCollaborationInvite.md
 docs/Model/InstagramDemographicsResponse.md
 docs/Model/InstagramDemographicsResponseDemographicsValueInner.md
 docs/Model/InstagramHashtagMedia.md
@@ -2702,6 +2703,7 @@ docs/Model/ListInboxReviews200ResponseDataInnerReply.md
 docs/Model/ListInboxReviews200ResponseDataInnerReviewer.md
 docs/Model/ListInboxReviews200ResponseMeta.md
 docs/Model/ListInboxReviews200ResponseSummary.md
+docs/Model/ListInstagramCollaborationInvites200Response.md
 docs/Model/ListInstagramLiveMedia200Response.md
 docs/Model/ListInstagramMediaCollaborators200Response.md
 docs/Model/ListInstagramPages200Response.md
@@ -3232,6 +3234,8 @@ docs/Model/ResendSmsRegistrationOtp200Response.md
 docs/Model/ReserveImessageAvailableNumber200Response.md
 docs/Model/ReserveRfPrediction201Response.md
 docs/Model/ReserveRfPredictionRequest.md
+docs/Model/RespondToInstagramCollaborationInvite200Response.md
+docs/Model/RespondToInstagramCollaborationInviteRequest.md
 docs/Model/RespondToPhoneNumberReviewer200Response.md
 docs/Model/RespondToPhoneNumberReviewerRequest.md
 docs/Model/RespondToPhoneNumberReviewerRequestDocumentsInner.md
@@ -6768,6 +6772,7 @@ lib/Model/InstagramBusinessDiscovery.php
 lib/Model/InstagramBusinessDiscoveryMediaInner.php
 lib/Model/InstagramBusinessDiscoveryMediaInnerChildrenInner.php
 lib/Model/InstagramBusinessDiscoveryProfile.php
+lib/Model/InstagramCollaborationInvite.php
 lib/Model/InstagramDemographicsResponse.php
 lib/Model/InstagramDemographicsResponseDemographicsValueInner.php
 lib/Model/InstagramHashtagMedia.php
@@ -7110,6 +7115,7 @@ lib/Model/ListInboxReviews200ResponseDataInnerReply.php
 lib/Model/ListInboxReviews200ResponseDataInnerReviewer.php
 lib/Model/ListInboxReviews200ResponseMeta.php
 lib/Model/ListInboxReviews200ResponseSummary.php
+lib/Model/ListInstagramCollaborationInvites200Response.php
 lib/Model/ListInstagramLiveMedia200Response.php
 lib/Model/ListInstagramMediaCollaborators200Response.php
 lib/Model/ListInstagramPages200Response.php
@@ -7641,6 +7647,8 @@ lib/Model/ResendSmsRegistrationOtp200Response.php
 lib/Model/ReserveImessageAvailableNumber200Response.php
 lib/Model/ReserveRfPrediction201Response.php
 lib/Model/ReserveRfPredictionRequest.php
+lib/Model/RespondToInstagramCollaborationInvite200Response.php
+lib/Model/RespondToInstagramCollaborationInviteRequest.php
 lib/Model/RespondToPhoneNumberReviewer200Response.php
 lib/Model/RespondToPhoneNumberReviewerRequest.php
 lib/Model/RespondToPhoneNumberReviewerRequestDocumentsInner.php
@@ -8817,3 +8825,7 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/InstagramCollaborationInviteTest.php
+test/Model/ListInstagramCollaborationInvites200ResponseTest.php
+test/Model/RespondToInstagramCollaborationInvite200ResponseTest.php
+test/Model/RespondToInstagramCollaborationInviteRequestTest.php
