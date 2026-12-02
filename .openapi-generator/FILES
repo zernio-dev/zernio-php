@@ -2208,6 +2208,7 @@ docs/Model/GoogleAnalyticsReportRowsInnerDimensionValuesInner.md
 docs/Model/GoogleAssetGroupAssetLink.md
 docs/Model/GoogleAssetGroupAssetUnlink.md
 docs/Model/GoogleAssetUpdate.md
+docs/Model/GoogleAssetUpdateSitelinkAsset.md
 docs/Model/GoogleBiddableGoalInput.md
 docs/Model/GoogleBusinessPlatformData.md
 docs/Model/GoogleBusinessPlatformDataCallToAction.md
@@ -6601,6 +6602,7 @@ lib/Model/GoogleAnalyticsReportRowsInnerDimensionValuesInner.php
 lib/Model/GoogleAssetGroupAssetLink.php
 lib/Model/GoogleAssetGroupAssetUnlink.php
 lib/Model/GoogleAssetUpdate.php
+lib/Model/GoogleAssetUpdateSitelinkAsset.php
 lib/Model/GoogleBiddableGoalInput.php
 lib/Model/GoogleBusinessPlatformData.php
 lib/Model/GoogleBusinessPlatformDataCallToAction.php
@@ -8787,3 +8789,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/GoogleAssetUpdateSitelinkAssetTest.php
