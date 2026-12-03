@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **structured_snippets** | [**\Zernio\Model\ListCampaignAssets200ResponseStructuredSnippetsInner[]**](ListCampaignAssets200ResponseStructuredSnippetsInner.md) |  | [optional]
 **call_assets** | [**\Zernio\Model\ListCampaignAssets200ResponseCallAssetsInner[]**](ListCampaignAssets200ResponseCallAssetsInner.md) |  | [optional]
 **images** | [**\Zernio\Model\ListCampaignAssets200ResponseImagesInner[]**](ListCampaignAssets200ResponseImagesInner.md) |  | [optional]
+**business_names** | [**\Zernio\Model\ListCampaignAssets200ResponseBusinessNamesInner[]**](ListCampaignAssets200ResponseBusinessNamesInner.md) | The campaign&#39;s business name (Search), with its approval. Usually one. | [optional]
+**business_logos** | [**\Zernio\Model\ListCampaignAssets200ResponseBusinessLogosInner[]**](ListCampaignAssets200ResponseBusinessLogosInner.md) | The campaign&#39;s business logo (Search), with its approval. Usually one. | [optional]
 **cached_at** | **\DateTime** | Time of the cached Google read. Null when no cache was used. | [optional]
 **stale** | **bool** | True when exhausted quota required returning the last successful read. | [optional]
 

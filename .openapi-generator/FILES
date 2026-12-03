@@ -2219,6 +2219,7 @@ docs/Model/GoogleAssetGroupAssetUnlink.md
 docs/Model/GoogleAssetUpdate.md
 docs/Model/GoogleAssetUpdateSitelinkAsset.md
 docs/Model/GoogleBiddableGoalInput.md
+docs/Model/GoogleBusinessAssetReview.md
 docs/Model/GoogleBusinessPlatformData.md
 docs/Model/GoogleBusinessPlatformDataCallToAction.md
 docs/Model/GoogleBusinessPlatformDataEvent.md
@@ -2554,6 +2555,8 @@ docs/Model/ListCalendars200Response.md
 docs/Model/ListCalls200Response.md
 docs/Model/ListCalls200ResponseCallsInner.md
 docs/Model/ListCampaignAssets200Response.md
+docs/Model/ListCampaignAssets200ResponseBusinessLogosInner.md
+docs/Model/ListCampaignAssets200ResponseBusinessNamesInner.md
 docs/Model/ListCampaignAssets200ResponseCallAssetsInner.md
 docs/Model/ListCampaignAssets200ResponseCalloutsInner.md
 docs/Model/ListCampaignAssets200ResponseImagesInner.md
@@ -6642,6 +6645,7 @@ lib/Model/GoogleAssetGroupAssetUnlink.php
 lib/Model/GoogleAssetUpdate.php
 lib/Model/GoogleAssetUpdateSitelinkAsset.php
 lib/Model/GoogleBiddableGoalInput.php
+lib/Model/GoogleBusinessAssetReview.php
 lib/Model/GoogleBusinessPlatformData.php
 lib/Model/GoogleBusinessPlatformDataCallToAction.php
 lib/Model/GoogleBusinessPlatformDataEvent.php
@@ -6977,6 +6981,8 @@ lib/Model/ListCalendars200Response.php
 lib/Model/ListCalls200Response.php
 lib/Model/ListCalls200ResponseCallsInner.php
 lib/Model/ListCampaignAssets200Response.php
+lib/Model/ListCampaignAssets200ResponseBusinessLogosInner.php
+lib/Model/ListCampaignAssets200ResponseBusinessNamesInner.php
 lib/Model/ListCampaignAssets200ResponseCallAssetsInner.php
 lib/Model/ListCampaignAssets200ResponseCalloutsInner.php
 lib/Model/ListCampaignAssets200ResponseImagesInner.php
@@ -8847,3 +8853,6 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/GoogleBusinessAssetReviewTest.php
+test/Model/ListCampaignAssets200ResponseBusinessLogosInnerTest.php
+test/Model/ListCampaignAssets200ResponseBusinessNamesInnerTest.php
