@@ -371,6 +371,7 @@ docs/Model/AssignPageUserRequest.md
 docs/Model/AssignTrackingTagUser200Response.md
 docs/Model/AssignTrackingTagUserRequest.md
 docs/Model/AttachAdGroupAssets201Response.md
+docs/Model/AttachAdGroupAssetsRequest.md
 docs/Model/AttachAdLabel200Response.md
 docs/Model/AttachBrandedCallingNumbersRequest.md
 docs/Model/AttachBrandedCallingNumbersRequestSignature.md
@@ -4800,6 +4801,7 @@ lib/Model/AssignPageUserRequest.php
 lib/Model/AssignTrackingTagUser200Response.php
 lib/Model/AssignTrackingTagUserRequest.php
 lib/Model/AttachAdGroupAssets201Response.php
+lib/Model/AttachAdGroupAssetsRequest.php
 lib/Model/AttachAdLabel200Response.php
 lib/Model/AttachBrandedCallingNumbersRequest.php
 lib/Model/AttachBrandedCallingNumbersRequestSignature.php
@@ -8859,3 +8861,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/AttachAdGroupAssetsRequestTest.php

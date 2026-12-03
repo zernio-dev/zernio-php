@@ -205,7 +205,7 @@ try {
 ## `attachAdGroupAssets()`
 
 ```php
-attachAdGroupAssets($ad_set_id, $attach_campaign_assets_request): \Zernio\Model\AttachAdGroupAssets201Response
+attachAdGroupAssets($ad_set_id, $attach_ad_group_assets_request): \Zernio\Model\AttachAdGroupAssets201Response
 ```
 
 Attach ad-group assets
@@ -230,10 +230,10 @@ $apiInstance = new Zernio\Api\AdCampaignsApi(
     $config
 );
 $ad_set_id = 'ad_set_id_example'; // string | Numeric Google platform id.
-$attach_campaign_assets_request = {"accountId":"64b1f0c8a1b2c3d4e5f60718","customerId":"1234567890","sitelinks":[{"text":"Pricing","linkUrl":"https://zernio.com/pricing"},{"text":"Documentation","linkUrl":"https://zernio.com/docs"}],"callouts":["Fast setup"],"structuredSnippets":[{"header":"Types","values":["Scheduling","Analytics","Messaging"]}]}; // \Zernio\Model\AttachCampaignAssetsRequest
+$attach_ad_group_assets_request = {"accountId":"64b1f0c8a1b2c3d4e5f60718","customerId":"1234567890","sitelinks":[{"text":"Pricing","linkUrl":"https://zernio.com/pricing"},{"text":"Documentation","linkUrl":"https://zernio.com/docs"}],"callouts":["Fast setup"],"structuredSnippets":[{"header":"Types","values":["Scheduling","Analytics","Messaging"]}]}; // \Zernio\Model\AttachAdGroupAssetsRequest
 
 try {
-    $result = $apiInstance->attachAdGroupAssets($ad_set_id, $attach_campaign_assets_request);
+    $result = $apiInstance->attachAdGroupAssets($ad_set_id, $attach_ad_group_assets_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdCampaignsApi->attachAdGroupAssets: ', $e->getMessage(), PHP_EOL;
@@ -245,7 +245,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **ad_set_id** | **string**| Numeric Google platform id. | |
-| **attach_campaign_assets_request** | [**\Zernio\Model\AttachCampaignAssetsRequest**](../Model/AttachCampaignAssetsRequest.md)|  | |
+| **attach_ad_group_assets_request** | [**\Zernio\Model\AttachAdGroupAssetsRequest**](../Model/AttachAdGroupAssetsRequest.md)|  | |
 
 ### Return type
 
@@ -272,7 +272,7 @@ attachCampaignAssets($campaign_id, $attach_campaign_assets_request): \Zernio\Mod
 
 Attach campaign assets
 
-Adds sitelinks, callouts, structured snippets, call assets (phone numbers) and images to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).
+Adds sitelinks, callouts, structured snippets, call assets (phone numbers), images, and a Search campaign's business name and logo to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).  `businessName` and `businessLogo` are attached after that as the campaign's `BUSINESS_NAME` and `BUSINESS_LOGO` assets, with the same checks as `POST /v1/ads/create`. Google may refuse them (advertiser verification, policy):  - When anything else in the request was attached, a refused one is listed in `warnings` (`business_name_not_attached:`, `business_logo_not_attached:`). - When nothing was attached, the request answers `422 invalid_field_value`. - Read their approval status with GET and remove them with DELETE on this path.
 
 ### Example
 
