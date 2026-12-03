@@ -2701,6 +2701,8 @@ docs/Model/ListInboxMentions200ResponseMeta.md
 docs/Model/ListInboxReviews200Response.md
 docs/Model/ListInboxReviews200ResponseDataInner.md
 docs/Model/ListInboxReviews200ResponseDataInnerPhotosInner.md
+docs/Model/ListInboxReviews200ResponseDataInnerRepliesInner.md
+docs/Model/ListInboxReviews200ResponseDataInnerRepliesInnerAuthor.md
 docs/Model/ListInboxReviews200ResponseDataInnerReply.md
 docs/Model/ListInboxReviews200ResponseDataInnerReviewer.md
 docs/Model/ListInboxReviews200ResponseMeta.md
@@ -3262,6 +3264,7 @@ docs/Model/ReviewPhoneNumberKycPacket200ResponseAdvisoriesInner.md
 docs/Model/ReviewPhoneNumberKycPacketRequest.md
 docs/Model/ReviewPostRequest.md
 docs/Model/ReviewWebhookReview.md
+docs/Model/ReviewWebhookReviewRepliesInner.md
 docs/Model/ReviewWebhookReviewReply.md
 docs/Model/ReviewWebhookReviewReviewer.md
 docs/Model/RevokeAdAccountUserInvitation200Response.md
@@ -7116,6 +7119,8 @@ lib/Model/ListInboxMentions200ResponseMeta.php
 lib/Model/ListInboxReviews200Response.php
 lib/Model/ListInboxReviews200ResponseDataInner.php
 lib/Model/ListInboxReviews200ResponseDataInnerPhotosInner.php
+lib/Model/ListInboxReviews200ResponseDataInnerRepliesInner.php
+lib/Model/ListInboxReviews200ResponseDataInnerRepliesInnerAuthor.php
 lib/Model/ListInboxReviews200ResponseDataInnerReply.php
 lib/Model/ListInboxReviews200ResponseDataInnerReviewer.php
 lib/Model/ListInboxReviews200ResponseMeta.php
@@ -7678,6 +7683,7 @@ lib/Model/ReviewPhoneNumberKycPacket200ResponseAdvisoriesInner.php
 lib/Model/ReviewPhoneNumberKycPacketRequest.php
 lib/Model/ReviewPostRequest.php
 lib/Model/ReviewWebhookReview.php
+lib/Model/ReviewWebhookReviewRepliesInner.php
 lib/Model/ReviewWebhookReviewReply.php
 lib/Model/ReviewWebhookReviewReviewer.php
 lib/Model/RevokeAdAccountUserInvitation200Response.php
@@ -8831,3 +8837,6 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ListInboxReviews200ResponseDataInnerRepliesInnerAuthorTest.php
+test/Model/ListInboxReviews200ResponseDataInnerRepliesInnerTest.php
+test/Model/ReviewWebhookReviewRepliesInnerTest.php

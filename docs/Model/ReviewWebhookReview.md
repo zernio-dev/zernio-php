@@ -13,5 +13,6 @@ Name | Type | Description | Notes
 **created_at** | **\DateTime** |  |
 **has_reply** | **bool** | Whether the connected account has replied to this review. |
 **reply** | [**\Zernio\Model\ReviewWebhookReviewReply**](ReviewWebhookReviewReply.md) |  | [optional]
+**replies** | [**\Zernio\Model\ReviewWebhookReviewRepliesInner[]**](ReviewWebhookReviewRepliesInner.md) | Facebook only: every comment on the review, the Page&#39;s own replies and the reviewer&#39;s answers alike, in thread order (each top-level comment, oldest first, followed by its answers).  Up to 25 top-level comments and 25 answers to each. reply is the first top-level comment of the Page. Empty on review.new. Absent on Google Business Profile. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
