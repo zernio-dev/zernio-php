@@ -8837,6 +8837,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/ListInboxReviews200ResponseDataInnerRepliesInnerAuthorTest.php
-test/Model/ListInboxReviews200ResponseDataInnerRepliesInnerTest.php
-test/Model/ReviewWebhookReviewRepliesInnerTest.php
