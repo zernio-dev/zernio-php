@@ -283,7 +283,7 @@ $apiInstance = new Zernio\Api\ConversionAuditApi(
 );
 $account_id = 6a10b66d520992756da032cb; // string | The Meta ads connection to read with.
 $ad_account_id = act_757082720485182; // string | The ad account whose pixel is audited. Must be selected on the connection.
-$pixel_id = 1729525464415281; // string | One of the ad account's pixels (`datasets[].id`).
+$pixel_id = 1234567890123456; // string | One of the ad account's pixels (`datasets[].id`).
 
 try {
     $result = $apiInstance->getMetaConversionAudit($account_id, $ad_account_id, $pixel_id);
