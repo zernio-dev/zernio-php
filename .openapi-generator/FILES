@@ -1555,6 +1555,7 @@ docs/Model/FacebookAlbum.md
 docs/Model/FacebookBlockedUser.md
 docs/Model/FacebookBlockedUserRef.md
 docs/Model/FacebookOrInstagramPost.md
+docs/Model/FacebookPageImages.md
 docs/Model/FacebookPageInfo.md
 docs/Model/FacebookPlatformData.md
 docs/Model/FacebookPlatformDataFailedCollaboratorsInner.md
@@ -3842,6 +3843,7 @@ docs/Model/UpdateEmailDraftRequest.md
 docs/Model/UpdateEmailSignatureRequest.md
 docs/Model/UpdateEmailThread200Response.md
 docs/Model/UpdateFacebookPage200Response.md
+docs/Model/UpdateFacebookPageImagesRequest.md
 docs/Model/UpdateFacebookPageInfoRequest.md
 docs/Model/UpdateFacebookPageRequest.md
 docs/Model/UpdateFileRequest.md
@@ -5973,6 +5975,7 @@ lib/Model/FacebookAlbum.php
 lib/Model/FacebookBlockedUser.php
 lib/Model/FacebookBlockedUserRef.php
 lib/Model/FacebookOrInstagramPost.php
+lib/Model/FacebookPageImages.php
 lib/Model/FacebookPageInfo.php
 lib/Model/FacebookPlatformData.php
 lib/Model/FacebookPlatformDataFailedCollaboratorsInner.php
@@ -8261,6 +8264,7 @@ lib/Model/UpdateEmailDraftRequest.php
 lib/Model/UpdateEmailSignatureRequest.php
 lib/Model/UpdateEmailThread200Response.php
 lib/Model/UpdateFacebookPage200Response.php
+lib/Model/UpdateFacebookPageImagesRequest.php
 lib/Model/UpdateFacebookPageInfoRequest.php
 lib/Model/UpdateFacebookPageRequest.php
 lib/Model/UpdateFileRequest.php
@@ -8837,3 +8841,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/FacebookPageImagesTest.php
+test/Model/UpdateFacebookPageImagesRequestTest.php
