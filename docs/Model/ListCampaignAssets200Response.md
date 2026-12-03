@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **images** | [**\Zernio\Model\ListCampaignAssets200ResponseImagesInner[]**](ListCampaignAssets200ResponseImagesInner.md) |  | [optional]
 **business_names** | [**\Zernio\Model\ListCampaignAssets200ResponseBusinessNamesInner[]**](ListCampaignAssets200ResponseBusinessNamesInner.md) | The campaign&#39;s business name (Search), with its approval. Usually one. | [optional]
 **business_logos** | [**\Zernio\Model\ListCampaignAssets200ResponseBusinessLogosInner[]**](ListCampaignAssets200ResponseBusinessLogosInner.md) | The campaign&#39;s business logo (Search), with its approval. Usually one. | [optional]
+**other_assets** | [**\Zernio\Model\ListCampaignAssets200ResponseOtherAssetsInner[]**](ListCampaignAssets200ResponseOtherAssetsInner.md) | Every other linked asset, such as logos or promotions Google added automatically. Detach one with DELETE using its campaignAssetResourceName. | [optional]
 **cached_at** | **\DateTime** | Time of the cached Google read. Null when no cache was used. | [optional]
 **stale** | **bool** | True when exhausted quota required returning the last successful read. | [optional]
 

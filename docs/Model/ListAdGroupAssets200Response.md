@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **structured_snippets** | [**\Zernio\Model\ListAdGroupAssets200ResponseStructuredSnippetsInner[]**](ListAdGroupAssets200ResponseStructuredSnippetsInner.md) |  | [optional]
 **call_assets** | [**\Zernio\Model\ListAdGroupAssets200ResponseCallAssetsInner[]**](ListAdGroupAssets200ResponseCallAssetsInner.md) |  | [optional]
 **images** | [**\Zernio\Model\ListAdGroupAssets200ResponseImagesInner[]**](ListAdGroupAssets200ResponseImagesInner.md) |  | [optional]
+**other_assets** | [**\Zernio\Model\ListAdGroupAssets200ResponseOtherAssetsInner[]**](ListAdGroupAssets200ResponseOtherAssetsInner.md) | Every other linked asset, such as ones Google added automatically. Detach one with DELETE using its adGroupAssetResourceName. | [optional]
 **cached_at** | **\DateTime** | Time of the cached Google read. Null when no cache was used. | [optional]
 **stale** | **bool** | True when exhausted quota required returning the last successful read. | [optional]
 
