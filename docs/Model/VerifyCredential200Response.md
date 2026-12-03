@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **valid** | **bool** |  | [optional]
 **user_id** | **string** |  | [optional]
 **name** | **string** | Display name of the credential&#39;s owner. | [optional]
-**email** | **string** | Email of the credential&#39;s owner. | [optional]
+**email** | **string** | Email of the credential&#39;s owner. Null for an OAuth token whose grant lacks the email scope, unless the user approved it before 16 December 2026. Use GET /api/oauth/userinfo with the email scope to read it. | [optional]
 **auth_type** | **string** |  | [optional]
 **scope** | **string** | Granted OAuth scopes, space-separated. Null for API keys. | [optional]
 **audience** | **string** | Resource the OAuth token was issued for (RFC 8707), for example https://mcp.zernio.com/mcp. Null for API keys and for tokens issued without one. | [optional]

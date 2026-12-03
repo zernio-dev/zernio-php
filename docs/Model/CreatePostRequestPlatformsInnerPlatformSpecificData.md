@@ -63,7 +63,7 @@ Name | Type | Description | Notes
 **call_to_action** | [**\Zernio\Model\GoogleBusinessPlatformDataCallToAction**](GoogleBusinessPlatformDataCallToAction.md) |  | [optional]
 **event** | [**\Zernio\Model\GoogleBusinessPlatformDataEvent**](GoogleBusinessPlatformDataEvent.md) |  | [optional]
 **offer** | [**\Zernio\Model\GoogleBusinessPlatformDataOffer**](GoogleBusinessPlatformDataOffer.md) |  | [optional]
-**draft** | **bool** | When true, sends the post to the TikTok Creator Inbox as a draft instead of publishing immediately. The creator gets an inbox notification to complete posting via TikTok&#39;s editing flow.  - true: maps to TikTok API post_mode: \&quot;MEDIA_UPLOAD\&quot; (photos) or the dedicated inbox endpoint (videos). - false or omitted: publishes directly via post_mode: \&quot;DIRECT_POST\&quot;.  publish_type is not a supported field; use this field instead. | [optional]
+**draft** | **bool** | When true, sends the media to the creator&#39;s TikTok inbox (drafts) instead of publishing. The creator finishes the post in the TikTok app.  Video drafts carry the video only: TikTok&#39;s video draft APIs do not apply the caption, cover, privacy or interaction settings, so the creator adds them in the app.  publish_type is not supported; use this field. | [optional]
 **privacy_level** | **string** | One of the values returned by the TikTok creator info API for the account. Accounts connected through the TikTok for Business app publish videos as public only: a non-public value on a video post is rejected at creation unless draft is true (photo posts keep every level). | [optional]
 **allow_comment** | **bool** | Allow comments on the post | [optional]
 **allow_duet** | **bool** | Allow duets (required for video posts) | [optional]
