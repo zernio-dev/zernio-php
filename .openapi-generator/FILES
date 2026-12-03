@@ -843,6 +843,8 @@ docs/Model/ConnectChargebeeCredentials200Response.md
 docs/Model/ConnectChargebeeCredentialsRequest.md
 docs/Model/ConnectCustomDomain.md
 docs/Model/ConnectCustomDomainRecordsInner.md
+docs/Model/ConnectCustomEndpointCredentials200Response.md
+docs/Model/ConnectCustomEndpointCredentialsRequest.md
 docs/Model/ConnectDiscordChannelRequest.md
 docs/Model/ConnectHandoff.md
 docs/Model/ConnectHandoffAccountsInner.md
@@ -3615,6 +3617,7 @@ docs/Model/TargetingSpecExcludedLocationsCitiesInner.md
 docs/Model/TelegramPlatformData.md
 docs/Model/TestAutomation200Response.md
 docs/Model/TestAutomationRequest.md
+docs/Model/TestCustomEndpoint200Response.md
 docs/Model/TestWebhookRequest.md
 docs/Model/ThreadsPlatformData.md
 docs/Model/TikTokAdsPlatformData.md
@@ -5273,6 +5276,8 @@ lib/Model/ConnectChargebeeCredentials200Response.php
 lib/Model/ConnectChargebeeCredentialsRequest.php
 lib/Model/ConnectCustomDomain.php
 lib/Model/ConnectCustomDomainRecordsInner.php
+lib/Model/ConnectCustomEndpointCredentials200Response.php
+lib/Model/ConnectCustomEndpointCredentialsRequest.php
 lib/Model/ConnectDiscordChannelRequest.php
 lib/Model/ConnectHandoff.php
 lib/Model/ConnectHandoffAccountsInner.php
@@ -8046,6 +8051,7 @@ lib/Model/TargetingSpecExcludedLocationsCitiesInner.php
 lib/Model/TelegramPlatformData.php
 lib/Model/TestAutomation200Response.php
 lib/Model/TestAutomationRequest.php
+lib/Model/TestCustomEndpoint200Response.php
 lib/Model/TestWebhookRequest.php
 lib/Model/ThreadsPlatformData.php
 lib/Model/TikTokAdsPlatformData.php
@@ -8861,3 +8867,6 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ConnectCustomEndpointCredentials200ResponseTest.php
+test/Model/ConnectCustomEndpointCredentialsRequestTest.php
+test/Model/TestCustomEndpoint200ResponseTest.php
