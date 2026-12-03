@@ -4342,6 +4342,7 @@ docs/Model/WhatsAppCarouselCardComponent.md
 docs/Model/WhatsAppCarouselComponent.md
 docs/Model/WhatsAppCarouselComponentCardsInner.md
 docs/Model/WhatsAppCommerceSettings.md
+docs/Model/WhatsAppConnectWarning.md
 docs/Model/WhatsAppContactIdentity.md
 docs/Model/WhatsAppConversationalAutomation.md
 docs/Model/WhatsAppConversationalAutomationCommandsInner.md
@@ -8755,6 +8756,7 @@ lib/Model/WhatsAppCarouselCardComponent.php
 lib/Model/WhatsAppCarouselComponent.php
 lib/Model/WhatsAppCarouselComponentCardsInner.php
 lib/Model/WhatsAppCommerceSettings.php
+lib/Model/WhatsAppConnectWarning.php
 lib/Model/WhatsAppContactIdentity.php
 lib/Model/WhatsAppConversationalAutomation.php
 lib/Model/WhatsAppConversationalAutomationCommandsInner.php
@@ -8825,3 +8827,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/WhatsAppConnectWarningTest.php
