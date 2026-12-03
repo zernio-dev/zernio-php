@@ -3374,6 +3374,7 @@ docs/Model/SendConversions200ResponseFailuresInner.md
 docs/Model/SendConversions200ResponseFailuresInnerCode.md
 docs/Model/SendConversions200ResponseQueuedInner.md
 docs/Model/SendConversions200ResponseQueuedInnerCode.md
+docs/Model/SendConversions200ResponseWarningsInner.md
 docs/Model/SendConversionsRequest.md
 docs/Model/SendDiscordDirectMessage200Response.md
 docs/Model/SendDiscordDirectMessage200ResponseAccount.md
@@ -7795,6 +7796,7 @@ lib/Model/SendConversions200ResponseFailuresInner.php
 lib/Model/SendConversions200ResponseFailuresInnerCode.php
 lib/Model/SendConversions200ResponseQueuedInner.php
 lib/Model/SendConversions200ResponseQueuedInnerCode.php
+lib/Model/SendConversions200ResponseWarningsInner.php
 lib/Model/SendConversionsRequest.php
 lib/Model/SendDiscordDirectMessage200Response.php
 lib/Model/SendDiscordDirectMessage200ResponseAccount.php
@@ -8841,3 +8843,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/SendConversions200ResponseWarningsInnerTest.php
