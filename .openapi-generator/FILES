@@ -730,6 +730,8 @@ docs/Model/CheckPhoneNumberAvailability200ResponseSoldOutAreasInner.md
 docs/Model/CheckPhoneNumberPortability200Response.md
 docs/Model/CheckPhoneNumberPortability200ResponseResultsInner.md
 docs/Model/CheckPhoneNumberPortabilityRequest.md
+docs/Model/CheckTrackingSiteTag200Response.md
+docs/Model/CheckTrackingSiteTag200ResponseFailure.md
 docs/Model/CheckVerification200Response.md
 docs/Model/CheckVerificationRequest.md
 docs/Model/CheckWhatsAppNumberAvailability200Response.md
@@ -5143,6 +5145,8 @@ lib/Model/CheckPhoneNumberAvailability200ResponseSoldOutAreasInner.php
 lib/Model/CheckPhoneNumberPortability200Response.php
 lib/Model/CheckPhoneNumberPortability200ResponseResultsInner.php
 lib/Model/CheckPhoneNumberPortabilityRequest.php
+lib/Model/CheckTrackingSiteTag200Response.php
+lib/Model/CheckTrackingSiteTag200ResponseFailure.php
 lib/Model/CheckVerification200Response.php
 lib/Model/CheckVerificationRequest.php
 lib/Model/CheckWhatsAppNumberAvailability200Response.php
@@ -8827,4 +8831,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/WhatsAppConnectWarningTest.php
+test/Model/CheckTrackingSiteTag200ResponseFailureTest.php
+test/Model/CheckTrackingSiteTag200ResponseTest.php
