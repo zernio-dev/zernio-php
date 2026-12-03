@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **promoted_object** | [**\Zernio\Model\AdPromotedObject**](AdPromotedObject.md) |  | [optional]
 **buying_type** | **string** | Every platform buys at auction by default, so this only needs sending on Meta, and only to choose RESERVED. &#x60;AUCTION&#x60; is accepted on every platform and changes nothing. &#x60;RESERVED&#x60; (Reach &amp; Frequency) is Meta-only and is rejected with a 400 elsewhere. SKAdNetwork app promotion requires AUCTION. | [optional]
 **validate_only** | **bool** | Meta and ChatGPT (OpenAI). Runs campaign validation without creating or persisting a campaign; Idempotency-Key storage is bypassed. Returns HTTP 200 with validateOnly true and status VALIDATED.  OpenAI has no dry-run, so Zernio checks the budget, goal and conversion event itself. &#x60;true&#x60; on any other platform returns 501 &#x60;feature_not_available&#x60; (same as POST /v1/ads/create); &#x60;false&#x60; is ignored. | [optional]
-**special_ad_categories** | **string[]** |  | [optional]
+**special_ad_categories** | **string[]** | Meta and Reddit only (400 elsewhere). Reddit takes HOUSING, EMPLOYMENT and CREDIT, sent as &#x60;special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]&#x60;; other values return 400. | [optional]
 **budget_amount** | **float** | Campaign-level (CBO) budget in WHOLE currency units (USD: 50 &#x3D; $50.00), NOT cents. Meta&#39;s own Marketing API takes this same number in minor units, so it is an easy and expensive mix-up. Requires budgetType. | [optional]
 **budget_type** | **string** |  | [optional]
 **status** | **string** |  | [optional] [default to 'PAUSED']

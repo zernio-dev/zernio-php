@@ -1014,6 +1014,8 @@ docs/Model/CreateCampaignPayoutBatch201ResponsePayment.md
 docs/Model/CreateCampaignPayoutBatchRequest.md
 docs/Model/CreateCommentAutomation200Response.md
 docs/Model/CreateCommentAutomation200ResponseAutomation.md
+docs/Model/CreateCommentAutomation409Response.md
+docs/Model/CreateCommentAutomation409ResponseAllOfDetails.md
 docs/Model/CreateCommentAutomationRequest.md
 docs/Model/CreateCommerceCatalogSync202Response.md
 docs/Model/CreateCommerceCatalogSyncRequest.md
@@ -5435,6 +5437,8 @@ lib/Model/CreateCampaignPayoutBatch201ResponsePayment.php
 lib/Model/CreateCampaignPayoutBatchRequest.php
 lib/Model/CreateCommentAutomation200Response.php
 lib/Model/CreateCommentAutomation200ResponseAutomation.php
+lib/Model/CreateCommentAutomation409Response.php
+lib/Model/CreateCommentAutomation409ResponseAllOfDetails.php
 lib/Model/CreateCommentAutomationRequest.php
 lib/Model/CreateCommerceCatalogSync202Response.php
 lib/Model/CreateCommerceCatalogSyncRequest.php
@@ -8843,3 +8847,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/CreateCommentAutomation409ResponseAllOfDetailsTest.php
+test/Model/CreateCommentAutomation409ResponseTest.php
