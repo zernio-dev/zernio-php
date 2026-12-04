@@ -1625,7 +1625,7 @@ moveAccountToProfile($account_id, $move_account_to_profile_request): \Zernio\Mod
 
 Move account to another profile
 
-Moves a connected account to a different profile owned by the same user. The target profile must belong to the same user as the account.  For API keys restricted to specific profiles, BOTH the source account's current profile AND the target profile must be in the key's allowed set. Calls with a target profile outside the key's scope return 403.
+Moves a connected account to a different profile of the same team (in the active workspace, when the request has one). The target profile can be any profile of that team, not only one created by the account's owner.  For API keys restricted to specific profiles, BOTH the source account's current profile AND the target profile must be in the key's allowed set. Calls with a target profile outside the key's scope return 403.
 
 ### Example
 
