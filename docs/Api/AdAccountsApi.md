@@ -10,35 +10,54 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**addAccountCallouts()**](AdAccountsApi.md#addAccountCallouts) | **POST** /v1/ads/accounts/callouts | Add account callouts |
 | [**addAccountSitelinks()**](AdAccountsApi.md#addAccountSitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks |
 | [**addAccountStructuredSnippets()**](AdAccountsApi.md#addAccountStructuredSnippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets |
+| [**askManagedAdsOwner()**](AdAccountsApi.md#askManagedAdsOwner) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application |
 | [**assignAdAccountUser()**](AdAccountsApi.md#assignAdAccountUser) | **POST** /v1/ads/accounts/users | Assign a user to an ad account |
 | [**assignPageUser()**](AdAccountsApi.md#assignPageUser) | **POST** /v1/ads/page-users | Assign a user to a Page |
 | [**attachAdLabel()**](AdAccountsApi.md#attachAdLabel) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label |
+| [**changeManagedAdsContactEmail()**](AdAccountsApi.md#changeManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email |
+| [**checkManagedAdAccountPage()**](AdAccountsApi.md#checkManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now |
+| [**checkManagedMerchantCenter()**](AdAccountsApi.md#checkManagedMerchantCenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now |
+| [**closeManagedAdAccount()**](AdAccountsApi.md#closeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio |
+| [**connectManagedAdAccountPage()**](AdAccountsApi.md#connectManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio |
 | [**createAdAccount()**](AdAccountsApi.md#createAdAccount) | **POST** /v1/ads/accounts | Create ad account |
 | [**createAdLabel()**](AdAccountsApi.md#createAdLabel) | **POST** /v1/ads/labels | Create a Google Ads label |
 | [**createAdNegativeKeywordList()**](AdAccountsApi.md#createAdNegativeKeywordList) | **POST** /v1/ads/accounts/negative-keyword-lists | Create a negative keyword list |
 | [**createCustomConversion()**](AdAccountsApi.md#createCustomConversion) | **POST** /v1/accounts/{accountId}/custom-conversions | Create custom conversion |
 | [**createHighDemandPeriod()**](AdAccountsApi.md#createHighDemandPeriod) | **POST** /v1/ads/high-demand-periods | Schedule a budget increase |
+| [**createManagedAdAccountPagePortfolio()**](AdAccountsApi.md#createManagedAdAccountPagePortfolio) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/portfolio | Create a business portfolio for the Page |
+| [**createManagedAdsDocumentUpload()**](AdAccountsApi.md#createManagedAdsDocumentUpload) | **POST** /v1/ads/managed/enrollment/document | Get an upload link for a verification document |
+| [**createManagedAdsEnrollment()**](AdAccountsApi.md#createManagedAdsEnrollment) | **POST** /v1/ads/managed/enrollment | Apply for ad accounts by Zernio |
 | [**createValueRuleSet()**](AdAccountsApi.md#createValueRuleSet) | **POST** /v1/ads/value-rule-sets | Create a value rule set |
+| [**createZernioManagedAdAccount()**](AdAccountsApi.md#createZernioManagedAdAccount) | **POST** /v1/connect/{platform}/zernio-managed | Open an ad account by Zernio |
 | [**deleteAdComment()**](AdAccountsApi.md#deleteAdComment) | **DELETE** /v1/ads/{adId}/comments/{commentId} | Delete an ad comment |
 | [**deleteAdNegativeKeywordList()**](AdAccountsApi.md#deleteAdNegativeKeywordList) | **DELETE** /v1/ads/accounts/negative-keyword-lists/{listId} | Delete a negative keyword list |
 | [**deleteValueRuleSet()**](AdAccountsApi.md#deleteValueRuleSet) | **DELETE** /v1/ads/value-rule-sets/{valueRuleSetId} | Delete a value rule set |
 | [**detachAdLabel()**](AdAccountsApi.md#detachAdLabel) | **DELETE** /v1/ads/labels/{labelId}/assignments | Detach a Google Ads label |
+| [**disputeManagedAdReview()**](AdAccountsApi.md#disputeManagedAdReview) | **POST** /v1/ads/managed/reviews/{adId}/dispute | Ask a person to review an ad |
 | [**editAdNegativeKeywordListKeywords()**](AdAccountsApi.md#editAdNegativeKeywordListKeywords) | **PATCH** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Add or remove negative list keywords |
 | [**getAdAccountBilling()**](AdAccountsApi.md#getAdAccountBilling) | **GET** /v1/ads/accounts/billing | Get ad account billing |
 | [**getAdAccountFinance()**](AdAccountsApi.md#getAdAccountFinance) | **GET** /v1/ads/accounts/finance | Ad account finances |
 | [**getAdAccountHealth()**](AdAccountsApi.md#getAdAccountHealth) | **GET** /v1/ads/accounts/health | Check an ad account before creating ads |
 | [**getAdAccountHierarchy()**](AdAccountsApi.md#getAdAccountHierarchy) | **GET** /v1/ads/accounts/hierarchy | Get manager account hierarchy |
 | [**getAdAccountLiveEntities()**](AdAccountsApi.md#getAdAccountLiveEntities) | **GET** /v1/ads/accounts/live | Read an ad account&#39;s campaigns and ad sets live |
+| [**getAdBudget()**](AdAccountsApi.md#getAdBudget) | **GET** /v1/ads/budget | Get the ad budget of ad accounts by Zernio |
 | [**getAdComments()**](AdAccountsApi.md#getAdComments) | **GET** /v1/ads/{adId}/comments | List comments on an ad |
 | [**getAdNegativeKeywordList()**](AdAccountsApi.md#getAdNegativeKeywordList) | **GET** /v1/ads/accounts/negative-keyword-lists/{listId} | Get a negative keyword list |
+| [**getAdSpendStatement()**](AdAccountsApi.md#getAdSpendStatement) | **GET** /v1/ads/spend-statement | Get the ad spend statement |
 | [**getAdsActivityLog()**](AdAccountsApi.md#getAdsActivityLog) | **GET** /v1/ads/activity | Ad account change / audit log |
 | [**getDsaDefaults()**](AdAccountsApi.md#getDsaDefaults) | **GET** /v1/ads/dsa-defaults | Get ad account DSA defaults |
 | [**getDsaRecommendations()**](AdAccountsApi.md#getDsaRecommendations) | **GET** /v1/ads/dsa-recommendations | Get DSA recommendations |
 | [**getIosFourteenCampaignLimits()**](AdAccountsApi.md#getIosFourteenCampaignLimits) | **GET** /v1/ads/ios-fourteen-campaign-limits | Get iOS 14 campaign limits |
+| [**getManagedAdAccountPage()**](AdAccountsApi.md#getManagedAdAccountPage) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Get the Page step of a Meta ad account by Zernio |
+| [**getManagedAdsCapabilities()**](AdAccountsApi.md#getManagedAdsCapabilities) | **GET** /v1/ads/managed/capabilities | What ad accounts by Zernio cannot run |
+| [**getManagedAdsEnrollment()**](AdAccountsApi.md#getManagedAdsEnrollment) | **GET** /v1/ads/managed/enrollment | Get the application for ad accounts by Zernio |
+| [**getManagedAppAuthorization()**](AdAccountsApi.md#getManagedAppAuthorization) | **GET** /v1/ads/managed/app-authorization | Check a Meta app&#39;s authorization of an ad account by Zernio |
+| [**getManagedMerchantCenter()**](AdAccountsApi.md#getManagedMerchantCenter) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Get the Merchant Center of a Google ad account by Zernio |
 | [**getValueRuleSet()**](AdAccountsApi.md#getValueRuleSet) | **GET** /v1/ads/value-rule-sets/{valueRuleSetId} | Read a value rule set |
 | [**hideAdComment()**](AdAccountsApi.md#hideAdComment) | **POST** /v1/ads/{adId}/comments/{commentId}/hide | Hide or unhide an ad comment |
 | [**inviteAdAccountToManager()**](AdAccountsApi.md#inviteAdAccountToManager) | **POST** /v1/ads/accounts/manager-links | Invite a client account to a manager |
 | [**inviteAdAccountUser()**](AdAccountsApi.md#inviteAdAccountUser) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email |
+| [**keepManagedAdAccount()**](AdAccountsApi.md#keepManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/keep | Keep an unused ad account by Zernio |
 | [**listAccountCallAssets()**](AdAccountsApi.md#listAccountCallAssets) | **GET** /v1/ads/accounts/call-assets | List account call assets |
 | [**listAccountCallouts()**](AdAccountsApi.md#listAccountCallouts) | **GET** /v1/ads/accounts/callouts | List account callouts |
 | [**listAccountSitelinks()**](AdAccountsApi.md#listAccountSitelinks) | **GET** /v1/ads/accounts/sitelinks | List account sitelinks |
@@ -56,11 +75,15 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**listAdvertisableApplications()**](AdAccountsApi.md#listAdvertisableApplications) | **GET** /v1/ads/advertisable-applications | List advertisable apps |
 | [**listCustomConversions()**](AdAccountsApi.md#listCustomConversions) | **GET** /v1/accounts/{accountId}/custom-conversions | List custom conversions |
 | [**listHighDemandPeriods()**](AdAccountsApi.md#listHighDemandPeriods) | **GET** /v1/ads/high-demand-periods | List high-demand periods |
+| [**listManagedAdReviews()**](AdAccountsApi.md#listManagedAdReviews) | **GET** /v1/ads/managed/reviews | List the Zernio check of ads |
 | [**listMetaBusinessUsers()**](AdAccountsApi.md#listMetaBusinessUsers) | **GET** /v1/ads/businesses/users | Business users |
 | [**listMetaBusinesses()**](AdAccountsApi.md#listMetaBusinesses) | **GET** /v1/ads/businesses | Businesses list |
 | [**listPageUsers()**](AdAccountsApi.md#listPageUsers) | **GET** /v1/ads/page-users | Page users of a business |
 | [**listTikTokAdPixels()**](AdAccountsApi.md#listTikTokAdPixels) | **GET** /v1/ads/pixels | List TikTok ad pixels |
 | [**listValueRuleSets()**](AdAccountsApi.md#listValueRuleSets) | **GET** /v1/ads/value-rule-sets | List value rule sets |
+| [**pauseManagedAdAccount()**](AdAccountsApi.md#pauseManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/pause | Pause an ad account by Zernio |
+| [**prefillManagedAdsEnrollment()**](AdAccountsApi.md#prefillManagedAdsEnrollment) | **POST** /v1/ads/managed/enrollment/prefill | Look up the business in a public registry |
+| [**recheckManagedAdReview()**](AdAccountsApi.md#recheckManagedAdReview) | **POST** /v1/ads/managed/reviews/{adId}/recheck | Ask for a recheck of a paused ad |
 | [**removeAccountCallAsset()**](AdAccountsApi.md#removeAccountCallAsset) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset |
 | [**removeAccountCallout()**](AdAccountsApi.md#removeAccountCallout) | **DELETE** /v1/ads/accounts/callouts | Remove account callout |
 | [**removeAccountSitelink()**](AdAccountsApi.md#removeAccountSitelink) | **DELETE** /v1/ads/accounts/sitelinks | Remove account sitelink |
@@ -70,8 +93,13 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**removePageUser()**](AdAccountsApi.md#removePageUser) | **DELETE** /v1/ads/page-users | Remove a user from a Page |
 | [**replaceAdNegativeKeywordListKeywords()**](AdAccountsApi.md#replaceAdNegativeKeywordListKeywords) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords |
 | [**replyToAdComment()**](AdAccountsApi.md#replyToAdComment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment |
+| [**resendManagedAdsVerification()**](AdAccountsApi.md#resendManagedAdsVerification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code |
+| [**resumeManagedAdAccount()**](AdAccountsApi.md#resumeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio |
 | [**revokeAdAccountUserInvitation()**](AdAccountsApi.md#revokeAdAccountUserInvitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation |
+| [**setManagedAdAccountMonthlyCap()**](AdAccountsApi.md#setManagedAdAccountMonthlyCap) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio |
 | [**setUpAdAccountBilling()**](AdAccountsApi.md#setUpAdAccountBilling) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing) |
+| [**startManagedMerchantCenter()**](AdAccountsApi.md#startManagedMerchantCenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Set up Merchant Center for a Google ad account by Zernio |
+| [**stopManagedAdAccountSpend()**](AdAccountsApi.md#stopManagedAdAccountSpend) | **POST** /v1/ads/accounts/{accountId}/stop-spend | Stop all ad spend on an ad account by Zernio |
 | [**updateAccountCallAssets()**](AdAccountsApi.md#updateAccountCallAssets) | **PUT** /v1/ads/accounts/call-assets | Update account call assets |
 | [**updateAccountCallouts()**](AdAccountsApi.md#updateAccountCallouts) | **PUT** /v1/ads/accounts/callouts | Update account callouts |
 | [**updateAccountSitelinks()**](AdAccountsApi.md#updateAccountSitelinks) | **PUT** /v1/ads/accounts/sitelinks | Update account sitelinks |
@@ -80,7 +108,9 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**updateAdAccountManagerLink()**](AdAccountsApi.md#updateAdAccountManagerLink) | **PATCH** /v1/ads/accounts/manager-links | Accept, decline, cancel or end a manager link |
 | [**updateAdLabel()**](AdAccountsApi.md#updateAdLabel) | **PATCH** /v1/ads/labels/{labelId} | Update a Google Ads label |
 | [**updateAdNegativeKeywordList()**](AdAccountsApi.md#updateAdNegativeKeywordList) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list |
+| [**updateManagedAdsEnrollment()**](AdAccountsApi.md#updateManagedAdsEnrollment) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application |
 | [**updateValueRuleSet()**](AdAccountsApi.md#updateValueRuleSet) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set |
+| [**verifyManagedAdsContactEmail()**](AdAccountsApi.md#verifyManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email |
 | [**withdrawAdAccountUserInvitationApproval()**](AdAccountsApi.md#withdrawAdAccountUserInvitationApproval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval |
 
 
@@ -324,6 +354,63 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `askManagedAdsOwner()`
+
+```php
+askManagedAdsOwner(): \Zernio\Model\AskManagedAdsOwner200Response
+```
+
+Ask an owner to finish the application
+
+Emails the workspace's owner and billing admins a link to finish the application for ad accounts by Zernio, which needs someone who manages billing. Any member may ask (not with a profile-scoped key). `asked` is the number of emails sent; a person asked in the last day is skipped.  ### Errors  - 409 `invalid_resource_state`: the application is already submitted or approved, or nobody else could be asked (you manage billing, so finish it yourself). - 429 `rate_limited`: once an hour per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->askManagedAdsOwner();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->askManagedAdsOwner: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Zernio\Model\AskManagedAdsOwner200Response**](../Model/AskManagedAdsOwner200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `assignAdAccountUser()`
 
 ```php
@@ -492,6 +579,314 @@ try {
 ### Return type
 
 [**\Zernio\Model\AttachAdLabel200Response**](../Model/AttachAdLabel200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `changeManagedAdsContactEmail()`
+
+```php
+changeManagedAdsContactEmail($change_managed_ads_contact_email_request): \Zernio\Model\UpdateManagedAdsEnrollment200Response
+```
+
+Change the application's contact email
+
+Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.  The new email must be on the website's domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.  ### Errors  - 400 `invalid_field_value` on `contactEmail`: not on the website's domain, or already the contact email (ask for a new code instead). - 409 `invalid_resource_state`: the application is not waiting for its email to be confirmed. - 429 `rate_limited`: wait a minute, or the 5 emails are used up.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$change_managed_ads_contact_email_request = new \Zernio\Model\ChangeManagedAdsContactEmailRequest(); // \Zernio\Model\ChangeManagedAdsContactEmailRequest
+
+try {
+    $result = $apiInstance->changeManagedAdsContactEmail($change_managed_ads_contact_email_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->changeManagedAdsContactEmail: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **change_managed_ads_contact_email_request** | [**\Zernio\Model\ChangeManagedAdsContactEmailRequest**](../Model/ChangeManagedAdsContactEmailRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\UpdateManagedAdsEnrollment200Response**](../Model/UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `checkManagedAdAccountPage()`
+
+```php
+checkManagedAdAccountPage($platform, $managed_ad_account_id): \Zernio\Model\ConnectManagedAdAccountPage200Response
+```
+
+Re-check the Page step now
+
+Runs a pending Page share again now, after a Facebook reconnect or an approval in Business Settings, instead of waiting for the 15-minute re-check.  - 429 `rate_limited`: Zernio checked this Page a moment ago. Try again in a minute.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string
+$managed_ad_account_id = 'managed_ad_account_id_example'; // string | The ad account by Zernio's id.
+
+try {
+    $result = $apiInstance->checkManagedAdAccountPage($platform, $managed_ad_account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->checkManagedAdAccountPage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**|  | |
+| **managed_ad_account_id** | **string**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+[**\Zernio\Model\ConnectManagedAdAccountPage200Response**](../Model/ConnectManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `checkManagedMerchantCenter()`
+
+```php
+checkManagedMerchantCenter($platform, $managed_ad_account_id): \Zernio\Model\StartManagedMerchantCenter200Response
+```
+
+Check the Merchant Center website now
+
+Checks the website now, after you added the meta tag or the DNS record, and finishes the Merchant Center setup as far as it can: verify, claim, product source, link to the ad account. `lastError` says what stopped it.  - 404 `resource_not_found`: the Merchant Center was not started yet.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string
+$managed_ad_account_id = 'managed_ad_account_id_example'; // string | The ad account by Zernio's id.
+
+try {
+    $result = $apiInstance->checkManagedMerchantCenter($platform, $managed_ad_account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->checkManagedMerchantCenter: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**|  | |
+| **managed_ad_account_id** | **string**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+[**\Zernio\Model\StartManagedMerchantCenter200Response**](../Model/StartManagedMerchantCenter200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `closeManagedAdAccount()`
+
+```php
+closeManagedAdAccount($account_id): \Zernio\Model\SetManagedAdAccountMonthlyCap200Response
+```
+
+Close an ad account by Zernio
+
+Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (`state: settling`, `settlesAt`), then the account closes. Unspent money stays in your balance. Repeating it answers the account as it stands.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ads account id of the ad account by Zernio.
+
+try {
+    $result = $apiInstance->closeManagedAdAccount($account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->closeManagedAdAccount: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**\Zernio\Model\SetManagedAdAccountMonthlyCap200Response**](../Model/SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `connectManagedAdAccountPage()`
+
+```php
+connectManagedAdAccountPage($platform, $managed_ad_account_id, $connect_managed_ad_account_page_request): \Zernio\Model\ConnectManagedAdAccountPage200Response
+```
+
+Connect a Page to a Meta ad account by Zernio
+
+Shares your Facebook Page with Zernio's business portfolio through your own Facebook connection, so the account's ads can run as it.  `approved` at once when Meta allows it; otherwise `pending` with the one step left in `nextAction`. Zernio re-checks a pending share every 15 minutes. `pageId` defaults to the profile's only connected Page.  ### Errors  - 400 `missing_required_field` on `pageId`: more than one Page is connected; name one. - 409 `invalid_resource_state`: the account is still opening or no longer delivers, it already runs ads as another Page or was opened for one (`endAdvertiserId`), or Zernio asked for another Page less than a day ago. - 422 `linked_account_required`: the Page is not connected (Facebook, or Instagram through Facebook Login) on the account's profile. `details.candidates` lists the Pages that are.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string
+$managed_ad_account_id = 'managed_ad_account_id_example'; // string | The ad account by Zernio's id.
+$connect_managed_ad_account_page_request = new \Zernio\Model\ConnectManagedAdAccountPageRequest(); // \Zernio\Model\ConnectManagedAdAccountPageRequest
+
+try {
+    $result = $apiInstance->connectManagedAdAccountPage($platform, $managed_ad_account_id, $connect_managed_ad_account_page_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->connectManagedAdAccountPage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**|  | |
+| **managed_ad_account_id** | **string**| The ad account by Zernio&#39;s id. | |
+| **connect_managed_ad_account_page_request** | [**\Zernio\Model\ConnectManagedAdAccountPageRequest**](../Model/ConnectManagedAdAccountPageRequest.md)|  | [optional] |
+
+### Return type
+
+[**\Zernio\Model\ConnectManagedAdAccountPage200Response**](../Model/ConnectManagedAdAccountPage200Response.md)
 
 ### Authorization
 
@@ -812,6 +1207,190 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `createManagedAdAccountPagePortfolio()`
+
+```php
+createManagedAdAccountPagePortfolio($platform, $managed_ad_account_id, $create_managed_ad_account_page_portfolio_request): \Zernio\Model\ConnectManagedAdAccountPage200Response
+```
+
+Create a business portfolio for the Page
+
+For a Page outside any business portfolio (`nextAction.type: create_business_portfolio`): Zernio creates a portfolio with your own Facebook connection, named after the Page unless `name` says otherwise, adds the Page to it and shares it. Meta keeps the portfolio permanently, so send `consent: true` only after the person agreed to `nextAction.consent`.  - 409 `invalid_resource_state`: the Page is not waiting for a business portfolio, your Facebook connection lacks the `business_management` permission (reconnect it), or you do not have full control of the Page.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string
+$managed_ad_account_id = 'managed_ad_account_id_example'; // string | The ad account by Zernio's id.
+$create_managed_ad_account_page_portfolio_request = new \Zernio\Model\CreateManagedAdAccountPagePortfolioRequest(); // \Zernio\Model\CreateManagedAdAccountPagePortfolioRequest
+
+try {
+    $result = $apiInstance->createManagedAdAccountPagePortfolio($platform, $managed_ad_account_id, $create_managed_ad_account_page_portfolio_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->createManagedAdAccountPagePortfolio: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**|  | |
+| **managed_ad_account_id** | **string**| The ad account by Zernio&#39;s id. | |
+| **create_managed_ad_account_page_portfolio_request** | [**\Zernio\Model\CreateManagedAdAccountPagePortfolioRequest**](../Model/CreateManagedAdAccountPagePortfolioRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\ConnectManagedAdAccountPage200Response**](../Model/ConnectManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createManagedAdsDocumentUpload()`
+
+```php
+createManagedAdsDocumentUpload($create_managed_ads_document_upload_request): \Zernio\Model\CreateManagedAdsDocumentUpload201Response
+```
+
+Get an upload link for a verification document
+
+A 15-minute upload link for a document Google's advertiser verification asks for (a `googleVerifications` entry is `documents_needed`): the representative's photo ID or the company registration document, as a PDF, JPEG or PNG of up to 10 MB.  PUT the file to `uploadUrl` with exactly `contentType`, then send `documentKey` as `representativeIdDocumentKey` or `registrationDocumentKey` to `PATCH /v1/ads/managed/enrollment`. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_managed_ads_document_upload_request = new \Zernio\Model\CreateManagedAdsDocumentUploadRequest(); // \Zernio\Model\CreateManagedAdsDocumentUploadRequest
+
+try {
+    $result = $apiInstance->createManagedAdsDocumentUpload($create_managed_ads_document_upload_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->createManagedAdsDocumentUpload: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **create_managed_ads_document_upload_request** | [**\Zernio\Model\CreateManagedAdsDocumentUploadRequest**](../Model/CreateManagedAdsDocumentUploadRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\CreateManagedAdsDocumentUpload201Response**](../Model/CreateManagedAdsDocumentUpload201Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createManagedAdsEnrollment()`
+
+```php
+createManagedAdsEnrollment($create_managed_ads_enrollment_request): \Zernio\Model\CreateManagedAdsEnrollment201Response
+```
+
+Apply for ad accounts by Zernio
+
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.  The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  ### Errors  - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state`: the workspace already applied or is approved. - 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_managed_ads_enrollment_request = new \Zernio\Model\CreateManagedAdsEnrollmentRequest(); // \Zernio\Model\CreateManagedAdsEnrollmentRequest
+
+try {
+    $result = $apiInstance->createManagedAdsEnrollment($create_managed_ads_enrollment_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->createManagedAdsEnrollment: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **create_managed_ads_enrollment_request** | [**\Zernio\Model\CreateManagedAdsEnrollmentRequest**](../Model/CreateManagedAdsEnrollmentRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\CreateManagedAdsEnrollment201Response**](../Model/CreateManagedAdsEnrollment201Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `createValueRuleSet()`
 
 ```php
@@ -858,6 +1437,70 @@ try {
 ### Return type
 
 [**\Zernio\Model\CreateValueRuleSet201Response**](../Model/CreateValueRuleSet201Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createZernioManagedAdAccount()`
+
+```php
+createZernioManagedAdAccount($platform, $create_zernio_managed_ad_account_request, $idempotency_key): \Zernio\Model\OpenedManagedAdAccount
+```
+
+Open an ad account by Zernio
+
+\"Create an ad account with Zernio\": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.  - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints. - 202 `state: requested`: it opens on its own. `waitingFor` says why: `enrollment` (the workspace's application, `POST /v1/ads/managed/enrollment`, is not approved yet), `capacity` (the network has no room yet) or `provisioning` (being created, usually minutes). Follow it with `GET /v1/ads/budget` until its `state` is `open`.  On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).  ### Errors  - 404: the profile is not found, or the network is not offered. - 409 `usage_billing_required`: the workspace pays per seat; ad accounts by Zernio are paid from the usage balance. - 409: the profile has no workspace yet, or the workspace has no billing set up.  Answers 404 unless ad accounts by Zernio are enabled for the profile's workspace and the network (`platform`) is offered. Needs an owner or billing admin of the profile's workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string
+$create_zernio_managed_ad_account_request = new \Zernio\Model\CreateZernioManagedAdAccountRequest(); // \Zernio\Model\CreateZernioManagedAdAccountRequest
+$idempotency_key = 'idempotency_key_example'; // string | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.
+
+try {
+    $result = $apiInstance->createZernioManagedAdAccount($platform, $create_zernio_managed_ad_account_request, $idempotency_key);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->createZernioManagedAdAccount: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**|  | |
+| **create_zernio_managed_ad_account_request** | [**\Zernio\Model\CreateZernioManagedAdAccountRequest**](../Model/CreateZernioManagedAdAccountRequest.md)|  | |
+| **idempotency_key** | **string**| Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago. | [optional] |
+
+### Return type
+
+[**\Zernio\Model\OpenedManagedAdAccount**](../Model/OpenedManagedAdAccount.md)
 
 ### Authorization
 
@@ -1144,6 +1787,68 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `disputeManagedAdReview()`
+
+```php
+disputeManagedAdReview($ad_id, $dispute_managed_ad_review_request): \Zernio\Model\DisputeManagedAdReview200Response
+```
+
+Ask a person to review an ad
+
+\"Ask a person to review\": once per ad that did not pass the Zernio check. Zernio checks it again, usually within 24 hours (`stage: staff_review`, `expectedBy`). Repeating it answers the review as it stands.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: only an ad that did not pass (`status: rejected`) can be reviewed again.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$ad_id = 'ad_id_example'; // string | The Zernio ad id.
+$dispute_managed_ad_review_request = new \Zernio\Model\DisputeManagedAdReviewRequest(); // \Zernio\Model\DisputeManagedAdReviewRequest
+
+try {
+    $result = $apiInstance->disputeManagedAdReview($ad_id, $dispute_managed_ad_review_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->disputeManagedAdReview: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **ad_id** | **string**| The Zernio ad id. | |
+| **dispute_managed_ad_review_request** | [**\Zernio\Model\DisputeManagedAdReviewRequest**](../Model/DisputeManagedAdReviewRequest.md)|  | [optional] |
+
+### Return type
+
+[**\Zernio\Model\DisputeManagedAdReview200Response**](../Model/DisputeManagedAdReview200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1534,6 +2239,63 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getAdBudget()`
+
+```php
+getAdBudget(): \Zernio\Model\GetAdBudget200Response
+```
+
+Get the ad budget of ad accounts by Zernio
+
+Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with `POST /v1/connect/{platform}/zernio-managed`: poll it until the account's `state` is `open` (its `accountId` is then set), reading `waitingFor` and `message` while it is `requested`.  `accounts` lists only accounts in profiles you can see; the totals are the workspace's.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getAdBudget();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->getAdBudget: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Zernio\Model\GetAdBudget200Response**](../Model/GetAdBudget200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getAdComments()`
 
 ```php
@@ -1658,6 +2420,70 @@ try {
 ### Return type
 
 [**\Zernio\Model\GetAdNegativeKeywordList200Response**](../Model/GetAdNegativeKeywordList200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getAdSpendStatement()`
+
+```php
+getAdSpendStatement($from, $to, $currency): \Zernio\Model\GetAdSpendStatement200Response
+```
+
+Get the ad spend statement
+
+What ad accounts by Zernio charged to your balance over `[from, to)`, media spend and the Zernio fee itemized apart, per account and per day.  A day is `final` once the networks' late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With `currency: usd`, `owedCents` and `owedExplanation` say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 `feature_not_available` otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) with a role that manages the workspace's billing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start, included (ISO 8601).
+$to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End, excluded (ISO 8601). After `from`.
+$currency = 'usd'; // string
+
+try {
+    $result = $apiInstance->getAdSpendStatement($from, $to, $currency);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->getAdSpendStatement: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **from** | **\DateTime**| Start, included (ISO 8601). | |
+| **to** | **\DateTime**| End, excluded (ISO 8601). After &#x60;from&#x60;. | |
+| **currency** | **string**|  | [optional] [default to &#39;usd&#39;] |
+
+### Return type
+
+[**\Zernio\Model\GetAdSpendStatement200Response**](../Model/GetAdSpendStatement200Response.md)
 
 ### Authorization
 
@@ -1932,6 +2758,306 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getManagedAdAccountPage()`
+
+```php
+getManagedAdAccountPage($platform, $managed_ad_account_id): \Zernio\Model\GetManagedAdAccountPage200Response
+```
+
+Get the Page step of a Meta ad account by Zernio
+
+The Facebook Page step of a Meta ad account by Zernio: where it stands (`pageConnection`), the Pages connected in the profile it may run as (`candidates`), and the one Zernio would pick (`suggestedPageId`).  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string
+$managed_ad_account_id = 'managed_ad_account_id_example'; // string | The ad account by Zernio's id (`account.id` of the open call).
+
+try {
+    $result = $apiInstance->getManagedAdAccountPage($platform, $managed_ad_account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->getManagedAdAccountPage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**|  | |
+| **managed_ad_account_id** | **string**| The ad account by Zernio&#39;s id (&#x60;account.id&#x60; of the open call). | |
+
+### Return type
+
+[**\Zernio\Model\GetManagedAdAccountPage200Response**](../Model/GetManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getManagedAdsCapabilities()`
+
+```php
+getManagedAdsCapabilities(): \Zernio\Model\GetManagedAdsCapabilities200Response
+```
+
+What ad accounts by Zernio cannot run
+
+What an ad account by Zernio refuses before anything is sent, so an ad builder can grey it out.  It covers the special ad categories that need the advertiser's own verification (credit, financial products, gambling, social issues, elections, politics), targeting Singapore or Taiwan (or a region that includes them, such as Asia), reservation buying, and Merchant Center through your own account. Each comes with the sentence to show.  Answers 404 unless ad accounts by Zernio are enabled for your workspace.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getManagedAdsCapabilities();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->getManagedAdsCapabilities: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Zernio\Model\GetManagedAdsCapabilities200Response**](../Model/GetManagedAdsCapabilities200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getManagedAdsEnrollment()`
+
+```php
+getManagedAdsEnrollment(): \Zernio\Model\GetManagedAdsEnrollment200Response
+```
+
+Get the application for ad accounts by Zernio
+
+The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google's advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - `enrollment`: null until the workspace applies (`POST /v1/ads/managed/enrollment`). - `googleVerifications`: one entry per Google ad account by Zernio. `display: documents_needed` lists the documents to upload (`needs`) before `deadline`; upload them with `POST /v1/ads/managed/enrollment/document`, then attach them with `PATCH /v1/ads/managed/enrollment`.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getManagedAdsEnrollment();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->getManagedAdsEnrollment: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Zernio\Model\GetManagedAdsEnrollment200Response**](../Model/GetManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getManagedAppAuthorization()`
+
+```php
+getManagedAppAuthorization($account_id, $app_id): \Zernio\Model\GetManagedAppAuthorization200Response
+```
+
+Check a Meta app's authorization of an ad account by Zernio
+
+Whether your Meta app lists this ad account by Zernio under \"Authorized ad account IDs\", which Meta requires before the app's ads can run from it.  When `ready` is false, `steps` and `settingsUrl` say how to add it: only an admin of the app can, in Meta for Developers (Meta has no API for it). A yes is kept for 10 minutes.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. Your own ad accounts are authorized in your app as usual. - 503 `temporarily_unavailable`: Meta did not answer. Try again in a minute.  Needs the Ads add-on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ads account id of the Meta ad account by Zernio.
+$app_id = 'app_id_example'; // string | The numeric Meta app id.
+
+try {
+    $result = $apiInstance->getManagedAppAuthorization($account_id, $app_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->getManagedAppAuthorization: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ads account id of the Meta ad account by Zernio. | |
+| **app_id** | **string**| The numeric Meta app id. | |
+
+### Return type
+
+[**\Zernio\Model\GetManagedAppAuthorization200Response**](../Model/GetManagedAppAuthorization200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getManagedMerchantCenter()`
+
+```php
+getManagedMerchantCenter($platform, $managed_ad_account_id): \Zernio\Model\GetManagedMerchantCenter200Response
+```
+
+Get the Merchant Center of a Google ad account by Zernio
+
+The Merchant Center Zernio set up for a Google ad account by Zernio: what is left to do (verify the website) and where its products come from. `merchantCenter` is null until it is started.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string
+$managed_ad_account_id = 'managed_ad_account_id_example'; // string | The ad account by Zernio's id.
+
+try {
+    $result = $apiInstance->getManagedMerchantCenter($platform, $managed_ad_account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->getManagedMerchantCenter: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**|  | |
+| **managed_ad_account_id** | **string**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+[**\Zernio\Model\GetManagedMerchantCenter200Response**](../Model/GetManagedMerchantCenter200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getValueRuleSet()`
 
 ```php
@@ -2176,6 +3302,66 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `keepManagedAdAccount()`
+
+```php
+keepManagedAdAccount($account_id): \Zernio\Model\SetManagedAdAccountMonthlyCap200Response
+```
+
+Keep an unused ad account by Zernio
+
+\"Keep this account\": stops Zernio closing an ad account by Zernio that had no campaigns and no spend, after it warned (`closesUnusedAt`, `canKeep`). Works once per account.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account was not warned, was kept before, or is closing.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ads account id of the ad account by Zernio.
+
+try {
+    $result = $apiInstance->keepManagedAdAccount($account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->keepManagedAdAccount: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**\Zernio\Model\SetManagedAdAccountMonthlyCap200Response**](../Model/SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3278,6 +4464,66 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listManagedAdReviews()`
+
+```php
+listManagedAdReviews($limit): \Zernio\Model\ListManagedAdReviews200Response
+```
+
+List the Zernio check of ads
+
+The Zernio check of each ad on the workspace's ad accounts by Zernio, newest first: where it stands (`stage`), the sentence to show (`message`) and, for an edit of a live ad, the edit's own check (`pendingChange`).  An ad that did not pass or was paused does not deliver and spends nothing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$limit = 50; // int
+
+try {
+    $result = $apiInstance->listManagedAdReviews($limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->listManagedAdReviews: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **limit** | **int**|  | [optional] [default to 50] |
+
+### Return type
+
+[**\Zernio\Model\ListManagedAdReviews200Response**](../Model/ListManagedAdReviews200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `listMetaBusinessUsers()`
 
 ```php
@@ -3586,6 +4832,186 @@ try {
 ### Return type
 
 [**\Zernio\Model\ListValueRuleSets200Response**](../Model/ListValueRuleSets200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `pauseManagedAdAccount()`
+
+```php
+pauseManagedAdAccount($account_id): \Zernio\Model\SetManagedAdAccountMonthlyCap200Response
+```
+
+Pause an ad account by Zernio
+
+Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (`POST /v1/ads/accounts/{accountId}/resume`). A paused account spends nothing.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not delivering or budget-paused.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ads account id of the ad account by Zernio.
+
+try {
+    $result = $apiInstance->pauseManagedAdAccount($account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->pauseManagedAdAccount: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**\Zernio\Model\SetManagedAdAccountMonthlyCap200Response**](../Model/SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `prefillManagedAdsEnrollment()`
+
+```php
+prefillManagedAdsEnrollment($prefill_managed_ads_enrollment_request): \Zernio\Model\PrefillManagedAdsEnrollment200Response
+```
+
+Look up the business in a public registry
+
+The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send `vatId` or `companyNumber`. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).  - 429 `rate_limited`: 10 lookups a minute per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$prefill_managed_ads_enrollment_request = new \Zernio\Model\PrefillManagedAdsEnrollmentRequest(); // \Zernio\Model\PrefillManagedAdsEnrollmentRequest
+
+try {
+    $result = $apiInstance->prefillManagedAdsEnrollment($prefill_managed_ads_enrollment_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->prefillManagedAdsEnrollment: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **prefill_managed_ads_enrollment_request** | [**\Zernio\Model\PrefillManagedAdsEnrollmentRequest**](../Model/PrefillManagedAdsEnrollmentRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\PrefillManagedAdsEnrollment200Response**](../Model/PrefillManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `recheckManagedAdReview()`
+
+```php
+recheckManagedAdReview($ad_id): \Zernio\Model\RecheckManagedAdReview200Response
+```
+
+Ask for a recheck of a paused ad
+
+\"Ask for a recheck\" on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (`passed: true`) does not switch the ad on here: Zernio decides it on its next run (about 10 minutes) and the ad stays paused until then.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: the ad is not paused by Zernio, or it already passed its recheck. - 429 `rate_limited`: once every 15 minutes per ad, and once a day after Zernio kept it paused.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$ad_id = 'ad_id_example'; // string | The Zernio ad id.
+
+try {
+    $result = $apiInstance->recheckManagedAdReview($ad_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->recheckManagedAdReview: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **ad_id** | **string**| The Zernio ad id. | |
+
+### Return type
+
+[**\Zernio\Model\RecheckManagedAdReview200Response**](../Model/RecheckManagedAdReview200Response.md)
 
 ### Authorization
 
@@ -4204,6 +5630,123 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `resendManagedAdsVerification()`
+
+```php
+resendManagedAdsVerification(): \Zernio\Model\UpdateManagedAdsEnrollment200Response
+```
+
+Resend the contact email code
+
+Sends a new confirmation code to the application's contact email. The previous code stops working.  ### Errors  - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `rate_limited`: once a minute, and at most 5 emails per application (then contact support).  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->resendManagedAdsVerification();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->resendManagedAdsVerification: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Zernio\Model\UpdateManagedAdsEnrollment200Response**](../Model/UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `resumeManagedAdAccount()`
+
+```php
+resumeManagedAdAccount($account_id): \Zernio\Model\SetManagedAdAccountMonthlyCap200Response
+```
+
+Resume an ad account by Zernio
+
+Ends your pause of an ad account by Zernio: its campaigns switch back on within about 30 minutes, once the balance allows.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not paused by you.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ads account id of the ad account by Zernio.
+
+try {
+    $result = $apiInstance->resumeManagedAdAccount($account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->resumeManagedAdAccount: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**\Zernio\Model\SetManagedAdAccountMonthlyCap200Response**](../Model/SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `revokeAdAccountUserInvitation()`
 
 ```php
@@ -4270,6 +5813,68 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `setManagedAdAccountMonthlyCap()`
+
+```php
+setManagedAdAccountMonthlyCap($account_id, $set_managed_ad_account_monthly_cap_request): \Zernio\Model\SetManagedAdAccountMonthlyCap200Response
+```
+
+Set the monthly cap of an ad account by Zernio
+
+Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. Zernio pauses the account before it passes the cap and switches it back on on the 1st of the month, or once the cap is raised.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ads account id of the ad account by Zernio.
+$set_managed_ad_account_monthly_cap_request = new \Zernio\Model\SetManagedAdAccountMonthlyCapRequest(); // \Zernio\Model\SetManagedAdAccountMonthlyCapRequest
+
+try {
+    $result = $apiInstance->setManagedAdAccountMonthlyCap($account_id, $set_managed_ad_account_monthly_cap_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->setManagedAdAccountMonthlyCap: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ads account id of the ad account by Zernio. | |
+| **set_managed_ad_account_monthly_cap_request** | [**\Zernio\Model\SetManagedAdAccountMonthlyCapRequest**](../Model/SetManagedAdAccountMonthlyCapRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\SetManagedAdAccountMonthlyCap200Response**](../Model/SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `setUpAdAccountBilling()`
 
 ```php
@@ -4324,6 +5929,130 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `startManagedMerchantCenter()`
+
+```php
+startManagedMerchantCenter($platform, $managed_ad_account_id, $start_managed_merchant_center_request): \Zernio\Model\StartManagedMerchantCenter200Response
+```
+
+Set up Merchant Center for a Google ad account by Zernio
+
+Opens the account's Merchant Center under Zernio's, fed by a connected Shopify or WooCommerce store (Zernio serves its feed) or by a product feed URL, and answers the meta tag and the DNS record that prove the website is yours.  Add one, then call `POST .../merchant-center/check`; Zernio also re-checks every 15 minutes. Send `storeAccountId` or `feedUrl`, not both. Repeating it for the same website answers the Merchant Center as it stands.  ### Errors  - 400 `invalid_field_value` on `storeAccountId`: not a Shopify or WooCommerce store connected in the account's workspace. - 409 `invalid_resource_state`: the account is not open, it is set up for another website, or another ad account by Zernio holds this website. - 503 `temporarily_unavailable`: Merchant Center is not available yet.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string
+$managed_ad_account_id = 'managed_ad_account_id_example'; // string | The ad account by Zernio's id.
+$start_managed_merchant_center_request = new \Zernio\Model\StartManagedMerchantCenterRequest(); // \Zernio\Model\StartManagedMerchantCenterRequest
+
+try {
+    $result = $apiInstance->startManagedMerchantCenter($platform, $managed_ad_account_id, $start_managed_merchant_center_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->startManagedMerchantCenter: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**|  | |
+| **managed_ad_account_id** | **string**| The ad account by Zernio&#39;s id. | |
+| **start_managed_merchant_center_request** | [**\Zernio\Model\StartManagedMerchantCenterRequest**](../Model/StartManagedMerchantCenterRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\StartManagedMerchantCenter200Response**](../Model/StartManagedMerchantCenter200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `stopManagedAdAccountSpend()`
+
+```php
+stopManagedAdAccountSpend($account_id): \Zernio\Model\SetManagedAdAccountMonthlyCap200Response
+```
+
+Stop all ad spend on an ad account by Zernio
+
+\"Stop all ad spend\": pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use `POST /v1/ads/accounts/{accountId}/pause`.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | The ads account id of the ad account by Zernio.
+
+try {
+    $result = $apiInstance->stopManagedAdAccountSpend($account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->stopManagedAdAccountSpend: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**\Zernio\Model\SetManagedAdAccountMonthlyCap200Response**](../Model/SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4816,6 +6545,66 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `updateManagedAdsEnrollment()`
+
+```php
+updateManagedAdsEnrollment($update_managed_ads_enrollment_request): \Zernio\Model\UpdateManagedAdsEnrollment200Response
+```
+
+Add verification details to the application
+
+Adds what Google's advertiser verification asked for to the workspace's live application: the registered address, the company registration document, or the photo ID of the business's authorized representative. Send at least one.  Upload a document first with `POST /v1/ads/managed/enrollment/document`, then send its `documentKey` here.  ### Errors  - 400 `invalid_field_value` on a document key: not this workspace's upload, not uploaded yet, or not a PDF, JPEG or PNG of at most 10 MB. - 409 `invalid_resource_state`: the workspace has no live application.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$update_managed_ads_enrollment_request = new \Zernio\Model\UpdateManagedAdsEnrollmentRequest(); // \Zernio\Model\UpdateManagedAdsEnrollmentRequest
+
+try {
+    $result = $apiInstance->updateManagedAdsEnrollment($update_managed_ads_enrollment_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->updateManagedAdsEnrollment: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **update_managed_ads_enrollment_request** | [**\Zernio\Model\UpdateManagedAdsEnrollmentRequest**](../Model/UpdateManagedAdsEnrollmentRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\UpdateManagedAdsEnrollment200Response**](../Model/UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `updateValueRuleSet()`
 
 ```php
@@ -4864,6 +6653,66 @@ try {
 ### Return type
 
 [**\Zernio\Model\UpdateValueRuleSet200Response**](../Model/UpdateValueRuleSet200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `verifyManagedAdsContactEmail()`
+
+```php
+verifyManagedAdsContactEmail($verify_managed_ads_contact_email_request): \Zernio\Model\UpdateManagedAdsEnrollment200Response
+```
+
+Confirm the application's contact email
+
+Confirms the application's contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio's review (`pending`).  ### Errors  - 400 `invalid_field_value` on `code`: the code is wrong or expired. Ask for a new one with `POST /v1/ads/managed/enrollment/resend-verification`. - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `too_many_attempts`: too many wrong codes. Ask for a new one.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AdAccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$verify_managed_ads_contact_email_request = new \Zernio\Model\VerifyManagedAdsContactEmailRequest(); // \Zernio\Model\VerifyManagedAdsContactEmailRequest
+
+try {
+    $result = $apiInstance->verifyManagedAdsContactEmail($verify_managed_ads_contact_email_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdAccountsApi->verifyManagedAdsContactEmail: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **verify_managed_ads_contact_email_request** | [**\Zernio\Model\VerifyManagedAdsContactEmailRequest**](../Model/VerifyManagedAdsContactEmailRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\UpdateManagedAdsEnrollment200Response**](../Model/UpdateManagedAdsEnrollment200Response.md)
 
 ### Authorization
 

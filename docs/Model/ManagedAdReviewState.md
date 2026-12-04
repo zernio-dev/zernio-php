@@ -1,0 +1,14 @@
+# # ManagedAdReviewState
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**ad_id** | **string** |  |
+**status** | **string** |  |
+**reason** | **string** | Why the ad did not pass or was paused. |
+**stage** | **string** | &#x60;checking&#x60; while the automatic check runs (seconds to minutes), &#x60;staff_review&#x60; while a person checks it, then the decision: &#x60;passed&#x60;, &#x60;not_passed&#x60; or &#x60;paused&#x60;. |
+**message** | **string** | The sentence to show. |
+**expected_by** | **\DateTime** | When a person should have checked the ad. Only on &#x60;staff_review&#x60;. |
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
