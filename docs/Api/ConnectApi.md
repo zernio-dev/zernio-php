@@ -18,6 +18,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**connectAwinCredentials()**](ConnectApi.md#connectAwinCredentials) | **POST** /v1/connect/awin/credentials | Connect an Awin advertiser |
 | [**connectBlueskyCredentials()**](ConnectApi.md#connectBlueskyCredentials) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account |
 | [**connectChargebeeCredentials()**](ConnectApi.md#connectChargebeeCredentials) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site |
+| [**connectCriteoAdsCredentials()**](ConnectApi.md#connectCriteoAdsCredentials) | **POST** /v1/connect/criteo-ads/credentials | Connect a Criteo partner |
 | [**connectCustomEndpointCredentials()**](ConnectApi.md#connectCustomEndpointCredentials) | **POST** /v1/connect/custom-endpoint/credentials | Connect a custom endpoint |
 | [**connectDiscordChannel()**](ConnectApi.md#connectDiscordChannel) | **POST** /v1/connect/discord | Connect a Discord channel |
 | [**connectImpactCredentials()**](ConnectApi.md#connectImpactCredentials) | **POST** /v1/connect/impact/credentials | Connect an Impact program |
@@ -877,6 +878,66 @@ try {
 ### Return type
 
 [**\Zernio\Model\ConnectChargebeeCredentials200Response**](../Model/ConnectChargebeeCredentials200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `connectCriteoAdsCredentials()`
+
+```php
+connectCriteoAdsCredentials($connect_criteo_ads_credentials_request): \Zernio\Model\ConnectCriteoAdsCredentials200Response
+```
+
+Connect a Criteo partner
+
+Connect a Criteo partner by its partner id, the account your Criteo OneTag sets. Criteo's server-to-server website events endpoint takes no credential, so nothing secret is stored and nothing is checked with Criteo.  The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules). Each event needs the person's `email` (sent SHA-256 hashed), `ipAddress` and `sourceUrl`. `Purchase`, `AddToCart`, `InitiateCheckout`, `AddPaymentInfo`, `ViewContent` and `PageView` are sent as Criteo's events; any other name is refused.  Criteo does not dedupe a server event against the same event from the browser OneTag, so send each event one way only. Your Criteo representative may need to turn on server-to-server events for the partner.  Requires the Ads add-on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\ConnectApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$connect_criteo_ads_credentials_request = {"criteoPartnerId":"12345","profileId":"6507a1b2c3d4e5f6a7b8c9d0"}; // \Zernio\Model\ConnectCriteoAdsCredentialsRequest
+
+try {
+    $result = $apiInstance->connectCriteoAdsCredentials($connect_criteo_ads_credentials_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ConnectApi->connectCriteoAdsCredentials: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **connect_criteo_ads_credentials_request** | [**\Zernio\Model\ConnectCriteoAdsCredentialsRequest**](../Model/ConnectCriteoAdsCredentialsRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\ConnectCriteoAdsCredentials200Response**](../Model/ConnectCriteoAdsCredentials200Response.md)
 
 ### Authorization
 

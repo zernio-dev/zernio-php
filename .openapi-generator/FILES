@@ -845,6 +845,8 @@ docs/Model/ConnectBlueskyCredentials200Response.md
 docs/Model/ConnectBlueskyCredentialsRequest.md
 docs/Model/ConnectChargebeeCredentials200Response.md
 docs/Model/ConnectChargebeeCredentialsRequest.md
+docs/Model/ConnectCriteoAdsCredentials200Response.md
+docs/Model/ConnectCriteoAdsCredentialsRequest.md
 docs/Model/ConnectCustomDomain.md
 docs/Model/ConnectCustomDomainRecordsInner.md
 docs/Model/ConnectCustomEndpointCredentials200Response.md
@@ -5347,6 +5349,8 @@ lib/Model/ConnectBlueskyCredentials200Response.php
 lib/Model/ConnectBlueskyCredentialsRequest.php
 lib/Model/ConnectChargebeeCredentials200Response.php
 lib/Model/ConnectChargebeeCredentialsRequest.php
+lib/Model/ConnectCriteoAdsCredentials200Response.php
+lib/Model/ConnectCriteoAdsCredentialsRequest.php
 lib/Model/ConnectCustomDomain.php
 lib/Model/ConnectCustomDomainRecordsInner.php
 lib/Model/ConnectCustomEndpointCredentials200Response.php
@@ -9005,5 +9009,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/AdWithIssuesAllOfIssuesInfoTest.php
-test/Model/AdWithIssuesTest.php
+test/Model/ConnectCriteoAdsCredentials200ResponseTest.php
+test/Model/ConnectCriteoAdsCredentialsRequestTest.php
