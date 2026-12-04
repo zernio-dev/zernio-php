@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ads** | [**\Zernio\Model\Ad[]**](Ad.md) |  | [optional]
+**ads** | [**\Zernio\Model\AdWithIssues[]**](AdWithIssues.md) |  | [optional]
 **pagination** | [**\Zernio\Model\Pagination**](Pagination.md) |  | [optional]
 **backfill_pending** | **bool** | Meta only. Present and true while historical data is being backfilled. | [optional]
 

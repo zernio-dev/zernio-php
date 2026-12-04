@@ -222,6 +222,8 @@ docs/Model/AdTreeCampaignPromotedObject.md
 docs/Model/AdTreeCampaignSchedule.md
 docs/Model/AdTreeResponse.md
 docs/Model/AdTreeResponsePreviousRange.md
+docs/Model/AdWithIssues.md
+docs/Model/AdWithIssuesAllOfIssuesInfo.md
 docs/Model/AdWriteValidation.md
 docs/Model/AdWriteValidationResult.md
 docs/Model/AddAccountCallAssets201Response.md
@@ -4722,6 +4724,8 @@ lib/Model/AdTreeCampaignPromotedObject.php
 lib/Model/AdTreeCampaignSchedule.php
 lib/Model/AdTreeResponse.php
 lib/Model/AdTreeResponsePreviousRange.php
+lib/Model/AdWithIssues.php
+lib/Model/AdWithIssuesAllOfIssuesInfo.php
 lib/Model/AdWriteValidation.php
 lib/Model/AdWriteValidationResult.php
 lib/Model/AddAccountCallAssets201Response.php
@@ -9001,3 +9005,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/AdWithIssuesAllOfIssuesInfoTest.php
+test/Model/AdWithIssuesTest.php

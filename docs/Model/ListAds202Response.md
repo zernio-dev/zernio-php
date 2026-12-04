@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ads** | [**\Zernio\Model\Ad[]**](Ad.md) |  | [optional]
+**ads** | [**\Zernio\Model\AdWithIssues[]**](AdWithIssues.md) |  | [optional]
 **pagination** | [**\Zernio\Model\Pagination**](Pagination.md) |  | [optional]
 **backfill_pending** | **bool** | Always true on this response. Part of the requested range is still being backfilled; retry until the request returns 200. |
 
