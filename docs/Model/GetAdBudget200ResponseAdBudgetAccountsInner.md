@@ -26,5 +26,6 @@ Name | Type | Description | Notes
 **monthly_cap_cents** | **int** | Your own monthly cap on the account, in cents. Null when none. |
 **spend_month_cents** | **int** | The account&#39;s media spend charged this calendar month (UTC), in cents. |
 **resumed_at** | **\DateTime** | When Zernio last switched the account&#39;s campaigns back on after a pause. |
+**created_at** | **\DateTime** | When the account was asked for. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
