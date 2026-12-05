@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **fee_month_cents** | **int** |  |
 **runway_days** | **int** | Whole days of spend the balance covers at the last 7 days&#39; rate. Null without spend. |
 **low_balance** | **string** | &#x60;low&#x60; under 2 days of spend, &#x60;critical&#x60; under 6 hours. |
+**runs_above_cents** | **int** | Ads run only while the balance is above this, in cents. At or under it, Zernio pauses ads at the next spend check. It comes from the spend guard and rises with fast spend or a large past balance. Null when the balance does not pay ads. |
+**resumes_above_cents** | **int** | Ads Zernio paused for the balance switch back on once it is above this, in cents: about twice &#x60;runsAboveCents&#x60;, so they do not switch off again right away. Null when the balance does not pay the ads. |
 **enrollment** | [**\Zernio\Model\GetAdBudget200ResponseAdBudgetEnrollment**](GetAdBudget200ResponseAdBudgetEnrollment.md) |  |
 **accounts** | [**\Zernio\Model\GetAdBudget200ResponseAdBudgetAccountsInner[]**](GetAdBudget200ResponseAdBudgetAccountsInner.md) |  |
 
