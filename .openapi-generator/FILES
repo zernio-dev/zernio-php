@@ -9053,7 +9053,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/ConnectSpotifyAdsCredentials200ResponseTest.php
-test/Model/ConnectSpotifyAdsCredentialsRequestTest.php
-test/Model/CreatorCampaignViewBonusesTest.php
-test/Model/CreatorCampaignViewBonusesTiersInnerTest.php
