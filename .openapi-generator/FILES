@@ -9065,10 +9065,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/CampaignManagerReportMetaTest.php
-test/Model/GetCampaignManagerFloodlightReport200ResponseDataInnerTest.php
-test/Model/GetCampaignManagerFloodlightReport200ResponseTest.php
-test/Model/GetCampaignManagerStandardReport200ResponseDataInnerTest.php
-test/Model/GetCampaignManagerStandardReport200ResponseTest.php
-test/Model/InlineObject7DetailsTest.php
-test/Model/InlineObject7Test.php
