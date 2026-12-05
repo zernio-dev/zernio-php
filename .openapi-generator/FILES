@@ -1687,6 +1687,7 @@ docs/Model/GetAdBudget200ResponseAdBudget.md
 docs/Model/GetAdBudget200ResponseAdBudgetAccountsInner.md
 docs/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md
 docs/Model/GetAdBudget200ResponseAdBudgetEnrollment.md
+docs/Model/GetAdBudget200ResponseAdBudgetNegativeBreakdown.md
 docs/Model/GetAdCampaignDetails200Response.md
 docs/Model/GetAdCatalogBatch200Response.md
 docs/Model/GetAdCatalogBatch200ResponseBatch.md
@@ -1762,6 +1763,7 @@ docs/Model/GetAutomationTestSample200Response.md
 docs/Model/GetAutomationTestSample200ResponseSample.md
 docs/Model/GetBalance200Response.md
 docs/Model/GetBalance200ResponseHeld.md
+docs/Model/GetBalance200ResponseNegativeBreakdown.md
 docs/Model/GetBalance200ResponsePayoutLocksInner.md
 docs/Model/GetBalance200ResponsePendingReleasesInner.md
 docs/Model/GetBalance200ResponseRecentCreditRechargesInner.md
@@ -6198,6 +6200,7 @@ lib/Model/GetAdBudget200ResponseAdBudget.php
 lib/Model/GetAdBudget200ResponseAdBudgetAccountsInner.php
 lib/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.php
 lib/Model/GetAdBudget200ResponseAdBudgetEnrollment.php
+lib/Model/GetAdBudget200ResponseAdBudgetNegativeBreakdown.php
 lib/Model/GetAdCampaignDetails200Response.php
 lib/Model/GetAdCatalogBatch200Response.php
 lib/Model/GetAdCatalogBatch200ResponseBatch.php
@@ -6273,6 +6276,7 @@ lib/Model/GetAutomationTestSample200Response.php
 lib/Model/GetAutomationTestSample200ResponseSample.php
 lib/Model/GetBalance200Response.php
 lib/Model/GetBalance200ResponseHeld.php
+lib/Model/GetBalance200ResponseNegativeBreakdown.php
 lib/Model/GetBalance200ResponsePayoutLocksInner.php
 lib/Model/GetBalance200ResponsePendingReleasesInner.php
 lib/Model/GetBalance200ResponseRecentCreditRechargesInner.php
@@ -9023,3 +9027,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/GetAdBudget200ResponseAdBudgetNegativeBreakdownTest.php
+test/Model/GetBalance200ResponseNegativeBreakdownTest.php
