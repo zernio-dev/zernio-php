@@ -35,7 +35,7 @@ Add recipients by contact IDs, raw phone numbers, or from the broadcast's segmen
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -97,7 +97,7 @@ Cancel a scheduled or in-progress broadcast. Already-sent messages are not affec
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -157,7 +157,7 @@ Create a broadcast in draft status. Add recipients and then send or schedule it.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -217,7 +217,7 @@ Permanently delete a broadcast. Only drafts can be deleted.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -276,7 +276,7 @@ Returns a broadcast with its full configuration and delivery stats.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -336,7 +336,7 @@ Returns recipients for a broadcast with individual delivery status. Filter by st
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -402,7 +402,7 @@ Returns broadcasts with delivery stats. Filter by status, platform, or profile.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -470,7 +470,7 @@ Schedule a draft broadcast, or move the date of an already scheduled one, to a f
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -532,7 +532,7 @@ Immediately start sending a draft broadcast to its recipients.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -592,7 +592,7 @@ Update a broadcast's name, message, template, or segment filters. Only draft bro
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 

@@ -34,7 +34,7 @@ Finds people for an address field, read live from a Google or Microsoft account.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -98,7 +98,7 @@ Import up to 1000 contacts at a time. Skips duplicates, merging any new tags ont
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -158,7 +158,7 @@ Create a new contact. Optionally create a platform channel in the same request b
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -218,7 +218,7 @@ Permanently deletes a contact and all associated channels.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -277,7 +277,7 @@ Returns a contact with all associated messaging channels.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -337,7 +337,7 @@ Returns all messaging channels linked to a contact (e.g. Instagram DM, Telegram,
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -397,7 +397,7 @@ Lists the groups of a Google or Microsoft account's address book, read live from
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -457,7 +457,7 @@ List and search contacts for a profile. Supports filtering by tags, platform, su
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -535,7 +535,7 @@ Update one or more fields on a contact. Only provided fields are changed.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 

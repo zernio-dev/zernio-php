@@ -47,7 +47,7 @@ Shares a pixel with another ad account so its campaigns and audiences can use it
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -111,7 +111,7 @@ Gives a person in the owning Meta business access to a pixel, or replaces the ta
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -175,7 +175,7 @@ Creates a measurement pixel on an ad account and returns the snippet to install 
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -237,7 +237,7 @@ Creates a conversion event on a tracking tag, such as a purchase or lead, so ads
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -301,7 +301,7 @@ Removes a conversion event from a tracking tag, or archives or disables it on pl
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -367,7 +367,7 @@ Shows the tracking parameters added to an ad's click URLs, such as UTM tags (not
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -427,7 +427,7 @@ Shows one pixel or measurement tag in full, including its install snippet, when 
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -491,7 +491,7 @@ Shows Meta's health checks for a pixel, such as events missing parameters or pro
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -553,7 +553,7 @@ Shows event counts or health for a tracking tag so you can confirm it is firing,
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -623,7 +623,7 @@ Shows whether a tracking tag is installed on your Shopify store or WordPress, Wi
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -689,7 +689,7 @@ Installs a pixel on a connected Shopify store or WordPress, Wix or Webflow site,
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -753,7 +753,7 @@ Lists the conversion events tied to a tracking tag, such as Google conversion ac
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -817,7 +817,7 @@ Lists the partner businesses a Meta pixel is shared with (read-only, sharing wit
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -879,7 +879,7 @@ Lists the other ad accounts a pixel is shared with.  Meta (`metaads`) and Linked
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -941,7 +941,7 @@ Lists the people and system users in the owning Meta business who have access to
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1003,7 +1003,7 @@ Lists the pixels and other measurement tags an ads account can see, so you can i
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1065,7 +1065,7 @@ Removes a tracking tag from your Shopify store or WordPress, Wix or Webflow site
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1131,7 +1131,7 @@ Stops sharing a pixel with an ad account.  `adAccountId` may be passed as a quer
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1194,7 +1194,7 @@ Removes a user's access to the tag, on platforms whose API allows it.  Meta answ
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1258,7 +1258,7 @@ Sets the tracking parameters added to an ad's click URLs, such as UTM tags, with
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1320,7 +1320,7 @@ Changes a pixel's settings, such as its name or automatic matching, on platforms
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1384,7 +1384,7 @@ Changes a conversion event's settings, such as its name or default value, where 
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 

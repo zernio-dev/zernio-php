@@ -42,7 +42,7 @@ Files a Letter of Authorization signed by you (Zernio is named as the authorized
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -104,7 +104,7 @@ The last customer step. On success the stored references are filed and the ident
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -166,7 +166,7 @@ Stores the legal entity behind your caller identities. Nothing is filed with the
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -228,7 +228,7 @@ Creates a caller identity: what the callee sees (display name, logo and call rea
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -290,7 +290,7 @@ Refused while the business still has caller identities (delete those first).
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -350,7 +350,7 @@ Detaches its numbers and removes the identity at the carrier, which ends the mon
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -410,7 +410,7 @@ Deregisters the numbers at the carrier and frees them for another identity. Up t
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -470,7 +470,7 @@ Get a registered business
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -530,7 +530,7 @@ Poll this for review and vetting progress, or subscribe to `branded_calling.iden
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -590,7 +590,7 @@ The carrier catalogue of call reasons that pass vetting automatically. Any other
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -645,7 +645,7 @@ List registered businesses
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -700,7 +700,7 @@ List caller identities
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -755,7 +755,7 @@ List the numbers on a caller identity
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -815,7 +815,7 @@ Validates the exact body `POST /v1/branded-calling/identities` takes and runs th
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -875,7 +875,7 @@ Emails the authorizer a fresh 6-digit code (the previous one stops working). Onl
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -935,7 +935,7 @@ Creates a single-use link (valid 7 days) where the end business fills in the cal
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -995,7 +995,7 @@ Allowed while the identity is `requested`, `changes_requested` or `rejected`. An
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 

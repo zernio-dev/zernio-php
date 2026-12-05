@@ -61,7 +61,7 @@ An ad rule's first check runs right away.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -121,7 +121,7 @@ Approves a pending request, so the automation acts on each change it holds. Each
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -185,7 +185,7 @@ What a saved automation would have done over the last `days` days, replayed on s
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -247,7 +247,7 @@ Replays an automation over past days on stored daily metrics, without saving it 
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -309,7 +309,7 @@ Creates an automation. Its trigger picks the kind:  - **Ad rule**: a `schedule` 
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -371,7 +371,7 @@ Saves a reusable setup of one or more automations (up to 20) that your team, or 
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -431,7 +431,7 @@ Delete an automation
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -491,7 +491,7 @@ Deletes one of your team's templates and its share link. Automations already ins
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -551,7 +551,7 @@ An automation installed from a template also carries `template`.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -611,7 +611,7 @@ One approval request with the changes it holds, who may decide it and whether yo
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -673,7 +673,7 @@ What an automation can contain and where each part works, built from the same ch
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -730,7 +730,7 @@ The team's switch for every ad rule, and each ad account's own switch and daily 
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -787,7 +787,7 @@ The run with each step it took, where its store keeps them: a flow run's nodes, 
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -849,7 +849,7 @@ Returns one of your team's templates, with its inputs and automations.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -909,7 +909,7 @@ A body `POST /v1/automations/{automationId}/test` accepts for this automation: a
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -969,7 +969,7 @@ Returns a template shared by link, from any team. Who made it and its install co
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1029,7 +1029,7 @@ Returns one of Zernio's ready-made templates in the same shape as your own: an a
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1089,7 +1089,7 @@ Creates every automation in the template, with your values in place of its input
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1153,7 +1153,7 @@ Installs a template shared by link into your account, the same way as your own t
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1217,7 +1217,7 @@ Installs one of Zernio's ready-made templates. Leave a value input out to keep t
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1281,7 +1281,7 @@ Every change your ad rules made, newest first: what changed, the value before an
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1353,7 +1353,7 @@ The requests an automation sent for a person's approval before acting, newest fi
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1417,7 +1417,7 @@ Each time the automation ran, newest first, with what matched and what it did. F
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1481,7 +1481,7 @@ Every run of any kind of automation, newest first, in one shape. Flows read both
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1549,7 +1549,7 @@ Lists your team's templates, newest first. Every team member sees the templates 
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1609,7 +1609,7 @@ Lists the automations on the profiles your key can reach, newest first, across e
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1679,7 +1679,7 @@ Pausing never needs ads access.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1739,7 +1739,7 @@ Shows what an ad rule would do if it ran now. Nothing is changed. Event and sche
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1801,7 +1801,7 @@ Shows what an ad rule would do if it ran now, without saving it or changing anyt
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1863,7 +1863,7 @@ Rejects a pending request: every change it holds is skipped and nothing is chang
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1927,7 +1927,7 @@ Makes the caller the automation's owner, so its AI steps use the caller's own AI
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -1987,7 +1987,7 @@ Runs one sample through the automation's own decision code and says whether it w
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -2049,7 +2049,7 @@ Replaces the top-level fields you send and keeps the rest: to change one step, s
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -2113,7 +2113,7 @@ Turns ad rules off or on for one ad account, sets its daily raise limit, or both
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -2173,7 +2173,7 @@ Turns every ad rule of the team off (`paused: true`) or back on. Each rule keeps
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -2233,7 +2233,7 @@ Renames a template, turns its share link on or off, or replaces its automations.
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure Bearer (JWT) authorization: bearerAuth
+// Configure Bearer authorization: bearerAuth
 $config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 

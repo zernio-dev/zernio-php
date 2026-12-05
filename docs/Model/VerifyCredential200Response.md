@@ -11,5 +11,6 @@ Name | Type | Description | Notes
 **auth_type** | **string** |  | [optional]
 **scope** | **string** | Granted OAuth scopes, space-separated. Null for API keys. | [optional]
 **audience** | **string** | Resource the OAuth token was issued for (RFC 8707), for example https://mcp.zernio.com/mcp. Null for API keys and for tokens issued without one. | [optional]
+**workspace_id** | **string** | The workspace the credential acts in: for an OAuth token, the one the user picked on the consent screen. Key your stored connection on userId and workspaceId. Null for a credential of an account with no workspace yet. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

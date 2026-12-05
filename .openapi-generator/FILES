@@ -64,6 +64,7 @@ docs/Api/MentionsApi.md
 docs/Api/MessagesApi.md
 docs/Api/MessagingAdsApi.md
 docs/Api/MetricsApi.md
+docs/Api/OAuthServerApi.md
 docs/Api/PhoneNumbersApi.md
 docs/Api/PostsApi.md
 docs/Api/ProductCatalogsApi.md
@@ -2049,6 +2050,7 @@ docs/Model/GetMessengerGreeting200Response.md
 docs/Model/GetMessengerIceBreakers200Response.md
 docs/Model/GetMessengerMenu200Response.md
 docs/Model/GetMetaSavedAudience200Response.md
+docs/Model/GetOAuthUserInfo200Response.md
 docs/Model/GetPaddleSettings200Response.md
 docs/Model/GetPageWebhookSubscription200Response.md
 docs/Model/GetPayoutBatch200Response.md
@@ -3016,6 +3018,9 @@ docs/Model/OAuthAppSetupScopeAreasInner.md
 docs/Model/OAuthAppSlackEvents.md
 docs/Model/OAuthAppWebhook.md
 docs/Model/OAuthAppWebhookObject.md
+docs/Model/OAuthClientRegistration.md
+docs/Model/OAuthError.md
+docs/Model/OAuthTokenResponse.md
 docs/Model/OnBrandedCallingIdentityActionRequiredRequest.md
 docs/Model/OnBrandedCallingIdentityActionRequiredRequestIdentity.md
 docs/Model/OnBrandedCallingIdentityStatusUpdatedRequest.md
@@ -3234,6 +3239,7 @@ docs/Model/RedditPost.md
 docs/Model/RedeliverWebhookEventRequest.md
 docs/Model/RegisterImessageSender200Response.md
 docs/Model/RegisterImessageSenderRequest.md
+docs/Model/RegisterOAuthClientRequest.md
 docs/Model/RegisterWhatsAppNumber200Response.md
 docs/Model/RegisterWhatsAppNumberRequest.md
 docs/Model/RejectCampaignDraftRequest.md
@@ -4564,6 +4570,7 @@ lib/Api/MentionsApi.php
 lib/Api/MessagesApi.php
 lib/Api/MessagingAdsApi.php
 lib/Api/MetricsApi.php
+lib/Api/OAuthServerApi.php
 lib/Api/PhoneNumbersApi.php
 lib/Api/PostsApi.php
 lib/Api/ProductCatalogsApi.php
@@ -6553,6 +6560,7 @@ lib/Model/GetMessengerGreeting200Response.php
 lib/Model/GetMessengerIceBreakers200Response.php
 lib/Model/GetMessengerMenu200Response.php
 lib/Model/GetMetaSavedAudience200Response.php
+lib/Model/GetOAuthUserInfo200Response.php
 lib/Model/GetPaddleSettings200Response.php
 lib/Model/GetPageWebhookSubscription200Response.php
 lib/Model/GetPayoutBatch200Response.php
@@ -7521,6 +7529,9 @@ lib/Model/OAuthAppSetupScopeAreasInner.php
 lib/Model/OAuthAppSlackEvents.php
 lib/Model/OAuthAppWebhook.php
 lib/Model/OAuthAppWebhookObject.php
+lib/Model/OAuthClientRegistration.php
+lib/Model/OAuthError.php
+lib/Model/OAuthTokenResponse.php
 lib/Model/OnBrandedCallingIdentityActionRequiredRequest.php
 lib/Model/OnBrandedCallingIdentityActionRequiredRequestIdentity.php
 lib/Model/OnBrandedCallingIdentityStatusUpdatedRequest.php
@@ -7739,6 +7750,7 @@ lib/Model/RedditPost.php
 lib/Model/RedeliverWebhookEventRequest.php
 lib/Model/RegisterImessageSender200Response.php
 lib/Model/RegisterImessageSenderRequest.php
+lib/Model/RegisterOAuthClientRequest.php
 lib/Model/RegisterWhatsAppNumber200Response.php
 lib/Model/RegisterWhatsAppNumberRequest.php
 lib/Model/RejectCampaignDraftRequest.php
@@ -9009,3 +9021,9 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Api/OAuthServerApiTest.php
+test/Model/GetOAuthUserInfo200ResponseTest.php
+test/Model/OAuthClientRegistrationTest.php
+test/Model/OAuthErrorTest.php
+test/Model/OAuthTokenResponseTest.php
+test/Model/RegisterOAuthClientRequestTest.php
