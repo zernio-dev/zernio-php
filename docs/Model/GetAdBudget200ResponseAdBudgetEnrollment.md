@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **string** |  | [optional]
+**status** | **string** | &#x60;awaiting_email_verification&#x60; until the code emailed to the contact email is confirmed, as &#x60;GET /v1/ads/managed/enrollment&#x60; says. | [optional]
 **reason** | **string** |  | [optional]
 **legal_name** | **string** |  | [optional]
 **fee_accepted_at** | **\DateTime** |  | [optional]
