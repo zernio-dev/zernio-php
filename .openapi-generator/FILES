@@ -9045,6 +9045,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/ListAdPresets200ResponsePresetsInnerTest.php
-test/Model/ListAdPresets200ResponsePresetsInnerWelcomeMessageTest.php
-test/Model/ListAdPresets200ResponseTest.php

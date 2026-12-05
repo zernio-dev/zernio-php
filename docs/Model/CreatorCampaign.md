@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **starts_at** | **\DateTime** |  |
 **ends_at** | **\DateTime** | No new submissions after this time; the campaign closes once every tracking window had its final read. |
 **tracking_days** | **int** | How long each submitted post is tracked. |
+**tracking_from** | **string** | Where each post&#39;s &#x60;trackingDays&#x60; start: &#x60;submission&#x60; (the default) or &#x60;publish&#x60;, when the post went live. |
 **hold_days** | **int** | Days approved earnings are held before they become payable. |
 **max_post_age_minutes** | **int** | A post older than this many minutes when submitted is refused. Null (the default) accepts any age. Either way, a post published before the campaign started (&#x60;startsAt&#x60;, or &#x60;activatedAt&#x60; without one) is refused. |
 **activated_at** | **\DateTime** | When the campaign was first activated. Without &#x60;startsAt&#x60;, posts must be published after this moment. |

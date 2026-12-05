@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **starts_at** | **\DateTime** |  | [optional]
 **ends_at** | **\DateTime** |  | [optional]
 **tracking_days** | **int** |  | [optional]
+**tracking_from** | **string** | &#x60;submission&#x60; counts &#x60;trackingDays&#x60; from when a post is submitted, &#x60;publish&#x60; from when it went live. Changes only while the campaign is a draft; once live it answers 409. | [optional]
 **hold_days** | **int** |  | [optional]
 **max_post_age_minutes** | **int** | Null removes the limit. | [optional]
 **settlement** | **string** |  | [optional]

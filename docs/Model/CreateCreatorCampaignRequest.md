@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **starts_at** | **\DateTime** |  | [optional]
 **ends_at** | **\DateTime** |  | [optional]
 **tracking_days** | **int** |  | [optional] [default to 30]
+**tracking_from** | **string** | &#x60;submission&#x60; (the default) counts &#x60;trackingDays&#x60; from when a post is submitted. &#x60;publish&#x60; counts them from when it went live: later views never count, and an older post is refused. | [optional] [default to 'submission']
 **hold_days** | **int** |  | [optional] [default to 10]
 **max_post_age_minutes** | **int** | Optional maximum age in minutes of a post when it is submitted. Null or omitted (the default) accepts any age. Posts published before the campaign started are always refused. | [optional]
 **settlement** | **string** |  | [optional] [default to 'none']
