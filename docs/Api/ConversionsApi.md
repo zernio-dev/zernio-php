@@ -1939,12 +1939,12 @@ try {
 ## `getSurveyAnswers()`
 
 ```php
-getSurveyAnswers($from_date, $to_date, $profile_id): \Zernio\Model\GetSurveyAnswers200Response
+getSurveyAnswers($from_date, $to_date, $profile_id, $limit): \Zernio\Model\GetSurveyAnswers200Response
 ```
 
 Get post-purchase survey answers
 
-How buyers said they heard about the store, from the \"How did you hear about us?\" block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access. Requires the Ads add-on.
+How buyers said they heard about the store, from the \"How did you hear about us?\" block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Every answer comes back by default. With `limit`, the most given answers up to `limit` come one by one in `answers` and any past them are added up in `other`.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access. Requires the Ads add-on.
 
 ### Example
 
@@ -1966,9 +1966,10 @@ $apiInstance = new Zernio\Api\ConversionsApi(
 $from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day an answer was given.
 $to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Inclusive. At most 400 days after `fromDate`.
 $profile_id = 'profile_id_example'; // string | The profile to read. Omit for every profile you can access.
+$limit = 56; // int | Name at most this many answers, most given first, and add up the rest in `other`. Omit for every answer.
 
 try {
-    $result = $apiInstance->getSurveyAnswers($from_date, $to_date, $profile_id);
+    $result = $apiInstance->getSurveyAnswers($from_date, $to_date, $profile_id, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ConversionsApi->getSurveyAnswers: ', $e->getMessage(), PHP_EOL;
@@ -1982,6 +1983,7 @@ try {
 | **from_date** | **\DateTime**| First day an answer was given. | |
 | **to_date** | **\DateTime**| Inclusive. At most 400 days after &#x60;fromDate&#x60;. | |
 | **profile_id** | **string**| The profile to read. Omit for every profile you can access. | [optional] |
+| **limit** | **int**| Name at most this many answers, most given first, and add up the rest in &#x60;other&#x60;. Omit for every answer. | [optional] |
 
 ### Return type
 

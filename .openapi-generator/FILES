@@ -2116,6 +2116,7 @@ docs/Model/GetSubredditRules200Response.md
 docs/Model/GetSubredditRules200ResponseRulesInner.md
 docs/Model/GetSurveyAnswers200Response.md
 docs/Model/GetSurveyAnswers200ResponseAnswersInner.md
+docs/Model/GetSurveyAnswers200ResponseOther.md
 docs/Model/GetTagNewAds200Response.md
 docs/Model/GetTelegramCommands200Response.md
 docs/Model/GetTelegramCommands200ResponseDataInner.md
@@ -6634,6 +6635,7 @@ lib/Model/GetSubredditRules200Response.php
 lib/Model/GetSubredditRules200ResponseRulesInner.php
 lib/Model/GetSurveyAnswers200Response.php
 lib/Model/GetSurveyAnswers200ResponseAnswersInner.php
+lib/Model/GetSurveyAnswers200ResponseOther.php
 lib/Model/GetTagNewAds200Response.php
 lib/Model/GetTelegramCommands200Response.php
 lib/Model/GetTelegramCommands200ResponseDataInner.php
@@ -9037,3 +9039,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/GetSurveyAnswers200ResponseOtherTest.php
