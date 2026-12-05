@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**error** | **string** |  | [optional]
-**details** | [**\Zernio\Model\InlineObject5Details**](InlineObject5Details.md) |  | [optional]
+**status** | **string** |  | [optional]
+**retry_after_seconds** | **int** |  | [optional]
+**meta** | [**\Zernio\Model\CampaignManagerReportMeta**](CampaignManagerReportMeta.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -671,6 +671,7 @@ docs/Model/CampaignDraft.md
 docs/Model/CampaignDraftCommentsInner.md
 docs/Model/CampaignDraftCounts.md
 docs/Model/CampaignLedgerEntry.md
+docs/Model/CampaignManagerReportMeta.md
 docs/Model/CampaignMetricRow.md
 docs/Model/CampaignMetricRowDailyInner.md
 docs/Model/CampaignMetricsResponse.md
@@ -1797,6 +1798,10 @@ docs/Model/GetCampaignAnalytics202Response.md
 docs/Model/GetCampaignBidding200Response.md
 docs/Model/GetCampaignConversionGoals200Response.md
 docs/Model/GetCampaignDraft200Response.md
+docs/Model/GetCampaignManagerFloodlightReport200Response.md
+docs/Model/GetCampaignManagerFloodlightReport200ResponseDataInner.md
+docs/Model/GetCampaignManagerStandardReport200Response.md
+docs/Model/GetCampaignManagerStandardReport200ResponseDataInner.md
 docs/Model/GetCampaignParticipant200Response.md
 docs/Model/GetCampaignReport200Response.md
 docs/Model/GetCampaignResultEvents200Response.md
@@ -2397,9 +2402,10 @@ docs/Model/InlineObject2Data.md
 docs/Model/InlineObject3.md
 docs/Model/InlineObject4.md
 docs/Model/InlineObject5.md
-docs/Model/InlineObject5Details.md
 docs/Model/InlineObject6.md
 docs/Model/InlineObject6Details.md
+docs/Model/InlineObject7.md
+docs/Model/InlineObject7Details.md
 docs/Model/InlineObjectAllOfDetails.md
 docs/Model/InsightMetricRow.md
 docs/Model/InsightMetricsResponse.md
@@ -5197,6 +5203,7 @@ lib/Model/CampaignDraft.php
 lib/Model/CampaignDraftCommentsInner.php
 lib/Model/CampaignDraftCounts.php
 lib/Model/CampaignLedgerEntry.php
+lib/Model/CampaignManagerReportMeta.php
 lib/Model/CampaignMetricRow.php
 lib/Model/CampaignMetricRowDailyInner.php
 lib/Model/CampaignMetricsResponse.php
@@ -6323,6 +6330,10 @@ lib/Model/GetCampaignAnalytics202Response.php
 lib/Model/GetCampaignBidding200Response.php
 lib/Model/GetCampaignConversionGoals200Response.php
 lib/Model/GetCampaignDraft200Response.php
+lib/Model/GetCampaignManagerFloodlightReport200Response.php
+lib/Model/GetCampaignManagerFloodlightReport200ResponseDataInner.php
+lib/Model/GetCampaignManagerStandardReport200Response.php
+lib/Model/GetCampaignManagerStandardReport200ResponseDataInner.php
 lib/Model/GetCampaignParticipant200Response.php
 lib/Model/GetCampaignReport200Response.php
 lib/Model/GetCampaignResultEvents200Response.php
@@ -6923,9 +6934,10 @@ lib/Model/InlineObject2Data.php
 lib/Model/InlineObject3.php
 lib/Model/InlineObject4.php
 lib/Model/InlineObject5.php
-lib/Model/InlineObject5Details.php
 lib/Model/InlineObject6.php
 lib/Model/InlineObject6Details.php
+lib/Model/InlineObject7.php
+lib/Model/InlineObject7Details.php
 lib/Model/InlineObjectAllOfDetails.php
 lib/Model/InsightMetricRow.php
 lib/Model/InsightMetricsResponse.php
@@ -9053,3 +9065,10 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/CampaignManagerReportMetaTest.php
+test/Model/GetCampaignManagerFloodlightReport200ResponseDataInnerTest.php
+test/Model/GetCampaignManagerFloodlightReport200ResponseTest.php
+test/Model/GetCampaignManagerStandardReport200ResponseDataInnerTest.php
+test/Model/GetCampaignManagerStandardReport200ResponseTest.php
+test/Model/InlineObject7DetailsTest.php
+test/Model/InlineObject7Test.php

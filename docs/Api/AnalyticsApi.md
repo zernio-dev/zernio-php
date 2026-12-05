@@ -11,6 +11,8 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**getAnalyticsDashboard()**](AnalyticsApi.md#getAnalyticsDashboard) | **GET** /v1/analytics/dashboard | Get an analytics dashboard |
 | [**getAnalyticsDelta()**](AnalyticsApi.md#getAnalyticsDelta) | **GET** /v1/analytics/delta | Analytics changed since a cursor |
 | [**getBestTimeToPost()**](AnalyticsApi.md#getBestTimeToPost) | **GET** /v1/analytics/best-time | Get best times to post |
+| [**getCampaignManagerFloodlightReport()**](AnalyticsApi.md#getCampaignManagerFloodlightReport) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report |
+| [**getCampaignManagerStandardReport()**](AnalyticsApi.md#getCampaignManagerStandardReport) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report |
 | [**getContentDecay()**](AnalyticsApi.md#getContentDecay) | **GET** /v1/analytics/content-decay | Get content performance decay |
 | [**getDailyMetrics()**](AnalyticsApi.md#getDailyMetrics) | **GET** /v1/analytics/daily-metrics | Get daily aggregated metrics |
 | [**getFacebookDemographics()**](AnalyticsApi.md#getFacebookDemographics) | **GET** /v1/analytics/facebook/demographics | Get Facebook Page demographics |
@@ -390,6 +392,138 @@ try {
 ### Return type
 
 [**\Zernio\Model\GetBestTimeToPost200Response**](../Model/GetBestTimeToPost200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getCampaignManagerFloodlightReport()`
+
+```php
+getCampaignManagerFloodlightReport($account_id, $floodlight_configuration_id, $from_date, $to_date): \Zernio\Model\GetCampaignManagerFloodlightReport200Response
+```
+
+Get a Campaign Manager 360 Floodlight report
+
+Conversions and revenue of each Floodlight activity of one Floodlight configuration, by day, from a CM360 Floodlight report. Click-through and view-through conversions are split out.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.  Runs like the standard report: 200 with the rows when CM360 finishes within about 20 seconds, otherwise 202 with `Retry-After`, and the same request later collects the run. Zernio reruns one saved report per CM360 user profile, named `Zernio API floodlight report`.  Needs the reports scope: 403 `campaignmanager360_reconnect_for_reports` on a connection without it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | Zernio account ID of the Campaign Manager 360 connection.
+$floodlight_configuration_id = 'floodlight_configuration_id_example'; // string | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+$from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+$to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+
+try {
+    $result = $apiInstance->getCampaignManagerFloodlightReport($account_id, $floodlight_configuration_id, $from_date, $to_date);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getCampaignManagerFloodlightReport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| Zernio account ID of the Campaign Manager 360 connection. | |
+| **floodlight_configuration_id** | **string**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. | |
+| **from_date** | **\DateTime**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **to_date** | **\DateTime**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
+
+### Return type
+
+[**\Zernio\Model\GetCampaignManagerFloodlightReport200Response**](../Model/GetCampaignManagerFloodlightReport200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getCampaignManagerStandardReport()`
+
+```php
+getCampaignManagerStandardReport($account_id, $advertiser_id, $from_date, $to_date): \Zernio\Model\GetCampaignManagerStandardReport200Response
+```
+
+Get a Campaign Manager 360 standard report
+
+Impressions, clicks, media cost and total conversions of one CM360 advertiser, by day and campaign, from a CM360 standard report.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.  CM360 builds reports asynchronously. Zernio starts the run and waits up to about 20 seconds: a finished report answers 200 with its rows, a longer one answers 202 with `Retry-After`.  Send the same request again after that many seconds to collect it; the run is not started twice. Finished rows are cached for 10 minutes.  Zernio reruns one saved report per CM360 user profile, named `Zernio API standard report`, instead of creating a new report on every call.  The connection needs the reports scope: without it the call answers 403 `campaignmanager360_reconnect_for_reports` until it reconnects. `metadata.campaignmanager360.reportsEnabled` on the account says whether it has it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | Zernio account ID of the Campaign Manager 360 connection.
+$advertiser_id = 'advertiser_id_example'; // string | CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
+$from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+$to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+
+try {
+    $result = $apiInstance->getCampaignManagerStandardReport($account_id, $advertiser_id, $from_date, $to_date);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getCampaignManagerStandardReport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| Zernio account ID of the Campaign Manager 360 connection. | |
+| **advertiser_id** | **string**| CM360 advertiser ID, as listed in &#x60;adAccountId&#x60; by GET /v1/ads/conversions/destinations. | |
+| **from_date** | **\DateTime**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **to_date** | **\DateTime**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
+
+### Return type
+
+[**\Zernio\Model\GetCampaignManagerStandardReport200Response**](../Model/GetCampaignManagerStandardReport200Response.md)
 
 ### Authorization
 
