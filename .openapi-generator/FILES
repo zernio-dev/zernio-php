@@ -9021,9 +9021,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Api/OAuthServerApiTest.php
-test/Model/GetOAuthUserInfo200ResponseTest.php
-test/Model/OAuthClientRegistrationTest.php
-test/Model/OAuthErrorTest.php
-test/Model/OAuthTokenResponseTest.php
-test/Model/RegisterOAuthClientRequestTest.php
