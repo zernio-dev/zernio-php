@@ -2928,6 +2928,7 @@ docs/Model/LookupSmsNumber200Response.md
 docs/Model/ManagedAdAccount.md
 docs/Model/ManagedAdAccountState.md
 docs/Model/ManagedAdAccountStatus.md
+docs/Model/ManagedAdReview.md
 docs/Model/ManagedAdReviewState.md
 docs/Model/ManagedAdsEnrollment.md
 docs/Model/ManagedMerchantCenter.md
@@ -7438,6 +7439,7 @@ lib/Model/LookupSmsNumber200Response.php
 lib/Model/ManagedAdAccount.php
 lib/Model/ManagedAdAccountState.php
 lib/Model/ManagedAdAccountStatus.php
+lib/Model/ManagedAdReview.php
 lib/Model/ManagedAdReviewState.php
 lib/Model/ManagedAdsEnrollment.php
 lib/Model/ManagedMerchantCenter.php
@@ -9021,3 +9023,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ManagedAdReviewTest.php

@@ -27,5 +27,6 @@ Name | Type | Description | Notes
 **selectable** | **bool** | Meta and X only. Whether the account can create/run ads now. Always present on every Meta and X account. Absent (treat as true) on other platforms. | [optional]
 **unusable_reason** | **string** | Meta and X only. Always present on every Meta and X account. Human-readable reason when selectable is false; null when selectable. | [optional]
 **selected** | **bool** | Always present. True when the ad account is in this connection&#39;s ad-account selection, or when the connection has no selection (then every ad account is usable).  - For a posting account (e.g. facebook, twitter), the selection of its ads connection applies. - Unrelated to &#x60;selectable&#x60;, which is the platform&#39;s own status. - Writes to an ad account with &#x60;selected: false&#x60; answer 403 &#x60;ad_account_not_selected&#x60;. - &#x60;inScopeOnly&#x3D;true&#x60; lists only the selected ones. | [optional]
+**managed_by_zernio** | **bool** | Present (always &#x60;true&#x60;) only on an ad account by Zernio, opened with POST /v1/connect/{platform}/zernio-managed. Such a connection lists only its own ad account, never other accounts of the business or manager behind it. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
