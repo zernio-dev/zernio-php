@@ -4,16 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**legal_name** | **string** | The business&#39;s registered name. |
+**entity_type** | **string** | Who applies: a &#x60;business&#x60;, or an &#x60;individual&#x60; (a sole trader, for example). | [optional] [default to 'business']
+**legal_name** | **string** | The business&#39;s registered name, or the person&#39;s full legal name with &#x60;entityType: individual&#x60;. |
 **website** | **string** | The business&#39;s website (http or https). |
 **industry** | **string** | The business&#39;s industry. &#x60;crypto&#x60;, &#x60;gambling&#x60;, &#x60;finance&#x60;, &#x60;health&#x60;, &#x60;weight_loss&#x60;, &#x60;political&#x60;, &#x60;dating&#x60;, &#x60;adult&#x60;, &#x60;weapons&#x60; and &#x60;tobacco&#x60; are refused (400): Meta and Google restrict them. |
-**vat_id** | **string** | An EU VAT number (checked with VIES), or the business&#39;s tax id elsewhere. |
+**vat_id** | **string** | An EU VAT number (checked with VIES), or the business&#39;s tax id elsewhere. Required of a business; optional with &#x60;entityType: individual&#x60;, where an application without it waits for review. | [optional]
 **country** | **string** | Two-letter country code of the business. |
 **currency** | **string** | Only USD for now (the default). | [optional]
 **contact_name** | **string** |  |
 **contact_email** | **string** | An address on the website&#39;s domain. A code to confirm it is emailed to it. |
 **contact_phone** | **string** |  | [optional]
 **registered_address** | **string** | The registered address. Defaults to the workspace&#39;s billing address. | [optional]
+**registration_document_key** | **string** | A business only: the &#x60;documentKey&#x60; of its company registration document, uploaded with &#x60;POST /v1/ads/managed/enrollment/document&#x60;. | [optional]
 **accept_fee** | **bool** | Must be true: accepts the Zernio fee on media spend. |
 **switch_billing** | **bool** | True to switch a per-seat workspace to usage-based billing in the same request. | [optional]
 

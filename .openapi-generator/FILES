@@ -866,6 +866,7 @@ docs/Model/ConnectLineCredentials200ResponseWebhook.md
 docs/Model/ConnectLineCredentialsRequest.md
 docs/Model/ConnectMailchimpCredentials200Response.md
 docs/Model/ConnectMailchimpCredentialsRequest.md
+docs/Model/ConnectManagedAdAccountConversions200Response.md
 docs/Model/ConnectManagedAdAccountPage200Response.md
 docs/Model/ConnectManagedAdAccountPageRequest.md
 docs/Model/ConnectOpenAIAdsCredentials200Response.md
@@ -2933,6 +2934,9 @@ docs/Model/ManagedAdAccountStatus.md
 docs/Model/ManagedAdReview.md
 docs/Model/ManagedAdReviewState.md
 docs/Model/ManagedAdsEnrollment.md
+docs/Model/ManagedConversions.md
+docs/Model/ManagedConversionsDestinationsInner.md
+docs/Model/ManagedConversionsMissedEventsInner.md
 docs/Model/ManagedMerchantCenter.md
 docs/Model/ManagedMerchantCenterOneClick.md
 docs/Model/ManagedMerchantCenterVerification.md
@@ -3062,6 +3066,7 @@ docs/Model/OpenedManagedAdAccount.md
 docs/Model/OpenedManagedAdAccountAccount.md
 docs/Model/OpenedManagedAdAccountConversions.md
 docs/Model/OpenedManagedAdAccountConversionsDestinationsInner.md
+docs/Model/OpenedManagedAdAccountConversionsMissedEventsInner.md
 docs/Model/OpenedManagedAdAccountEnrollment.md
 docs/Model/OrderImessageSender202Response.md
 docs/Model/OrderImessageSenderRequest.md
@@ -5379,6 +5384,7 @@ lib/Model/ConnectLineCredentials200ResponseWebhook.php
 lib/Model/ConnectLineCredentialsRequest.php
 lib/Model/ConnectMailchimpCredentials200Response.php
 lib/Model/ConnectMailchimpCredentialsRequest.php
+lib/Model/ConnectManagedAdAccountConversions200Response.php
 lib/Model/ConnectManagedAdAccountPage200Response.php
 lib/Model/ConnectManagedAdAccountPageRequest.php
 lib/Model/ConnectOpenAIAdsCredentials200Response.php
@@ -7446,6 +7452,9 @@ lib/Model/ManagedAdAccountStatus.php
 lib/Model/ManagedAdReview.php
 lib/Model/ManagedAdReviewState.php
 lib/Model/ManagedAdsEnrollment.php
+lib/Model/ManagedConversions.php
+lib/Model/ManagedConversionsDestinationsInner.php
+lib/Model/ManagedConversionsMissedEventsInner.php
 lib/Model/ManagedMerchantCenter.php
 lib/Model/ManagedMerchantCenterOneClick.php
 lib/Model/ManagedMerchantCenterVerification.php
@@ -7576,6 +7585,7 @@ lib/Model/OpenedManagedAdAccount.php
 lib/Model/OpenedManagedAdAccountAccount.php
 lib/Model/OpenedManagedAdAccountConversions.php
 lib/Model/OpenedManagedAdAccountConversionsDestinationsInner.php
+lib/Model/OpenedManagedAdAccountConversionsMissedEventsInner.php
 lib/Model/OpenedManagedAdAccountEnrollment.php
 lib/Model/OrderImessageSender202Response.php
 lib/Model/OrderImessageSenderRequest.php
@@ -9027,5 +9037,8 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/GetAdBudget200ResponseAdBudgetNegativeBreakdownTest.php
-test/Model/GetBalance200ResponseNegativeBreakdownTest.php
+test/Model/ConnectManagedAdAccountConversions200ResponseTest.php
+test/Model/ManagedConversionsDestinationsInnerTest.php
+test/Model/ManagedConversionsMissedEventsInnerTest.php
+test/Model/ManagedConversionsTest.php
+test/Model/OpenedManagedAdAccountConversionsMissedEventsInnerTest.php
