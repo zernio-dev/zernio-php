@@ -9037,8 +9037,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/ConnectManagedAdAccountConversions200ResponseTest.php
-test/Model/ManagedConversionsDestinationsInnerTest.php
-test/Model/ManagedConversionsMissedEventsInnerTest.php
-test/Model/ManagedConversionsTest.php
-test/Model/OpenedManagedAdAccountConversionsMissedEventsInnerTest.php
