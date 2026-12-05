@@ -2542,6 +2542,9 @@ docs/Model/ListAdLabels200Response.md
 docs/Model/ListAdLabels200ResponseDataInner.md
 docs/Model/ListAdLabels200ResponsePaging.md
 docs/Model/ListAdNegativeKeywordLists200Response.md
+docs/Model/ListAdPresets200Response.md
+docs/Model/ListAdPresets200ResponsePresetsInner.md
+docs/Model/ListAdPresets200ResponsePresetsInnerWelcomeMessage.md
 docs/Model/ListAdRuleActivity200Response.md
 docs/Model/ListAdRuleAlerts200Response.md
 docs/Model/ListAdRuleAlerts200ResponseAlertsInner.md
@@ -7061,6 +7064,9 @@ lib/Model/ListAdLabels200Response.php
 lib/Model/ListAdLabels200ResponseDataInner.php
 lib/Model/ListAdLabels200ResponsePaging.php
 lib/Model/ListAdNegativeKeywordLists200Response.php
+lib/Model/ListAdPresets200Response.php
+lib/Model/ListAdPresets200ResponsePresetsInner.php
+lib/Model/ListAdPresets200ResponsePresetsInnerWelcomeMessage.php
 lib/Model/ListAdRuleActivity200Response.php
 lib/Model/ListAdRuleAlerts200Response.php
 lib/Model/ListAdRuleAlerts200ResponseAlertsInner.php
@@ -9039,3 +9045,6 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ListAdPresets200ResponsePresetsInnerTest.php
+test/Model/ListAdPresets200ResponsePresetsInnerWelcomeMessageTest.php
+test/Model/ListAdPresets200ResponseTest.php
