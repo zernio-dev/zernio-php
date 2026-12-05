@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **last_accrued_views** | **int** |  |
 **accrued_cents** | **int** |  |
 **approved_cents** | **int** |  |
+**view_bonus_cents** | **int** | The part of &#x60;accruedCents&#x60; that view bonus tiers paid (see &#x60;viewBonuses&#x60; on per-post economics). |
 **authenticity_score** | **int** |  |
 **authenticity_confidence** | **float** |  |
 **flags** | [**\Zernio\Model\CampaignSubmissionFlag[]**](CampaignSubmissionFlag.md) |  |

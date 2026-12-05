@@ -13,7 +13,9 @@ Name | Type | Description | Notes
 **max_payout_per_clip_cents** | **int** |  | [optional]
 **budget_cents** | **int** |  |
 **per_approved_post_cents** | **int** |  |
-**max_posts_per_participant** | **int** |  | [optional]
+**max_posts_per_participant** | **int** | The most posts per participant that earn &#x60;perApprovedPostCents&#x60;. Posts past it can still be approved: they earn no base pay, but still earn view bonuses. | [optional]
+**max_posts_period** | **string** | What &#x60;maxPostsPerParticipant&#x60; counts over. &#x60;campaign&#x60; (the default when left out) counts every approved post of the participant.  &#x60;week&#x60; counts approved posts published in the same Monday-to-Sunday UTC week, by publish time (submission time when the platform reports none). It needs &#x60;maxPostsPerParticipant&#x60;. | [optional]
+**view_bonuses** | [**\Zernio\Model\CreatorCampaignViewBonuses**](CreatorCampaignViewBonuses.md) |  | [optional]
 **min_views_to_qualify** | **int** |  |
 **rate_bps** | **int** | Basis points of the spend or purchase value: 1000 is 10%. | [optional]
 **cents_per_unit** | **int** | Cents per purchase or click, or per 1,000 impressions. | [optional]

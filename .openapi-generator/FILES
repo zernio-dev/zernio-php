@@ -881,6 +881,8 @@ docs/Model/ConnectShopifyWithTokenRequest.md
 docs/Model/ConnectSlackChannelRequest.md
 docs/Model/ConnectSnapchatAdsCredentials200Response.md
 docs/Model/ConnectSnapchatAdsCredentialsRequest.md
+docs/Model/ConnectSpotifyAdsCredentials200Response.md
+docs/Model/ConnectSpotifyAdsCredentialsRequest.md
 docs/Model/ConnectTaboolaAdsCredentials200Response.md
 docs/Model/ConnectTaboolaAdsCredentialsRequest.md
 docs/Model/ConnectTradeDeskAdsCredentials200Response.md
@@ -1361,6 +1363,8 @@ docs/Model/CreatorCampaignEconomicsPool.md
 docs/Model/CreatorCampaignEconomicsRetainer.md
 docs/Model/CreatorCampaignSampleProduct.md
 docs/Model/CreatorCampaignSampleProductVariantsInner.md
+docs/Model/CreatorCampaignViewBonuses.md
+docs/Model/CreatorCampaignViewBonusesTiersInner.md
 docs/Model/CreatorPortalCampaign.md
 docs/Model/CreatorPortalDraft.md
 docs/Model/CreatorPortalDraftCommentsInner.md
@@ -5403,6 +5407,8 @@ lib/Model/ConnectShopifyWithTokenRequest.php
 lib/Model/ConnectSlackChannelRequest.php
 lib/Model/ConnectSnapchatAdsCredentials200Response.php
 lib/Model/ConnectSnapchatAdsCredentialsRequest.php
+lib/Model/ConnectSpotifyAdsCredentials200Response.php
+lib/Model/ConnectSpotifyAdsCredentialsRequest.php
 lib/Model/ConnectTaboolaAdsCredentials200Response.php
 lib/Model/ConnectTaboolaAdsCredentialsRequest.php
 lib/Model/ConnectTradeDeskAdsCredentials200Response.php
@@ -5883,6 +5889,8 @@ lib/Model/CreatorCampaignEconomicsPool.php
 lib/Model/CreatorCampaignEconomicsRetainer.php
 lib/Model/CreatorCampaignSampleProduct.php
 lib/Model/CreatorCampaignSampleProductVariantsInner.php
+lib/Model/CreatorCampaignViewBonuses.php
+lib/Model/CreatorCampaignViewBonusesTiersInner.php
 lib/Model/CreatorPortalCampaign.php
 lib/Model/CreatorPortalDraft.php
 lib/Model/CreatorPortalDraftCommentsInner.php
@@ -9045,3 +9053,7 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ConnectSpotifyAdsCredentials200ResponseTest.php
+test/Model/ConnectSpotifyAdsCredentialsRequestTest.php
+test/Model/CreatorCampaignViewBonusesTest.php
+test/Model/CreatorCampaignViewBonusesTiersInnerTest.php

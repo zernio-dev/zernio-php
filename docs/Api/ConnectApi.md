@@ -31,6 +31,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**connectShopifyWithToken()**](ConnectApi.md#connectShopifyWithToken) | **POST** /v1/connect/shopify/token | Connect a Shopify store with a custom-app Admin token |
 | [**connectSlackChannel()**](ConnectApi.md#connectSlackChannel) | **POST** /v1/connect/slack | Connect a Slack channel |
 | [**connectSnapchatAdsCredentials()**](ConnectApi.md#connectSnapchatAdsCredentials) | **POST** /v1/connect/snapchat-ads/credentials | Connect a Snapchat Ads pixel |
+| [**connectSpotifyAdsCredentials()**](ConnectApi.md#connectSpotifyAdsCredentials) | **POST** /v1/connect/spotify-ads/credentials | Connect Spotify Ads conversions |
 | [**connectTaboolaAdsCredentials()**](ConnectApi.md#connectTaboolaAdsCredentials) | **POST** /v1/connect/taboola-ads/credentials | Connect a Taboola account |
 | [**connectTradeDeskAdsCredentials()**](ConnectApi.md#connectTradeDeskAdsCredentials) | **POST** /v1/connect/tradedesk-ads/credentials | Connect a Trade Desk tracking tag |
 | [**connectTradeDeskAdsPartner()**](ConnectApi.md#connectTradeDeskAdsPartner) | **POST** /v1/connect/tradedesk-ads/partner | Connect a Trade Desk partner for ads management |
@@ -1656,6 +1657,66 @@ try {
 ### Return type
 
 [**\Zernio\Model\ConnectSnapchatAdsCredentials200Response**](../Model/ConnectSnapchatAdsCredentials200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `connectSpotifyAdsCredentials()`
+
+```php
+connectSpotifyAdsCredentials($connect_spotify_ads_credentials_request): \Zernio\Model\ConnectSpotifyAdsCredentials200Response
+```
+
+Connect Spotify Ads conversions
+
+Connect a Spotify Ads Conversions API connection with its Connection ID and the long-lived access token Spotify Ads Manager generates for it (Events, Connect data source, Conversions API, Generate token; Business Admins only). The token is stored encrypted.  - Spotify cannot check a token without an event, and a new one can take 20 minutes to work, so it is not checked here. - Events Spotify refuses in the first 30 minutes are sent again. After that, a refused token makes the connection ask to be reconnected.  The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules).  - Each event needs `ipAddress`, an `email` or a `phone` (both sent SHA-256 hashed). - `eventId` is sent as Spotify's `event_id`, so the same event from the Spotify Pixel and from Zernio counts once. - `PageView`, `ViewContent`, `AddToCart`, `InitiateCheckout`, `Purchase`, `Lead` and `CompleteRegistration` map to Spotify's events; `CUSTOM_EVENT_1` to `CUSTOM_EVENT_5` pass through.  Requires the Ads add-on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\ConnectApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$connect_spotify_ads_credentials_request = {"accessToken":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.c2lnbmF0dXJl","spotifyConnectionId":"0f8fad5b-d9cb-469f-a165-70867728950e","profileId":"6507a1b2c3d4e5f6a7b8c9d0"}; // \Zernio\Model\ConnectSpotifyAdsCredentialsRequest
+
+try {
+    $result = $apiInstance->connectSpotifyAdsCredentials($connect_spotify_ads_credentials_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ConnectApi->connectSpotifyAdsCredentials: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **connect_spotify_ads_credentials_request** | [**\Zernio\Model\ConnectSpotifyAdsCredentialsRequest**](../Model/ConnectSpotifyAdsCredentialsRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\ConnectSpotifyAdsCredentials200Response**](../Model/ConnectSpotifyAdsCredentials200Response.md)
 
 ### Authorization
 

@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **max_payout_per_clip_cents** | **int** |  | [optional]
 **per_approved_post_cents** | **int** |  |
 **max_posts_per_participant** | **int** |  | [optional]
+**max_posts_period** | **string** | What &#x60;maxPostsPerParticipant&#x60; counts over. Unset means &#x60;campaign&#x60;. | [optional]
+**view_bonuses** | [**\Zernio\Model\CreatorCampaignViewBonuses**](CreatorCampaignViewBonuses.md) |  | [optional]
 **pool_cents** | **int** |  |
 **min_views_to_qualify** | **int** |  |
 **mode** | **string** |  |
