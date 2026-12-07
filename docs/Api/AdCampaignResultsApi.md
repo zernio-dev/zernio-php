@@ -747,7 +747,7 @@ try {
 ## `setTagNewAds()`
 
 ```php
-setTagNewAds($set_tag_new_ads_request): \Zernio\Model\SetTagNewAds200Response
+setTagNewAds($set_tag_new_ads_request): \Zernio\Model\GetCommentLinkTracking200Response
 ```
 
 Turn Tag new ads on or off
@@ -789,7 +789,7 @@ try {
 
 ### Return type
 
-[**\Zernio\Model\SetTagNewAds200Response**](../Model/SetTagNewAds200Response.md)
+[**\Zernio\Model\GetCommentLinkTracking200Response**](../Model/GetCommentLinkTracking200Response.md)
 
 ### Authorization
 

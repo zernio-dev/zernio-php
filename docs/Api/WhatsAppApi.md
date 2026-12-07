@@ -1009,7 +1009,7 @@ $apiInstance = new Zernio\Api\WhatsAppApi(
     $config
 );
 $account_id = 'account_id_example'; // string | WhatsApp account ID
-$catalog_account_id = 'catalog_account_id_example'; // string | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+$catalog_account_id = 'catalog_account_id_example'; // string | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 
 try {
     $result = $apiInstance->getWhatsAppCommerceSettings($account_id, $catalog_account_id);
@@ -1024,7 +1024,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**| WhatsApp account ID | |
-| **catalog_account_id** | **string**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **string**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1667,7 +1667,7 @@ linkWhatsAppCatalog($link_whats_app_catalog_request): \Zernio\Model\ListWhatsApp
 
 Link a catalog to a WhatsApp number
 
-Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so pass `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.
+Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so it needs `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.  catalog_management is pending Meta App Review, so your connections do not hold it yet.
 
 ### Example
 
@@ -1789,7 +1789,7 @@ listWhatsAppCatalogs($account_id, $catalog_account_id): \Zernio\Model\ListWhatsA
 
 List the catalogs linked to a WhatsApp number
 
-Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.  Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link.  A linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.  Create and fill catalogs with the /v1/ads/catalogs endpoints.
+Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.  Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link, and catalog_management is pending Meta App Review, so your connections do not hold it yet.  A linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.  Create and fill catalogs with the /v1/ads/catalogs endpoints.
 
 ### Example
 
@@ -1809,7 +1809,7 @@ $apiInstance = new Zernio\Api\WhatsAppApi(
     $config
 );
 $account_id = 'account_id_example'; // string | WhatsApp account ID
-$catalog_account_id = 'catalog_account_id_example'; // string | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+$catalog_account_id = 'catalog_account_id_example'; // string | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 
 try {
     $result = $apiInstance->listWhatsAppCatalogs($account_id, $catalog_account_id);
@@ -1824,7 +1824,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**| WhatsApp account ID | |
-| **catalog_account_id** | **string**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **string**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -2552,7 +2552,7 @@ $apiInstance = new Zernio\Api\WhatsAppApi(
 );
 $account_id = 'account_id_example'; // string | WhatsApp account ID
 $catalog_id = 'catalog_id_example'; // string | Meta catalog ID
-$catalog_account_id = 'catalog_account_id_example'; // string | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+$catalog_account_id = 'catalog_account_id_example'; // string | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 
 try {
     $result = $apiInstance->unlinkWhatsAppCatalog($account_id, $catalog_id, $catalog_account_id);
@@ -2568,7 +2568,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**| WhatsApp account ID | |
 | **catalog_id** | **string**| Meta catalog ID | |
-| **catalog_account_id** | **string**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **string**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 

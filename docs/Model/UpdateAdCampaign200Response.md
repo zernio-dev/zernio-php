@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **updated** | **int** | Local Ad documents mirrored. 0 on the empty-campaign path. | [optional]
+**name** | **string** | The new campaign name, when the request renamed it. | [optional]
 **budget** | [**\Zernio\Model\AdCampaignBudget**](AdCampaignBudget.md) |  | [optional]
 **budget_level** | **string** |  | [optional]
 **bid_strategy** | [**\Zernio\Model\BidStrategy**](BidStrategy.md) |  | [optional]

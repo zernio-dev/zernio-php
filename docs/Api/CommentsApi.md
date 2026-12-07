@@ -1,6 +1,6 @@
 # Zernio\CommentsApi
 
-Unified inbox API for managing comments on posts across all connected accounts. Supports commenting on third-party posts for platforms that allow it (YouTube, X, Reddit, Bluesky, Threads). All endpoints aggregate data from multiple accounts in a single API call. Requires Inbox addon.
+Unified inbox API for managing comments on posts across all connected accounts. Supports commenting on third-party posts for platforms that allow it (YouTube, X, Reddit, Bluesky, Threads). All endpoints aggregate data from multiple accounts in a single API call.  Requires Inbox access (the Inbox add-on on legacy plans; usage-based plans include it).
 
 All URIs are relative to https://zernio.com/api, except if the operation defines another base path.
 

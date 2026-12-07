@@ -54,12 +54,12 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 ## `deleteAccount()`
 
 ```php
-deleteAccount($account_id): \Zernio\Model\DeleteAccountGroup200Response
+deleteAccount($account_id, $purge): \Zernio\Model\DeleteAccount200Response
 ```
 
 Disconnect account
 
-Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.  The account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.  Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.  Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run.
+Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.  The account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.  Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.  Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run. With `purge=true` the repeat deletes that account at once instead.  A WhatsApp Business app (coexistence) number is kept for 30 days with its synced chat history, because Meta shares a number's history only once. Connecting the same number again in the same workspace within that time, on any profile, brings the account back with its history.  The response then carries `warning` with code `whatsapp_history_retained`. Another workspace that connects the number gets a new account and never sees this history, which is deleted when the 30 days end.  Pass `purge=true` to skip the grace window and the 30 days: the account, its chat history and the rest of its data are deleted at once, and `gracePeriodEndsAt` is absent. Deleting the Zernio user also deletes everything at once.
 
 ### Example
 
@@ -79,9 +79,10 @@ $apiInstance = new Zernio\Api\AccountsApi(
     $config
 );
 $account_id = 'account_id_example'; // string
+$purge = false; // bool | Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Only true or false is accepted.
 
 try {
-    $result = $apiInstance->deleteAccount($account_id);
+    $result = $apiInstance->deleteAccount($account_id, $purge);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->deleteAccount: ', $e->getMessage(), PHP_EOL;
@@ -93,10 +94,11 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**|  | |
+| **purge** | **bool**| Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Only true or false is accepted. | [optional] [default to false] |
 
 ### Return type
 
-[**\Zernio\Model\DeleteAccountGroup200Response**](../Model/DeleteAccountGroup200Response.md)
+[**\Zernio\Model\DeleteAccount200Response**](../Model/DeleteAccount200Response.md)
 
 ### Authorization
 

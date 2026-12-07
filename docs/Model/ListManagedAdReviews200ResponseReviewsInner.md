@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **managed_ad_account_id** | **string** |  |
 **created_at** | **\DateTime** |  |
 **decided_at** | **\DateTime** |  |
+**requested_status** | **string** | What the create asked for: &#x60;active&#x60; switches the ad on when the Zernio check passes; &#x60;paused&#x60; (\&quot;Create as paused\&quot;) leaves it off. Null on older reviews. | [optional]
 **pending_change** | [**\Zernio\Model\ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange**](ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

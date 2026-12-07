@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** | Identifier. Meta: pixel ID. Google: conversion action resource name. LinkedIn: numeric conversion rule ID. OpenAI Ads: pixel wire id. Reddit: pixel id (&#x60;a2_...&#x60;). Microsoft Advertising: &#x60;accounts/{id}/conversionGoals/{id}&#x60; or &#x60;accounts/{id}/uetTags/{id}&#x60;. X Ads: pixel event id (&#x60;tw-...&#x60;). Snapchat: Snap Pixel ID (a UUID). Taboola: numeric Account ID. Outbrain: marketer id. Criteo: partner ID.  Spotify Ads: connection ID (a UUID). | [optional]
+**id** | **string** | Identifier. Meta: pixel ID. Google: conversion action resource name. LinkedIn: numeric conversion rule ID. OpenAI Ads: pixel wire id. Reddit: pixel id (&#x60;a2_...&#x60;). Microsoft Advertising: &#x60;accounts/{id}/conversionGoals/{id}&#x60; or &#x60;accounts/{id}/uetTags/{id}&#x60;. X Ads: pixel event id (&#x60;tw-...&#x60;). Snapchat: Snap Pixel ID (a UUID). Taboola: numeric Account ID. Outbrain: marketer id. Criteo: partner ID.  Spotify Ads: connection ID (a UUID).  Quora Ads: numeric Account ID.  Nextdoor Ads: pixel ID.  AdRoll: Advertisable EID. | [optional]
 **name** | **string** |  | [optional]
 **type** | **string** | Present when the platform locks event type to the destination (Google conversion actions, LinkedIn conversion rules). | [optional]
 **status** | **string** | On Google Ads, &#x60;inactive&#x60; also marks an action Zernio cannot send to: one that is not enabled, or whose source is not an import of conversions from clicks (&#x60;UPLOAD_CLICKS&#x60;). | [optional]

@@ -12,16 +12,19 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**confirmTopup()**](TreasuryApi.md#confirmTopup) | **POST** /v1/balance/top-ups/{topupId}/confirm | Confirm a top-up |
 | [**createHostedTopup()**](TreasuryApi.md#createHostedTopup) | **POST** /v1/balance/top-ups/hosted | Add funds on a hosted payment page |
 | [**createPayeeOnboardingLink()**](TreasuryApi.md#createPayeeOnboardingLink) | **POST** /v1/payees/{payeeId}/onboarding-link | Create a payee onboarding link |
+| [**createPaymentMethodSetupLink()**](TreasuryApi.md#createPaymentMethodSetupLink) | **POST** /v1/billing/payment-methods/setup-link | Get a link to add a card |
 | [**createTopup()**](TreasuryApi.md#createTopup) | **POST** /v1/balance/top-ups | Add funds |
 | [**createTransfer()**](TreasuryApi.md#createTransfer) | **POST** /v1/transfers | Create a transfer (removed) |
 | [**getAutoRecharge()**](TreasuryApi.md#getAutoRecharge) | **GET** /v1/balance/auto-recharge | Get auto top-up settings |
 | [**getBalance()**](TreasuryApi.md#getBalance) | **GET** /v1/balance | Get balance |
+| [**getPaymentMethodSetupLink()**](TreasuryApi.md#getPaymentMethodSetupLink) | **GET** /v1/billing/payment-methods/setup-link/{sessionId} | Get where a card link stands |
 | [**getPayoutBatch()**](TreasuryApi.md#getPayoutBatch) | **GET** /v1/payout-batches/{batchId} | Get a payout batch |
 | [**getTopupInvoice()**](TreasuryApi.md#getTopupInvoice) | **GET** /v1/balance/top-ups/{topupId}/invoice | Get a top-up invoice |
 | [**getTopupReceipt()**](TreasuryApi.md#getTopupReceipt) | **GET** /v1/balance/top-ups/{topupId}/receipt | Get a top-up receipt |
 | [**getTopupStatement()**](TreasuryApi.md#getTopupStatement) | **GET** /v1/balance/top-ups/{topupId}/statement | Get a top-up invoice (alias) |
 | [**getTransfer()**](TreasuryApi.md#getTransfer) | **GET** /v1/transfers/{transferId} | Get a transfer |
 | [**listPayees()**](TreasuryApi.md#listPayees) | **GET** /v1/payees | List payees |
+| [**listPaymentMethods()**](TreasuryApi.md#listPaymentMethods) | **GET** /v1/billing/payment-methods | List saved cards |
 | [**listTopups()**](TreasuryApi.md#listTopups) | **GET** /v1/balance/top-ups | List top-ups |
 | [**listTransfers()**](TreasuryApi.md#listTransfers) | **GET** /v1/transfers | List transfers |
 | [**previewTopup()**](TreasuryApi.md#previewTopup) | **POST** /v1/balance/top-ups/preview | Preview a top-up&#39;s tax |
@@ -276,7 +279,7 @@ createHostedTopup($create_hosted_topup_request): \Zernio\Model\CreateHostedTopup
 
 Add funds on a hosted payment page
 
-Opens a Stripe hosted invoice page for a top-up of your balance (which also funds ad accounts by Zernio), for a workspace with no saved card or when the bank asks for 3D Secure. A person pays on `pageUrl`. Charges nothing itself.  Send one `fundingKey` per payment attempt: a new key ends any hosted page of the workspace still open, so reuse the key to retry.  Resend the same body with the same key to read where it stands, until `status` is `credited`. Get `expectedTotalCents` from `POST /v1/balance/top-ups/preview` first: tax is added on top of `amountCents`, as with `POST /v1/balance/top-ups`.  - `status: processing` or `requires_action`: not paid yet. Send the person to `pageUrl`. - `status: paid`: paid, being credited. - `status: credited`: `amountCents` is in your balance. `pageUrl` is null.  ### Errors  - 400 `billing_address_required`: the total is over EUR 400 (at the day's ECB rate) and the billing details hold no name and street address. Add them in Billing > Billing details, then retry. - 402: the page ended unpaid. Start again with a new `fundingKey`. - 409 `funding_total_changed`: the total is no longer `expectedTotalCents` (`details.totalCents` has the new one). Nothing was charged and the key is used up: preview again and start with a new `fundingKey`.  - 409 `balance_billing_required`: the workspace is not on the prepaid balance.  - 409: the customer has a Stripe credit balance, which a hosted invoice would use up. - 422 `idempotency_conflict`: the `fundingKey` was used with a different amount.  Only the billing owner: a full-access key of someone who manages billing, or a signed-in session. Anyone else gets 403.
+Opens a Stripe hosted invoice page for a top-up of your balance (which also funds ad accounts by Zernio), for a workspace with no saved card or when the bank asks for 3D Secure. A person pays on `pageUrl`. Charges nothing itself.  Send one `fundingKey` per payment attempt: a new key ends any hosted page of the workspace still open, so reuse the key to retry.  Resend the same body with the same key to read where it stands, until `status` is `credited`. Get `expectedTotalCents` from `POST /v1/balance/top-ups/preview` first: tax is added on top of `amountCents`, as with `POST /v1/balance/top-ups`.  - `status: processing` or `requires_action`: not paid yet. Send the person to `pageUrl`. - `status: paid`: paid, being credited. - `status: credited`: `amountCents` is in your balance. `pageUrl` is null.  ### Errors  - 400 `billing_address_required`: the total is over EUR 400 (at the day's ECB rate) and the billing details hold no name and street address. Set `name` and `address` with `PATCH /v1/billing/details` (or in Billing > Billing details), then retry. - 402: the page ended unpaid. Start again with a new `fundingKey`. - 409 `funding_total_changed`: the total is no longer `expectedTotalCents` (`details.totalCents` has the new one). Nothing was charged and the key is used up: preview again and start with a new `fundingKey`.  - 409 `balance_billing_required`: the workspace is not on the prepaid balance.  - 409: the customer has a Stripe credit balance, which a hosted invoice would use up. - 422 `idempotency_conflict`: the `fundingKey` was used with a different amount.  Only the billing owner: a full-access key of someone who manages billing, or a signed-in session. Anyone else gets 403.
 
 ### Example
 
@@ -388,6 +391,66 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `createPaymentMethodSetupLink()`
+
+```php
+createPaymentMethodSetupLink($create_payment_method_setup_link_request): \Zernio\Model\CreatePaymentMethodSetupLink201Response
+```
+
+Get a link to add a card
+
+Opens a Stripe-hosted page where a person saves a card on the billing owner's account. Charges nothing. Hand `url` to the person: an agent or script must never fill in a card form itself, and Stripe may ask a person on that page to prove they are human.  - The link is valid until `expiresAt` (about 30 minutes). - After saving, Stripe sends the person to the Billing page of the dashboard. They need not sign in there. - Zernio saves the card within seconds of the save, whether or not the person comes back. - The card becomes the default unless `makeDefault` is false. A card that pays a bill already owed always becomes the default.  Read where the link stands with `GET /v1/billing/payment-methods/setup-link/{sessionId}`, then see the card in `GET /v1/billing/payment-methods`.  A workspace paid from its payer's own wallet saves the card on that wallet, next to the payer's other cards, and leaves the wallet's default card as it is.  An account that owes the $10 card check (`verification.required` in the link's status) still has to pay it from the Billing page of the dashboard: saving the card through the link does not charge it.  ### Errors  - 400 `too_many_payment_methods`: the account already holds 3 saved cards. Remove one in Billing first. - 400 `billing_setup_incomplete`: the account has no Stripe customer yet. - 409 `plan_managed_manually`: the plan is managed by the Zernio team. - 429 `payment_attempts_limited`: five card payments were declined in 24 hours. No link opens until `Retry-After` runs out.  Only someone who manages billing with access to every profile: the owner or a billing manager, signed in or through a full-access key they created. A workspace admin who does not manage billing, a profile-scoped key, a connect token, a member and a viewer get 403.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\TreasuryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_payment_method_setup_link_request = new \Zernio\Model\CreatePaymentMethodSetupLinkRequest(); // \Zernio\Model\CreatePaymentMethodSetupLinkRequest
+
+try {
+    $result = $apiInstance->createPaymentMethodSetupLink($create_payment_method_setup_link_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TreasuryApi->createPaymentMethodSetupLink: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **create_payment_method_setup_link_request** | [**\Zernio\Model\CreatePaymentMethodSetupLinkRequest**](../Model/CreatePaymentMethodSetupLinkRequest.md)|  | [optional] |
+
+### Return type
+
+[**\Zernio\Model\CreatePaymentMethodSetupLink201Response**](../Model/CreatePaymentMethodSetupLink201Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `createTopup()`
 
 ```php
@@ -396,7 +459,7 @@ createTopup($create_topup_request, $idempotency_key): \Zernio\Model\CreateTopup2
 
 Add funds
 
-Charges the billing owner's saved card (the default one, or `paymentMethodId`) `amountCents` plus tax, while the payer is present, and credits your balance `amountCents`. There is no card fee.  Tax is added on top of the amount (`taxCents`, `totalCents`): VAT at 21% in Spain, at the customer's country rate for EU consumers; an EU business whose VAT id VIES confirms is reverse charged (no VAT, `reverseCharge: true`); outside the EU there is none.  The invoice also states the VAT in euros at the ECB rate of its date. Usage paid from the balance carries no further VAT. Get the figures before paying with `POST /v1/balance/top-ups/preview`.  Each top-up has an invoice, with VAT where it applies (`GET /v1/balance/top-ups/{topupId}/invoice`), and a card receipt (`GET /v1/balance/top-ups/{topupId}/receipt`).  - `status: succeeded`: the card was charged. `amountCents` is credited to `availableCents` within seconds. Transfers to payees can use it from 7 days after the charge. - `status: requires_action`: the bank asked for 3D Secure. Complete it with Stripe.js `handleNextAction({ clientSecret })`, then call `POST /v1/balance/top-ups/{topupId}/confirm`. One left unconfirmed is cancelled after 30 minutes.  ### Errors  - 402 `payment_required`: no saved card. - 402 `card_declined`: the bank's reason. - 400: `method: bank_transfer` (bank transfers are not available yet). - 400 `invalid_billing_address`: the billing address gives no tax location. Add it in Billing, then retry. - 400 `billing_address_required`: the total with tax is over EUR 400 (at the day's ECB rate) and the billing details hold no name and street address. An invoice over that amount must name the buyer and their address. Add them in Billing > Billing details, then retry. Nothing is charged. - 429 `payment_attempts_limited`: five card payments were declined in 24 hours. Nothing reaches the bank until `Retry-After` runs out.  Needs an owner, admin or billing admin, signed in or through a full-access key they created.
+Charges the billing owner's saved card (the default one, or `paymentMethodId`) `amountCents` plus tax, while the payer is present, and credits your balance `amountCents`. There is no card fee.  Tax is added on top of the amount (`taxCents`, `totalCents`): VAT at 21% in Spain, at the customer's country rate for EU consumers; an EU business whose VAT id VIES confirms is reverse charged (no VAT, `reverseCharge: true`); outside the EU there is none.  The invoice also states the VAT in euros at the ECB rate of its date. Usage paid from the balance carries no further VAT. Get the figures before paying with `POST /v1/balance/top-ups/preview`.  Each top-up has an invoice, with VAT where it applies (`GET /v1/balance/top-ups/{topupId}/invoice`), and a card receipt (`GET /v1/balance/top-ups/{topupId}/receipt`).  - `status: succeeded`: the card was charged. `amountCents` is credited to `availableCents` within seconds. Transfers to payees can use it from 7 days after the charge. - `status: requires_action`: the bank asked for 3D Secure. Complete it with Stripe.js `handleNextAction({ clientSecret })`, then call `POST /v1/balance/top-ups/{topupId}/confirm`. One left unconfirmed is cancelled after 30 minutes.  ### Errors  - 402 `payment_required`: no saved card. Hand a person the link from `POST /v1/billing/payment-methods/setup-link` to add one, then retry. - 402 `card_declined`: the bank's reason. - 400: `method: bank_transfer` (bank transfers are not available yet). - 400 `invalid_billing_address`: the billing address gives no tax location. Correct it with `PATCH /v1/billing/details` (or in Billing), then retry. - 400 `billing_address_required`: the total with tax is over EUR 400 (at the day's ECB rate), and such an invoice must name the buyer and their street address, which the billing details lack. Set `name` and `address` with `PATCH /v1/billing/details`, then retry. Nothing is charged. - 429 `payment_attempts_limited`: five card payments were declined in 24 hours. Nothing reaches the bank until `Retry-After` runs out.  Needs an owner, admin or billing admin, signed in or through a full-access key they created.
 
 ### Example
 
@@ -611,6 +674,66 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**\Zernio\Model\GetBalance200Response**](../Model/GetBalance200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getPaymentMethodSetupLink()`
+
+```php
+getPaymentMethodSetupLink($session_id): \Zernio\Model\GetPaymentMethodSetupLink200Response
+```
+
+Get where a card link stands
+
+Where a link from `POST /v1/billing/payment-methods/setup-link` stands.  - `status: open`: no card saved yet. The person can still use `url` until `expiresAt`. - `status: complete`: the card is saved (`paymentMethodId`). It shows in `GET /v1/billing/payment-methods` within seconds. - `status: expired`: the link ended with no card. Get a new one.  `verification.required` true: the account owes the $10 card check, which is paid from the Billing page of the dashboard.  Same callers as `POST /v1/billing/payment-methods/setup-link`. A session of another account answers 404.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\TreasuryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$session_id = 'session_id_example'; // string | The `sessionId` the link was created with.
+
+try {
+    $result = $apiInstance->getPaymentMethodSetupLink($session_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TreasuryApi->getPaymentMethodSetupLink: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **session_id** | **string**| The &#x60;sessionId&#x60; the link was created with. | |
+
+### Return type
+
+[**\Zernio\Model\GetPaymentMethodSetupLink200Response**](../Model/GetPaymentMethodSetupLink200Response.md)
 
 ### Authorization
 
@@ -982,6 +1105,63 @@ This endpoint does not need any parameter.
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listPaymentMethods()`
+
+```php
+listPaymentMethods(): \Zernio\Model\ListPaymentMethods200Response
+```
+
+List saved cards
+
+The billing owner's saved cards (and Stripe Link wallets), the default first: the cards top-ups, auto top-ups and bills are charged to. The same list as the dashboard's Billing page.  A workspace paid from its payer's own wallet lists the one card that pays it, with `payerWallet: true`. A plan managed by the Zernio team lists none.  To add a card, get a link for a person with `POST /v1/billing/payment-methods/setup-link`.  Needs an owner, admin or billing admin, signed in or through a full-access key they created. A profile-scoped key, a member or a viewer gets 403.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\TreasuryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listPaymentMethods();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TreasuryApi->listPaymentMethods: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Zernio\Model\ListPaymentMethods200Response**](../Model/ListPaymentMethods200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `listTopups()`
 
 ```php
@@ -1110,7 +1290,7 @@ previewTopup($preview_topup_request): \Zernio\Model\PreviewTopup200Response
 
 Preview a top-up's tax
 
-The tax a top-up of `amountCents` will carry and the total the card is charged, calculated by Stripe Tax from the billing owner's billing address and tax ids, as the top-up's invoice will be. Charges nothing.  - 400 `invalid_billing_address`: the billing address gives no tax location, so a top-up would be refused too.  Needs a full-access key or a signed-in session; a profile-scoped key answers 403.
+The tax a top-up of `amountCents` will carry and the total the card is charged, calculated by Stripe Tax from the billing owner's billing address and tax ids, as the top-up's invoice will be. Charges nothing.  - 400 `invalid_billing_address`: the billing address gives no tax location, so a top-up would be refused too. Correct it with `PATCH /v1/billing/details`.  Needs a full-access key or a signed-in session; a profile-scoped key answers 403.
 
 ### Example
 

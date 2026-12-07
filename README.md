@@ -155,6 +155,7 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**addAccountCallouts**](docs/Api/AdAccountsApi.md#addaccountcallouts) | **POST** /v1/ads/accounts/callouts | Add account callouts
 *AdAccountsApi* | [**addAccountSitelinks**](docs/Api/AdAccountsApi.md#addaccountsitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks
 *AdAccountsApi* | [**addAccountStructuredSnippets**](docs/Api/AdAccountsApi.md#addaccountstructuredsnippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets
+*AdAccountsApi* | [**answerManagedAdsInfoRequest**](docs/Api/AdAccountsApi.md#answermanagedadsinforequest) | **POST** /v1/ads/managed/enrollment/info-answer | Answer the review&#39;s request for a detail
 *AdAccountsApi* | [**askManagedAdsOwner**](docs/Api/AdAccountsApi.md#askmanagedadsowner) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application
 *AdAccountsApi* | [**assignAdAccountUser**](docs/Api/AdAccountsApi.md#assignadaccountuser) | **POST** /v1/ads/accounts/users | Assign a user to an ad account
 *AdAccountsApi* | [**assignPageUser**](docs/Api/AdAccountsApi.md#assignpageuser) | **POST** /v1/ads/page-users | Assign a user to a Page
@@ -421,10 +422,13 @@ Class | Method | HTTP request | Description
 *AnalyticsApi* | [**getAnalytics**](docs/Api/AnalyticsApi.md#getanalytics) | **GET** /v1/analytics | Get post analytics
 *AnalyticsApi* | [**getAnalyticsDashboard**](docs/Api/AnalyticsApi.md#getanalyticsdashboard) | **GET** /v1/analytics/dashboard | Get an analytics dashboard
 *AnalyticsApi* | [**getAnalyticsDelta**](docs/Api/AnalyticsApi.md#getanalyticsdelta) | **GET** /v1/analytics/delta | Analytics changed since a cursor
+*AnalyticsApi* | [**getAnalyticsShareCard**](docs/Api/AnalyticsApi.md#getanalyticssharecard) | **GET** /v1/analytics/share-card | Get a period&#39;s shareable stats
+*AnalyticsApi* | [**getAnalyticsShareCardImage**](docs/Api/AnalyticsApi.md#getanalyticssharecardimage) | **GET** /v1/analytics/share-card/image | Get a period&#39;s share card image
 *AnalyticsApi* | [**getBestTimeToPost**](docs/Api/AnalyticsApi.md#getbesttimetopost) | **GET** /v1/analytics/best-time | Get best times to post
 *AnalyticsApi* | [**getCampaignManagerFloodlightReport**](docs/Api/AnalyticsApi.md#getcampaignmanagerfloodlightreport) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report
 *AnalyticsApi* | [**getCampaignManagerStandardReport**](docs/Api/AnalyticsApi.md#getcampaignmanagerstandardreport) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report
 *AnalyticsApi* | [**getContentDecay**](docs/Api/AnalyticsApi.md#getcontentdecay) | **GET** /v1/analytics/content-decay | Get content performance decay
+*AnalyticsApi* | [**getContentFormatBreakdown**](docs/Api/AnalyticsApi.md#getcontentformatbreakdown) | **GET** /v1/analytics/format-breakdown | Get performance by content format
 *AnalyticsApi* | [**getDailyMetrics**](docs/Api/AnalyticsApi.md#getdailymetrics) | **GET** /v1/analytics/daily-metrics | Get daily aggregated metrics
 *AnalyticsApi* | [**getFacebookDemographics**](docs/Api/AnalyticsApi.md#getfacebookdemographics) | **GET** /v1/analytics/facebook/demographics | Get Facebook Page demographics
 *AnalyticsApi* | [**getFacebookPageInsights**](docs/Api/AnalyticsApi.md#getfacebookpageinsights) | **GET** /v1/analytics/facebook/page-insights | Get Facebook Page insights
@@ -473,6 +477,7 @@ Class | Method | HTTP request | Description
 *AutomationsApi* | [**backtestAutomationDraft**](docs/Api/AutomationsApi.md#backtestautomationdraft) | **POST** /v1/automations/backtest | Backtest an unsaved automation
 *AutomationsApi* | [**createAutomation**](docs/Api/AutomationsApi.md#createautomation) | **POST** /v1/automations | Create an automation
 *AutomationsApi* | [**createAutomationTemplate**](docs/Api/AutomationsApi.md#createautomationtemplate) | **POST** /v1/automations/templates | Create an automation template
+*AutomationsApi* | [**deleteAiProviderKey**](docs/Api/AutomationsApi.md#deleteaiproviderkey) | **DELETE** /v1/me/ai-providers/{provider} | Remove an AI provider key
 *AutomationsApi* | [**deleteAutomation**](docs/Api/AutomationsApi.md#deleteautomation) | **DELETE** /v1/automations/{automationId} | Delete an automation
 *AutomationsApi* | [**deleteAutomationTemplate**](docs/Api/AutomationsApi.md#deleteautomationtemplate) | **DELETE** /v1/automations/templates/{templateId} | Delete an automation template
 *AutomationsApi* | [**getAutomation**](docs/Api/AutomationsApi.md#getautomation) | **GET** /v1/automations/{automationId} | Get an automation
@@ -487,6 +492,7 @@ Class | Method | HTTP request | Description
 *AutomationsApi* | [**installAutomationTemplate**](docs/Api/AutomationsApi.md#installautomationtemplate) | **POST** /v1/automations/templates/{templateId}/install | Install an automation template
 *AutomationsApi* | [**installSharedAutomationTemplate**](docs/Api/AutomationsApi.md#installsharedautomationtemplate) | **POST** /v1/automations/templates/shared/{shareToken}/install | Install a shared automation template
 *AutomationsApi* | [**installZernioAutomationTemplate**](docs/Api/AutomationsApi.md#installzernioautomationtemplate) | **POST** /v1/automations/templates/zernio/{templateId}/install | Install a Zernio automation template
+*AutomationsApi* | [**listAiProviderKeys**](docs/Api/AutomationsApi.md#listaiproviderkeys) | **GET** /v1/me/ai-providers | List AI provider keys
 *AutomationsApi* | [**listAutomationActions**](docs/Api/AutomationsApi.md#listautomationactions) | **GET** /v1/automations/actions | List automation actions
 *AutomationsApi* | [**listAutomationApprovals**](docs/Api/AutomationsApi.md#listautomationapprovals) | **GET** /v1/automations/{automationId}/approvals | List an automation&#39;s approval requests
 *AutomationsApi* | [**listAutomationChecks**](docs/Api/AutomationsApi.md#listautomationchecks) | **GET** /v1/automations/{automationId}/checks | List an automation&#39;s checks
@@ -497,8 +503,10 @@ Class | Method | HTTP request | Description
 *AutomationsApi* | [**previewAutomation**](docs/Api/AutomationsApi.md#previewautomation) | **POST** /v1/automations/{automationId}/preview | Preview a saved automation
 *AutomationsApi* | [**previewAutomationDraft**](docs/Api/AutomationsApi.md#previewautomationdraft) | **POST** /v1/automations/preview | Preview an unsaved automation
 *AutomationsApi* | [**rejectAutomationApproval**](docs/Api/AutomationsApi.md#rejectautomationapproval) | **POST** /v1/automations/{automationId}/approvals/{approvalId}/reject | Reject an approval request
+*AutomationsApi* | [**setAiProviderKey**](docs/Api/AutomationsApi.md#setaiproviderkey) | **PUT** /v1/me/ai-providers/{provider} | Set an AI provider key
 *AutomationsApi* | [**takeOverAutomation**](docs/Api/AutomationsApi.md#takeoverautomation) | **POST** /v1/automations/{automationId}/take-over | Take over an automation
 *AutomationsApi* | [**testAutomation**](docs/Api/AutomationsApi.md#testautomation) | **POST** /v1/automations/{automationId}/test | Test an automation on a sample event
+*AutomationsApi* | [**updateAiProviderFallback**](docs/Api/AutomationsApi.md#updateaiproviderfallback) | **PATCH** /v1/me/ai-providers | Let members use the workspace&#39;s AI keys
 *AutomationsApi* | [**updateAutomation**](docs/Api/AutomationsApi.md#updateautomation) | **PATCH** /v1/automations/{automationId} | Edit an automation
 *AutomationsApi* | [**updateAutomationAdAccountControls**](docs/Api/AutomationsApi.md#updateautomationadaccountcontrols) | **PATCH** /v1/automations/controls/ad-accounts | Update one ad account&#39;s controls
 *AutomationsApi* | [**updateAutomationControls**](docs/Api/AutomationsApi.md#updateautomationcontrols) | **PATCH** /v1/automations/controls | Turn every ad automation off or on
@@ -621,9 +629,11 @@ Class | Method | HTTP request | Description
 *CommentAutomationsApi* | [**createCommentAutomation**](docs/Api/CommentAutomationsApi.md#createcommentautomation) | **POST** /v1/comment-automations | Create comment-to-DM automation
 *CommentAutomationsApi* | [**deleteCommentAutomation**](docs/Api/CommentAutomationsApi.md#deletecommentautomation) | **DELETE** /v1/comment-automations/{automationId} | Delete automation
 *CommentAutomationsApi* | [**getCommentAutomation**](docs/Api/CommentAutomationsApi.md#getcommentautomation) | **GET** /v1/comment-automations/{automationId} | Get automation details
+*CommentAutomationsApi* | [**getCommentLinkTracking**](docs/Api/CommentAutomationsApi.md#getcommentlinktracking) | **GET** /v1/user/comment-link-tracking | Get comment-to-DM link tracking
 *CommentAutomationsApi* | [**listCommentAutomationLogs**](docs/Api/CommentAutomationsApi.md#listcommentautomationlogs) | **GET** /v1/comment-automations/{automationId}/logs | List automation logs
 *CommentAutomationsApi* | [**listCommentAutomations**](docs/Api/CommentAutomationsApi.md#listcommentautomations) | **GET** /v1/comment-automations | List comment-to-DM automations
 *CommentAutomationsApi* | [**updateCommentAutomation**](docs/Api/CommentAutomationsApi.md#updatecommentautomation) | **PATCH** /v1/comment-automations/{automationId} | Update automation settings
+*CommentAutomationsApi* | [**updateCommentLinkTracking**](docs/Api/CommentAutomationsApi.md#updatecommentlinktracking) | **PATCH** /v1/user/comment-link-tracking | Turn comment-to-DM link tracking on or off
 *CommentsApi* | [**deleteInboxComment**](docs/Api/CommentsApi.md#deleteinboxcomment) | **DELETE** /v1/inbox/comments/{postId} | Delete comment
 *CommentsApi* | [**editInboxComment**](docs/Api/CommentsApi.md#editinboxcomment) | **PATCH** /v1/inbox/comments/{postId}/{commentId} | Edit comment
 *CommentsApi* | [**getInboxPostComments**](docs/Api/CommentsApi.md#getinboxpostcomments) | **GET** /v1/inbox/comments/{postId} | Get post comments
@@ -730,6 +740,7 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**completeTelegramConnect**](docs/Api/ConnectApi.md#completetelegramconnect) | **PATCH** /v1/connect/telegram | Check Telegram status
 *ConnectApi* | [**completeWhatsAppPhoneSelection**](docs/Api/ConnectApi.md#completewhatsappphoneselection) | **POST** /v1/connect/whatsapp/select-phone-number | Complete number selection
 *ConnectApi* | [**configureTikTokAdsBrandIdentity**](docs/Api/ConnectApi.md#configuretiktokadsbrandidentity) | **PATCH** /v1/connect/tiktok-ads | Set TikTok brand identity
+*ConnectApi* | [**connectAdRollAdsCredentials**](docs/Api/ConnectApi.md#connectadrolladscredentials) | **POST** /v1/connect/adroll-ads/credentials | Connect AdRoll conversions
 *ConnectApi* | [**connectAds**](docs/Api/ConnectApi.md#connectads) | **GET** /v1/connect/{platform}/ads | Connect ads for a platform
 *ConnectApi* | [**connectAppLovinAdsCredentials**](docs/Api/ConnectApi.md#connectapplovinadscredentials) | **POST** /v1/connect/applovin-ads/credentials | Connect an AppLovin account (not available yet)
 *ConnectApi* | [**connectAttentiveCredentials**](docs/Api/ConnectApi.md#connectattentivecredentials) | **POST** /v1/connect/attentive/credentials | Connect an Attentive company
@@ -743,9 +754,11 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**connectKlaviyoCredentials**](docs/Api/ConnectApi.md#connectklaviyocredentials) | **POST** /v1/connect/klaviyo/credentials | Connect a Klaviyo account
 *ConnectApi* | [**connectLineCredentials**](docs/Api/ConnectApi.md#connectlinecredentials) | **POST** /v1/connect/line/credentials | Connect LINE Official Account
 *ConnectApi* | [**connectMailchimpCredentials**](docs/Api/ConnectApi.md#connectmailchimpcredentials) | **POST** /v1/connect/mailchimp/credentials | Connect a Mailchimp account
+*ConnectApi* | [**connectNextdoorAdsCredentials**](docs/Api/ConnectApi.md#connectnextdooradscredentials) | **POST** /v1/connect/nextdoor-ads/credentials | Connect Nextdoor Ads conversions
 *ConnectApi* | [**connectOpenAIAdsCredentials**](docs/Api/ConnectApi.md#connectopenaiadscredentials) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account
 *ConnectApi* | [**connectOutbrainAdsCredentials**](docs/Api/ConnectApi.md#connectoutbrainadscredentials) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer
 *ConnectApi* | [**connectPaddleCredentials**](docs/Api/ConnectApi.md#connectpaddlecredentials) | **POST** /v1/connect/paddle/credentials | Connect a Paddle account
+*ConnectApi* | [**connectQuoraAdsCredentials**](docs/Api/ConnectApi.md#connectquoraadscredentials) | **POST** /v1/connect/quora-ads/credentials | Connect Quora Ads conversions
 *ConnectApi* | [**connectShopifyWithToken**](docs/Api/ConnectApi.md#connectshopifywithtoken) | **POST** /v1/connect/shopify/token | Connect a Shopify store with a custom-app Admin token
 *ConnectApi* | [**connectSlackChannel**](docs/Api/ConnectApi.md#connectslackchannel) | **POST** /v1/connect/slack | Connect a Slack channel
 *ConnectApi* | [**connectSnapchatAdsCredentials**](docs/Api/ConnectApi.md#connectsnapchatadscredentials) | **POST** /v1/connect/snapchat-ads/credentials | Connect a Snapchat Ads pixel
@@ -797,6 +810,7 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**getSubredditRules**](docs/Api/ConnectApi.md#getsubredditrules) | **GET** /v1/accounts/{accountId}/reddit-subreddits/{subreddit}/rules | Get subreddit rules
 *ConnectApi* | [**getTelegramConnectStatus**](docs/Api/ConnectApi.md#gettelegramconnectstatus) | **GET** /v1/connect/telegram | Generate Telegram code
 *ConnectApi* | [**getWebflowConnectUrl**](docs/Api/ConnectApi.md#getwebflowconnecturl) | **GET** /v1/connect/webflow | Get Webflow OAuth URL
+*ConnectApi* | [**getWechatConnectUrl**](docs/Api/ConnectApi.md#getwechatconnecturl) | **GET** /v1/connect/wechat | Get WeChat QR authorization URL
 *ConnectApi* | [**getWechatIpWhitelist**](docs/Api/ConnectApi.md#getwechatipwhitelist) | **GET** /v1/connect/wechat/ip-whitelist | Get WeChat IP whitelist
 *ConnectApi* | [**getWhatsAppSdkConfig**](docs/Api/ConnectApi.md#getwhatsappsdkconfig) | **GET** /v1/connect/whatsapp/sdk-config | Get Embedded Signup SDK config
 *ConnectApi* | [**getWixConnectUrl**](docs/Api/ConnectApi.md#getwixconnecturl) | **GET** /v1/connect/wix | Get Wix site install URL
@@ -870,6 +884,7 @@ Class | Method | HTTP request | Description
 *ConversionsApi* | [**addAdConversionAssociations**](docs/Api/ConversionsApi.md#addadconversionassociations) | **POST** /v1/ads/conversions/destinations/{destinationId}/associations | Associate campaigns
 *ConversionsApi* | [**addConversionAssociations**](docs/Api/ConversionsApi.md#addconversionassociations) | **POST** /v1/accounts/{accountId}/conversion-destinations/{destinationId}/associations | Associate campaigns
 *ConversionsApi* | [**adjustConversions**](docs/Api/ConversionsApi.md#adjustconversions) | **POST** /v1/ads/conversions/adjustments | Adjust uploaded conversions
+*ConversionsApi* | [**checkTrackingSiteHostname**](docs/Api/ConversionsApi.md#checktrackingsitehostname) | **POST** /v1/tracking-sites/{siteId}/hostname-check | Check a tracking site&#39;s custom subdomain now
 *ConversionsApi* | [**checkTrackingSiteProxy**](docs/Api/ConversionsApi.md#checktrackingsiteproxy) | **POST** /v1/tracking-sites/{siteId}/proxy-check | Check a tracking site&#39;s own-domain path
 *ConversionsApi* | [**checkTrackingSiteTag**](docs/Api/ConversionsApi.md#checktrackingsitetag) | **POST** /v1/tracking-sites/{siteId}/tag-check | Check the tag on a tracking site&#39;s homepage
 *ConversionsApi* | [**createAdConversionDestination**](docs/Api/ConversionsApi.md#createadconversiondestination) | **POST** /v1/ads/conversions/destinations | Create a conversion destination
@@ -899,6 +914,9 @@ Class | Method | HTTP request | Description
 *ConversionsApi* | [**getLtvCohorts**](docs/Api/ConversionsApi.md#getltvcohorts) | **GET** /v1/events/ltv | Get buyer cohorts by first purchase month and first channel
 *ConversionsApi* | [**getSurveyAnswers**](docs/Api/ConversionsApi.md#getsurveyanswers) | **GET** /v1/events/survey | Get post-purchase survey answers
 *ConversionsApi* | [**getTrackingSite**](docs/Api/ConversionsApi.md#gettrackingsite) | **GET** /v1/tracking-sites/{siteId} | Get a tracking site
+*ConversionsApi* | [**getTrackingSiteDnsSetup**](docs/Api/ConversionsApi.md#gettrackingsitednssetup) | **GET** /v1/tracking-sites/{siteId}/dns-setup | Get a one-click DNS setup link for a tracking site
+*ConversionsApi* | [**installTrackingSiteWithTagManager**](docs/Api/ConversionsApi.md#installtrackingsitewithtagmanager) | **POST** /v1/tracking-sites/{siteId}/tag-manager | Install a tracking site&#39;s tag through Google Tag Manager
+*ConversionsApi* | [**linkTrackingSiteAdAccount**](docs/Api/ConversionsApi.md#linktrackingsiteadaccount) | **POST** /v1/tracking-sites/ad-accounts/link | Send a profile&#39;s conversions to an ad account
 *ConversionsApi* | [**listAdConversionAssociations**](docs/Api/ConversionsApi.md#listadconversionassociations) | **GET** /v1/ads/conversions/destinations/{destinationId}/associations | List associated campaigns
 *ConversionsApi* | [**listAdConversionDestinations**](docs/Api/ConversionsApi.md#listadconversiondestinations) | **GET** /v1/ads/conversions/destinations | List conversion destinations
 *ConversionsApi* | [**listAdConversionGoals**](docs/Api/ConversionsApi.md#listadconversiongoals) | **GET** /v1/ads/conversions/goals | List account conversion goals
@@ -911,15 +929,22 @@ Class | Method | HTTP request | Description
 *ConversionsApi* | [**listEventNames**](docs/Api/ConversionsApi.md#listeventnames) | **GET** /v1/events/names | List stored event names
 *ConversionsApi* | [**listEvents**](docs/Api/ConversionsApi.md#listevents) | **GET** /v1/events | List stored events
 *ConversionsApi* | [**listForwardingRules**](docs/Api/ConversionsApi.md#listforwardingrules) | **GET** /v1/events/forwarding-rules | List forwarding rules
+*ConversionsApi* | [**listTagManagerContainers**](docs/Api/ConversionsApi.md#listtagmanagercontainers) | **GET** /v1/tracking-sites/tag-manager-containers | List Google Tag Manager containers
+*ConversionsApi* | [**listTrackingSiteAdAccounts**](docs/Api/ConversionsApi.md#listtrackingsiteadaccounts) | **GET** /v1/tracking-sites/ad-accounts | List a profile&#39;s ad accounts that can receive conversions
+*ConversionsApi* | [**listTrackingSiteAdClicks**](docs/Api/ConversionsApi.md#listtrackingsiteadclicks) | **GET** /v1/tracking-sites/{siteId}/ad-clicks | List a tracking site&#39;s ad clicks by platform
+*ConversionsApi* | [**listTrackingSiteRecentHits**](docs/Api/ConversionsApi.md#listtrackingsiterecenthits) | **GET** /v1/tracking-sites/{siteId}/recent-hits | List a tracking site&#39;s latest hits
+*ConversionsApi* | [**listTrackingSiteSeenEvents**](docs/Api/ConversionsApi.md#listtrackingsiteseenevents) | **GET** /v1/tracking-sites/{siteId}/seen-events | List unmapped events seen on a tracking site
 *ConversionsApi* | [**listTrackingSites**](docs/Api/ConversionsApi.md#listtrackingsites) | **GET** /v1/tracking-sites | List tracking sites
 *ConversionsApi* | [**removeAdConversionAssociations**](docs/Api/ConversionsApi.md#removeadconversionassociations) | **DELETE** /v1/ads/conversions/destinations/{destinationId}/associations | Remove associated campaigns
 *ConversionsApi* | [**removeConversionAssociations**](docs/Api/ConversionsApi.md#removeconversionassociations) | **DELETE** /v1/accounts/{accountId}/conversion-destinations/{destinationId}/associations | Remove associated campaigns
 *ConversionsApi* | [**removeCustomConversionGoal**](docs/Api/ConversionsApi.md#removecustomconversiongoal) | **DELETE** /v1/ads/conversions/custom-goals/{goalId} | Remove a custom conversion goal
 *ConversionsApi* | [**restateEvent**](docs/Api/ConversionsApi.md#restateevent) | **PATCH** /v1/events/{eventId} | Change a stored event&#39;s value
 *ConversionsApi* | [**retractEvent**](docs/Api/ConversionsApi.md#retractevent) | **DELETE** /v1/events/{eventId} | Retract a stored event
+*ConversionsApi* | [**retryTrackingSiteInstall**](docs/Api/ConversionsApi.md#retrytrackingsiteinstall) | **POST** /v1/tracking-sites/{siteId}/retry-install | Retry a tracking site&#39;s tag install
 *ConversionsApi* | [**rotateTrackingSiteKey**](docs/Api/ConversionsApi.md#rotatetrackingsitekey) | **POST** /v1/tracking-sites/{siteId}/rotate-key | Rotate a tracking site&#39;s key
 *ConversionsApi* | [**sendConversions**](docs/Api/ConversionsApi.md#sendconversions) | **POST** /v1/ads/conversions | Send conversion events to one destination (legacy)
 *ConversionsApi* | [**sendEvents**](docs/Api/ConversionsApi.md#sendevents) | **POST** /v1/events | Send events to every destination
+*ConversionsApi* | [**sendTrackingSiteInstallEmail**](docs/Api/ConversionsApi.md#sendtrackingsiteinstallemail) | **POST** /v1/tracking-sites/{siteId}/install-email | Email a tracking site&#39;s install line
 *ConversionsApi* | [**testCustomEndpoint**](docs/Api/ConversionsApi.md#testcustomendpoint) | **POST** /v1/accounts/{accountId}/custom-endpoint/test | Send a test event to a custom endpoint
 *ConversionsApi* | [**updateAdConversionDestination**](docs/Api/ConversionsApi.md#updateadconversiondestination) | **PATCH** /v1/ads/conversions/destinations/{destinationId} | Update a conversion destination
 *ConversionsApi* | [**updateAdConversionGoals**](docs/Api/ConversionsApi.md#updateadconversiongoals) | **PATCH** /v1/ads/conversions/goals | Update account conversion goals
@@ -1145,6 +1170,9 @@ Class | Method | HTTP request | Description
 *LedgerApi* | [**getLedgerBalances**](docs/Api/LedgerApi.md#getledgerbalances) | **GET** /v1/ledger/balances | Get ledger balances
 *LedgerApi* | [**listLedgerEntries**](docs/Api/LedgerApi.md#listledgerentries) | **GET** /v1/ledger/entries | List ledger entries
 *LinkedInMentionsApi* | [**getLinkedInMentions**](docs/Api/LinkedInMentionsApi.md#getlinkedinmentions) | **GET** /v1/accounts/{accountId}/linkedin-mentions | Resolve LinkedIn mention
+*LogsApi* | [**exportLogs**](docs/Api/LogsApi.md#exportlogs) | **GET** /v1/logs/export | Export activity logs
+*LogsApi* | [**getLogFacets**](docs/Api/LogsApi.md#getlogfacets) | **GET** /v1/logs/facets | Count activity logs by field value
+*LogsApi* | [**getLogHistogram**](docs/Api/LogsApi.md#getloghistogram) | **GET** /v1/logs/histogram | Count activity logs over time
 *LogsApi* | [**listLogs**](docs/Api/LogsApi.md#listlogs) | **GET** /v1/logs | List activity logs
 *MediaApi* | [**getMediaPresignedUrl**](docs/Api/MediaApi.md#getmediapresignedurl) | **POST** /v1/media/presign | Get upload URL
 *MediaApi* | [**prepareMedia**](docs/Api/MediaApi.md#preparemedia) | **POST** /v1/media/prepare | Prepare media for a platform
@@ -1229,11 +1257,13 @@ Class | Method | HTTP request | Description
 *PhoneNumbersApi* | [**uploadPhoneNumberPortInDocument**](docs/Api/PhoneNumbersApi.md#uploadphonenumberportindocument) | **POST** /v1/phone-numbers/port-in/documents | Upload a porting document
 *PhoneNumbersApi* | [**validatePhoneNumberKycAddress**](docs/Api/PhoneNumbersApi.md#validatephonenumberkycaddress) | **POST** /v1/phone-numbers/kyc/validate-address | Pre-validate KYC address
 *PhoneNumbersApi* | [**viewPhoneNumberKycDocument**](docs/Api/PhoneNumbersApi.md#viewphonenumberkycdocument) | **GET** /v1/phone-numbers/kyc/document/{documentId} | View a KYC document on file
+*PostsApi* | [**bulkDeletePosts**](docs/Api/PostsApi.md#bulkdeleteposts) | **DELETE** /v1/posts/bulk-delete | Delete posts in bulk
 *PostsApi* | [**bulkUploadPosts**](docs/Api/PostsApi.md#bulkuploadposts) | **POST** /v1/posts/bulk-upload | Bulk upload from CSV
 *PostsApi* | [**createPost**](docs/Api/PostsApi.md#createpost) | **POST** /v1/posts | Create post
 *PostsApi* | [**deletePost**](docs/Api/PostsApi.md#deletepost) | **DELETE** /v1/posts/{postId} | Delete post
 *PostsApi* | [**editPost**](docs/Api/PostsApi.md#editpost) | **POST** /v1/posts/{postId}/edit | Edit published post
 *PostsApi* | [**getPost**](docs/Api/PostsApi.md#getpost) | **GET** /v1/posts/{postId} | Get post
+*PostsApi* | [**hidePost**](docs/Api/PostsApi.md#hidepost) | **POST** /v1/posts/{postId}/hide | Hide post
 *PostsApi* | [**listPosts**](docs/Api/PostsApi.md#listposts) | **GET** /v1/posts | List posts
 *PostsApi* | [**pinPost**](docs/Api/PostsApi.md#pinpost) | **POST** /v1/posts/{postId}/pin | Pin post
 *PostsApi* | [**retryPost**](docs/Api/PostsApi.md#retrypost) | **POST** /v1/posts/{postId}/retry | Retry failed post
@@ -1373,16 +1403,19 @@ Class | Method | HTTP request | Description
 *TreasuryApi* | [**confirmTopup**](docs/Api/TreasuryApi.md#confirmtopup) | **POST** /v1/balance/top-ups/{topupId}/confirm | Confirm a top-up
 *TreasuryApi* | [**createHostedTopup**](docs/Api/TreasuryApi.md#createhostedtopup) | **POST** /v1/balance/top-ups/hosted | Add funds on a hosted payment page
 *TreasuryApi* | [**createPayeeOnboardingLink**](docs/Api/TreasuryApi.md#createpayeeonboardinglink) | **POST** /v1/payees/{payeeId}/onboarding-link | Create a payee onboarding link
+*TreasuryApi* | [**createPaymentMethodSetupLink**](docs/Api/TreasuryApi.md#createpaymentmethodsetuplink) | **POST** /v1/billing/payment-methods/setup-link | Get a link to add a card
 *TreasuryApi* | [**createTopup**](docs/Api/TreasuryApi.md#createtopup) | **POST** /v1/balance/top-ups | Add funds
 *TreasuryApi* | [**createTransfer**](docs/Api/TreasuryApi.md#createtransfer) | **POST** /v1/transfers | Create a transfer (removed)
 *TreasuryApi* | [**getAutoRecharge**](docs/Api/TreasuryApi.md#getautorecharge) | **GET** /v1/balance/auto-recharge | Get auto top-up settings
 *TreasuryApi* | [**getBalance**](docs/Api/TreasuryApi.md#getbalance) | **GET** /v1/balance | Get balance
+*TreasuryApi* | [**getPaymentMethodSetupLink**](docs/Api/TreasuryApi.md#getpaymentmethodsetuplink) | **GET** /v1/billing/payment-methods/setup-link/{sessionId} | Get where a card link stands
 *TreasuryApi* | [**getPayoutBatch**](docs/Api/TreasuryApi.md#getpayoutbatch) | **GET** /v1/payout-batches/{batchId} | Get a payout batch
 *TreasuryApi* | [**getTopupInvoice**](docs/Api/TreasuryApi.md#gettopupinvoice) | **GET** /v1/balance/top-ups/{topupId}/invoice | Get a top-up invoice
 *TreasuryApi* | [**getTopupReceipt**](docs/Api/TreasuryApi.md#gettopupreceipt) | **GET** /v1/balance/top-ups/{topupId}/receipt | Get a top-up receipt
 *TreasuryApi* | [**getTopupStatement**](docs/Api/TreasuryApi.md#gettopupstatement) | **GET** /v1/balance/top-ups/{topupId}/statement | Get a top-up invoice (alias)
 *TreasuryApi* | [**getTransfer**](docs/Api/TreasuryApi.md#gettransfer) | **GET** /v1/transfers/{transferId} | Get a transfer
 *TreasuryApi* | [**listPayees**](docs/Api/TreasuryApi.md#listpayees) | **GET** /v1/payees | List payees
+*TreasuryApi* | [**listPaymentMethods**](docs/Api/TreasuryApi.md#listpaymentmethods) | **GET** /v1/billing/payment-methods | List saved cards
 *TreasuryApi* | [**listTopups**](docs/Api/TreasuryApi.md#listtopups) | **GET** /v1/balance/top-ups | List top-ups
 *TreasuryApi* | [**listTransfers**](docs/Api/TreasuryApi.md#listtransfers) | **GET** /v1/transfers | List transfers
 *TreasuryApi* | [**previewTopup**](docs/Api/TreasuryApi.md#previewtopup) | **POST** /v1/balance/top-ups/preview | Preview a top-up&#39;s tax
@@ -1395,12 +1428,18 @@ Class | Method | HTTP request | Description
 *TwitterEngagementApi* | [**searchTweets**](docs/Api/TwitterEngagementApi.md#searchtweets) | **GET** /v1/twitter/search | Search recent tweets
 *TwitterEngagementApi* | [**undoRetweet**](docs/Api/TwitterEngagementApi.md#undoretweet) | **DELETE** /v1/twitter/retweet | Undo retweet
 *TwitterEngagementApi* | [**unfollowUser**](docs/Api/TwitterEngagementApi.md#unfollowuser) | **DELETE** /v1/twitter/follow | Unfollow a user
+*UsageApi* | [**getAdsAddonAccess**](docs/Api/UsageApi.md#getadsaddonaccess) | **GET** /v1/user/ads-access | Check Ads add-on access
+*UsageApi* | [**getAnalyticsAddonAccess**](docs/Api/UsageApi.md#getanalyticsaddonaccess) | **GET** /v1/user/analytics-access | Check Analytics add-on access
 *UsageApi* | [**getBilling**](docs/Api/UsageApi.md#getbilling) | **GET** /v1/billing | Account billing snapshot (plan, cycle, balance, caps, status)
+*UsageApi* | [**getBillingDetails**](docs/Api/UsageApi.md#getbillingdetails) | **GET** /v1/billing/details | Get billing details
 *UsageApi* | [**getCallsUsage**](docs/Api/UsageApi.md#getcallsusage) | **GET** /v1/usage/calls | Calling usage and cost
+*UsageApi* | [**getInboxAddonAccess**](docs/Api/UsageApi.md#getinboxaddonaccess) | **GET** /v1/user/inbox-access | Check Inbox add-on access
 *UsageApi* | [**getSmsUsage**](docs/Api/UsageApi.md#getsmsusage) | **GET** /v1/usage/sms | SMS usage (volumes)
 *UsageApi* | [**getUsage**](docs/Api/UsageApi.md#getusage) | **GET** /v1/usage | Usage snapshot (default) or billed-spend metering (with params)
 *UsageApi* | [**getUsageStats**](docs/Api/UsageApi.md#getusagestats) | **GET** /v1/usage-stats | Get plan and usage snapshot (plan, limits, payment status)
 *UsageApi* | [**getXApiPricing**](docs/Api/UsageApi.md#getxapipricing) | **GET** /v1/billing/x-pricing | Get X API pricing table
+*UsageApi* | [**updateAutoUpgrade**](docs/Api/UsageApi.md#updateautoupgrade) | **PATCH** /v1/user/auto-upgrade | Turn plan auto-upgrade on or off
+*UsageApi* | [**updateBillingDetails**](docs/Api/UsageApi.md#updatebillingdetails) | **PATCH** /v1/billing/details | Update billing details
 *UsersApi* | [**getCurrentUser**](docs/Api/UsersApi.md#getcurrentuser) | **GET** /v1/users/me | Get the current user
 *UsersApi* | [**getUser**](docs/Api/UsersApi.md#getuser) | **GET** /v1/users/{userId} | Get user
 *UsersApi* | [**listUsers**](docs/Api/UsersApi.md#listusers) | **GET** /v1/users | List users
@@ -1433,6 +1472,9 @@ Class | Method | HTTP request | Description
 *VoiceApi* | [**transferVoiceCall**](docs/Api/VoiceApi.md#transfervoicecall) | **POST** /v1/voice/calls/{id}/transfer | Blind-transfer a live call
 *WebhooksApi* | [**createWebhookSettings**](docs/Api/WebhooksApi.md#createwebhooksettings) | **POST** /v1/webhooks/settings | Create webhook
 *WebhooksApi* | [**deleteWebhookSettings**](docs/Api/WebhooksApi.md#deletewebhooksettings) | **DELETE** /v1/webhooks/settings | Delete webhook
+*WebhooksApi* | [**getWebhookDeliveryStats**](docs/Api/WebhooksApi.md#getwebhookdeliverystats) | **GET** /v1/webhooks/logs/stats | Get delivery stats per webhook
+*WebhooksApi* | [**getWebhookLogFacets**](docs/Api/WebhooksApi.md#getwebhooklogfacets) | **GET** /v1/webhooks/logs/facets | Count webhook deliveries by status and event
+*WebhooksApi* | [**getWebhookLogHistogram**](docs/Api/WebhooksApi.md#getwebhookloghistogram) | **GET** /v1/webhooks/logs/histogram | Count webhook deliveries over time
 *WebhooksApi* | [**getWebhookLogs**](docs/Api/WebhooksApi.md#getwebhooklogs) | **GET** /v1/webhooks/logs | List webhook delivery logs
 *WebhooksApi* | [**getWebhookSettings**](docs/Api/WebhooksApi.md#getwebhooksettings) | **GET** /v1/webhooks/settings | List webhooks
 *WebhooksApi* | [**redeliverWebhookEvent**](docs/Api/WebhooksApi.md#redeliverwebhookevent) | **POST** /v1/webhooks/logs/redeliver | Redeliver a webhook event
@@ -1591,21 +1633,33 @@ Class | Method | HTTP request | Description
 - [AdCampaign](docs/Model/AdCampaign.md)
 - [AdCampaignBudget](docs/Model/AdCampaignBudget.md)
 - [AdCampaignOptimizationGoal](docs/Model/AdCampaignOptimizationGoal.md)
-- [AdCreative](docs/Model/AdCreative.md)
-- [AdCreativeAssetFeed](docs/Model/AdCreativeAssetFeed.md)
-- [AdCreativeAssetFeedImagesInner](docs/Model/AdCreativeAssetFeedImagesInner.md)
-- [AdCreativeAssetFeedVideosInner](docs/Model/AdCreativeAssetFeedVideosInner.md)
-- [AdCreativeAssets](docs/Model/AdCreativeAssets.md)
-- [AdCreativeAssetsMarketingImagesInner](docs/Model/AdCreativeAssetsMarketingImagesInner.md)
-- [AdCreativeAssetsSquareMarketingImagesInner](docs/Model/AdCreativeAssetsSquareMarketingImagesInner.md)
-- [AdCreativeCarouselCardsInner](docs/Model/AdCreativeCarouselCardsInner.md)
-- [AdCreativeCatalog](docs/Model/AdCreativeCatalog.md)
-- [AdCreativeCatalogFormatTransformationSpecInner](docs/Model/AdCreativeCatalogFormatTransformationSpecInner.md)
-- [AdCreativeDescriptionsInner](docs/Model/AdCreativeDescriptionsInner.md)
-- [AdCreativeHeadlinesInner](docs/Model/AdCreativeHeadlinesInner.md)
 - [AdDailyMetrics](docs/Model/AdDailyMetrics.md)
 - [AdEngagementCounts](docs/Model/AdEngagementCounts.md)
+- [AdFields](docs/Model/AdFields.md)
+- [AdFieldsAdSetBudget](docs/Model/AdFieldsAdSetBudget.md)
+- [AdFieldsAdSetLearning](docs/Model/AdFieldsAdSetLearning.md)
+- [AdFieldsBudget](docs/Model/AdFieldsBudget.md)
+- [AdFieldsCampaignBudget](docs/Model/AdFieldsCampaignBudget.md)
+- [AdFieldsCreative](docs/Model/AdFieldsCreative.md)
+- [AdFieldsCreativeAssetFeed](docs/Model/AdFieldsCreativeAssetFeed.md)
+- [AdFieldsCreativeAssetFeedImagesInner](docs/Model/AdFieldsCreativeAssetFeedImagesInner.md)
+- [AdFieldsCreativeAssetFeedVideosInner](docs/Model/AdFieldsCreativeAssetFeedVideosInner.md)
+- [AdFieldsCreativeAssets](docs/Model/AdFieldsCreativeAssets.md)
+- [AdFieldsCreativeAssetsMarketingImagesInner](docs/Model/AdFieldsCreativeAssetsMarketingImagesInner.md)
+- [AdFieldsCreativeAssetsSquareMarketingImagesInner](docs/Model/AdFieldsCreativeAssetsSquareMarketingImagesInner.md)
+- [AdFieldsCreativeCarouselCardsInner](docs/Model/AdFieldsCreativeCarouselCardsInner.md)
+- [AdFieldsCreativeCatalog](docs/Model/AdFieldsCreativeCatalog.md)
+- [AdFieldsCreativeCatalogFormatTransformationSpecInner](docs/Model/AdFieldsCreativeCatalogFormatTransformationSpecInner.md)
+- [AdFieldsCreativeDescriptionsInner](docs/Model/AdFieldsCreativeDescriptionsInner.md)
+- [AdFieldsCreativeHeadlinesInner](docs/Model/AdFieldsCreativeHeadlinesInner.md)
+- [AdFieldsPostId](docs/Model/AdFieldsPostId.md)
+- [AdFieldsPostIdAnyOf](docs/Model/AdFieldsPostIdAnyOf.md)
+- [AdFieldsPromotedObject](docs/Model/AdFieldsPromotedObject.md)
+- [AdFieldsSchedule](docs/Model/AdFieldsSchedule.md)
+- [AdFieldsTracking](docs/Model/AdFieldsTracking.md)
 - [AdFunnelCounts](docs/Model/AdFunnelCounts.md)
+- [AdIssues](docs/Model/AdIssues.md)
+- [AdIssuesIssuesInfoInner](docs/Model/AdIssuesIssuesInfoInner.md)
 - [AdKeyword](docs/Model/AdKeyword.md)
 - [AdKeywordMetrics](docs/Model/AdKeywordMetrics.md)
 - [AdKeywordQuality](docs/Model/AdKeywordQuality.md)
@@ -1668,7 +1722,6 @@ Class | Method | HTTP request | Description
 - [AdRuleSchedule](docs/Model/AdRuleSchedule.md)
 - [AdRuleScheduleQuietHours](docs/Model/AdRuleScheduleQuietHours.md)
 - [AdRuleScheduleTimesInner](docs/Model/AdRuleScheduleTimesInner.md)
-- [AdSchedule](docs/Model/AdSchedule.md)
 - [AdScheduleWindow](docs/Model/AdScheduleWindow.md)
 - [AdSetMetricRow](docs/Model/AdSetMetricRow.md)
 - [AdSetMetricsResponse](docs/Model/AdSetMetricsResponse.md)
@@ -1677,6 +1730,7 @@ Class | Method | HTTP request | Description
 - [AdTracking](docs/Model/AdTracking.md)
 - [AdTreeAdSet](docs/Model/AdTreeAdSet.md)
 - [AdTreeAdSetAdSetBudget](docs/Model/AdTreeAdSetAdSetBudget.md)
+- [AdTreeAdSetAdsInner](docs/Model/AdTreeAdSetAdsInner.md)
 - [AdTreeAdSetAttributionSpecInner](docs/Model/AdTreeAdSetAttributionSpecInner.md)
 - [AdTreeAdSetBudget](docs/Model/AdTreeAdSetBudget.md)
 - [AdTreeAdSetPromotedObject](docs/Model/AdTreeAdSetPromotedObject.md)
@@ -1689,8 +1743,9 @@ Class | Method | HTTP request | Description
 - [AdTreeCampaignSchedule](docs/Model/AdTreeCampaignSchedule.md)
 - [AdTreeResponse](docs/Model/AdTreeResponse.md)
 - [AdTreeResponsePreviousRange](docs/Model/AdTreeResponsePreviousRange.md)
+- [AdValidationResult](docs/Model/AdValidationResult.md)
+- [AdValidationResultResultsInner](docs/Model/AdValidationResultResultsInner.md)
 - [AdWithIssues](docs/Model/AdWithIssues.md)
-- [AdWithIssuesAllOfIssuesInfo](docs/Model/AdWithIssuesAllOfIssuesInfo.md)
 - [AdWriteValidation](docs/Model/AdWriteValidation.md)
 - [AdWriteValidationResult](docs/Model/AdWriteValidationResult.md)
 - [AddAccountCallAssets201Response](docs/Model/AddAccountCallAssets201Response.md)
@@ -1798,8 +1853,20 @@ Class | Method | HTTP request | Description
 - [AnalyticsOffAccount](docs/Model/AnalyticsOffAccount.md)
 - [AnalyticsOverview](docs/Model/AnalyticsOverview.md)
 - [AnalyticsOverviewDataStaleness](docs/Model/AnalyticsOverviewDataStaleness.md)
+- [AnalyticsShareCard](docs/Model/AnalyticsShareCard.md)
+- [AnalyticsShareCardExposure](docs/Model/AnalyticsShareCardExposure.md)
+- [AnalyticsShareCardFollowers](docs/Model/AnalyticsShareCardFollowers.md)
+- [AnalyticsShareCardInteractions](docs/Model/AnalyticsShareCardInteractions.md)
+- [AnalyticsShareCardPeriod](docs/Model/AnalyticsShareCardPeriod.md)
+- [AnalyticsShareCardSubject](docs/Model/AnalyticsShareCardSubject.md)
+- [AnalyticsShareCardSubjectOneOf](docs/Model/AnalyticsShareCardSubjectOneOf.md)
+- [AnalyticsShareCardSubjectOneOf1](docs/Model/AnalyticsShareCardSubjectOneOf1.md)
+- [AnalyticsShareCardSubjectOneOf1PlatformsInner](docs/Model/AnalyticsShareCardSubjectOneOf1PlatformsInner.md)
+- [AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure](docs/Model/AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure.md)
+- [AnalyticsShareCardTopPost](docs/Model/AnalyticsShareCardTopPost.md)
 - [AnalyticsSinglePostResponse](docs/Model/AnalyticsSinglePostResponse.md)
 - [AnalyticsSinglePostResponseMediaItemsInner](docs/Model/AnalyticsSinglePostResponseMediaItemsInner.md)
+- [AnswerManagedAdsInfoRequestRequest](docs/Model/AnswerManagedAdsInfoRequestRequest.md)
 - [AnyWebsite](docs/Model/AnyWebsite.md)
 - [ApiChangelogEntry](docs/Model/ApiChangelogEntry.md)
 - [ApiChangelogEntryChanges](docs/Model/ApiChangelogEntryChanges.md)
@@ -1809,6 +1876,8 @@ Class | Method | HTTP request | Description
 - [ApiKey](docs/Model/ApiKey.md)
 - [ApiKeyCreatedBy](docs/Model/ApiKeyCreatedBy.md)
 - [ApiKeyProfileIdsInner](docs/Model/ApiKeyProfileIdsInner.md)
+- [ApiKeyRateLimitError](docs/Model/ApiKeyRateLimitError.md)
+- [ApiKeyRateLimitErrorDetails](docs/Model/ApiKeyRateLimitErrorDetails.md)
 - [AppLovinAdsPlatformData](docs/Model/AppLovinAdsPlatformData.md)
 - [AppLovinAdsPlatformDataAssetsInner](docs/Model/AppLovinAdsPlatformDataAssetsInner.md)
 - [AppLovinAdsPlatformDataAssetsInnerOneOf](docs/Model/AppLovinAdsPlatformDataAssetsInnerOneOf.md)
@@ -1994,6 +2063,9 @@ Class | Method | HTTP request | Description
 - [BatchGetGoogleBusinessReviews200ResponseLocationReviewsInner](docs/Model/BatchGetGoogleBusinessReviews200ResponseLocationReviewsInner.md)
 - [BatchGetGoogleBusinessReviewsRequest](docs/Model/BatchGetGoogleBusinessReviewsRequest.md)
 - [BidStrategy](docs/Model/BidStrategy.md)
+- [BillingDetails](docs/Model/BillingDetails.md)
+- [BillingDetailsAddress](docs/Model/BillingDetailsAddress.md)
+- [BillingDetailsTaxIdsInner](docs/Model/BillingDetailsTaxIdsInner.md)
 - [BillingSnapshot](docs/Model/BillingSnapshot.md)
 - [BillingSnapshotBalance](docs/Model/BillingSnapshotBalance.md)
 - [BillingSnapshotCaps](docs/Model/BillingSnapshotCaps.md)
@@ -2051,11 +2123,17 @@ Class | Method | HTTP request | Description
 - [BulkCreateContacts200Response](docs/Model/BulkCreateContacts200Response.md)
 - [BulkCreateContactsRequest](docs/Model/BulkCreateContactsRequest.md)
 - [BulkCreateContactsRequestContactsInner](docs/Model/BulkCreateContactsRequestContactsInner.md)
+- [BulkDeletePosts200Response](docs/Model/BulkDeletePosts200Response.md)
+- [BulkDeletePosts400Response](docs/Model/BulkDeletePosts400Response.md)
+- [BulkDeletePosts400ResponseOneOf](docs/Model/BulkDeletePosts400ResponseOneOf.md)
+- [BulkDeletePostsRequest](docs/Model/BulkDeletePostsRequest.md)
+- [BulkDeletePostsRequestFilters](docs/Model/BulkDeletePostsRequestFilters.md)
 - [BulkUpdateAdCampaignStatus200Response](docs/Model/BulkUpdateAdCampaignStatus200Response.md)
 - [BulkUpdateAdCampaignStatus200ResponseResultsInner](docs/Model/BulkUpdateAdCampaignStatus200ResponseResultsInner.md)
 - [BulkUpdateAdCampaignStatus200ResponseTotals](docs/Model/BulkUpdateAdCampaignStatus200ResponseTotals.md)
 - [BulkUpdateAdCampaignStatusRequest](docs/Model/BulkUpdateAdCampaignStatusRequest.md)
 - [BulkUpdateAdCampaignStatusRequestCampaignsInner](docs/Model/BulkUpdateAdCampaignStatusRequestCampaignsInner.md)
+- [BulkUploadPosts429Response](docs/Model/BulkUploadPosts429Response.md)
 - [BulkUploadResult](docs/Model/BulkUploadResult.md)
 - [BulkUploadResultRateLimitedAccountsInner](docs/Model/BulkUploadResultRateLimitedAccountsInner.md)
 - [BulkUploadResultResultsInner](docs/Model/BulkUploadResultResultsInner.md)
@@ -2205,6 +2283,7 @@ Class | Method | HTTP request | Description
 - [CheckPhoneNumberPortabilityRequest](docs/Model/CheckPhoneNumberPortabilityRequest.md)
 - [CheckTrackingSiteTag200Response](docs/Model/CheckTrackingSiteTag200Response.md)
 - [CheckTrackingSiteTag200ResponseFailure](docs/Model/CheckTrackingSiteTag200ResponseFailure.md)
+- [CheckTrackingSiteTag200ResponsePublishedContainersInner](docs/Model/CheckTrackingSiteTag200ResponsePublishedContainersInner.md)
 - [CheckVerification200Response](docs/Model/CheckVerification200Response.md)
 - [CheckVerificationRequest](docs/Model/CheckVerificationRequest.md)
 - [CheckWhatsAppNumberAvailability200Response](docs/Model/CheckWhatsAppNumberAvailability200Response.md)
@@ -2213,6 +2292,7 @@ Class | Method | HTTP request | Description
 - [CommentAttachment](docs/Model/CommentAttachment.md)
 - [CommentAutomationActions](docs/Model/CommentAutomationActions.md)
 - [CommentAutomationAudience](docs/Model/CommentAutomationAudience.md)
+- [CommentAutomationCheck](docs/Model/CommentAutomationCheck.md)
 - [CommentAutomationDefinition](docs/Model/CommentAutomationDefinition.md)
 - [CommentAutomationDefinitionGraph](docs/Model/CommentAutomationDefinitionGraph.md)
 - [CommentAutomationDefinitionGraphEdgesInner](docs/Model/CommentAutomationDefinitionGraphEdgesInner.md)
@@ -2300,6 +2380,8 @@ Class | Method | HTTP request | Description
 - [ConfigureTikTokAdsBrandIdentity200Response](docs/Model/ConfigureTikTokAdsBrandIdentity200Response.md)
 - [ConfigureTikTokAdsBrandIdentityRequest](docs/Model/ConfigureTikTokAdsBrandIdentityRequest.md)
 - [ConfirmBrandedCallingAuthorizerEmailRequest](docs/Model/ConfirmBrandedCallingAuthorizerEmailRequest.md)
+- [ConnectAdRollAdsCredentials200Response](docs/Model/ConnectAdRollAdsCredentials200Response.md)
+- [ConnectAdRollAdsCredentialsRequest](docs/Model/ConnectAdRollAdsCredentialsRequest.md)
 - [ConnectAds200Response](docs/Model/ConnectAds200Response.md)
 - [ConnectAds200ResponseOneOf](docs/Model/ConnectAds200ResponseOneOf.md)
 - [ConnectAds200ResponseOneOf1](docs/Model/ConnectAds200ResponseOneOf1.md)
@@ -2336,12 +2418,16 @@ Class | Method | HTTP request | Description
 - [ConnectManagedAdAccountConversions200Response](docs/Model/ConnectManagedAdAccountConversions200Response.md)
 - [ConnectManagedAdAccountPage200Response](docs/Model/ConnectManagedAdAccountPage200Response.md)
 - [ConnectManagedAdAccountPageRequest](docs/Model/ConnectManagedAdAccountPageRequest.md)
+- [ConnectNextdoorAdsCredentials200Response](docs/Model/ConnectNextdoorAdsCredentials200Response.md)
+- [ConnectNextdoorAdsCredentialsRequest](docs/Model/ConnectNextdoorAdsCredentialsRequest.md)
 - [ConnectOpenAIAdsCredentials200Response](docs/Model/ConnectOpenAIAdsCredentials200Response.md)
 - [ConnectOpenAIAdsCredentialsRequest](docs/Model/ConnectOpenAIAdsCredentialsRequest.md)
 - [ConnectOutbrainAdsCredentials200Response](docs/Model/ConnectOutbrainAdsCredentials200Response.md)
 - [ConnectOutbrainAdsCredentialsRequest](docs/Model/ConnectOutbrainAdsCredentialsRequest.md)
 - [ConnectPaddleCredentials200Response](docs/Model/ConnectPaddleCredentials200Response.md)
 - [ConnectPaddleCredentialsRequest](docs/Model/ConnectPaddleCredentialsRequest.md)
+- [ConnectQuoraAdsCredentials200Response](docs/Model/ConnectQuoraAdsCredentials200Response.md)
+- [ConnectQuoraAdsCredentialsRequest](docs/Model/ConnectQuoraAdsCredentialsRequest.md)
 - [ConnectShopifyWithToken200Response](docs/Model/ConnectShopifyWithToken200Response.md)
 - [ConnectShopifyWithToken200ResponseAccount](docs/Model/ConnectShopifyWithToken200ResponseAccount.md)
 - [ConnectShopifyWithTokenRequest](docs/Model/ConnectShopifyWithTokenRequest.md)
@@ -2627,7 +2713,8 @@ Class | Method | HTTP request | Description
 - [CreateInboxConversation422Response](docs/Model/CreateInboxConversation422Response.md)
 - [CreateInboxConversation422ResponseAnyOf](docs/Model/CreateInboxConversation422ResponseAnyOf.md)
 - [CreateInboxConversation429Response](docs/Model/CreateInboxConversation429Response.md)
-- [CreateInboxConversation429ResponseAnyOf](docs/Model/CreateInboxConversation429ResponseAnyOf.md)
+- [CreateInboxConversation429ResponseOneOf](docs/Model/CreateInboxConversation429ResponseOneOf.md)
+- [CreateInboxConversation429ResponseOneOfAnyOf](docs/Model/CreateInboxConversation429ResponseOneOfAnyOf.md)
 - [CreateInboxConversation502Response](docs/Model/CreateInboxConversation502Response.md)
 - [CreateInboxConversationRequest](docs/Model/CreateInboxConversationRequest.md)
 - [CreateInboxConversationRequestHeaderLocation](docs/Model/CreateInboxConversationRequestHeaderLocation.md)
@@ -2655,8 +2742,6 @@ Class | Method | HTTP request | Description
 - [CreateManagedAdsEnrollment202Response](docs/Model/CreateManagedAdsEnrollment202Response.md)
 - [CreateManagedAdsEnrollment202ResponseBillingSwitch](docs/Model/CreateManagedAdsEnrollment202ResponseBillingSwitch.md)
 - [CreateManagedAdsEnrollmentRequest](docs/Model/CreateManagedAdsEnrollmentRequest.md)
-- [CreateMessagingAd200Response](docs/Model/CreateMessagingAd200Response.md)
-- [CreateMessagingAd200ResponseResultsInner](docs/Model/CreateMessagingAd200ResponseResultsInner.md)
 - [CreateMessagingAd201Response](docs/Model/CreateMessagingAd201Response.md)
 - [CreateMessagingAdRequest](docs/Model/CreateMessagingAdRequest.md)
 - [CreateMetaAdAccountRequest](docs/Model/CreateMetaAdAccountRequest.md)
@@ -2666,6 +2751,8 @@ Class | Method | HTTP request | Description
 - [CreatePartnershipAdCode201Response](docs/Model/CreatePartnershipAdCode201Response.md)
 - [CreatePartnershipAdCodeRequest](docs/Model/CreatePartnershipAdCodeRequest.md)
 - [CreatePayeeOnboardingLink200Response](docs/Model/CreatePayeeOnboardingLink200Response.md)
+- [CreatePaymentMethodSetupLink201Response](docs/Model/CreatePaymentMethodSetupLink201Response.md)
+- [CreatePaymentMethodSetupLinkRequest](docs/Model/CreatePaymentMethodSetupLinkRequest.md)
 - [CreatePhoneNumberKycLink200Response](docs/Model/CreatePhoneNumberKycLink200Response.md)
 - [CreatePhoneNumberKycLinkRequest](docs/Model/CreatePhoneNumberKycLinkRequest.md)
 - [CreatePhoneNumberKycLinkRequestBranding](docs/Model/CreatePhoneNumberKycLinkRequestBranding.md)
@@ -2693,6 +2780,7 @@ Class | Method | HTTP request | Description
 - [CreatePost422Response](docs/Model/CreatePost422Response.md)
 - [CreatePost422ResponseDetails](docs/Model/CreatePost422ResponseDetails.md)
 - [CreatePost429Response](docs/Model/CreatePost429Response.md)
+- [CreatePost429ResponseOneOf](docs/Model/CreatePost429ResponseOneOf.md)
 - [CreatePostRequest](docs/Model/CreatePostRequest.md)
 - [CreatePostRequestPlatformsInner](docs/Model/CreatePostRequestPlatformsInner.md)
 - [CreatePostRequestPlatformsInnerPlatformSpecificData](docs/Model/CreatePostRequestPlatformsInnerPlatformSpecificData.md)
@@ -2828,6 +2916,7 @@ Class | Method | HTTP request | Description
 - [CreatorCampaignEconomicsPerPost](docs/Model/CreatorCampaignEconomicsPerPost.md)
 - [CreatorCampaignEconomicsPool](docs/Model/CreatorCampaignEconomicsPool.md)
 - [CreatorCampaignEconomicsRetainer](docs/Model/CreatorCampaignEconomicsRetainer.md)
+- [CreatorCampaignPayTerms](docs/Model/CreatorCampaignPayTerms.md)
 - [CreatorCampaignSampleProduct](docs/Model/CreatorCampaignSampleProduct.md)
 - [CreatorCampaignSampleProductVariantsInner](docs/Model/CreatorCampaignSampleProductVariantsInner.md)
 - [CreatorCampaignViewBonuses](docs/Model/CreatorCampaignViewBonuses.md)
@@ -2882,6 +2971,8 @@ Class | Method | HTTP request | Description
 - [DeclareEmailSendAs200Response](docs/Model/DeclareEmailSendAs200Response.md)
 - [DeclareEmailSendAsRequest](docs/Model/DeclareEmailSendAsRequest.md)
 - [DeclineCampaignSampleRequest](docs/Model/DeclineCampaignSampleRequest.md)
+- [DeleteAccount200Response](docs/Model/DeleteAccount200Response.md)
+- [DeleteAccount200ResponseWarning](docs/Model/DeleteAccount200ResponseWarning.md)
 - [DeleteAccountGroup200Response](docs/Model/DeleteAccountGroup200Response.md)
 - [DeleteAdCampaign200Response](docs/Model/DeleteAdCampaign200Response.md)
 - [DeleteAdCampaignRequest](docs/Model/DeleteAdCampaignRequest.md)
@@ -2892,6 +2983,7 @@ Class | Method | HTTP request | Description
 - [DeleteAdNegativeKeywordList200Response](docs/Model/DeleteAdNegativeKeywordList200Response.md)
 - [DeleteAdSet200Response](docs/Model/DeleteAdSet200Response.md)
 - [DeleteAdVideo200Response](docs/Model/DeleteAdVideo200Response.md)
+- [DeleteAiProviderKey200Response](docs/Model/DeleteAiProviderKey200Response.md)
 - [DeleteAutomationTemplate200Response](docs/Model/DeleteAutomationTemplate200Response.md)
 - [DeleteBrandedCallingEnterprise200Response](docs/Model/DeleteBrandedCallingEnterprise200Response.md)
 - [DeleteCommerceCatalogSync200Response](docs/Model/DeleteCommerceCatalogSync200Response.md)
@@ -2971,8 +3063,8 @@ Class | Method | HTTP request | Description
 - [DuplicateAdSet200Response](docs/Model/DuplicateAdSet200Response.md)
 - [DuplicateAdSetRequest](docs/Model/DuplicateAdSetRequest.md)
 - [DuplicateCommerceProductRequest](docs/Model/DuplicateCommerceProductRequest.md)
-- [DuplicateWorkflow201Response](docs/Model/DuplicateWorkflow201Response.md)
-- [DuplicateWorkflow201ResponseWorkflow](docs/Model/DuplicateWorkflow201ResponseWorkflow.md)
+- [DuplicateWorkflow200Response](docs/Model/DuplicateWorkflow200Response.md)
+- [DuplicateWorkflow200ResponseWorkflow](docs/Model/DuplicateWorkflow200ResponseWorkflow.md)
 - [EditAdNegativeKeywordListKeywordsRequest](docs/Model/EditAdNegativeKeywordListKeywordsRequest.md)
 - [EditCampaignNegativeKeywordListsRequest](docs/Model/EditCampaignNegativeKeywordListsRequest.md)
 - [EditCampaignNegativeKeywords200Response](docs/Model/EditCampaignNegativeKeywords200Response.md)
@@ -3046,6 +3138,7 @@ Class | Method | HTTP request | Description
 - [EventConsent](docs/Model/EventConsent.md)
 - [EventCorrection](docs/Model/EventCorrection.md)
 - [EventDestination](docs/Model/EventDestination.md)
+- [EventSendWarning](docs/Model/EventSendWarning.md)
 - [Expired](docs/Model/Expired.md)
 - [ExternalPostMediaItem](docs/Model/ExternalPostMediaItem.md)
 - [ExternalPostSummary](docs/Model/ExternalPostSummary.md)
@@ -3157,6 +3250,7 @@ Class | Method | HTTP request | Description
 - [GetAdBudget200Response](docs/Model/GetAdBudget200Response.md)
 - [GetAdBudget200ResponseAdBudget](docs/Model/GetAdBudget200ResponseAdBudget.md)
 - [GetAdBudget200ResponseAdBudgetAccountsInner](docs/Model/GetAdBudget200ResponseAdBudgetAccountsInner.md)
+- [GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit](docs/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md)
 - [GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause](docs/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md)
 - [GetAdBudget200ResponseAdBudgetEnrollment](docs/Model/GetAdBudget200ResponseAdBudgetEnrollment.md)
 - [GetAdBudget200ResponseAdBudgetNegativeBreakdown](docs/Model/GetAdBudget200ResponseAdBudgetNegativeBreakdown.md)
@@ -3205,6 +3299,7 @@ Class | Method | HTTP request | Description
 - [GetAdVideoStatus200ResponseVideo](docs/Model/GetAdVideoStatus200ResponseVideo.md)
 - [GetAdsActivityLog200Response](docs/Model/GetAdsActivityLog200Response.md)
 - [GetAdsActivityLog200ResponsePaging](docs/Model/GetAdsActivityLog200ResponsePaging.md)
+- [GetAdsAddonAccess200Response](docs/Model/GetAdsAddonAccess200Response.md)
 - [GetAdsSearchTerms200Response](docs/Model/GetAdsSearchTerms200Response.md)
 - [GetAdsSearchTerms200ResponseDataInner](docs/Model/GetAdsSearchTerms200ResponseDataInner.md)
 - [GetAdsSearchTerms200ResponsePaging](docs/Model/GetAdsSearchTerms200ResponsePaging.md)
@@ -3219,6 +3314,10 @@ Class | Method | HTTP request | Description
 - [GetAnalytics200Response](docs/Model/GetAnalytics200Response.md)
 - [GetAnalytics400Response](docs/Model/GetAnalytics400Response.md)
 - [GetAnalytics402Response](docs/Model/GetAnalytics402Response.md)
+- [GetAnalyticsAddonAccess200Response](docs/Model/GetAnalyticsAddonAccess200Response.md)
+- [GetAnalyticsAddonAccess200ResponseAnalytics](docs/Model/GetAnalyticsAddonAccess200ResponseAnalytics.md)
+- [GetAnalyticsAddonAccess200ResponseAppSumoTier](docs/Model/GetAnalyticsAddonAccess200ResponseAppSumoTier.md)
+- [GetAnalyticsAddonAccess200ResponsePlan](docs/Model/GetAnalyticsAddonAccess200ResponsePlan.md)
 - [GetAnalyticsDashboard200Response](docs/Model/GetAnalyticsDashboard200Response.md)
 - [GetAnalyticsDashboard200ResponseDailyInner](docs/Model/GetAnalyticsDashboard200ResponseDailyInner.md)
 - [GetAnalyticsDashboard200ResponseDateRange](docs/Model/GetAnalyticsDashboard200ResponseDateRange.md)
@@ -3282,6 +3381,7 @@ Class | Method | HTTP request | Description
 - [GetCampaignTargeting200ResponseLocationsInner](docs/Model/GetCampaignTargeting200ResponseLocationsInner.md)
 - [GetCommentAutomation200Response](docs/Model/GetCommentAutomation200Response.md)
 - [GetCommentAutomation200ResponseAutomation](docs/Model/GetCommentAutomation200ResponseAutomation.md)
+- [GetCommentLinkTracking200Response](docs/Model/GetCommentLinkTracking200Response.md)
 - [GetCommerceCustomer200Response](docs/Model/GetCommerceCustomer200Response.md)
 - [GetCommerceOrder200Response](docs/Model/GetCommerceOrder200Response.md)
 - [GetCommerceStore200Response](docs/Model/GetCommerceStore200Response.md)
@@ -3293,6 +3393,9 @@ Class | Method | HTTP request | Description
 - [GetContactChannels200ResponseChannelsInner](docs/Model/GetContactChannels200ResponseChannelsInner.md)
 - [GetContentDecay200Response](docs/Model/GetContentDecay200Response.md)
 - [GetContentDecay200ResponseBucketsInner](docs/Model/GetContentDecay200ResponseBucketsInner.md)
+- [GetContentFormatBreakdown200Response](docs/Model/GetContentFormatBreakdown200Response.md)
+- [GetContentFormatBreakdown200ResponseFormatsInner](docs/Model/GetContentFormatBreakdown200ResponseFormatsInner.md)
+- [GetContentFormatBreakdown200ResponseOverall](docs/Model/GetContentFormatBreakdown200ResponseOverall.md)
 - [GetConversionPaths200Response](docs/Model/GetConversionPaths200Response.md)
 - [GetConversionPaths200ResponsePathsInner](docs/Model/GetConversionPaths200ResponsePathsInner.md)
 - [GetConversionsQuality200Response](docs/Model/GetConversionsQuality200Response.md)
@@ -3332,6 +3435,7 @@ Class | Method | HTTP request | Description
 - [GetEventsOverview200ResponseEventNamesInner](docs/Model/GetEventsOverview200ResponseEventNamesInner.md)
 - [GetEventsOverview200ResponsePlatformsInner](docs/Model/GetEventsOverview200ResponsePlatformsInner.md)
 - [GetEventsOverview200ResponsePlatformsInnerDroppedToday](docs/Model/GetEventsOverview200ResponsePlatformsInnerDroppedToday.md)
+- [GetEventsOverview200ResponsePlatformsInnerWarningsInner](docs/Model/GetEventsOverview200ResponsePlatformsInnerWarningsInner.md)
 - [GetEventsOverview200ResponseSitesInner](docs/Model/GetEventsOverview200ResponseSitesInner.md)
 - [GetEventsOverview200ResponseSitesInnerTotals](docs/Model/GetEventsOverview200ResponseSitesInnerTotals.md)
 - [GetEventsOverview200ResponseSourcesInner](docs/Model/GetEventsOverview200ResponseSourcesInner.md)
@@ -3420,6 +3524,8 @@ Class | Method | HTTP request | Description
 - [GetImessageGroup200ResponseGroup](docs/Model/GetImessageGroup200ResponseGroup.md)
 - [GetImessageSender200Response](docs/Model/GetImessageSender200Response.md)
 - [GetImessageSender200ResponseHealth](docs/Model/GetImessageSender200ResponseHealth.md)
+- [GetInboxAddonAccess200Response](docs/Model/GetInboxAddonAccess200Response.md)
+- [GetInboxAddonAccess200ResponseSubscription](docs/Model/GetInboxAddonAccess200ResponseSubscription.md)
 - [GetInboxConversation200Response](docs/Model/GetInboxConversation200Response.md)
 - [GetInboxConversation200ResponseData](docs/Model/GetInboxConversation200ResponseData.md)
 - [GetInboxConversationAnalytics200Response](docs/Model/GetInboxConversationAnalytics200Response.md)
@@ -3502,6 +3608,8 @@ Class | Method | HTTP request | Description
 - [GetLinkedInSupplyForecast200ResponseForecastInnerTimeSeriesInnerAdForecastRange](docs/Model/GetLinkedInSupplyForecast200ResponseForecastInnerTimeSeriesInnerAdForecastRange.md)
 - [GetLinkedInSupplyForecastRequest](docs/Model/GetLinkedInSupplyForecastRequest.md)
 - [GetLinkedInSupplyForecastRequestCompetingBid](docs/Model/GetLinkedInSupplyForecastRequestCompetingBid.md)
+- [GetLogFacets200Response](docs/Model/GetLogFacets200Response.md)
+- [GetLogFacets200ResponseFacets](docs/Model/GetLogFacets200ResponseFacets.md)
 - [GetLtvCohorts200Response](docs/Model/GetLtvCohorts200Response.md)
 - [GetLtvCohorts200ResponseCohortsInner](docs/Model/GetLtvCohorts200ResponseCohortsInner.md)
 - [GetLtvCohorts200ResponseCohortsInnerRevenue](docs/Model/GetLtvCohorts200ResponseCohortsInnerRevenue.md)
@@ -3531,6 +3639,8 @@ Class | Method | HTTP request | Description
 - [GetOAuthUserInfo200Response](docs/Model/GetOAuthUserInfo200Response.md)
 - [GetPaddleSettings200Response](docs/Model/GetPaddleSettings200Response.md)
 - [GetPageWebhookSubscription200Response](docs/Model/GetPageWebhookSubscription200Response.md)
+- [GetPaymentMethodSetupLink200Response](docs/Model/GetPaymentMethodSetupLink200Response.md)
+- [GetPaymentMethodSetupLink200ResponseVerification](docs/Model/GetPaymentMethodSetupLink200ResponseVerification.md)
 - [GetPayoutBatch200Response](docs/Model/GetPayoutBatch200Response.md)
 - [GetPendingOAuthData200Response](docs/Model/GetPendingOAuthData200Response.md)
 - [GetPendingOAuthData200ResponseOrganizationsInner](docs/Model/GetPendingOAuthData200ResponseOrganizationsInner.md)
@@ -3605,6 +3715,7 @@ Class | Method | HTTP request | Description
 - [GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowDuet](docs/Model/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowDuet.md)
 - [GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowStitch](docs/Model/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowStitch.md)
 - [GetTikTokCreatorInfo200ResponsePrivacyLevelsInner](docs/Model/GetTikTokCreatorInfo200ResponsePrivacyLevelsInner.md)
+- [GetTikTokCreatorInfo429Response](docs/Model/GetTikTokCreatorInfo429Response.md)
 - [GetTikTokDemographics200Response](docs/Model/GetTikTokDemographics200Response.md)
 - [GetTikTokDemographics200ResponseDemographicsValueInner](docs/Model/GetTikTokDemographics200ResponseDemographicsValueInner.md)
 - [GetTikTokDemographics412Response](docs/Model/GetTikTokDemographics412Response.md)
@@ -3615,6 +3726,7 @@ Class | Method | HTTP request | Description
 - [GetTikTokSmartPlusMaterialReport200ResponseRowsInnerMetrics](docs/Model/GetTikTokSmartPlusMaterialReport200ResponseRowsInnerMetrics.md)
 - [GetTopupInvoice200Response](docs/Model/GetTopupInvoice200Response.md)
 - [GetTopupReceipt200Response](docs/Model/GetTopupReceipt200Response.md)
+- [GetTrackingSiteDnsSetup200Response](docs/Model/GetTrackingSiteDnsSetup200Response.md)
 - [GetTrackingTag200Response](docs/Model/GetTrackingTag200Response.md)
 - [GetTrackingTagDiagnostics200Response](docs/Model/GetTrackingTagDiagnostics200Response.md)
 - [GetTrackingTagStats200Response](docs/Model/GetTrackingTagStats200Response.md)
@@ -3625,6 +3737,7 @@ Class | Method | HTTP request | Description
 - [GetTweet200Response](docs/Model/GetTweet200Response.md)
 - [GetTweet200ResponseTweet](docs/Model/GetTweet200ResponseTweet.md)
 - [GetUsage200Response](docs/Model/GetUsage200Response.md)
+- [GetUsage429Response](docs/Model/GetUsage429Response.md)
 - [GetUser200Response](docs/Model/GetUser200Response.md)
 - [GetUser200ResponseUser](docs/Model/GetUser200ResponseUser.md)
 - [GetValueRuleSet200Response](docs/Model/GetValueRuleSet200Response.md)
@@ -3635,9 +3748,15 @@ Class | Method | HTTP request | Description
 - [GetVoiceCallEstimate200ResponseRates](docs/Model/GetVoiceCallEstimate200ResponseRates.md)
 - [GetVoiceCallEstimate200ResponseTrunk](docs/Model/GetVoiceCallEstimate200ResponseTrunk.md)
 - [GetWebflowConnectUrl200Response](docs/Model/GetWebflowConnectUrl200Response.md)
+- [GetWebhookDeliveryStats200Response](docs/Model/GetWebhookDeliveryStats200Response.md)
+- [GetWebhookDeliveryStats200ResponseStatsValue](docs/Model/GetWebhookDeliveryStats200ResponseStatsValue.md)
+- [GetWebhookLogFacets200Response](docs/Model/GetWebhookLogFacets200Response.md)
+- [GetWebhookLogFacets200ResponseFacets](docs/Model/GetWebhookLogFacets200ResponseFacets.md)
+- [GetWebhookLogHistogram200Response](docs/Model/GetWebhookLogHistogram200Response.md)
 - [GetWebhookLogs200Response](docs/Model/GetWebhookLogs200Response.md)
 - [GetWebhookLogs200ResponsePagination](docs/Model/GetWebhookLogs200ResponsePagination.md)
 - [GetWebhookSettings200Response](docs/Model/GetWebhookSettings200Response.md)
+- [GetWechatConnectUrl200Response](docs/Model/GetWechatConnectUrl200Response.md)
 - [GetWechatIpWhitelist200Response](docs/Model/GetWechatIpWhitelist200Response.md)
 - [GetWechatServerConfig200Response](docs/Model/GetWechatServerConfig200Response.md)
 - [GetWechatServerConfig200ResponseServer](docs/Model/GetWechatServerConfig200ResponseServer.md)
@@ -3816,6 +3935,7 @@ Class | Method | HTTP request | Description
 - [HideAdCommentRequest](docs/Model/HideAdCommentRequest.md)
 - [HideInboxComment200Response](docs/Model/HideInboxComment200Response.md)
 - [HideInboxCommentRequest](docs/Model/HideInboxCommentRequest.md)
+- [HidePost200Response](docs/Model/HidePost200Response.md)
 - [HubSpotContactProperty](docs/Model/HubSpotContactProperty.md)
 - [HubSpotContactPropertyOptionsInner](docs/Model/HubSpotContactPropertyOptionsInner.md)
 - [HubSpotQualifiedLeads](docs/Model/HubSpotQualifiedLeads.md)
@@ -3863,16 +3983,20 @@ Class | Method | HTTP request | Description
 - [InitiateWhatsAppCallRequest](docs/Model/InitiateWhatsAppCallRequest.md)
 - [InlineObject](docs/Model/InlineObject.md)
 - [InlineObject1](docs/Model/InlineObject1.md)
+- [InlineObject10](docs/Model/InlineObject10.md)
+- [InlineObject10Details](docs/Model/InlineObject10Details.md)
 - [InlineObject2](docs/Model/InlineObject2.md)
-- [InlineObject2Data](docs/Model/InlineObject2Data.md)
 - [InlineObject3](docs/Model/InlineObject3.md)
+- [InlineObject3Data](docs/Model/InlineObject3Data.md)
 - [InlineObject4](docs/Model/InlineObject4.md)
 - [InlineObject5](docs/Model/InlineObject5.md)
 - [InlineObject6](docs/Model/InlineObject6.md)
-- [InlineObject6Details](docs/Model/InlineObject6Details.md)
 - [InlineObject7](docs/Model/InlineObject7.md)
-- [InlineObject7Details](docs/Model/InlineObject7Details.md)
-- [InlineObjectAllOfDetails](docs/Model/InlineObjectAllOfDetails.md)
+- [InlineObject8](docs/Model/InlineObject8.md)
+- [InlineObject9](docs/Model/InlineObject9.md)
+- [InlineObject9Details](docs/Model/InlineObject9Details.md)
+- [InlineObjectOneOf](docs/Model/InlineObjectOneOf.md)
+- [InlineObjectOneOfAllOfDetails](docs/Model/InlineObjectOneOfAllOfDetails.md)
 - [InsightMetricRow](docs/Model/InsightMetricRow.md)
 - [InsightMetricsResponse](docs/Model/InsightMetricsResponse.md)
 - [InsightMetricsResponseMeta](docs/Model/InsightMetricsResponseMeta.md)
@@ -3915,6 +4039,7 @@ Class | Method | HTTP request | Description
 - [InstagramVideoFallbackPlatformError](docs/Model/InstagramVideoFallbackPlatformError.md)
 - [InstallAutomationTemplate207Response](docs/Model/InstallAutomationTemplate207Response.md)
 - [InstallAutomationTemplate400Response](docs/Model/InstallAutomationTemplate400Response.md)
+- [InstallTrackingSiteWithTagManagerRequest](docs/Model/InstallTrackingSiteWithTagManagerRequest.md)
 - [InstallTrackingTagOnStore200Response](docs/Model/InstallTrackingTagOnStore200Response.md)
 - [InstallTrackingTagOnStore200ResponseInstall](docs/Model/InstallTrackingTagOnStore200ResponseInstall.md)
 - [InstallTrackingTagOnStore422Response](docs/Model/InstallTrackingTagOnStore422Response.md)
@@ -3929,11 +4054,14 @@ Class | Method | HTTP request | Description
 - [LaunchCampaignAds200Response](docs/Model/LaunchCampaignAds200Response.md)
 - [LaunchCampaignAds200ResponseResultsInner](docs/Model/LaunchCampaignAds200ResponseResultsInner.md)
 - [LaunchCampaignAdsRequest](docs/Model/LaunchCampaignAdsRequest.md)
+- [LeadFormMeta](docs/Model/LeadFormMeta.md)
 - [LedgerAccountSide](docs/Model/LedgerAccountSide.md)
 - [LikeInboxComment200Response](docs/Model/LikeInboxComment200Response.md)
 - [LikeInboxCommentRequest](docs/Model/LikeInboxCommentRequest.md)
 - [LikePost200Response](docs/Model/LikePost200Response.md)
 - [LikePostRequest](docs/Model/LikePostRequest.md)
+- [LinkTrackingSiteAdAccount201Response](docs/Model/LinkTrackingSiteAdAccount201Response.md)
+- [LinkTrackingSiteAdAccountRequest](docs/Model/LinkTrackingSiteAdAccountRequest.md)
 - [LinkWhatsAppCatalogRequest](docs/Model/LinkWhatsAppCatalogRequest.md)
 - [LinkedInAdsPlatformData](docs/Model/LinkedInAdsPlatformData.md)
 - [LinkedInAdsPlatformDataCarousel](docs/Model/LinkedInAdsPlatformDataCarousel.md)
@@ -3957,6 +4085,9 @@ Class | Method | HTTP request | Description
 - [LinkedInAggregateAnalyticsDailyResponseAnalyticsImpressionsInner](docs/Model/LinkedInAggregateAnalyticsDailyResponseAnalyticsImpressionsInner.md)
 - [LinkedInAggregateAnalyticsTotalResponse](docs/Model/LinkedInAggregateAnalyticsTotalResponse.md)
 - [LinkedInAggregateAnalyticsTotalResponseAnalytics](docs/Model/LinkedInAggregateAnalyticsTotalResponseAnalytics.md)
+- [LinkedInLeadForm](docs/Model/LinkedInLeadForm.md)
+- [LinkedInLeadFormId](docs/Model/LinkedInLeadFormId.md)
+- [LinkedInLeadFormOwner](docs/Model/LinkedInLeadFormOwner.md)
 - [LinkedInLeadFormPlatformData](docs/Model/LinkedInLeadFormPlatformData.md)
 - [LinkedInLeadFormPlatformDataConsentsInner](docs/Model/LinkedInLeadFormPlatformDataConsentsInner.md)
 - [LinkedInLeadFormPlatformDataLocale](docs/Model/LinkedInLeadFormPlatformDataLocale.md)
@@ -4016,6 +4147,7 @@ Class | Method | HTTP request | Description
 - [ListAdKeywords200Response](docs/Model/ListAdKeywords200Response.md)
 - [ListAdLabels200Response](docs/Model/ListAdLabels200Response.md)
 - [ListAdLabels200ResponseDataInner](docs/Model/ListAdLabels200ResponseDataInner.md)
+- [ListAdLabels200ResponseDataInnerAnyOf](docs/Model/ListAdLabels200ResponseDataInnerAnyOf.md)
 - [ListAdLabels200ResponsePaging](docs/Model/ListAdLabels200ResponsePaging.md)
 - [ListAdNegativeKeywordLists200Response](docs/Model/ListAdNegativeKeywordLists200Response.md)
 - [ListAdPresets200Response](docs/Model/ListAdPresets200Response.md)
@@ -4051,6 +4183,8 @@ Class | Method | HTTP request | Description
 - [ListAdsTikTokIdentities200ResponseIdentitiesInner](docs/Model/ListAdsTikTokIdentities200ResponseIdentitiesInner.md)
 - [ListAdvertisableApplications200Response](docs/Model/ListAdvertisableApplications200Response.md)
 - [ListAdvertisableApplications200ResponseApplicationsInner](docs/Model/ListAdvertisableApplications200ResponseApplicationsInner.md)
+- [ListAiProviderKeys200Response](docs/Model/ListAiProviderKeys200Response.md)
+- [ListAiProviderKeys200ResponseProviders](docs/Model/ListAiProviderKeys200ResponseProviders.md)
 - [ListApiKeys200Response](docs/Model/ListApiKeys200Response.md)
 - [ListAutomationActions200Response](docs/Model/ListAutomationActions200Response.md)
 - [ListAutomationApprovals200Response](docs/Model/ListAutomationApprovals200Response.md)
@@ -4295,6 +4429,8 @@ Class | Method | HTTP request | Description
 - [ListPartnershipCreatorPosts200Response](docs/Model/ListPartnershipCreatorPosts200Response.md)
 - [ListPartnershipCreatorPosts200ResponsePostsInner](docs/Model/ListPartnershipCreatorPosts200ResponsePostsInner.md)
 - [ListPayees200Response](docs/Model/ListPayees200Response.md)
+- [ListPaymentMethods200Response](docs/Model/ListPaymentMethods200Response.md)
+- [ListPaymentMethods200ResponsePaymentMethodsInner](docs/Model/ListPaymentMethods200ResponsePaymentMethodsInner.md)
 - [ListPhoneNumberCountries200Response](docs/Model/ListPhoneNumberCountries200Response.md)
 - [ListPhoneNumberCountries200ResponseCountriesInner](docs/Model/ListPhoneNumberCountries200ResponseCountriesInner.md)
 - [ListPhoneNumberCountries200ResponseCountriesInnerTypesInner](docs/Model/ListPhoneNumberCountries200ResponseCountriesInnerTypesInner.md)
@@ -4339,6 +4475,8 @@ Class | Method | HTTP request | Description
 - [ListSnapchatProfiles200Response](docs/Model/ListSnapchatProfiles200Response.md)
 - [ListSnapchatProfiles200ResponsePublicProfilesInner](docs/Model/ListSnapchatProfiles200ResponsePublicProfilesInner.md)
 - [ListSupportAnswers200Response](docs/Model/ListSupportAnswers200Response.md)
+- [ListTagManagerContainers200Response](docs/Model/ListTagManagerContainers200Response.md)
+- [ListTagManagerContainers200ResponseContainersInner](docs/Model/ListTagManagerContainers200ResponseContainersInner.md)
 - [ListTikTokAdPixels200Response](docs/Model/ListTikTokAdPixels200Response.md)
 - [ListTikTokAdPixels200ResponsePixelsInner](docs/Model/ListTikTokAdPixels200ResponsePixelsInner.md)
 - [ListTikTokAdPixels200ResponsePixelsInnerEventDetailsInner](docs/Model/ListTikTokAdPixels200ResponsePixelsInnerEventDetailsInner.md)
@@ -4355,6 +4493,16 @@ Class | Method | HTTP request | Description
 - [ListTikTokSmartPlusReviews200ResponseReviewError](docs/Model/ListTikTokSmartPlusReviews200ResponseReviewError.md)
 - [ListTopups200Response](docs/Model/ListTopups200Response.md)
 - [ListTrackingLinks200Response](docs/Model/ListTrackingLinks200Response.md)
+- [ListTrackingSiteAdAccounts200Response](docs/Model/ListTrackingSiteAdAccounts200Response.md)
+- [ListTrackingSiteAdAccounts200ResponseAdAccountsInner](docs/Model/ListTrackingSiteAdAccounts200ResponseAdAccountsInner.md)
+- [ListTrackingSiteAdAccounts200ResponseAdAccountsInnerDestinationsInner](docs/Model/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerDestinationsInner.md)
+- [ListTrackingSiteAdAccounts200ResponseAdAccountsInnerRulesInner](docs/Model/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerRulesInner.md)
+- [ListTrackingSiteAdClicks200Response](docs/Model/ListTrackingSiteAdClicks200Response.md)
+- [ListTrackingSiteAdClicks200ResponseAdClicksInner](docs/Model/ListTrackingSiteAdClicks200ResponseAdClicksInner.md)
+- [ListTrackingSiteRecentHits200Response](docs/Model/ListTrackingSiteRecentHits200Response.md)
+- [ListTrackingSiteRecentHits200ResponseHitsInner](docs/Model/ListTrackingSiteRecentHits200ResponseHitsInner.md)
+- [ListTrackingSiteSeenEvents200Response](docs/Model/ListTrackingSiteSeenEvents200Response.md)
+- [ListTrackingSiteSeenEvents200ResponseEventsInner](docs/Model/ListTrackingSiteSeenEvents200ResponseEventsInner.md)
 - [ListTrackingSites200Response](docs/Model/ListTrackingSites200Response.md)
 - [ListTrackingSites200ResponsePagination](docs/Model/ListTrackingSites200ResponsePagination.md)
 - [ListTrackingTagEvents200Response](docs/Model/ListTrackingTagEvents200Response.md)
@@ -4407,6 +4555,7 @@ Class | Method | HTTP request | Description
 - [ListWorkspaces200Response](docs/Model/ListWorkspaces200Response.md)
 - [ListWorkspaces200ResponsePagination](docs/Model/ListWorkspaces200ResponsePagination.md)
 - [ListedAccount](docs/Model/ListedAccount.md)
+- [LogHistogramBucket](docs/Model/LogHistogramBucket.md)
 - [LookupSmsNumber200Response](docs/Model/LookupSmsNumber200Response.md)
 - [ManagedAdAccount](docs/Model/ManagedAdAccount.md)
 - [ManagedAdAccountState](docs/Model/ManagedAdAccountState.md)
@@ -4414,6 +4563,7 @@ Class | Method | HTTP request | Description
 - [ManagedAdReview](docs/Model/ManagedAdReview.md)
 - [ManagedAdReviewState](docs/Model/ManagedAdReviewState.md)
 - [ManagedAdsEnrollment](docs/Model/ManagedAdsEnrollment.md)
+- [ManagedAdsEnrollmentInfoRequest](docs/Model/ManagedAdsEnrollmentInfoRequest.md)
 - [ManagedConversions](docs/Model/ManagedConversions.md)
 - [ManagedConversionsDestinationsInner](docs/Model/ManagedConversionsDestinationsInner.md)
 - [ManagedConversionsMissedEventsInner](docs/Model/ManagedConversionsMissedEventsInner.md)
@@ -4499,6 +4649,7 @@ Class | Method | HTTP request | Description
 - [MoveWhatsAppNumberToProfile200Response](docs/Model/MoveWhatsAppNumberToProfile200Response.md)
 - [MoveWhatsAppNumberToProfileRequest](docs/Model/MoveWhatsAppNumberToProfileRequest.md)
 - [NameOrGoal](docs/Model/NameOrGoal.md)
+- [NotSupported](docs/Model/NotSupported.md)
 - [OAuthApp](docs/Model/OAuthApp.md)
 - [OAuthAppSetup](docs/Model/OAuthAppSetup.md)
 - [OAuthAppSetupScopeAreasInner](docs/Model/OAuthAppSetupScopeAreasInner.md)
@@ -4620,6 +4771,7 @@ Class | Method | HTTP request | Description
 - [PostsListResponsePagination](docs/Model/PostsListResponsePagination.md)
 - [PrefillManagedAdsEnrollment200Response](docs/Model/PrefillManagedAdsEnrollment200Response.md)
 - [PrefillManagedAdsEnrollment200ResponsePrefill](docs/Model/PrefillManagedAdsEnrollment200ResponsePrefill.md)
+- [PrefillManagedAdsEnrollment200ResponsePrefillWebsite](docs/Model/PrefillManagedAdsEnrollment200ResponsePrefillWebsite.md)
 - [PrefillManagedAdsEnrollmentRequest](docs/Model/PrefillManagedAdsEnrollmentRequest.md)
 - [PreflightBrandedCallingIdentity200Response](docs/Model/PreflightBrandedCallingIdentity200Response.md)
 - [PreflightBrandedCallingIdentity200ResponseFindingsInner](docs/Model/PreflightBrandedCallingIdentity200ResponseFindingsInner.md)
@@ -4867,7 +5019,6 @@ Class | Method | HTTP request | Description
 - [SearchAdLibrary200Response](docs/Model/SearchAdLibrary200Response.md)
 - [SearchAdLibrary200ResponsePaging](docs/Model/SearchAdLibrary200ResponsePaging.md)
 - [SearchAdTargeting200Response](docs/Model/SearchAdTargeting200Response.md)
-- [SearchAdTargeting200ResponseResultsInner](docs/Model/SearchAdTargeting200ResponseResultsInner.md)
 - [SearchAvailablePhoneNumbers200Response](docs/Model/SearchAvailablePhoneNumbers200Response.md)
 - [SearchAvailablePhoneNumbers200ResponseNumbersInner](docs/Model/SearchAvailablePhoneNumbers200ResponseNumbersInner.md)
 - [SearchAvailableWhatsAppNumbers200Response](docs/Model/SearchAvailableWhatsAppNumbers200Response.md)
@@ -4958,8 +5109,8 @@ Class | Method | HTTP request | Description
 - [SendEvents200Response](docs/Model/SendEvents200Response.md)
 - [SendEvents200ResponseDestinationsInner](docs/Model/SendEvents200ResponseDestinationsInner.md)
 - [SendEvents200ResponseDestinationsInnerFailuresInner](docs/Model/SendEvents200ResponseDestinationsInnerFailuresInner.md)
+- [SendEvents200ResponseDestinationsInnerProcessingRequestsInner](docs/Model/SendEvents200ResponseDestinationsInnerProcessingRequestsInner.md)
 - [SendEvents200ResponseDestinationsInnerSkippedInner](docs/Model/SendEvents200ResponseDestinationsInnerSkippedInner.md)
-- [SendEvents200ResponseWarningsInner](docs/Model/SendEvents200ResponseWarningsInner.md)
 - [SendEvents202Response](docs/Model/SendEvents202Response.md)
 - [SendEventsRequest](docs/Model/SendEventsRequest.md)
 - [SendEventsRequestDestinationsInner](docs/Model/SendEventsRequestDestinationsInner.md)
@@ -4972,6 +5123,7 @@ Class | Method | HTTP request | Description
 - [SendInboxMessage200ResponseWarningsInner](docs/Model/SendInboxMessage200ResponseWarningsInner.md)
 - [SendInboxMessage400Response](docs/Model/SendInboxMessage400Response.md)
 - [SendInboxMessage400ResponsePlatformError](docs/Model/SendInboxMessage400ResponsePlatformError.md)
+- [SendInboxMessage429Response](docs/Model/SendInboxMessage429Response.md)
 - [SendInboxMessageRequest](docs/Model/SendInboxMessageRequest.md)
 - [SendInboxMessageRequestButtonsInner](docs/Model/SendInboxMessageRequestButtonsInner.md)
 - [SendInboxMessageRequestContactsInner](docs/Model/SendInboxMessageRequestContactsInner.md)
@@ -5024,6 +5176,8 @@ Class | Method | HTTP request | Description
 - [SendRcsMessageRequest](docs/Model/SendRcsMessageRequest.md)
 - [SendSms200Response](docs/Model/SendSms200Response.md)
 - [SendSmsRequest](docs/Model/SendSmsRequest.md)
+- [SendTrackingSiteInstallEmail200Response](docs/Model/SendTrackingSiteInstallEmail200Response.md)
+- [SendTrackingSiteInstallEmailRequest](docs/Model/SendTrackingSiteInstallEmailRequest.md)
 - [SendTypingIndicatorRequest](docs/Model/SendTypingIndicatorRequest.md)
 - [SendWhatsAppConversion200Response](docs/Model/SendWhatsAppConversion200Response.md)
 - [SendWhatsAppConversion200ResponseFailuresInner](docs/Model/SendWhatsAppConversion200ResponseFailuresInner.md)
@@ -5035,6 +5189,8 @@ Class | Method | HTTP request | Description
 - [SequenceAutomationDefinition](docs/Model/SequenceAutomationDefinition.md)
 - [SequenceAutomationDefinitionLimits](docs/Model/SequenceAutomationDefinitionLimits.md)
 - [SequenceAutomationDefinitionTrigger](docs/Model/SequenceAutomationDefinitionTrigger.md)
+- [SetAiProviderKey200Response](docs/Model/SetAiProviderKey200Response.md)
+- [SetAiProviderKeyRequest](docs/Model/SetAiProviderKeyRequest.md)
 - [SetBusinessAgentConnectorCredentialsRequest](docs/Model/SetBusinessAgentConnectorCredentialsRequest.md)
 - [SetBusinessAgentConnectorCredentialsRequestOneOf](docs/Model/SetBusinessAgentConnectorCredentialsRequestOneOf.md)
 - [SetBusinessAgentConnectorCredentialsRequestOneOf1](docs/Model/SetBusinessAgentConnectorCredentialsRequestOneOf1.md)
@@ -5074,7 +5230,6 @@ Class | Method | HTTP request | Description
 - [SetPostCommentsEnabledRequest](docs/Model/SetPostCommentsEnabledRequest.md)
 - [SetPostCommentsEnabledResponse](docs/Model/SetPostCommentsEnabledResponse.md)
 - [SetRedditPostFlairRequest](docs/Model/SetRedditPostFlairRequest.md)
-- [SetTagNewAds200Response](docs/Model/SetTagNewAds200Response.md)
 - [SetTagNewAdsRequest](docs/Model/SetTagNewAdsRequest.md)
 - [SetTelegramCommandsRequest](docs/Model/SetTelegramCommandsRequest.md)
 - [SetTelegramCommandsRequestCommandsInner](docs/Model/SetTelegramCommandsRequestCommandsInner.md)
@@ -5093,6 +5248,7 @@ Class | Method | HTTP request | Description
 - [ShareSmsRegistrationRequest](docs/Model/ShareSmsRegistrationRequest.md)
 - [SharedAdAccount](docs/Model/SharedAdAccount.md)
 - [ShipCampaignSampleRequest](docs/Model/ShipCampaignSampleRequest.md)
+- [SingleAdWithIssues](docs/Model/SingleAdWithIssues.md)
 - [SlackPlatformData](docs/Model/SlackPlatformData.md)
 - [SmsOptOutRequest](docs/Model/SmsOptOutRequest.md)
 - [SmsRegistrationReviewRequest](docs/Model/SmsRegistrationReviewRequest.md)
@@ -5164,12 +5320,14 @@ Class | Method | HTTP request | Description
 - [SupportRunDiagnosis](docs/Model/SupportRunDiagnosis.md)
 - [SupportRunSupportTicket](docs/Model/SupportRunSupportTicket.md)
 - [SupportRunUsage](docs/Model/SupportRunUsage.md)
+- [Supported](docs/Model/Supported.md)
 - [SyncExternalPosts200Response](docs/Model/SyncExternalPosts200Response.md)
 - [SyncExternalPosts200ResponseSynced](docs/Model/SyncExternalPosts200ResponseSynced.md)
 - [SyncExternalPostsRequest](docs/Model/SyncExternalPostsRequest.md)
 - [TakeOverAutomation200Response](docs/Model/TakeOverAutomation200Response.md)
 - [TakeOverWorkflow200Response](docs/Model/TakeOverWorkflow200Response.md)
 - [TakeOverWorkflow200ResponseWorkflow](docs/Model/TakeOverWorkflow200ResponseWorkflow.md)
+- [TargetingSearchResult](docs/Model/TargetingSearchResult.md)
 - [TargetingSpec](docs/Model/TargetingSpec.md)
 - [TargetingSpecCitiesInner](docs/Model/TargetingSpecCitiesInner.md)
 - [TargetingSpecCitiesInnerOneOf](docs/Model/TargetingSpecCitiesInnerOneOf.md)
@@ -5202,6 +5360,7 @@ Class | Method | HTTP request | Description
 - [TrackingSite](docs/Model/TrackingSite.md)
 - [TrackingSiteChecksInner](docs/Model/TrackingSiteChecksInner.md)
 - [TrackingSiteConsentMode](docs/Model/TrackingSiteConsentMode.md)
+- [TrackingSiteCustomEventsInner](docs/Model/TrackingSiteCustomEventsInner.md)
 - [TrackingSiteCustomHostname](docs/Model/TrackingSiteCustomHostname.md)
 - [TrackingSiteCustomHostnameDnsRecord](docs/Model/TrackingSiteCustomHostnameDnsRecord.md)
 - [TrackingSiteInstall](docs/Model/TrackingSiteInstall.md)
@@ -5232,6 +5391,7 @@ Class | Method | HTTP request | Description
 - [TreasuryTransfer](docs/Model/TreasuryTransfer.md)
 - [TreasuryTransferReference](docs/Model/TreasuryTransferReference.md)
 - [TriggerApiCallWorkflow201Response](docs/Model/TriggerApiCallWorkflow201Response.md)
+- [TriggerApiCallWorkflow201ResponseWarningsInner](docs/Model/TriggerApiCallWorkflow201ResponseWarningsInner.md)
 - [TriggerApiCallWorkflowRequest](docs/Model/TriggerApiCallWorkflowRequest.md)
 - [TriggerWorkflow200Response](docs/Model/TriggerWorkflow200Response.md)
 - [TriggerWorkflow200ResponseExecution](docs/Model/TriggerWorkflow200ResponseExecution.md)
@@ -5329,7 +5489,11 @@ Class | Method | HTTP request | Description
 - [UpdateAdTrackingTagsRequest](docs/Model/UpdateAdTrackingTagsRequest.md)
 - [UpdateAdTrackingTagsRequestCreative](docs/Model/UpdateAdTrackingTagsRequestCreative.md)
 - [UpdateAdTrackingTagsRequestUrlTagsInner](docs/Model/UpdateAdTrackingTagsRequestUrlTagsInner.md)
+- [UpdateAiProviderFallback200Response](docs/Model/UpdateAiProviderFallback200Response.md)
+- [UpdateAiProviderFallbackRequest](docs/Model/UpdateAiProviderFallbackRequest.md)
 - [UpdateAutoRechargeRequest](docs/Model/UpdateAutoRechargeRequest.md)
+- [UpdateAutoUpgrade200Response](docs/Model/UpdateAutoUpgrade200Response.md)
+- [UpdateAutoUpgradeRequest](docs/Model/UpdateAutoUpgradeRequest.md)
 - [UpdateAutomationAdAccountControlsRequest](docs/Model/UpdateAutomationAdAccountControlsRequest.md)
 - [UpdateAutomationControlsRequest](docs/Model/UpdateAutomationControlsRequest.md)
 - [UpdateAutomationRequest](docs/Model/UpdateAutomationRequest.md)
@@ -5339,6 +5503,9 @@ Class | Method | HTTP request | Description
 - [UpdateBidStrategy200Response](docs/Model/UpdateBidStrategy200Response.md)
 - [UpdateBidStrategy200ResponseStrategy](docs/Model/UpdateBidStrategy200ResponseStrategy.md)
 - [UpdateBidStrategyRequest](docs/Model/UpdateBidStrategyRequest.md)
+- [UpdateBillingDetailsRequest](docs/Model/UpdateBillingDetailsRequest.md)
+- [UpdateBillingDetailsRequestAddress](docs/Model/UpdateBillingDetailsRequestAddress.md)
+- [UpdateBillingDetailsRequestTaxId](docs/Model/UpdateBillingDetailsRequestTaxId.md)
 - [UpdateBlogArticleRequest](docs/Model/UpdateBlogArticleRequest.md)
 - [UpdateBlogArticleRequestImage](docs/Model/UpdateBlogArticleRequestImage.md)
 - [UpdateBlogRequest](docs/Model/UpdateBlogRequest.md)
@@ -5513,6 +5680,7 @@ Class | Method | HTTP request | Description
 - [UpdateStripeSettingsRequest](docs/Model/UpdateStripeSettingsRequest.md)
 - [UpdateTrackingLinkRequest](docs/Model/UpdateTrackingLinkRequest.md)
 - [UpdateTrackingSiteRequest](docs/Model/UpdateTrackingSiteRequest.md)
+- [UpdateTrackingSiteRequestCustomEventsInner](docs/Model/UpdateTrackingSiteRequestCustomEventsInner.md)
 - [UpdateTrackingTagRequest](docs/Model/UpdateTrackingTagRequest.md)
 - [UpdateValueRuleSet200Response](docs/Model/UpdateValueRuleSet200Response.md)
 - [UpdateValueRuleSetRequest](docs/Model/UpdateValueRuleSetRequest.md)
@@ -5821,6 +5989,14 @@ Class | Method | HTTP request | Description
 - [WebhookPayloadLead](docs/Model/WebhookPayloadLead.md)
 - [WebhookPayloadLeadAccount](docs/Model/WebhookPayloadLeadAccount.md)
 - [WebhookPayloadLeadLead](docs/Model/WebhookPayloadLeadLead.md)
+- [WebhookPayloadManagedAds](docs/Model/WebhookPayloadManagedAds.md)
+- [WebhookPayloadManagedAdsAccount](docs/Model/WebhookPayloadManagedAdsAccount.md)
+- [WebhookPayloadManagedAdsAd](docs/Model/WebhookPayloadManagedAdsAd.md)
+- [WebhookPayloadManagedAdsApplication](docs/Model/WebhookPayloadManagedAdsApplication.md)
+- [WebhookPayloadManagedAdsBalance](docs/Model/WebhookPayloadManagedAdsBalance.md)
+- [WebhookPayloadManagedAdsReview](docs/Model/WebhookPayloadManagedAdsReview.md)
+- [WebhookPayloadManagedAdsVerification](docs/Model/WebhookPayloadManagedAdsVerification.md)
+- [WebhookPayloadManagedAdsWorkspace](docs/Model/WebhookPayloadManagedAdsWorkspace.md)
 - [WebhookPayloadMention](docs/Model/WebhookPayloadMention.md)
 - [WebhookPayloadMentionAccount](docs/Model/WebhookPayloadMentionAccount.md)
 - [WebhookPayloadMentionMention](docs/Model/WebhookPayloadMentionMention.md)
@@ -6059,6 +6235,6 @@ support@zernio.com
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.20261205.200639`
+- API version: `1.20261207.121933`
     - Generator version: `7.19.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

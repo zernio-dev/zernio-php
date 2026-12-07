@@ -10,10 +10,13 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**getAnalytics()**](AnalyticsApi.md#getAnalytics) | **GET** /v1/analytics | Get post analytics |
 | [**getAnalyticsDashboard()**](AnalyticsApi.md#getAnalyticsDashboard) | **GET** /v1/analytics/dashboard | Get an analytics dashboard |
 | [**getAnalyticsDelta()**](AnalyticsApi.md#getAnalyticsDelta) | **GET** /v1/analytics/delta | Analytics changed since a cursor |
+| [**getAnalyticsShareCard()**](AnalyticsApi.md#getAnalyticsShareCard) | **GET** /v1/analytics/share-card | Get a period&#39;s shareable stats |
+| [**getAnalyticsShareCardImage()**](AnalyticsApi.md#getAnalyticsShareCardImage) | **GET** /v1/analytics/share-card/image | Get a period&#39;s share card image |
 | [**getBestTimeToPost()**](AnalyticsApi.md#getBestTimeToPost) | **GET** /v1/analytics/best-time | Get best times to post |
 | [**getCampaignManagerFloodlightReport()**](AnalyticsApi.md#getCampaignManagerFloodlightReport) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report |
 | [**getCampaignManagerStandardReport()**](AnalyticsApi.md#getCampaignManagerStandardReport) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report |
 | [**getContentDecay()**](AnalyticsApi.md#getContentDecay) | **GET** /v1/analytics/content-decay | Get content performance decay |
+| [**getContentFormatBreakdown()**](AnalyticsApi.md#getContentFormatBreakdown) | **GET** /v1/analytics/format-breakdown | Get performance by content format |
 | [**getDailyMetrics()**](AnalyticsApi.md#getDailyMetrics) | **GET** /v1/analytics/daily-metrics | Get daily aggregated metrics |
 | [**getFacebookDemographics()**](AnalyticsApi.md#getFacebookDemographics) | **GET** /v1/analytics/facebook/demographics | Get Facebook Page demographics |
 | [**getFacebookPageInsights()**](AnalyticsApi.md#getFacebookPageInsights) | **GET** /v1/analytics/facebook/page-insights | Get Facebook Page insights |
@@ -340,6 +343,158 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getAnalyticsShareCard()`
+
+```php
+getAnalyticsShareCard($from_date, $to_date, $platform, $profile_id, $account_id, $source): \Zernio\Model\AnalyticsShareCard
+```
+
+Get a period's shareable stats
+
+The figures of a shareable summary card for one period: exposure (views, or impressions on platforms that report no views), followers, engagement rate, interactions, posts published and the top post by views.  With `accountId`, or when the scope holds a single account, the card is about that account (`subject.kind` `account`). Otherwise it covers the workspace (`subject.kind` `workspace`) and ranks up to 6 platforms by exposure.  `GET /v1/analytics/share-card/image` draws the same figures as a PNG.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+$to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+$platform = 'all'; // string | Filter by platform (e.g. \"instagram\", \"tiktok\"). Omit for all platforms.
+$profile_id = 'all'; // string | Filter by profile ID. Omit for all profiles.
+$account_id = 'account_id_example'; // string | One account to make the card about. Omit for the whole scope.
+$source = 'all'; // string | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms.
+
+try {
+    $result = $apiInstance->getAnalyticsShareCard($from_date, $to_date, $platform, $profile_id, $account_id, $source);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getAnalyticsShareCard: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **from_date** | **\DateTime**| First day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). The period covers at most 366 days. | |
+| **to_date** | **\DateTime**| Last day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). Defaults to today (UTC). | [optional] |
+| **platform** | **string**| Filter by platform (e.g. \&quot;instagram\&quot;, \&quot;tiktok\&quot;). Omit for all platforms. | [optional] [default to &#39;all&#39;] |
+| **profile_id** | **string**| Filter by profile ID. Omit for all profiles. | [optional] [default to &#39;all&#39;] |
+| **account_id** | **string**| One account to make the card about. Omit for the whole scope. | [optional] |
+| **source** | **string**| Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional] [default to &#39;all&#39;] |
+
+### Return type
+
+[**\Zernio\Model\AnalyticsShareCard**](../Model/AnalyticsShareCard.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getAnalyticsShareCardImage()`
+
+```php
+getAnalyticsShareCardImage($from_date, $to_date, $platform, $profile_id, $account_id, $source, $format, $theme, $hero, $stats, $top_post, $download): \SplFileObject
+```
+
+Get a period's share card image
+
+Draws the figures of `GET /v1/analytics/share-card` as a PNG to post or send: 1080x1080 (`square`), 1080x1350 (`portrait`) or 1080x1920 (`story`).  `hero`, `stats` and `topPost` pick what the card shows. Every one is optional, so a URL without them draws the default card. A stat with no value in the period (a 0) is left out, and `bestPlatform` is never the headline.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+$to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+$platform = 'all'; // string | Filter by platform (e.g. \"instagram\", \"tiktok\"). Omit for all platforms.
+$profile_id = 'all'; // string | Filter by profile ID. Omit for all profiles.
+$account_id = 'account_id_example'; // string | One account to make the card about. Omit for the whole scope.
+$source = 'all'; // string | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms.
+$format = 'square'; // string | The image size.
+$theme = 'coral'; // string
+$hero = 'hero_example'; // string | The headline figure. Defaults to the first of views, likes, engagementRate, followers and posts with a value.
+$stats = 'stats_example'; // string | Up to 4 stats under the headline, comma-separated, in the order drawn, from the `hero` values (e.g. `followersGained,engagementRate,posts,bestPlatform`). The headline is not repeated.
+$top_post = True; // bool | Whether to draw the top post. Defaults to true.
+$download = True; // bool | With true, the response carries `Content-Disposition` attachment with a file name naming the period and format.
+
+try {
+    $result = $apiInstance->getAnalyticsShareCardImage($from_date, $to_date, $platform, $profile_id, $account_id, $source, $format, $theme, $hero, $stats, $top_post, $download);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getAnalyticsShareCardImage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **from_date** | **\DateTime**| First day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). The period covers at most 366 days. | |
+| **to_date** | **\DateTime**| Last day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). Defaults to today (UTC). | [optional] |
+| **platform** | **string**| Filter by platform (e.g. \&quot;instagram\&quot;, \&quot;tiktok\&quot;). Omit for all platforms. | [optional] [default to &#39;all&#39;] |
+| **profile_id** | **string**| Filter by profile ID. Omit for all profiles. | [optional] [default to &#39;all&#39;] |
+| **account_id** | **string**| One account to make the card about. Omit for the whole scope. | [optional] |
+| **source** | **string**| Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional] [default to &#39;all&#39;] |
+| **format** | **string**| The image size. | [optional] [default to &#39;square&#39;] |
+| **theme** | **string**|  | [optional] [default to &#39;coral&#39;] |
+| **hero** | **string**| The headline figure. Defaults to the first of views, likes, engagementRate, followers and posts with a value. | [optional] |
+| **stats** | **string**| Up to 4 stats under the headline, comma-separated, in the order drawn, from the &#x60;hero&#x60; values (e.g. &#x60;followersGained,engagementRate,posts,bestPlatform&#x60;). The headline is not repeated. | [optional] |
+| **top_post** | **bool**| Whether to draw the top post. Defaults to true. | [optional] |
+| **download** | **bool**| With true, the response carries &#x60;Content-Disposition&#x60; attachment with a file name naming the period and format. | [optional] |
+
+### Return type
+
+**\SplFileObject**
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `image/png`, `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getBestTimeToPost()`
 
 ```php
@@ -414,7 +569,7 @@ getCampaignManagerFloodlightReport($account_id, $floodlight_configuration_id, $f
 
 Get a Campaign Manager 360 Floodlight report
 
-Conversions and revenue of each Floodlight activity of one Floodlight configuration, by day, from a CM360 Floodlight report. Click-through and view-through conversions are split out.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.  Runs like the standard report: 200 with the rows when CM360 finishes within about 20 seconds, otherwise 202 with `Retry-After`, and the same request later collects the run. Zernio reruns one saved report per CM360 user profile, named `Zernio API floodlight report`.  Needs the reports scope: 403 `campaignmanager360_reconnect_for_reports` on a connection without it.
+Conversions and revenue of each Floodlight activity of one Floodlight configuration, by day, from a CM360 Floodlight report. Click-through and view-through conversions are split out.  Runs like the standard report: 200 with the rows when CM360 finishes within about 20 seconds, otherwise 202 with `Retry-After`, and the same request later collects the run. Zernio reruns one saved report per CM360 user profile, named `Zernio API floodlight report`.  Needs the reports scope: 403 `campaignmanager360_reconnect_for_reports` on a connection made before reports launched, until it reconnects once.
 
 ### Example
 
@@ -480,7 +635,7 @@ getCampaignManagerStandardReport($account_id, $advertiser_id, $from_date, $to_da
 
 Get a Campaign Manager 360 standard report
 
-Impressions, clicks, media cost and total conversions of one CM360 advertiser, by day and campaign, from a CM360 standard report.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.  CM360 builds reports asynchronously. Zernio starts the run and waits up to about 20 seconds: a finished report answers 200 with its rows, a longer one answers 202 with `Retry-After`.  Send the same request again after that many seconds to collect it; the run is not started twice. Finished rows are cached for 10 minutes.  Zernio reruns one saved report per CM360 user profile, named `Zernio API standard report`, instead of creating a new report on every call.  The connection needs the reports scope: without it the call answers 403 `campaignmanager360_reconnect_for_reports` until it reconnects. `metadata.campaignmanager360.reportsEnabled` on the account says whether it has it.
+Impressions, clicks, media cost and total conversions of one CM360 advertiser, by day and campaign, from a CM360 standard report.  CM360 builds reports asynchronously. Zernio starts the run and waits up to about 20 seconds: a finished report answers 200 with its rows, a longer one answers 202 with `Retry-After`.  Send the same request again after that many seconds to collect it; the run is not started twice. Finished rows are cached for 10 minutes.  Zernio reruns one saved report per CM360 user profile, named `Zernio API standard report`, instead of creating a new report on every call.  The connection needs the reports scope. New connections get it; accounts connected before reports launched answer 403 `campaignmanager360_reconnect_for_reports` until they reconnect once. `metadata.campaignmanager360.reportsEnabled` on the account says whether it has it.
 
 ### Example
 
@@ -590,6 +745,76 @@ try {
 ### Return type
 
 [**\Zernio\Model\GetContentDecay200Response**](../Model/GetContentDecay200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getContentFormatBreakdown()`
+
+```php
+getContentFormatBreakdown($platform, $profile_id, $account_id, $source, $from_date, $to_date): \Zernio\Model\GetContentFormatBreakdown200Response
+```
+
+Get performance by content format
+
+Compares content formats (image, video, carousel, text) over a date range: how many posts of each format were published and what they received. A GIF counts as `image` and a document as `text`. `formats` is sorted by `avgEngagementRate`, the best first, and lists only formats with posts in the range.  `postCount` counts every post in the range. The metric totals and engagement rates read the newest 4,000 posts of the range.  Defaults to the last 30 days. Accounts on Telegram are left out when `platform` is omitted.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'all'; // string | Filter by platform (e.g. \"instagram\", \"tiktok\"). Omit for all platforms.
+$profile_id = 'all'; // string | Filter by profile ID. Omit for all profiles.
+$account_id = 'account_id_example'; // string | Filter by account ID. Omit for all accounts.
+$source = 'all'; // string | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms.
+$from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Inclusive start day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to 30 days ago.
+$to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Inclusive end day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to today.
+
+try {
+    $result = $apiInstance->getContentFormatBreakdown($platform, $profile_id, $account_id, $source, $from_date, $to_date);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getContentFormatBreakdown: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**| Filter by platform (e.g. \&quot;instagram\&quot;, \&quot;tiktok\&quot;). Omit for all platforms. | [optional] [default to &#39;all&#39;] |
+| **profile_id** | **string**| Filter by profile ID. Omit for all profiles. | [optional] [default to &#39;all&#39;] |
+| **account_id** | **string**| Filter by account ID. Omit for all accounts. | [optional] |
+| **source** | **string**| Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional] [default to &#39;all&#39;] |
+| **from_date** | **\DateTime**| Inclusive start day (&#x60;YYYY-MM-DD&#x60; or an ISO 8601 timestamp, read as its UTC day). Defaults to 30 days ago. | [optional] |
+| **to_date** | **\DateTime**| Inclusive end day (&#x60;YYYY-MM-DD&#x60; or an ISO 8601 timestamp, read as its UTC day). Defaults to today. | [optional] |
+
+### Return type
+
+[**\Zernio\Model\GetContentFormatBreakdown200Response**](../Model/GetContentFormatBreakdown200Response.md)
 
 ### Authorization
 

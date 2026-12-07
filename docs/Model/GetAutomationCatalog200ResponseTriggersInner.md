@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **subject** | **string** | What an event is about, such as &#x60;post&#x60; or &#x60;account&#x60;. | [optional]
 **scope** | **object** | Which of &#x60;profileId&#x60;, &#x60;accountId&#x60;, &#x60;accountIds&#x60; and &#x60;platformPostId&#x60; the trigger needs. | [optional]
 **platforms** | **string[]** | The platforms a sequence, comment to DM or flow trigger runs on. | [optional]
+**or_triggers** | **string[]** | The trigger types that can be added as &#x60;orTriggers&#x60; beside this one, so a DM with the keywords also starts it. | [optional]
 **facts** | [**\Zernio\Model\GetAutomationCatalog200ResponseTriggersInnerFactsInner[]**](GetAutomationCatalog200ResponseTriggersInnerFactsInner.md) | The facts a &#x60;filter&#x60; can compare, for an event trigger. | [optional]
 **subjects** | **object[]** | Scheduled trigger only: what it can check (&#x60;post&#x60;), with the facts of each. | [optional]
 **every** | **string[]** |  | [optional]

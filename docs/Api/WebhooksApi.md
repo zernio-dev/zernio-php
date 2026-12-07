@@ -1,6 +1,6 @@
 # Zernio\WebhooksApi
 
-Configure webhooks for real-time notifications, from the dashboard (Settings → Webhooks) or via this API.  **Events:**  - Posts: &#x60;post.scheduled&#x60;, &#x60;post.pending_approval&#x60;, &#x60;post.published&#x60;, &#x60;post.failed&#x60;, &#x60;post.partial&#x60;, &#x60;post.cancelled&#x60;, &#x60;post.recycled&#x60;, &#x60;post.platform.published&#x60;, &#x60;post.platform.failed&#x60;, &#x60;post.platform.deleted&#x60;, &#x60;post.tiktok.url_resolved&#x60;, &#x60;post.external.created&#x60;, &#x60;post.external.updated&#x60;, &#x60;post.external.deleted&#x60;, &#x60;post.tracking_completed&#x60;, &#x60;post.authenticity_changed&#x60; - Accounts and analytics: &#x60;account.connected&#x60;, &#x60;account.disconnected&#x60;, &#x60;account.permissions_changed&#x60;, &#x60;account.ads.initial_sync_completed&#x60;, &#x60;account.ads.sync_failed&#x60;, &#x60;account.ads.sync_recovered&#x60;, &#x60;account.rate_limited&#x60;, &#x60;account.restricted&#x60;, &#x60;account.recovered&#x60;, &#x60;account.privacy_request&#x60;, &#x60;analytics.synced&#x60; - Messages: &#x60;message.received&#x60;, &#x60;message.sent&#x60;, &#x60;message.edited&#x60;, &#x60;message.deleted&#x60;, &#x60;message.delivered&#x60;, &#x60;message.read&#x60;, &#x60;message.played&#x60;, &#x60;message.held&#x60;, &#x60;message.failed&#x60;, &#x60;reaction.received&#x60;, &#x60;referral.received&#x60;, &#x60;conversation.started&#x60;, &#x60;conversation.control_changed&#x60; - Calls: &#x60;call.received&#x60;, &#x60;call.ended&#x60;, &#x60;call.failed&#x60;, &#x60;call.permission_request&#x60;, &#x60;call.transcript_segment&#x60;, &#x60;call.recording_ready&#x60; - Engagement and leads: &#x60;comment.received&#x60;, &#x60;mention.received&#x60;, &#x60;review.new&#x60;, &#x60;review.updated&#x60;, &#x60;review.deleted&#x60;, &#x60;review.restored&#x60;, &#x60;lead.received&#x60; - Ads: &#x60;ad.status_changed&#x60;, &#x60;ad.created&#x60;, &#x60;ad.updated&#x60;, &#x60;campaign.created&#x60;, &#x60;campaign.updated&#x60;, &#x60;ad_set.created&#x60;, &#x60;ad_set.updated&#x60;, &#x60;ad.review.approved&#x60;, &#x60;ad.review.rejected&#x60;, &#x60;ad.delivery_issue&#x60;, &#x60;campaign.budget.depleted&#x60;, &#x60;ad_account.status_changed&#x60;, &#x60;campaign.status_changed&#x60;, &#x60;ad.video.processed&#x60;, &#x60;ad_rule.triggered&#x60;, &#x60;tracking_site.ready&#x60; - WhatsApp: &#x60;whatsapp.template.status_updated&#x60;, &#x60;whatsapp.template.category_updated&#x60;, &#x60;whatsapp.account.name_status_updated&#x60;, &#x60;whatsapp.account.quality_updated&#x60;, &#x60;whatsapp.account.status_updated&#x60;, &#x60;whatsapp.account.alert_received&#x60;, &#x60;whatsapp.contact.identity_changed&#x60;, &#x60;whatsapp.automatic_event&#x60; - WhatsApp numbers: &#x60;whatsapp.number.activated&#x60;, &#x60;whatsapp.number.declined&#x60;, &#x60;whatsapp.number.action_required&#x60;, &#x60;whatsapp.number.verification_required&#x60;, &#x60;whatsapp.number.suspended&#x60;, &#x60;whatsapp.number.reactivated&#x60;, &#x60;whatsapp.number.released&#x60;, &#x60;whatsapp.number.kyc_submitted&#x60; - Telephony: &#x60;phone_number.stock_available&#x60;, &#x60;verification.approved&#x60;, &#x60;verification.failed&#x60;, &#x60;sms.registration.action_required&#x60;, &#x60;sms.registration.status_updated&#x60;, &#x60;branded_calling.identity.status_updated&#x60;, &#x60;branded_calling.identity.action_required&#x60;, &#x60;branded_calling.number.status_updated&#x60;, &#x60;rcs.agent.status_updated&#x60; - Commerce: &#x60;commerce.product.created&#x60;, &#x60;commerce.product.updated&#x60;, &#x60;commerce.product.deleted&#x60;, &#x60;commerce.order.created&#x60;, &#x60;commerce.order.updated&#x60;, &#x60;commerce.order.refunded&#x60; - Contacts and automations: &#x60;contact.tag_added&#x60;, &#x60;contact.tag_removed&#x60;, &#x60;contact.field_changed&#x60;, &#x60;contact.updated&#x60;, &#x60;contact.deleted&#x60;, &#x60;sequence.enrolled&#x60;, &#x60;sequence.exited&#x60;, &#x60;workflow.run.started&#x60;, &#x60;workflow.run.completed&#x60;, &#x60;workflow.run.failed&#x60;, &#x60;support.run.completed&#x60;, &#x60;support.run.failed&#x60;, &#x60;automation.check.completed&#x60;, &#x60;automation.action.applied&#x60;, &#x60;automation.action.failed&#x60;, &#x60;automation.action.unknown&#x60;, &#x60;automation.alert.opened&#x60;, &#x60;automation.alert.escalated&#x60;, &#x60;automation.alert.resolved&#x60; - Creator campaigns: &#x60;campaign_submission.received&#x60;, &#x60;campaign_submission.flagged&#x60;, &#x60;campaign_submission.pending_review&#x60;, &#x60;campaign_submission.approved&#x60;, &#x60;campaign_submission.rejected&#x60;, &#x60;creator_campaign.budget_exhausted&#x60;, &#x60;creator_campaign.closed&#x60;, &#x60;campaign_payout.payable&#x60;, &#x60;campaign_payout.settled&#x60;, &#x60;campaign_payout.failed&#x60;, &#x60;campaign_participant.joined&#x60;, &#x60;campaign_participant.pending&#x60;, &#x60;campaign_participant.approved&#x60;, &#x60;campaign_participant.denied&#x60;, &#x60;campaign_participant.suspended&#x60;, &#x60;campaign_participant.removed&#x60;, &#x60;campaign_draft.submitted&#x60;, &#x60;campaign_draft.approved&#x60;, &#x60;campaign_draft.revision_requested&#x60;, &#x60;campaign_draft.rejected&#x60;, &#x60;campaign_sample.requested&#x60;, &#x60;campaign_sample.approved&#x60;, &#x60;campaign_sample.shipped&#x60;, &#x60;campaign_sample.declined&#x60; - Calendar and files: &#x60;calendar.event.created&#x60;, &#x60;calendar.event.updated&#x60;, &#x60;calendar.event.deleted&#x60;, &#x60;file.created&#x60;, &#x60;file.updated&#x60;, &#x60;file.deleted&#x60;, &#x60;file.picked&#x60; - Email: &#x60;email.sent&#x60;, &#x60;email.opened&#x60;, &#x60;email.link_clicked&#x60;, &#x60;email.thread_replied&#x60;, &#x60;email.send_failed&#x60;, &#x60;email.bounced&#x60;, &#x60;email.updated&#x60;, &#x60;email.deleted&#x60; - Billing: &#x60;balance.low&#x60;, &#x60;balance.empty&#x60;, &#x60;balance.charged&#x60;, &#x60;billing.publishing_blocked&#x60;, &#x60;billing.publishing_unblocked&#x60; - Notifications: &#x60;notification.sent&#x60; - Other: &#x60;api.changelog.published&#x60;, &#x60;webhook.test&#x60;  **Headers.** Every delivery carries &#x60;X-Zernio-Event&#x60; (event name) and &#x60;X-Zernio-Event-Id&#x60; (the payload &#x60;id&#x60;). That UUID is minted once per event and is identical across every subscribed endpoint, automatic retry and redelivery, so dedupe on it.  **Security.** Optional HMAC-SHA256 signature in the &#x60;X-Zernio-Signature&#x60; header: configure a secret key to enable verification. Custom headers are supported. Legacy &#x60;X-Late-Event&#x60;, &#x60;X-Late-Event-Id&#x60; and &#x60;X-Late-Signature&#x60; duplicates are still sent and will be removed in a future major version.  **Resource groups.** Every event belongs to one group:  - publishing: &#x60;post.*&#x60; - messages: &#x60;message.*&#x60;, &#x60;reaction.*&#x60;, &#x60;conversation.*&#x60;, &#x60;call.*&#x60;, &#x60;whatsapp.automatic_event&#x60;, &#x60;sequence.*&#x60;, &#x60;workflow.run.*&#x60; - engagement: &#x60;comment.*&#x60;, &#x60;review.*&#x60; - contacts: &#x60;lead.*&#x60;, &#x60;contact.*&#x60; - ads: &#x60;ad.*&#x60;, &#x60;ad_account.*&#x60;, &#x60;ad_rule.*&#x60;, &#x60;campaign.*&#x60; - accounts: &#x60;account.*&#x60;, &#x60;whatsapp.template.*&#x60;, &#x60;whatsapp.account.*&#x60; - analytics: &#x60;analytics.*&#x60; - telephony: &#x60;whatsapp.number.*&#x60;, &#x60;verification.*&#x60;, &#x60;sms.registration.*&#x60; - creator_campaigns: &#x60;campaign_submission.*&#x60;, &#x60;creator_campaign.*&#x60;, &#x60;campaign_payout.*&#x60;, &#x60;campaign_participant.*&#x60;, &#x60;campaign_draft.*&#x60;, &#x60;campaign_sample.*&#x60; - money: &#x60;balance.*&#x60; - webhooks: &#x60;api.changelog.published&#x60;, &#x60;webhook.test&#x60;  Support Assistant events (&#x60;support.run.*&#x60;) belong to no single group: they need every resource group enabled and a first-party full-scope caller (a session or a full-scope key, never an OAuth token or a profile-scoped key).  Two independent controls use that mapping:  1. A restricted (&#x60;zrk_&#x60;) API key can only subscribe to, test-fire, redeliver, or read delivery logs for events in the groups it holds, so it can never create a subscription broader than itself. 2. Each subscription carries its own &#x60;disabledResourceGroups&#x60; denylist. Events in a disabled group are dropped before delivery to that endpoint, on live delivery and every replay path, whichever key or session created the subscription.  Changing the denylist applies to every event emitted after the change.  Events already queued can still be delivered for up to five minutes after enqueue, because the delivery worker trusts a five-minute enqueue-time snapshot before re-checking. Absent or empty means the subscription receives everything it subscribes to (the behavior of every subscription created before the field existed).  **Profile and account filters.** A subscription can carry &#x60;profileIds&#x60; (an allowlist of profiles) and &#x60;accountIds&#x60; (an allowlist of connected accounts, same semantics). Each non-empty list narrows delivery; a subscription with both must satisfy both. Absent or empty means every profile (or every account).  A scoped subscription only gets events it can attribute to one of those profiles: the profile of the connected account behind the event, or, for an aggregate &#x60;post.*&#x60; event, the profile of every account the post targets (a post spanning two scoped endpoints&#39; profiles reaches both).  This lets an integrator route the profile holding test accounts to a staging endpoint while a second subscription, scoped to production profiles, keeps production traffic.  Events that belong to no profile (&#x60;verification.*&#x60;, &#x60;phone_number.*&#x60;, and a legacy post whose accounts were deleted) reach only unscoped subscriptions. The filter runs when an event is emitted; redelivery replays a delivery already made to that endpoint, and test fires ignore it.
+Configure webhooks for real-time notifications, from the dashboard (Settings → Webhooks) or via this API.  **Events:**  - Posts: &#x60;post.scheduled&#x60;, &#x60;post.pending_approval&#x60;, &#x60;post.published&#x60;, &#x60;post.failed&#x60;, &#x60;post.partial&#x60;, &#x60;post.cancelled&#x60;, &#x60;post.recycled&#x60;, &#x60;post.platform.published&#x60;, &#x60;post.platform.failed&#x60;, &#x60;post.platform.deleted&#x60;, &#x60;post.tiktok.url_resolved&#x60;, &#x60;post.external.created&#x60;, &#x60;post.external.updated&#x60;, &#x60;post.external.deleted&#x60;, &#x60;post.tracking_completed&#x60;, &#x60;post.authenticity_changed&#x60; - Accounts and analytics: &#x60;account.connected&#x60;, &#x60;account.disconnected&#x60;, &#x60;account.permissions_changed&#x60;, &#x60;account.ads.initial_sync_completed&#x60;, &#x60;account.ads.sync_failed&#x60;, &#x60;account.ads.sync_recovered&#x60;, &#x60;account.rate_limited&#x60;, &#x60;account.restricted&#x60;, &#x60;account.recovered&#x60;, &#x60;account.privacy_request&#x60;, &#x60;analytics.synced&#x60; - Messages: &#x60;message.received&#x60;, &#x60;message.sent&#x60;, &#x60;message.edited&#x60;, &#x60;message.deleted&#x60;, &#x60;message.delivered&#x60;, &#x60;message.read&#x60;, &#x60;message.played&#x60;, &#x60;message.held&#x60;, &#x60;message.failed&#x60;, &#x60;reaction.received&#x60;, &#x60;referral.received&#x60;, &#x60;conversation.started&#x60;, &#x60;conversation.control_changed&#x60; - Calls: &#x60;call.received&#x60;, &#x60;call.ended&#x60;, &#x60;call.failed&#x60;, &#x60;call.permission_request&#x60;, &#x60;call.transcript_segment&#x60;, &#x60;call.recording_ready&#x60; - Engagement and leads: &#x60;comment.received&#x60;, &#x60;mention.received&#x60;, &#x60;review.new&#x60;, &#x60;review.updated&#x60;, &#x60;review.deleted&#x60;, &#x60;review.restored&#x60;, &#x60;lead.received&#x60; - Ads: &#x60;ad.status_changed&#x60;, &#x60;ad.created&#x60;, &#x60;ad.updated&#x60;, &#x60;campaign.created&#x60;, &#x60;campaign.updated&#x60;, &#x60;ad_set.created&#x60;, &#x60;ad_set.updated&#x60;, &#x60;ad.review.approved&#x60;, &#x60;ad.review.rejected&#x60;, &#x60;ad.delivery_issue&#x60;, &#x60;campaign.budget.depleted&#x60;, &#x60;ad_account.status_changed&#x60;, &#x60;campaign.status_changed&#x60;, &#x60;ad.video.processed&#x60;, &#x60;ad_rule.triggered&#x60;, &#x60;tracking_site.ready&#x60; - Ad accounts by Zernio: &#x60;managed_ads.application.submitted&#x60;, &#x60;managed_ads.application.needs_info&#x60;, &#x60;managed_ads.application.approved&#x60;, &#x60;managed_ads.application.rejected&#x60;, &#x60;managed_ads.account.opened&#x60;, &#x60;managed_ads.account.ready&#x60;, &#x60;managed_ads.account.paused&#x60;, &#x60;managed_ads.account.resumed&#x60;, &#x60;managed_ads.verification.action_needed&#x60;, &#x60;managed_ads.verification.verified&#x60;, &#x60;managed_ads.balance.low&#x60;, &#x60;managed_ads.ad.review&#x60; - WhatsApp: &#x60;whatsapp.template.status_updated&#x60;, &#x60;whatsapp.template.category_updated&#x60;, &#x60;whatsapp.account.name_status_updated&#x60;, &#x60;whatsapp.account.quality_updated&#x60;, &#x60;whatsapp.account.status_updated&#x60;, &#x60;whatsapp.account.alert_received&#x60;, &#x60;whatsapp.contact.identity_changed&#x60;, &#x60;whatsapp.automatic_event&#x60; - WhatsApp numbers: &#x60;whatsapp.number.activated&#x60;, &#x60;whatsapp.number.declined&#x60;, &#x60;whatsapp.number.action_required&#x60;, &#x60;whatsapp.number.verification_required&#x60;, &#x60;whatsapp.number.suspended&#x60;, &#x60;whatsapp.number.reactivated&#x60;, &#x60;whatsapp.number.released&#x60;, &#x60;whatsapp.number.kyc_submitted&#x60; - Telephony: &#x60;phone_number.stock_available&#x60;, &#x60;verification.approved&#x60;, &#x60;verification.failed&#x60;, &#x60;sms.registration.action_required&#x60;, &#x60;sms.registration.status_updated&#x60;, &#x60;branded_calling.identity.status_updated&#x60;, &#x60;branded_calling.identity.action_required&#x60;, &#x60;branded_calling.number.status_updated&#x60;, &#x60;rcs.agent.status_updated&#x60; - Commerce: &#x60;commerce.product.created&#x60;, &#x60;commerce.product.updated&#x60;, &#x60;commerce.product.deleted&#x60;, &#x60;commerce.order.created&#x60;, &#x60;commerce.order.updated&#x60;, &#x60;commerce.order.refunded&#x60; - Contacts and automations: &#x60;contact.tag_added&#x60;, &#x60;contact.tag_removed&#x60;, &#x60;contact.field_changed&#x60;, &#x60;contact.updated&#x60;, &#x60;contact.deleted&#x60;, &#x60;sequence.enrolled&#x60;, &#x60;sequence.exited&#x60;, &#x60;workflow.run.started&#x60;, &#x60;workflow.run.completed&#x60;, &#x60;workflow.run.failed&#x60;, &#x60;support.run.completed&#x60;, &#x60;support.run.failed&#x60;, &#x60;automation.check.completed&#x60;, &#x60;automation.action.applied&#x60;, &#x60;automation.action.failed&#x60;, &#x60;automation.action.unknown&#x60;, &#x60;automation.alert.opened&#x60;, &#x60;automation.alert.escalated&#x60;, &#x60;automation.alert.resolved&#x60; - Creator campaigns: &#x60;campaign_submission.received&#x60;, &#x60;campaign_submission.flagged&#x60;, &#x60;campaign_submission.pending_review&#x60;, &#x60;campaign_submission.approved&#x60;, &#x60;campaign_submission.rejected&#x60;, &#x60;creator_campaign.budget_exhausted&#x60;, &#x60;creator_campaign.closed&#x60;, &#x60;campaign_payout.payable&#x60;, &#x60;campaign_payout.settled&#x60;, &#x60;campaign_payout.failed&#x60;, &#x60;campaign_participant.joined&#x60;, &#x60;campaign_participant.pending&#x60;, &#x60;campaign_participant.approved&#x60;, &#x60;campaign_participant.denied&#x60;, &#x60;campaign_participant.suspended&#x60;, &#x60;campaign_participant.removed&#x60;, &#x60;campaign_draft.submitted&#x60;, &#x60;campaign_draft.approved&#x60;, &#x60;campaign_draft.revision_requested&#x60;, &#x60;campaign_draft.rejected&#x60;, &#x60;campaign_sample.requested&#x60;, &#x60;campaign_sample.approved&#x60;, &#x60;campaign_sample.shipped&#x60;, &#x60;campaign_sample.declined&#x60; - Calendar and files: &#x60;calendar.event.created&#x60;, &#x60;calendar.event.updated&#x60;, &#x60;calendar.event.deleted&#x60;, &#x60;file.created&#x60;, &#x60;file.updated&#x60;, &#x60;file.deleted&#x60;, &#x60;file.picked&#x60; - Email: &#x60;email.sent&#x60;, &#x60;email.opened&#x60;, &#x60;email.link_clicked&#x60;, &#x60;email.thread_replied&#x60;, &#x60;email.send_failed&#x60;, &#x60;email.bounced&#x60;, &#x60;email.updated&#x60;, &#x60;email.deleted&#x60; - Billing: &#x60;balance.low&#x60;, &#x60;balance.empty&#x60;, &#x60;balance.charged&#x60;, &#x60;billing.publishing_blocked&#x60;, &#x60;billing.publishing_unblocked&#x60; - Notifications: &#x60;notification.sent&#x60; - Other: &#x60;api.changelog.published&#x60;, &#x60;webhook.test&#x60;  **Headers.** Every delivery carries &#x60;X-Zernio-Event&#x60; (event name) and &#x60;X-Zernio-Event-Id&#x60; (the payload &#x60;id&#x60;). That UUID is minted once per event and is identical across every subscribed endpoint, automatic retry and redelivery, so dedupe on it.  **Security.** Optional HMAC-SHA256 signature in the &#x60;X-Zernio-Signature&#x60; header: configure a secret key to enable verification. Custom headers are supported. Legacy &#x60;X-Late-Event&#x60;, &#x60;X-Late-Event-Id&#x60; and &#x60;X-Late-Signature&#x60; duplicates are still sent and will be removed in a future major version.  **Resource groups.** Every event belongs to one group:  - publishing: &#x60;post.*&#x60; - messages: &#x60;message.*&#x60;, &#x60;reaction.*&#x60;, &#x60;conversation.*&#x60;, &#x60;call.*&#x60;, &#x60;whatsapp.automatic_event&#x60;, &#x60;sequence.*&#x60;, &#x60;workflow.run.*&#x60; - engagement: &#x60;comment.*&#x60;, &#x60;review.*&#x60; - contacts: &#x60;lead.*&#x60;, &#x60;contact.*&#x60; - ads: &#x60;ad.*&#x60;, &#x60;ad_account.*&#x60;, &#x60;ad_rule.*&#x60;, &#x60;campaign.*&#x60; - accounts: &#x60;account.*&#x60;, &#x60;whatsapp.template.*&#x60;, &#x60;whatsapp.account.*&#x60; - analytics: &#x60;analytics.*&#x60; - telephony: &#x60;whatsapp.number.*&#x60;, &#x60;verification.*&#x60;, &#x60;sms.registration.*&#x60; - creator_campaigns: &#x60;campaign_submission.*&#x60;, &#x60;creator_campaign.*&#x60;, &#x60;campaign_payout.*&#x60;, &#x60;campaign_participant.*&#x60;, &#x60;campaign_draft.*&#x60;, &#x60;campaign_sample.*&#x60; - money: &#x60;balance.*&#x60; - webhooks: &#x60;api.changelog.published&#x60;, &#x60;webhook.test&#x60;  Support Assistant events (&#x60;support.run.*&#x60;) belong to no single group: they need every resource group enabled and a first-party full-scope caller (a session or a full-scope key, never an OAuth token or a profile-scoped key).  Two independent controls use that mapping:  1. A restricted (&#x60;zrk_&#x60;) API key can only subscribe to, test-fire, redeliver, or read delivery logs for events in the groups it holds, so it can never create a subscription broader than itself. 2. Each subscription carries its own &#x60;disabledResourceGroups&#x60; denylist. Events in a disabled group are dropped before delivery to that endpoint, on live delivery and every replay path, whichever key or session created the subscription.  Changing the denylist applies to every event emitted after the change.  Events already queued can still be delivered for up to five minutes after enqueue, because the delivery worker trusts a five-minute enqueue-time snapshot before re-checking. Absent or empty means the subscription receives everything it subscribes to (the behavior of every subscription created before the field existed).  **Profile and account filters.** A subscription can carry &#x60;profileIds&#x60; (an allowlist of profiles) and &#x60;accountIds&#x60; (an allowlist of connected accounts, same semantics). Each non-empty list narrows delivery; a subscription with both must satisfy both. Absent or empty means every profile (or every account).  A scoped subscription only gets events it can attribute to one of those profiles: the profile of the connected account behind the event, or, for an aggregate &#x60;post.*&#x60; event, the profile of every account the post targets (a post spanning two scoped endpoints&#39; profiles reaches both).  This lets an integrator route the profile holding test accounts to a staging endpoint while a second subscription, scoped to production profiles, keeps production traffic.  Events that belong to no profile (&#x60;verification.*&#x60;, &#x60;phone_number.*&#x60;, and a legacy post whose accounts were deleted) reach only unscoped subscriptions. The filter runs when an event is emitted; redelivery replays a delivery already made to that endpoint, and test fires ignore it.
 
 All URIs are relative to https://zernio.com/api, except if the operation defines another base path.
 
@@ -8,6 +8,9 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | ------------- | ------------- | ------------- |
 | [**createWebhookSettings()**](WebhooksApi.md#createWebhookSettings) | **POST** /v1/webhooks/settings | Create webhook |
 | [**deleteWebhookSettings()**](WebhooksApi.md#deleteWebhookSettings) | **DELETE** /v1/webhooks/settings | Delete webhook |
+| [**getWebhookDeliveryStats()**](WebhooksApi.md#getWebhookDeliveryStats) | **GET** /v1/webhooks/logs/stats | Get delivery stats per webhook |
+| [**getWebhookLogFacets()**](WebhooksApi.md#getWebhookLogFacets) | **GET** /v1/webhooks/logs/facets | Count webhook deliveries by status and event |
+| [**getWebhookLogHistogram()**](WebhooksApi.md#getWebhookLogHistogram) | **GET** /v1/webhooks/logs/histogram | Count webhook deliveries over time |
 | [**getWebhookLogs()**](WebhooksApi.md#getWebhookLogs) | **GET** /v1/webhooks/logs | List webhook delivery logs |
 | [**getWebhookSettings()**](WebhooksApi.md#getWebhookSettings) | **GET** /v1/webhooks/settings | List webhooks |
 | [**redeliverWebhookEvent()**](WebhooksApi.md#redeliverWebhookEvent) | **POST** /v1/webhooks/logs/redeliver | Redeliver a webhook event |
@@ -123,6 +126,196 @@ try {
 ### Return type
 
 [**\Zernio\Model\UpdateYoutubeDefaultPlaylist200Response**](../Model/UpdateYoutubeDefaultPlaylist200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getWebhookDeliveryStats()`
+
+```php
+getWebhookDeliveryStats($days): \Zernio\Model\GetWebhookDeliveryStats200Response
+```
+
+Get delivery stats per webhook
+
+For each webhook subscription with deliveries in the last `days` days: how many deliveries were attempted, how many failed, and when the last one was. Use it to spot a subscription whose endpoint keeps failing.  Only the account owner or a full-access team member (and their full-access API keys) can call this. A profile-scoped or handed-over API key, or any other team member, gets 403. In a workspace, only the workspace's webhooks are listed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$days = 7; // int | Number of days to look back
+
+try {
+    $result = $apiInstance->getWebhookDeliveryStats($days);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhooksApi->getWebhookDeliveryStats: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **days** | **int**| Number of days to look back | [optional] [default to 7] |
+
+### Return type
+
+[**\Zernio\Model\GetWebhookDeliveryStats200Response**](../Model/GetWebhookDeliveryStats200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getWebhookLogFacets()`
+
+```php
+getWebhookLogFacets($webhook_id, $days): \Zernio\Model\GetWebhookLogFacets200Response
+```
+
+Count webhook deliveries by status and event
+
+Counts the recorded webhook deliveries of the last `days` days per delivery status and per event type, plus the average and 95th-percentile response time of your endpoints. Pass `webhookId` to count one subscription's deliveries.  The counts ignore the `status` and `event` filters of `GET /v1/webhooks/logs`, so they stay the same while you narrow the list with them.  Only the account owner or a full-access team member (and their full-access API keys) can call this. A profile-scoped or handed-over API key, or any other team member, gets 403. In a workspace, only the workspace's webhooks are counted; a `webhookId` outside the workspace counts nothing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_id = 'webhook_id_example'; // string | Filter by webhook configuration ID
+$days = 7; // int | Number of days to look back
+
+try {
+    $result = $apiInstance->getWebhookLogFacets($webhook_id, $days);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhooksApi->getWebhookLogFacets: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_id** | **string**| Filter by webhook configuration ID | [optional] |
+| **days** | **int**| Number of days to look back | [optional] [default to 7] |
+
+### Return type
+
+[**\Zernio\Model\GetWebhookLogFacets200Response**](../Model/GetWebhookLogFacets200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getWebhookLogHistogram()`
+
+```php
+getWebhookLogHistogram($status, $event, $webhook_id, $days, $bucket_seconds): \Zernio\Model\GetWebhookLogHistogram200Response
+```
+
+Count webhook deliveries over time
+
+Recorded webhook deliveries of the last `days` days in time buckets of `bucketSeconds`, oldest first, with how many failed. Buckets with no deliveries are included with zero counts.  Only the account owner or a full-access team member (and their full-access API keys) can call this. A profile-scoped or handed-over API key, or any other team member, gets 403. In a workspace, only the workspace's webhooks are counted.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$status = 'status_example'; // string | Filter by delivery outcome
+$event = 'event_example'; // string | Filter by event type (e.g. post.published)
+$webhook_id = 'webhook_id_example'; // string | Filter by webhook configuration ID
+$days = 7; // int | Number of days to look back
+$bucket_seconds = 3600; // int | Bucket width in seconds (60 to 86400; 3600 is hourly, 86400 daily)
+
+try {
+    $result = $apiInstance->getWebhookLogHistogram($status, $event, $webhook_id, $days, $bucket_seconds);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhooksApi->getWebhookLogHistogram: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **status** | **string**| Filter by delivery outcome | [optional] |
+| **event** | **string**| Filter by event type (e.g. post.published) | [optional] |
+| **webhook_id** | **string**| Filter by webhook configuration ID | [optional] |
+| **days** | **int**| Number of days to look back | [optional] [default to 7] |
+| **bucket_seconds** | **int**| Bucket width in seconds (60 to 86400; 3600 is hourly, 86400 daily) | [optional] [default to 3600] |
+
+### Return type
+
+[**\Zernio\Model\GetWebhookLogHistogram200Response**](../Model/GetWebhookLogHistogram200Response.md)
 
 ### Authorization
 

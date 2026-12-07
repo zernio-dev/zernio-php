@@ -717,7 +717,7 @@ createCommerceCatalogSync($create_commerce_catalog_sync_request): \Zernio\Model\
 
 Sync a store into a Meta catalog
 
-Keeps a Meta product catalog in sync with the store, for catalog ads (`goal: catalog_sales`) and Shops.  ### How the sync runs  1. The first full run starts right away in the background; `runStatus` and the item counts report its outcome. 2. After that, product changes on the store update the catalog within minutes. 3. A daily full run removes items for products or variants the store no longer has.  Every active product variant that is published to the online store and has an image becomes a catalog item, grouped by product (`item_group_id`).  Items are namespaced to the store, so a catalog can take several stores and a run never touches items it did not create.  ### Catalog account  `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). Find catalogs with `GET /v1/ads/catalogs`.
+Keeps a Meta product catalog in sync with the store, for catalog ads (`goal: catalog_sales`) and Shops.  ### How the sync runs  1. The first full run starts right away in the background; `runStatus` and the item counts report its outcome. 2. After that, product changes on the store update the catalog within minutes. 3. A daily full run removes items for products or variants the store no longer has.  Every active product variant that is published to the online store and has an image becomes a catalog item, grouped by product (`item_group_id`).  Items are namespaced to the store, so a catalog can take several stores and a run never touches items it did not create.  ### Catalog account  `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). catalog_management is pending Meta App Review, so your connections do not hold it yet. Find catalogs with `GET /v1/ads/catalogs`.
 
 ### Example
 
@@ -3005,7 +3005,7 @@ getCommerceStore($account_id): \Zernio\Model\GetCommerceStore200Response
 
 Get a store
 
-Returns the connected store with its currency, country and the `capabilities` it supports, so an integration can tell up front which Commerce operations the store serves.  ### Shopify permissions  On Shopify, these need permissions the store owner approves separately: stock, sales channels, discounts, navigation, metaobjects, markets, marketing and image removal.  - `missingCapabilities` lists what is not granted yet. - `grantPermissionsUrl` is the page where the owner approves it.
+Returns the connected store with its currency, country, time zone and the `capabilities` it supports, so an integration can tell up front which Commerce operations the store serves.  ### Shopify permissions  On Shopify, these need permissions the store owner approves separately: stock, sales channels, discounts, navigation, metaobjects, markets, marketing and image removal.  - `missingCapabilities` lists what is not granted yet. - `grantPermissionsUrl` is the page where the owner approves it.
 
 ### Example
 

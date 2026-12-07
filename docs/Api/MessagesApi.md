@@ -1,6 +1,6 @@
 # Zernio\MessagesApi
 
-Unified inbox API for managing conversations and direct messages across all connected accounts. All endpoints aggregate data from multiple accounts in a single API call. Requires Inbox addon.
+Unified inbox API for managing conversations and direct messages across all connected accounts. All endpoints aggregate data from multiple accounts in a single API call. Requires Inbox access (the Inbox add-on on legacy plans; usage-based plans include it).
 
 All URIs are relative to https://zernio.com/api, except if the operation defines another base path.
 

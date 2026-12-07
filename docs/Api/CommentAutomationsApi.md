@@ -9,9 +9,11 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**createCommentAutomation()**](CommentAutomationsApi.md#createCommentAutomation) | **POST** /v1/comment-automations | Create comment-to-DM automation |
 | [**deleteCommentAutomation()**](CommentAutomationsApi.md#deleteCommentAutomation) | **DELETE** /v1/comment-automations/{automationId} | Delete automation |
 | [**getCommentAutomation()**](CommentAutomationsApi.md#getCommentAutomation) | **GET** /v1/comment-automations/{automationId} | Get automation details |
+| [**getCommentLinkTracking()**](CommentAutomationsApi.md#getCommentLinkTracking) | **GET** /v1/user/comment-link-tracking | Get comment-to-DM link tracking |
 | [**listCommentAutomationLogs()**](CommentAutomationsApi.md#listCommentAutomationLogs) | **GET** /v1/comment-automations/{automationId}/logs | List automation logs |
 | [**listCommentAutomations()**](CommentAutomationsApi.md#listCommentAutomations) | **GET** /v1/comment-automations | List comment-to-DM automations |
 | [**updateCommentAutomation()**](CommentAutomationsApi.md#updateCommentAutomation) | **PATCH** /v1/comment-automations/{automationId} | Update automation settings |
+| [**updateCommentLinkTracking()**](CommentAutomationsApi.md#updateCommentLinkTracking) | **PATCH** /v1/user/comment-link-tracking | Turn comment-to-DM link tracking on or off |
 
 
 ## `createCommentAutomation()`
@@ -77,7 +79,7 @@ try {
 ## `deleteCommentAutomation()`
 
 ```php
-deleteCommentAutomation($automation_id)
+deleteCommentAutomation($automation_id): \Zernio\Model\UpdateYoutubeDefaultPlaylist200Response
 ```
 
 Delete automation
@@ -104,7 +106,8 @@ $apiInstance = new Zernio\Api\CommentAutomationsApi(
 $automation_id = 'automation_id_example'; // string
 
 try {
-    $apiInstance->deleteCommentAutomation($automation_id);
+    $result = $apiInstance->deleteCommentAutomation($automation_id);
+    print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CommentAutomationsApi->deleteCommentAutomation: ', $e->getMessage(), PHP_EOL;
 }
@@ -118,7 +121,7 @@ try {
 
 ### Return type
 
-void (empty response body)
+[**\Zernio\Model\UpdateYoutubeDefaultPlaylist200Response**](../Model/UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
@@ -179,6 +182,63 @@ try {
 ### Return type
 
 [**\Zernio\Model\GetCommentAutomation200Response**](../Model/GetCommentAutomation200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getCommentLinkTracking()`
+
+```php
+getCommentLinkTracking(): \Zernio\Model\GetCommentLinkTracking200Response
+```
+
+Get comment-to-DM link tracking
+
+Whether link buttons in comment automation DMs are sent through a tracked redirect so their clicks are counted. On unless turned off. In a workspace the setting is the workspace's.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\CommentAutomationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getCommentLinkTracking();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CommentAutomationsApi->getCommentLinkTracking: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Zernio\Model\GetCommentLinkTracking200Response**](../Model/GetCommentLinkTracking200Response.md)
 
 ### Authorization
 
@@ -367,6 +427,66 @@ try {
 ### Return type
 
 [**\Zernio\Model\UpdateCommentAutomation200Response**](../Model/UpdateCommentAutomation200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateCommentLinkTracking()`
+
+```php
+updateCommentLinkTracking($get_comment_link_tracking200_response): \Zernio\Model\GetCommentLinkTracking200Response
+```
+
+Turn comment-to-DM link tracking on or off
+
+When off, link buttons in comment automation DMs are sent exactly as written and clicks are not counted. In a workspace this changes the workspace's setting, which only its owner or an admin may do.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\CommentAutomationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$get_comment_link_tracking200_response = {"enabled":false}; // \Zernio\Model\GetCommentLinkTracking200Response
+
+try {
+    $result = $apiInstance->updateCommentLinkTracking($get_comment_link_tracking200_response);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CommentAutomationsApi->updateCommentLinkTracking: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **get_comment_link_tracking200_response** | [**\Zernio\Model\GetCommentLinkTracking200Response**](../Model/GetCommentLinkTracking200Response.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\GetCommentLinkTracking200Response**](../Model/GetCommentLinkTracking200Response.md)
 
 ### Authorization
 

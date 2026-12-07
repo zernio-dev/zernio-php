@@ -141,7 +141,7 @@ try {
 ## `deleteSequence()`
 
 ```php
-deleteSequence($sequence_id)
+deleteSequence($sequence_id): \Zernio\Model\UpdateYoutubeDefaultPlaylist200Response
 ```
 
 Delete sequence
@@ -168,7 +168,8 @@ $apiInstance = new Zernio\Api\SequencesApi(
 $sequence_id = 'sequence_id_example'; // string
 
 try {
-    $apiInstance->deleteSequence($sequence_id);
+    $result = $apiInstance->deleteSequence($sequence_id);
+    print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SequencesApi->deleteSequence: ', $e->getMessage(), PHP_EOL;
 }
@@ -182,7 +183,7 @@ try {
 
 ### Return type
 
-void (empty response body)
+[**\Zernio\Model\UpdateYoutubeDefaultPlaylist200Response**](../Model/UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
@@ -514,7 +515,7 @@ try {
 ## `unenrollContact()`
 
 ```php
-unenrollContact($sequence_id, $contact_id)
+unenrollContact($sequence_id, $contact_id): \Zernio\Model\UpdateYoutubeDefaultPlaylist200Response
 ```
 
 Unenroll contact
@@ -542,7 +543,8 @@ $sequence_id = 'sequence_id_example'; // string
 $contact_id = 'contact_id_example'; // string
 
 try {
-    $apiInstance->unenrollContact($sequence_id, $contact_id);
+    $result = $apiInstance->unenrollContact($sequence_id, $contact_id);
+    print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SequencesApi->unenrollContact: ', $e->getMessage(), PHP_EOL;
 }
@@ -557,7 +559,7 @@ try {
 
 ### Return type
 
-void (empty response body)
+[**\Zernio\Model\UpdateYoutubeDefaultPlaylist200Response**](../Model/UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 

@@ -147,7 +147,7 @@ try {
 ## `deleteWorkflow()`
 
 ```php
-deleteWorkflow($workflow_id)
+deleteWorkflow($workflow_id): \Zernio\Model\UpdateYoutubeDefaultPlaylist200Response
 ```
 
 Delete workflow
@@ -174,7 +174,8 @@ $apiInstance = new Zernio\Api\WorkflowsApi(
 $workflow_id = 'workflow_id_example'; // string
 
 try {
-    $apiInstance->deleteWorkflow($workflow_id);
+    $result = $apiInstance->deleteWorkflow($workflow_id);
+    print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorkflowsApi->deleteWorkflow: ', $e->getMessage(), PHP_EOL;
 }
@@ -188,7 +189,7 @@ try {
 
 ### Return type
 
-void (empty response body)
+[**\Zernio\Model\UpdateYoutubeDefaultPlaylist200Response**](../Model/UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
@@ -206,7 +207,7 @@ void (empty response body)
 ## `duplicateWorkflow()`
 
 ```php
-duplicateWorkflow($workflow_id): \Zernio\Model\DuplicateWorkflow201Response
+duplicateWorkflow($workflow_id): \Zernio\Model\DuplicateWorkflow200Response
 ```
 
 Duplicate a workflow
@@ -248,7 +249,7 @@ try {
 
 ### Return type
 
-[**\Zernio\Model\DuplicateWorkflow201Response**](../Model/DuplicateWorkflow201Response.md)
+[**\Zernio\Model\DuplicateWorkflow200Response**](../Model/DuplicateWorkflow200Response.md)
 
 ### Authorization
 
@@ -831,7 +832,7 @@ triggerApiCallWorkflow($workflow_id, $trigger_api_call_workflow_request): \Zerni
 
 Start an API-triggered workflow
 
-Starts a run of an active workflow whose trigger type is `api_call`.  Pass exactly one target:  - `conversationId`: a conversation on the workflow's account. - `contactId`: resolved to that contact's conversation on the workflow's account. - `to` (WhatsApp workflows only): a phone number, whose conversation is found or created.  `variables` are merged over the standard run variables, so each key is available as `{{key}}`.
+Starts a run of an active workflow whose trigger type is `api_call`.  Pass exactly one target:  - `conversationId`: a conversation on the workflow's account. - `contactId`: resolved to that contact's conversation on the workflow's account. - `to` (WhatsApp workflows only): a phone number, whose conversation is found or created.  `variables` are merged over the standard run variables, so each key is available as `{{key}}`.  Instagram and Facebook only let a business message someone who wrote in the last 24 hours.  Outside that window the run still starts, and the response carries an `outside_messaging_window` warning: its messages will fail unless the person writes first.
 
 ### Example
 
