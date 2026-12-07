@@ -3,6 +3,7 @@
 namespace Zernio\Test\V2\Client;
 
 use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
@@ -93,6 +94,32 @@ final class ZernioV2ErrorTest extends TestCase
         } catch (ZernioV2Error $error) {
             $this->assertSame('timeout', $error->errorCode);
         }
+    }
+
+    public function testTransportFailureWithoutResponseBecomesNetworkError(): void
+    {
+        $request = new Request('GET', 'https://api.zernio.com/v2/accounts');
+        $mocked = new MockedClient([new RequestException('cURL error 56: Recv failure: Connection reset by peer', $request)]);
+        try {
+            $mocked->client->api(AccountsApi::class)->listAccounts();
+            $this->fail('expected ZernioV2Error');
+        } catch (ZernioV2Error $error) {
+            $this->assertSame(0, $error->status);
+            $this->assertSame('network_error', $error->errorCode);
+            $this->assertSame('connection_error', $error->type);
+            $this->assertInstanceOf(RequestException::class, $error->getPrevious());
+        }
+    }
+
+    public function testRedirectIsFollowedInsteadOfConverted(): void
+    {
+        $mocked = new MockedClient([
+            new Response(307, ['Location' => 'https://api.zernio.com/v2/accounts?limit=2']),
+            new Response(200, [], '{"data":[],"pagination":{"nextCursor":null,"hasMore":false}}'),
+        ]);
+        $page = $mocked->client->api(AccountsApi::class)->listAccounts(limit: 2);
+        $this->assertSame([], $page->getData());
+        $this->assertCount(2, $mocked->sent);
     }
 
     public function testConverterFromTheGeneratedApiException(): void

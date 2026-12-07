@@ -37,4 +37,13 @@ final class PagesTest extends TestCase
         $page = ['data' => [1, 2], 'pagination' => ['nextCursor' => 'next', 'hasMore' => false]];
         $this->assertSame([1, 2], iterator_to_array(Pages::items(static fn (?string $cursor) => $page), false));
     }
+
+    public function testItemsKeepEveryPageWhenCollectedWithKeys(): void
+    {
+        $pages = [
+            null => ['data' => ['a', 'b'], 'pagination' => ['nextCursor' => 'c2', 'hasMore' => true]],
+            'c2' => ['data' => ['c'], 'pagination' => ['nextCursor' => null, 'hasMore' => false]],
+        ];
+        $this->assertSame(['a', 'b', 'c'], iterator_to_array(Pages::items(static fn (?string $cursor) => $pages[$cursor ?? ''])));
+    }
 }

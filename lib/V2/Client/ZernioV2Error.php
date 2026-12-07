@@ -3,6 +3,7 @@
 namespace Zernio\V2\Client;
 
 use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Exception\RequestException;
 use Psr\Http\Message\ResponseInterface;
 use Zernio\V2\ApiException;
 
@@ -62,7 +63,7 @@ class ZernioV2Error extends \RuntimeException
         ], $exception);
     }
 
-    public static function fromConnectException(ConnectException $exception): self
+    public static function fromTransportFailure(RequestException|ConnectException $exception): self
     {
         $timedOut = ($exception->getHandlerContext()['errno'] ?? null) === self::CURL_TIMEOUT_ERRNO;
         return self::connectionFailure(['timedOut' => $timedOut, 'previous' => $exception]);

@@ -10,7 +10,9 @@ final class Pages
         $sentCursors = [];
         while (true) {
             $page = $fetchPage($cursor);
-            yield from self::field($page, 'data') ?? [];
+            foreach (self::field($page, 'data') ?? [] as $item) {
+                yield $item;
+            }
             $pagination = self::field($page, 'pagination');
             $nextCursor = self::field($pagination, 'nextCursor');
             if (self::field($pagination, 'hasMore') !== true || !is_string($nextCursor) || $nextCursor === '') {

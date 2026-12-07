@@ -15,22 +15,33 @@ final class ErrorConversion
         return static function (RequestInterface $request, array $options) use ($handler) {
             return $handler($request, $options)->then(
                 static function (ResponseInterface $response) {
-                    $status = $response->getStatusCode();
-                    if ($status >= 200 && $status < 300) {
+                    if (self::passesThrough($response)) {
                         return $response;
                     }
                     throw ZernioV2Error::fromResponse($response);
                 },
                 static function ($reason) {
-                    if ($reason instanceof RequestException && $reason->getResponse() !== null) {
+                    if ($reason instanceof RequestException && self::isErrorResponse($reason->getResponse())) {
                         throw ZernioV2Error::fromResponse($reason->getResponse(), $reason);
                     }
-                    if ($reason instanceof ConnectException) {
-                        throw ZernioV2Error::fromConnectException($reason);
+                    if ($reason instanceof RequestException || $reason instanceof ConnectException) {
+                        throw ZernioV2Error::fromTransportFailure($reason);
                     }
                     return Create::rejectionFor($reason);
                 }
             );
         };
+    }
+
+    private static function passesThrough(ResponseInterface $response): bool
+    {
+        $status = $response->getStatusCode();
+        $isRedirect = $status >= 300 && $status < 400 && $response->hasHeader('Location');
+        return ($status >= 200 && $status < 300) || $isRedirect;
+    }
+
+    private static function isErrorResponse(?ResponseInterface $response): bool
+    {
+        return $response !== null && !self::passesThrough($response);
     }
 }
