@@ -26,3 +26,11 @@ jobs:
 
       - name: Run tests
         run: ./vendor/bin/phpunit
+
+      - name: Lint v2 sources
+        run: find lib/V2 -name '*.php' -print0 | xargs -0 -n 50 -P 4 sh -c 'for f; do php -l "$f" > /dev/null || exit 255; done' sh
+
+      - name: Run v2 tests
+        env:
+          ZERNIO_V2_API_KEY: ${{ secrets.ZERNIO_V2_API_KEY }}
+        run: ./vendor/bin/phpunit -c phpunit.v2.xml --testdox
