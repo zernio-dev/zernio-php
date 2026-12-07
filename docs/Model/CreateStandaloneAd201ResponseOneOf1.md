@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ads** | [**\Zernio\Model\Ad[]**](Ad.md) |  | [optional]
+**ads** | [**\Zernio\Model\SingleAdWithIssues[]**](SingleAdWithIssues.md) |  |
 **platform_campaign_id** | **string** |  | [optional]
 **platform_ad_set_id** | **string** |  | [optional]
 **applied_defaults** | [**\Zernio\Model\AdAppliedDefaults**](AdAppliedDefaults.md) |  | [optional]

@@ -6,11 +6,13 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**bulkDeletePosts()**](PostsApi.md#bulkDeletePosts) | **DELETE** /v1/posts/bulk-delete | Delete posts in bulk |
 | [**bulkUploadPosts()**](PostsApi.md#bulkUploadPosts) | **POST** /v1/posts/bulk-upload | Bulk upload from CSV |
 | [**createPost()**](PostsApi.md#createPost) | **POST** /v1/posts | Create post |
 | [**deletePost()**](PostsApi.md#deletePost) | **DELETE** /v1/posts/{postId} | Delete post |
 | [**editPost()**](PostsApi.md#editPost) | **POST** /v1/posts/{postId}/edit | Edit published post |
 | [**getPost()**](PostsApi.md#getPost) | **GET** /v1/posts/{postId} | Get post |
+| [**hidePost()**](PostsApi.md#hidePost) | **POST** /v1/posts/{postId}/hide | Hide post |
 | [**listPosts()**](PostsApi.md#listPosts) | **GET** /v1/posts | List posts |
 | [**pinPost()**](PostsApi.md#pinPost) | **POST** /v1/posts/{postId}/pin | Pin post |
 | [**retryPost()**](PostsApi.md#retryPost) | **POST** /v1/posts/{postId}/retry | Retry failed post |
@@ -21,6 +23,66 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**updatePost()**](PostsApi.md#updatePost) | **PUT** /v1/posts/{postId} | Update post |
 | [**updatePostMetadata()**](PostsApi.md#updatePostMetadata) | **POST** /v1/posts/{postId}/update-metadata | Update post metadata |
 
+
+## `bulkDeletePosts()`
+
+```php
+bulkDeletePosts($bulk_delete_posts_request): \Zernio\Model\BulkDeletePosts200Response
+```
+
+Delete posts in bulk
+
+Deletes several posts in one call, chosen by ID or by filter.  - `postIds`: up to 100 post IDs. - `filters`: the same filters as `GET /v1/posts` (`status`, `platform`, `profileId`, `createdBy`, `dateFrom`, `dateTo`, `timezone`). Up to 500 matching posts are deleted per call; call again until the answer's counts are 0. Hidden posts are not matched.  When both are sent, `filters` wins.  Posts in any status other than `published` are deleted, with the same refunds and side effects as `DELETE /v1/posts/{postId}`. Published posts are not deleted: they are hidden from your post list (as `POST /v1/posts/{postId}/hide` does) and stay live on the platforms. Use `POST /v1/posts/{postId}/unpublish` to remove them from a platform.  The call is all or nothing on access: when any matched post is outside what the caller may delete, nothing is deleted and the answer is 400 with the IDs sorted into `unauthorizedPosts`, `publishedPosts` and `validPosts`. A profile-scoped API key must reach every account of every matched post.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\PostsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$bulk_delete_posts_request = {"postIds":["6650f1c2a1b2c3d4e5f60718","6650f1c2a1b2c3d4e5f60719"]}; // \Zernio\Model\BulkDeletePostsRequest
+
+try {
+    $result = $apiInstance->bulkDeletePosts($bulk_delete_posts_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PostsApi->bulkDeletePosts: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **bulk_delete_posts_request** | [**\Zernio\Model\BulkDeletePostsRequest**](../Model/BulkDeletePostsRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\BulkDeletePosts200Response**](../Model/BulkDeletePosts200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `bulkUploadPosts()`
 
@@ -316,6 +378,66 @@ try {
 ### Return type
 
 [**\Zernio\Model\PostGetResponse**](../Model/PostGetResponse.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `hidePost()`
+
+```php
+hidePost($post_id): \Zernio\Model\HidePost200Response
+```
+
+Hide post
+
+Hides a post from your Zernio post list and calendar. Works in any status, published included. Nothing changes on the platforms: a published post stays live. To remove it from a platform, use `POST /v1/posts/{postId}/unpublish`; to remove a post that is not published, use `DELETE /v1/posts/{postId}`.  `GET /v1/posts` leaves hidden posts out unless `includeHidden=true`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\PostsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$post_id = 'post_id_example'; // string
+
+try {
+    $result = $apiInstance->hidePost($post_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PostsApi->hidePost: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **post_id** | **string**|  | |
+
+### Return type
+
+[**\Zernio\Model\HidePost200Response**](../Model/HidePost200Response.md)
 
 ### Authorization
 

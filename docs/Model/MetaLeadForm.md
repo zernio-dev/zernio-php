@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional]
+**id** | **string** |  |
 **name** | **string** |  | [optional]
 **status** | **string** | One of ACTIVE, ARCHIVED, DELETED or DRAFT. | [optional]
 **locale** | **string** |  | [optional]

@@ -50,5 +50,6 @@ Name | Type | Description | Notes
 **pending_participant_count** | **int** | Creators who asked to join through the open link and wait for a decision. Not counted in &#x60;participantCount&#x60;. |
 **draft_counts** | [**\Zernio\Model\CampaignDraftCounts**](CampaignDraftCounts.md) |  |
 **sample_counts** | [**\Zernio\Model\CampaignSampleCounts**](CampaignSampleCounts.md) |  |
+**pay_terms** | [**\Zernio\Model\CreatorCampaignPayTerms**](CreatorCampaignPayTerms.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

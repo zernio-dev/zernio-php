@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **can_pause** | **bool** | Whether &#x60;POST /v1/ads/accounts/{accountId}/pause&#x60; works now. |
 **can_resume** | **bool** | Whether &#x60;POST /v1/ads/accounts/{accountId}/resume&#x60; works now. |
 **id** | **string** | The ad account by Zernio&#39;s id (&#x60;managedAdAccountId&#x60;). |
+**enrollment_id** | **string** | The business (application) the account was opened for. | [optional]
 **account_id** | **string** | The ads account id to use with the other ads endpoints. Null until the account is open, and once it is closed. |
 **profile_id** | **string** |  |
 **platform** | **string** |  |
@@ -26,7 +27,9 @@ Name | Type | Description | Notes
 **monthly_cap_cents** | **int** | Your own monthly cap on the account, in cents. Null when none. |
 **spend_month_cents** | **int** | The account&#39;s media spend charged this calendar month (UTC), in cents. |
 **resumed_at** | **\DateTime** | When Zernio last switched the account&#39;s campaigns back on after a pause. |
+**daily_budget_limit** | [**\Zernio\Model\GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md) |  | [optional]
 **created_at** | **\DateTime** | When the account was asked for. |
 **conversions** | [**\Zernio\Model\ManagedConversions**](ManagedConversions.md) |  |
+**transition** | **string** | Zernio is switching the account back on (&#x60;switching_on&#x60;: paused for the balance, now above &#x60;resumesAboveCents&#x60;) or off (&#x60;switching_off&#x60;: while its pause call runs). Set until the network confirms, a minute at most; read the budget again until it is null. |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

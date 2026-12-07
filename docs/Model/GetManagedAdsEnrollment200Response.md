@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **enrollment** | [**\Zernio\Model\ManagedAdsEnrollment**](ManagedAdsEnrollment.md) |  |
+**enrollments** | [**\Zernio\Model\ManagedAdsEnrollment[]**](ManagedAdsEnrollment.md) |  |
 **google_verifications** | [**\Zernio\Model\GetManagedAdsEnrollment200ResponseGoogleVerificationsInner[]**](GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.md) |  |
 **prefill** | [**\Zernio\Model\GetManagedAdsEnrollment200ResponsePrefill**](GetManagedAdsEnrollment200ResponsePrefill.md) |  |
 

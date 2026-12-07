@@ -12,6 +12,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**backtestAutomationDraft()**](AutomationsApi.md#backtestAutomationDraft) | **POST** /v1/automations/backtest | Backtest an unsaved automation |
 | [**createAutomation()**](AutomationsApi.md#createAutomation) | **POST** /v1/automations | Create an automation |
 | [**createAutomationTemplate()**](AutomationsApi.md#createAutomationTemplate) | **POST** /v1/automations/templates | Create an automation template |
+| [**deleteAiProviderKey()**](AutomationsApi.md#deleteAiProviderKey) | **DELETE** /v1/me/ai-providers/{provider} | Remove an AI provider key |
 | [**deleteAutomation()**](AutomationsApi.md#deleteAutomation) | **DELETE** /v1/automations/{automationId} | Delete an automation |
 | [**deleteAutomationTemplate()**](AutomationsApi.md#deleteAutomationTemplate) | **DELETE** /v1/automations/templates/{templateId} | Delete an automation template |
 | [**getAutomation()**](AutomationsApi.md#getAutomation) | **GET** /v1/automations/{automationId} | Get an automation |
@@ -26,6 +27,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**installAutomationTemplate()**](AutomationsApi.md#installAutomationTemplate) | **POST** /v1/automations/templates/{templateId}/install | Install an automation template |
 | [**installSharedAutomationTemplate()**](AutomationsApi.md#installSharedAutomationTemplate) | **POST** /v1/automations/templates/shared/{shareToken}/install | Install a shared automation template |
 | [**installZernioAutomationTemplate()**](AutomationsApi.md#installZernioAutomationTemplate) | **POST** /v1/automations/templates/zernio/{templateId}/install | Install a Zernio automation template |
+| [**listAiProviderKeys()**](AutomationsApi.md#listAiProviderKeys) | **GET** /v1/me/ai-providers | List AI provider keys |
 | [**listAutomationActions()**](AutomationsApi.md#listAutomationActions) | **GET** /v1/automations/actions | List automation actions |
 | [**listAutomationApprovals()**](AutomationsApi.md#listAutomationApprovals) | **GET** /v1/automations/{automationId}/approvals | List an automation&#39;s approval requests |
 | [**listAutomationChecks()**](AutomationsApi.md#listAutomationChecks) | **GET** /v1/automations/{automationId}/checks | List an automation&#39;s checks |
@@ -36,8 +38,10 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**previewAutomation()**](AutomationsApi.md#previewAutomation) | **POST** /v1/automations/{automationId}/preview | Preview a saved automation |
 | [**previewAutomationDraft()**](AutomationsApi.md#previewAutomationDraft) | **POST** /v1/automations/preview | Preview an unsaved automation |
 | [**rejectAutomationApproval()**](AutomationsApi.md#rejectAutomationApproval) | **POST** /v1/automations/{automationId}/approvals/{approvalId}/reject | Reject an approval request |
+| [**setAiProviderKey()**](AutomationsApi.md#setAiProviderKey) | **PUT** /v1/me/ai-providers/{provider} | Set an AI provider key |
 | [**takeOverAutomation()**](AutomationsApi.md#takeOverAutomation) | **POST** /v1/automations/{automationId}/take-over | Take over an automation |
 | [**testAutomation()**](AutomationsApi.md#testAutomation) | **POST** /v1/automations/{automationId}/test | Test an automation on a sample event |
+| [**updateAiProviderFallback()**](AutomationsApi.md#updateAiProviderFallback) | **PATCH** /v1/me/ai-providers | Let members use the workspace&#39;s AI keys |
 | [**updateAutomation()**](AutomationsApi.md#updateAutomation) | **PATCH** /v1/automations/{automationId} | Edit an automation |
 | [**updateAutomationAdAccountControls()**](AutomationsApi.md#updateAutomationAdAccountControls) | **PATCH** /v1/automations/controls/ad-accounts | Update one ad account&#39;s controls |
 | [**updateAutomationControls()**](AutomationsApi.md#updateAutomationControls) | **PATCH** /v1/automations/controls | Turn every ad automation off or on |
@@ -410,6 +414,66 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deleteAiProviderKey()`
+
+```php
+deleteAiProviderKey($provider): \Zernio\Model\DeleteAiProviderKey200Response
+```
+
+Remove an AI provider key
+
+Removes your key for one provider; AI steps go back to Zernio's. Succeeds when no key was set. In a workspace this removes the workspace's key, which only its owner or an admin may do.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AutomationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$provider = 'provider_example'; // string
+
+try {
+    $result = $apiInstance->deleteAiProviderKey($provider);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AutomationsApi->deleteAiProviderKey: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **provider** | **string**|  | |
+
+### Return type
+
+[**\Zernio\Model\DeleteAiProviderKey200Response**](../Model/DeleteAiProviderKey200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1264,6 +1328,63 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listAiProviderKeys()`
+
+```php
+listAiProviderKeys(): \Zernio\Model\ListAiProviderKeys200Response
+```
+
+List AI provider keys
+
+Which AI providers have a key of yours on file (bring your own key), used by the AI steps of automations and workflows. Keys are never returned, only whether each is set.  In a workspace the keys are the workspace's, and the answer also says whether members without a key of their own may use them (`workspaceFallback`) and whether the caller may change them (`canManage`).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AutomationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listAiProviderKeys();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AutomationsApi->listAiProviderKeys: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Zernio\Model\ListAiProviderKeys200Response**](../Model/ListAiProviderKeys200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `listAutomationActions()`
 
 ```php
@@ -1910,6 +2031,68 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `setAiProviderKey()`
+
+```php
+setAiProviderKey($provider, $set_ai_provider_key_request): \Zernio\Model\SetAiProviderKey200Response
+```
+
+Set an AI provider key
+
+Stores your key for one provider, encrypted. AI steps of automations and workflows then run on it instead of Zernio's. Replaces any key already set. The key is checked only for its format, not against the provider, and is never returned.  In a workspace this sets the workspace's key, which only its owner or an admin may do.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AutomationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$provider = 'provider_example'; // string
+$set_ai_provider_key_request = new \Zernio\Model\SetAiProviderKeyRequest(); // \Zernio\Model\SetAiProviderKeyRequest
+
+try {
+    $result = $apiInstance->setAiProviderKey($provider, $set_ai_provider_key_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AutomationsApi->setAiProviderKey: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **provider** | **string**|  | |
+| **set_ai_provider_key_request** | [**\Zernio\Model\SetAiProviderKeyRequest**](../Model/SetAiProviderKeyRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\SetAiProviderKey200Response**](../Model/SetAiProviderKey200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `takeOverAutomation()`
 
 ```php
@@ -2018,6 +2201,66 @@ try {
 ### Return type
 
 [**\Zernio\Model\TestAutomation200Response**](../Model/TestAutomation200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateAiProviderFallback()`
+
+```php
+updateAiProviderFallback($update_ai_provider_fallback_request): \Zernio\Model\UpdateAiProviderFallback200Response
+```
+
+Let members use the workspace's AI keys
+
+Turns `workspaceFallback` on or off. Workspaces only (409 elsewhere); only the workspace owner or an admin may call it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\AutomationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$update_ai_provider_fallback_request = new \Zernio\Model\UpdateAiProviderFallbackRequest(); // \Zernio\Model\UpdateAiProviderFallbackRequest
+
+try {
+    $result = $apiInstance->updateAiProviderFallback($update_ai_provider_fallback_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AutomationsApi->updateAiProviderFallback: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **update_ai_provider_fallback_request** | [**\Zernio\Model\UpdateAiProviderFallbackRequest**](../Model/UpdateAiProviderFallbackRequest.md)|  | |
+
+### Return type
+
+[**\Zernio\Model\UpdateAiProviderFallback200Response**](../Model/UpdateAiProviderFallback200Response.md)
 
 ### Authorization
 

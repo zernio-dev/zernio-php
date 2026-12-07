@@ -15,7 +15,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 ## `createCallAd()`
 
 ```php
-createCallAd($create_call_ad_request, $idempotency_key): \Zernio\Model\CreateMessagingAd201Response
+createCallAd($create_call_ad_request, $idempotency_key): \Zernio\Model\AdValidationResult
 ```
 
 Create Click-to-Call ad
@@ -59,7 +59,7 @@ try {
 
 ### Return type
 
-[**\Zernio\Model\CreateMessagingAd201Response**](../Model/CreateMessagingAd201Response.md)
+[**\Zernio\Model\AdValidationResult**](../Model/AdValidationResult.md)
 
 ### Authorization
 
@@ -77,7 +77,7 @@ try {
 ## `createCtwaAd()`
 
 ```php
-createCtwaAd($ctwa_ad_request_body, $idempotency_key): \Zernio\Model\CreateMessagingAd201Response
+createCtwaAd($ctwa_ad_request_body, $idempotency_key): \Zernio\Model\AdValidationResult
 ```
 
 Create CTWA ad (deprecated)
@@ -121,7 +121,7 @@ try {
 
 ### Return type
 
-[**\Zernio\Model\CreateMessagingAd201Response**](../Model/CreateMessagingAd201Response.md)
+[**\Zernio\Model\AdValidationResult**](../Model/AdValidationResult.md)
 
 ### Authorization
 
@@ -139,7 +139,7 @@ try {
 ## `createMessagingAd()`
 
 ```php
-createMessagingAd($create_messaging_ad_request, $idempotency_key): \Zernio\Model\CreateMessagingAd200Response
+createMessagingAd($create_messaging_ad_request, $idempotency_key): \Zernio\Model\InlineObject1
 ```
 
 Create messaging ad
@@ -183,7 +183,7 @@ try {
 
 ### Return type
 
-[**\Zernio\Model\CreateMessagingAd200Response**](../Model/CreateMessagingAd200Response.md)
+[**\Zernio\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
