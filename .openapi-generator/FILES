@@ -1623,6 +1623,7 @@ docs/Model/ErrorResponseDetailsUnconfirmedWrite.md
 docs/Model/ErrorResponseProviderError.md
 docs/Model/EstimateAdReach200Response.md
 docs/Model/EstimateAdReachRequest.md
+docs/Model/EventAgent.md
 docs/Model/EventAutomationCheck.md
 docs/Model/EventAutomationCheckSubject.md
 docs/Model/EventAutomationDefinition.md
@@ -1937,6 +1938,8 @@ docs/Model/GetEventsOverview200ResponseWebsite.md
 docs/Model/GetEventsOverview200ResponseWebsiteStepsInner.md
 docs/Model/GetEventsOverviewDaily200Response.md
 docs/Model/GetEventsOverviewDaily200ResponseBreakdown.md
+docs/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInner.md
+docs/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerCreditValue.md
 docs/Model/GetEventsOverviewDaily200ResponseBreakdownCampaignsInner.md
 docs/Model/GetEventsOverviewDaily200ResponseBreakdownEventsInner.md
 docs/Model/GetEventsOverviewDaily200ResponseBreakdownSourcesInner.md
@@ -6293,6 +6296,7 @@ lib/Model/ErrorResponseDetailsUnconfirmedWrite.php
 lib/Model/ErrorResponseProviderError.php
 lib/Model/EstimateAdReach200Response.php
 lib/Model/EstimateAdReachRequest.php
+lib/Model/EventAgent.php
 lib/Model/EventAutomationCheck.php
 lib/Model/EventAutomationCheckSubject.php
 lib/Model/EventAutomationDefinition.php
@@ -6607,6 +6611,8 @@ lib/Model/GetEventsOverview200ResponseWebsite.php
 lib/Model/GetEventsOverview200ResponseWebsiteStepsInner.php
 lib/Model/GetEventsOverviewDaily200Response.php
 lib/Model/GetEventsOverviewDaily200ResponseBreakdown.php
+lib/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInner.php
+lib/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerCreditValue.php
 lib/Model/GetEventsOverviewDaily200ResponseBreakdownCampaignsInner.php
 lib/Model/GetEventsOverviewDaily200ResponseBreakdownEventsInner.php
 lib/Model/GetEventsOverviewDaily200ResponseBreakdownSourcesInner.php
@@ -9341,3 +9347,6 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/EventAgentTest.php
+test/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerCreditValueTest.php
+test/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerTest.php
