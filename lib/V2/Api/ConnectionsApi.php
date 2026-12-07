@@ -232,7 +232,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Connection
+     * @return \Zernio\V2\Model\Connection|\Zernio\V2\Model\Error
      */
     public function completeConnection($connection_id, $complete_connection_request, string $contentType = self::contentTypes['completeConnection'][0])
     {
@@ -251,7 +251,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Connection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Connection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function completeConnectionWithHttpInfo($connection_id, $complete_connection_request, string $contentType = self::contentTypes['completeConnection'][0])
     {
@@ -287,6 +287,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -315,6 +321,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Connection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -522,7 +536,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImapConnection
+     * @return \Zernio\V2\Model\ImapConnection|\Zernio\V2\Model\Error
      */
     public function connectImapMailbox($connect_imap_mailbox_request, string $contentType = self::contentTypes['connectImapMailbox'][0])
     {
@@ -540,7 +554,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImapConnection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImapConnection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function connectImapMailboxWithHttpInfo($connect_imap_mailbox_request, string $contentType = self::contentTypes['connectImapMailbox'][0])
     {
@@ -576,6 +590,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -604,6 +624,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImapConnection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -793,7 +821,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Connection
+     * @return \Zernio\V2\Model\Connection|\Zernio\V2\Model\Error
      */
     public function createConnection($create_connection_request, string $contentType = self::contentTypes['createConnection'][0])
     {
@@ -811,7 +839,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Connection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Connection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConnectionWithHttpInfo($create_connection_request, string $contentType = self::contentTypes['createConnection'][0])
     {
@@ -847,6 +875,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -875,6 +909,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Connection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1065,7 +1107,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Connection
+     * @return \Zernio\V2\Model\Connection|\Zernio\V2\Model\Error
      */
     public function createConnectionCode($connection_id, $create_connection_code_request, string $contentType = self::contentTypes['createConnectionCode'][0])
     {
@@ -1084,7 +1126,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Connection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Connection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConnectionCodeWithHttpInfo($connection_id, $create_connection_code_request, string $contentType = self::contentTypes['createConnectionCode'][0])
     {
@@ -1120,6 +1162,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1148,6 +1196,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Connection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1355,7 +1411,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConnectionDomain
+     * @return \Zernio\V2\Model\ConnectionDomain|\Zernio\V2\Model\Error
      */
     public function createConnectionDomain($create_connection_domain_request, string $contentType = self::contentTypes['createConnectionDomain'][0])
     {
@@ -1373,7 +1429,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConnectionDomain, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConnectionDomain|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConnectionDomainWithHttpInfo($create_connection_domain_request, string $contentType = self::contentTypes['createConnectionDomain'][0])
     {
@@ -1409,6 +1465,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1437,6 +1499,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConnectionDomain',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1626,7 +1696,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConnectionDomain
+     * @return \Zernio\V2\Model\ConnectionDomain|\Zernio\V2\Model\Error
      */
     public function createConnectionDomainCheck($domain_id, string $contentType = self::contentTypes['createConnectionDomainCheck'][0])
     {
@@ -1644,7 +1714,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConnectionDomain, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConnectionDomain|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConnectionDomainCheckWithHttpInfo($domain_id, string $contentType = self::contentTypes['createConnectionDomainCheck'][0])
     {
@@ -1680,6 +1750,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1708,6 +1784,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConnectionDomain',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1898,7 +1982,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConnectInvite
+     * @return \Zernio\V2\Model\ConnectInvite|\Zernio\V2\Model\Error
      */
     public function createConnectionInvite($create_connection_invite_request, string $contentType = self::contentTypes['createConnectionInvite'][0])
     {
@@ -1916,7 +2000,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConnectInvite, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConnectInvite|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConnectionInviteWithHttpInfo($create_connection_invite_request, string $contentType = self::contentTypes['createConnectionInvite'][0])
     {
@@ -1952,6 +2036,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1980,6 +2070,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConnectInvite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2169,7 +2267,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OrganizationConnection
+     * @return \Zernio\V2\Model\OrganizationConnection|\Zernio\V2\Model\Error
      */
     public function createConnectionOrganization($create_connection_organization_request, string $contentType = self::contentTypes['createConnectionOrganization'][0])
     {
@@ -2187,7 +2285,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OrganizationConnection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OrganizationConnection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConnectionOrganizationWithHttpInfo($create_connection_organization_request, string $contentType = self::contentTypes['createConnectionOrganization'][0])
     {
@@ -2223,6 +2321,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2251,6 +2355,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OrganizationConnection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2441,7 +2553,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OrganizationConnection
+     * @return \Zernio\V2\Model\OrganizationConnection|\Zernio\V2\Model\Error
      */
     public function createConnectionOrganizationCheck($org_connection_id, $create_connection_organization_check_request, string $contentType = self::contentTypes['createConnectionOrganizationCheck'][0])
     {
@@ -2460,7 +2572,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OrganizationConnection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OrganizationConnection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConnectionOrganizationCheckWithHttpInfo($org_connection_id, $create_connection_organization_check_request, string $contentType = self::contentTypes['createConnectionOrganizationCheck'][0])
     {
@@ -2496,6 +2608,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2524,6 +2642,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OrganizationConnection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2731,7 +2857,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OAuthApp
+     * @return \Zernio\V2\Model\OAuthApp|\Zernio\V2\Model\Error
      */
     public function createOAuthApp($create_o_auth_app_request, string $contentType = self::contentTypes['createOAuthApp'][0])
     {
@@ -2749,7 +2875,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OAuthApp, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OAuthApp|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createOAuthAppWithHttpInfo($create_o_auth_app_request, string $contentType = self::contentTypes['createOAuthApp'][0])
     {
@@ -2785,6 +2911,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2813,6 +2945,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OAuthApp',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3002,7 +3142,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OAuthApp
+     * @return \Zernio\V2\Model\OAuthApp|\Zernio\V2\Model\Error
      */
     public function createOAuthAppCheck($app_id, string $contentType = self::contentTypes['createOAuthAppCheck'][0])
     {
@@ -3020,7 +3160,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OAuthApp, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OAuthApp|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createOAuthAppCheckWithHttpInfo($app_id, string $contentType = self::contentTypes['createOAuthAppCheck'][0])
     {
@@ -3056,6 +3196,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3084,6 +3230,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OAuthApp',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3274,7 +3428,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deleteConnectionDomain($domain_id, string $contentType = self::contentTypes['deleteConnectionDomain'][0])
     {
@@ -3292,7 +3446,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteConnectionDomainWithHttpInfo($domain_id, string $contentType = self::contentTypes['deleteConnectionDomain'][0])
     {
@@ -3328,6 +3482,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3356,6 +3516,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3546,7 +3714,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return object
+     * @return object|\Zernio\V2\Model\Error
      */
     public function deleteConnectionInvite($invite_id, string $contentType = self::contentTypes['deleteConnectionInvite'][0])
     {
@@ -3564,7 +3732,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of object, HTTP status code, HTTP response headers (array of strings)
+     * @return array of object|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteConnectionInviteWithHttpInfo($invite_id, string $contentType = self::contentTypes['deleteConnectionInvite'][0])
     {
@@ -3600,6 +3768,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3628,6 +3802,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3818,7 +4000,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteConnectionOrganization200Response
+     * @return \Zernio\V2\Model\DeleteConnectionOrganization200Response|\Zernio\V2\Model\Error
      */
     public function deleteConnectionOrganization($org_connection_id, string $contentType = self::contentTypes['deleteConnectionOrganization'][0])
     {
@@ -3836,7 +4018,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteConnectionOrganization200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteConnectionOrganization200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteConnectionOrganizationWithHttpInfo($org_connection_id, string $contentType = self::contentTypes['deleteConnectionOrganization'][0])
     {
@@ -3872,6 +4054,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3900,6 +4088,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteConnectionOrganization200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4091,7 +4287,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteOAuthApp200Response
+     * @return \Zernio\V2\Model\DeleteOAuthApp200Response|\Zernio\V2\Model\Error
      */
     public function deleteOAuthApp($app_id, $confirm = null, string $contentType = self::contentTypes['deleteOAuthApp'][0])
     {
@@ -4110,7 +4306,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteOAuthApp200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteOAuthApp200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteOAuthAppWithHttpInfo($app_id, $confirm = null, string $contentType = self::contentTypes['deleteOAuthApp'][0])
     {
@@ -4146,6 +4342,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4174,6 +4376,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteOAuthApp200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4377,7 +4587,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MailDiscovery
+     * @return \Zernio\V2\Model\MailDiscovery|\Zernio\V2\Model\Error
      */
     public function discoverImapSettings($discover_imap_settings_request, string $contentType = self::contentTypes['discoverImapSettings'][0])
     {
@@ -4395,7 +4605,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MailDiscovery, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MailDiscovery|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function discoverImapSettingsWithHttpInfo($discover_imap_settings_request, string $contentType = self::contentTypes['discoverImapSettings'][0])
     {
@@ -4431,6 +4641,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4459,6 +4675,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MailDiscovery',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4648,7 +4872,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Connection
+     * @return \Zernio\V2\Model\Connection|\Zernio\V2\Model\Error
      */
     public function getConnection($connection_id, string $contentType = self::contentTypes['getConnection'][0])
     {
@@ -4666,7 +4890,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Connection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Connection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConnectionWithHttpInfo($connection_id, string $contentType = self::contentTypes['getConnection'][0])
     {
@@ -4702,6 +4926,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4730,6 +4960,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Connection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4920,7 +5158,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConnectionDomain
+     * @return \Zernio\V2\Model\ConnectionDomain|\Zernio\V2\Model\Error
      */
     public function getConnectionDomain($domain_id, string $contentType = self::contentTypes['getConnectionDomain'][0])
     {
@@ -4938,7 +5176,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConnectionDomain, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConnectionDomain|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConnectionDomainWithHttpInfo($domain_id, string $contentType = self::contentTypes['getConnectionDomain'][0])
     {
@@ -4974,6 +5212,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5002,6 +5246,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConnectionDomain',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5192,7 +5444,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConnectInvite
+     * @return \Zernio\V2\Model\ConnectInvite|\Zernio\V2\Model\Error
      */
     public function getConnectionInvite($invite_id, string $contentType = self::contentTypes['getConnectionInvite'][0])
     {
@@ -5210,7 +5462,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConnectInvite, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConnectInvite|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConnectionInviteWithHttpInfo($invite_id, string $contentType = self::contentTypes['getConnectionInvite'][0])
     {
@@ -5246,6 +5498,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5274,6 +5532,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConnectInvite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5464,7 +5730,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OrganizationConnection
+     * @return \Zernio\V2\Model\OrganizationConnection|\Zernio\V2\Model\Error
      */
     public function getConnectionOrganization($org_connection_id, string $contentType = self::contentTypes['getConnectionOrganization'][0])
     {
@@ -5482,7 +5748,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OrganizationConnection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OrganizationConnection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConnectionOrganizationWithHttpInfo($org_connection_id, string $contentType = self::contentTypes['getConnectionOrganization'][0])
     {
@@ -5518,6 +5784,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5546,6 +5818,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OrganizationConnection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5735,7 +6015,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConnectionSettings
+     * @return \Zernio\V2\Model\ConnectionSettings|\Zernio\V2\Model\Error
      */
     public function getConnectionSettings(string $contentType = self::contentTypes['getConnectionSettings'][0])
     {
@@ -5752,7 +6032,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConnectionSettings, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConnectionSettings|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConnectionSettingsWithHttpInfo(string $contentType = self::contentTypes['getConnectionSettings'][0])
     {
@@ -5788,6 +6068,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5816,6 +6102,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConnectionSettings',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5988,7 +6282,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OAuthApp
+     * @return \Zernio\V2\Model\OAuthApp|\Zernio\V2\Model\Error
      */
     public function getOAuthApp($app_id, string $contentType = self::contentTypes['getOAuthApp'][0])
     {
@@ -6006,7 +6300,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OAuthApp, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OAuthApp|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getOAuthAppWithHttpInfo($app_id, string $contentType = self::contentTypes['getOAuthApp'][0])
     {
@@ -6042,6 +6336,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6070,6 +6370,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OAuthApp',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6259,7 +6567,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WeChatIpAllowlist
+     * @return \Zernio\V2\Model\WeChatIpAllowlist|\Zernio\V2\Model\Error
      */
     public function getWeChatIpAllowlist(string $contentType = self::contentTypes['getWeChatIpAllowlist'][0])
     {
@@ -6276,7 +6584,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WeChatIpAllowlist, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WeChatIpAllowlist|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWeChatIpAllowlistWithHttpInfo(string $contentType = self::contentTypes['getWeChatIpAllowlist'][0])
     {
@@ -6312,6 +6620,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6340,6 +6654,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WeChatIpAllowlist',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6511,7 +6833,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppSdkConfig
+     * @return \Zernio\V2\Model\WhatsAppSdkConfig|\Zernio\V2\Model\Error
      */
     public function getWhatsAppSdkConfig(string $contentType = self::contentTypes['getWhatsAppSdkConfig'][0])
     {
@@ -6528,7 +6850,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppSdkConfig, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppSdkConfig|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppSdkConfigWithHttpInfo(string $contentType = self::contentTypes['getWhatsAppSdkConfig'][0])
     {
@@ -6564,6 +6886,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6592,6 +6920,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppSdkConfig',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6765,7 +7101,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConnectionDomains200Response
+     * @return \Zernio\V2\Model\ListConnectionDomains200Response|\Zernio\V2\Model\Error
      */
     public function listConnectionDomains($limit = 50, $cursor = null, string $contentType = self::contentTypes['listConnectionDomains'][0])
     {
@@ -6784,7 +7120,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConnectionDomains200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConnectionDomains200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConnectionDomainsWithHttpInfo($limit = 50, $cursor = null, string $contentType = self::contentTypes['listConnectionDomains'][0])
     {
@@ -6820,6 +7156,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6848,6 +7190,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConnectionDomains200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7057,7 +7407,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConnectionInvites200Response
+     * @return \Zernio\V2\Model\ListConnectionInvites200Response|\Zernio\V2\Model\Error
      */
     public function listConnectionInvites($limit = 50, $cursor = null, $profile_id = null, string $contentType = self::contentTypes['listConnectionInvites'][0])
     {
@@ -7077,7 +7427,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConnectionInvites200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConnectionInvites200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConnectionInvitesWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, string $contentType = self::contentTypes['listConnectionInvites'][0])
     {
@@ -7113,6 +7463,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7141,6 +7497,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConnectionInvites200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7363,7 +7727,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConnectionOrganizationUsers200Response
+     * @return \Zernio\V2\Model\ListConnectionOrganizationUsers200Response|\Zernio\V2\Model\Error
      */
     public function listConnectionOrganizationUsers($org_connection_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listConnectionOrganizationUsers'][0])
     {
@@ -7383,7 +7747,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConnectionOrganizationUsers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConnectionOrganizationUsers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConnectionOrganizationUsersWithHttpInfo($org_connection_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listConnectionOrganizationUsers'][0])
     {
@@ -7419,6 +7783,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7447,6 +7817,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConnectionOrganizationUsers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7674,7 +8052,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConnectionOrganizations200Response
+     * @return \Zernio\V2\Model\ListConnectionOrganizations200Response|\Zernio\V2\Model\Error
      */
     public function listConnectionOrganizations($limit = 50, $cursor = null, $profile_id = null, string $contentType = self::contentTypes['listConnectionOrganizations'][0])
     {
@@ -7694,7 +8072,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConnectionOrganizations200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConnectionOrganizations200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConnectionOrganizationsWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, string $contentType = self::contentTypes['listConnectionOrganizations'][0])
     {
@@ -7730,6 +8108,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7758,6 +8142,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConnectionOrganizations200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7979,7 +8371,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListOAuthApps200Response
+     * @return \Zernio\V2\Model\ListOAuthApps200Response|\Zernio\V2\Model\Error
      */
     public function listOAuthApps($limit = 50, $cursor = null, string $contentType = self::contentTypes['listOAuthApps'][0])
     {
@@ -7998,7 +8390,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListOAuthApps200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListOAuthApps200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listOAuthAppsWithHttpInfo($limit = 50, $cursor = null, string $contentType = self::contentTypes['listOAuthApps'][0])
     {
@@ -8034,6 +8426,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8062,6 +8460,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListOAuthApps200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8270,7 +8676,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConnectionDomain
+     * @return \Zernio\V2\Model\ConnectionDomain|\Zernio\V2\Model\Error
      */
     public function updateConnectionDomain($domain_id, $update_connection_domain_request, string $contentType = self::contentTypes['updateConnectionDomain'][0])
     {
@@ -8289,7 +8695,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConnectionDomain, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConnectionDomain|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateConnectionDomainWithHttpInfo($domain_id, $update_connection_domain_request, string $contentType = self::contentTypes['updateConnectionDomain'][0])
     {
@@ -8325,6 +8731,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8353,6 +8765,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConnectionDomain',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8561,7 +8981,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OrganizationConnection
+     * @return \Zernio\V2\Model\OrganizationConnection|\Zernio\V2\Model\Error
      */
     public function updateConnectionOrganization($org_connection_id, $update_connection_organization_request, string $contentType = self::contentTypes['updateConnectionOrganization'][0])
     {
@@ -8580,7 +9000,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OrganizationConnection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OrganizationConnection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateConnectionOrganizationWithHttpInfo($org_connection_id, $update_connection_organization_request, string $contentType = self::contentTypes['updateConnectionOrganization'][0])
     {
@@ -8616,6 +9036,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8644,6 +9070,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OrganizationConnection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8851,7 +9285,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConnectionSettings
+     * @return \Zernio\V2\Model\ConnectionSettings|\Zernio\V2\Model\Error
      */
     public function updateConnectionSettings($update_connection_settings_request, string $contentType = self::contentTypes['updateConnectionSettings'][0])
     {
@@ -8869,7 +9303,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConnectionSettings, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConnectionSettings|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateConnectionSettingsWithHttpInfo($update_connection_settings_request, string $contentType = self::contentTypes['updateConnectionSettings'][0])
     {
@@ -8905,6 +9339,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8933,6 +9373,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConnectionSettings',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9123,7 +9571,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OAuthApp
+     * @return \Zernio\V2\Model\OAuthApp|\Zernio\V2\Model\Error
      */
     public function updateOAuthApp($app_id, $update_o_auth_app_request, string $contentType = self::contentTypes['updateOAuthApp'][0])
     {
@@ -9142,7 +9590,7 @@ class ConnectionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OAuthApp, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OAuthApp|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateOAuthAppWithHttpInfo($app_id, $update_o_auth_app_request, string $contentType = self::contentTypes['updateOAuthApp'][0])
     {
@@ -9178,6 +9626,12 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9206,6 +9660,14 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OAuthApp',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

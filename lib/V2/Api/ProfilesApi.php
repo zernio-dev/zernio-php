@@ -148,7 +148,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Profile
+     * @return \Zernio\V2\Model\Profile|\Zernio\V2\Model\Error
      */
     public function createProfile($create_profile_request, $idempotency_key = null, string $contentType = self::contentTypes['createProfile'][0])
     {
@@ -167,7 +167,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Profile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Profile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createProfileWithHttpInfo($create_profile_request, $idempotency_key = null, string $contentType = self::contentTypes['createProfile'][0])
     {
@@ -203,6 +203,12 @@ class ProfilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -231,6 +237,14 @@ class ProfilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Profile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -435,7 +449,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ProfileDeleteJob
+     * @return \Zernio\V2\Model\ProfileDeleteJob|\Zernio\V2\Model\Error
      */
     public function deleteProfile($profile_id, $idempotency_key = null, string $contentType = self::contentTypes['deleteProfile'][0])
     {
@@ -454,7 +468,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ProfileDeleteJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ProfileDeleteJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteProfileWithHttpInfo($profile_id, $idempotency_key = null, string $contentType = self::contentTypes['deleteProfile'][0])
     {
@@ -490,6 +504,12 @@ class ProfilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -518,6 +538,14 @@ class ProfilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ProfileDeleteJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -722,7 +750,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Profile
+     * @return \Zernio\V2\Model\Profile|\Zernio\V2\Model\Error
      */
     public function getProfile($profile_id, string $contentType = self::contentTypes['getProfile'][0])
     {
@@ -740,7 +768,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Profile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Profile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getProfileWithHttpInfo($profile_id, string $contentType = self::contentTypes['getProfile'][0])
     {
@@ -776,6 +804,12 @@ class ProfilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -804,6 +838,14 @@ class ProfilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Profile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -998,7 +1040,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListProfiles200Response
+     * @return \Zernio\V2\Model\ListProfiles200Response|\Zernio\V2\Model\Error
      */
     public function listProfiles($limit = 50, $cursor = null, $name = null, $external_id = null, $include_over_limit = null, string $contentType = self::contentTypes['listProfiles'][0])
     {
@@ -1020,7 +1062,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListProfiles200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListProfiles200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listProfilesWithHttpInfo($limit = 50, $cursor = null, $name = null, $external_id = null, $include_over_limit = null, string $contentType = self::contentTypes['listProfiles'][0])
     {
@@ -1056,6 +1098,12 @@ class ProfilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1084,6 +1132,14 @@ class ProfilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListProfiles200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1331,7 +1387,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Profile
+     * @return \Zernio\V2\Model\Profile|\Zernio\V2\Model\Error
      */
     public function updateProfile($profile_id, $update_profile_request, string $contentType = self::contentTypes['updateProfile'][0])
     {
@@ -1350,7 +1406,7 @@ class ProfilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Profile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Profile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateProfileWithHttpInfo($profile_id, $update_profile_request, string $contentType = self::contentTypes['updateProfile'][0])
     {
@@ -1386,6 +1442,12 @@ class ProfilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1414,6 +1476,14 @@ class ProfilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Profile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

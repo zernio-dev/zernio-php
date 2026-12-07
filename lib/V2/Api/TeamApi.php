@@ -136,7 +136,7 @@ class TeamApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTeamMembers200Response
+     * @return \Zernio\V2\Model\ListTeamMembers200Response|\Zernio\V2\Model\Error
      */
     public function listTeamMembers($limit = 50, $cursor = null, string $contentType = self::contentTypes['listTeamMembers'][0])
     {
@@ -155,7 +155,7 @@ class TeamApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTeamMembers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTeamMembers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTeamMembersWithHttpInfo($limit = 50, $cursor = null, string $contentType = self::contentTypes['listTeamMembers'][0])
     {
@@ -191,6 +191,12 @@ class TeamApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -219,6 +225,14 @@ class TeamApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTeamMembers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

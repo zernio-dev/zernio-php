@@ -144,7 +144,7 @@ class MediaApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CompletedMediaUpload
+     * @return \Zernio\V2\Model\CompletedMediaUpload|\Zernio\V2\Model\Error
      */
     public function completeMediaUpload($upload_id, string $contentType = self::contentTypes['completeMediaUpload'][0])
     {
@@ -162,7 +162,7 @@ class MediaApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CompletedMediaUpload, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CompletedMediaUpload|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function completeMediaUploadWithHttpInfo($upload_id, string $contentType = self::contentTypes['completeMediaUpload'][0])
     {
@@ -198,6 +198,12 @@ class MediaApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -226,6 +232,14 @@ class MediaApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CompletedMediaUpload',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -420,7 +434,7 @@ class MediaApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MediaPreparationJob
+     * @return \Zernio\V2\Model\MediaPreparationJob|\Zernio\V2\Model\Error
      */
     public function createMediaPreparation($create_media_preparation_request, $idempotency_key = null, string $contentType = self::contentTypes['createMediaPreparation'][0])
     {
@@ -439,7 +453,7 @@ class MediaApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MediaPreparationJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MediaPreparationJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createMediaPreparationWithHttpInfo($create_media_preparation_request, $idempotency_key = null, string $contentType = self::contentTypes['createMediaPreparation'][0])
     {
@@ -475,6 +489,12 @@ class MediaApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -503,6 +523,14 @@ class MediaApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MediaPreparationJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -707,7 +735,7 @@ class MediaApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MediaUpload
+     * @return \Zernio\V2\Model\MediaUpload|\Zernio\V2\Model\Error
      */
     public function createMediaUpload($create_media_upload_request, $idempotency_key = null, string $contentType = self::contentTypes['createMediaUpload'][0])
     {
@@ -726,7 +754,7 @@ class MediaApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MediaUpload, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MediaUpload|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createMediaUploadWithHttpInfo($create_media_upload_request, $idempotency_key = null, string $contentType = self::contentTypes['createMediaUpload'][0])
     {
@@ -762,6 +790,12 @@ class MediaApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -790,6 +824,14 @@ class MediaApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MediaUpload',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -993,7 +1035,7 @@ class MediaApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MediaValidation
+     * @return \Zernio\V2\Model\MediaValidation|\Zernio\V2\Model\Error
      */
     public function validateMedia($validate_media_request, string $contentType = self::contentTypes['validateMedia'][0])
     {
@@ -1011,7 +1053,7 @@ class MediaApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MediaValidation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MediaValidation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function validateMediaWithHttpInfo($validate_media_request, string $contentType = self::contentTypes['validateMedia'][0])
     {
@@ -1047,6 +1089,12 @@ class MediaApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1075,6 +1123,14 @@ class MediaApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MediaValidation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

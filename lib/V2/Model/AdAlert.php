@@ -69,7 +69,7 @@ class AdAlert implements ModelInterface, ArrayAccess, \JsonSerializable
         'account_id' => 'string',
         'currency' => 'string',
         'detected_at' => 'string',
-        'fix' => '\Zernio\V2\Model\AdAlertFix',
+        'fix' => '\Zernio\V2\Model\ErrorErrorDetailsAnyOf9Fix',
         'dismissed' => 'bool'
     ];
 
@@ -824,7 +824,7 @@ class AdAlert implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets fix
      *
-     * @return \Zernio\V2\Model\AdAlertFix|null
+     * @return \Zernio\V2\Model\ErrorErrorDetailsAnyOf9Fix|null
      */
     public function getFix()
     {
@@ -834,7 +834,7 @@ class AdAlert implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets fix
      *
-     * @param \Zernio\V2\Model\AdAlertFix|null $fix fix
+     * @param \Zernio\V2\Model\ErrorErrorDetailsAnyOf9Fix|null $fix fix
      *
      * @return self
      */

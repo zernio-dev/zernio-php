@@ -162,7 +162,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CrmActivity
+     * @return \Zernio\V2\Model\CrmActivity|\Zernio\V2\Model\Error
      */
     public function createCrmActivity($account_id, $contact_id, $create_crm_activity_request, $idempotency_key = null, string $contentType = self::contentTypes['createCrmActivity'][0])
     {
@@ -183,7 +183,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CrmActivity, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CrmActivity|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCrmActivityWithHttpInfo($account_id, $contact_id, $create_crm_activity_request, $idempotency_key = null, string $contentType = self::contentTypes['createCrmActivity'][0])
     {
@@ -219,6 +219,12 @@ class CRMRecordsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -247,6 +253,14 @@ class CRMRecordsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CrmActivity',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -491,7 +505,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CrmContact
+     * @return \Zernio\V2\Model\CrmContact|\Zernio\V2\Model\Error
      */
     public function createCrmContact($account_id, $create_crm_contact_request, $idempotency_key = null, string $contentType = self::contentTypes['createCrmContact'][0])
     {
@@ -511,7 +525,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CrmContact, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CrmContact|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCrmContactWithHttpInfo($account_id, $create_crm_contact_request, $idempotency_key = null, string $contentType = self::contentTypes['createCrmContact'][0])
     {
@@ -547,6 +561,12 @@ class CRMRecordsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -575,6 +595,14 @@ class CRMRecordsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CrmContact',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -799,7 +827,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CrmContact
+     * @return \Zernio\V2\Model\CrmContact|\Zernio\V2\Model\Error
      */
     public function getCrmContact($account_id, $contact_id, $properties = null, $include_raw = null, string $contentType = self::contentTypes['getCrmContact'][0])
     {
@@ -820,7 +848,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CrmContact, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CrmContact|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCrmContactWithHttpInfo($account_id, $contact_id, $properties = null, $include_raw = null, string $contentType = self::contentTypes['getCrmContact'][0])
     {
@@ -856,6 +884,12 @@ class CRMRecordsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -884,6 +918,14 @@ class CRMRecordsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CrmContact',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1124,7 +1166,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CrmDeal
+     * @return \Zernio\V2\Model\CrmDeal|\Zernio\V2\Model\Error
      */
     public function getCrmDeal($account_id, $deal_id, $properties = null, $include_raw = null, string $contentType = self::contentTypes['getCrmDeal'][0])
     {
@@ -1145,7 +1187,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CrmDeal, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CrmDeal|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCrmDealWithHttpInfo($account_id, $deal_id, $properties = null, $include_raw = null, string $contentType = self::contentTypes['getCrmDeal'][0])
     {
@@ -1181,6 +1223,12 @@ class CRMRecordsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1209,6 +1257,14 @@ class CRMRecordsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CrmDeal',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1453,7 +1509,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCrmContacts200Response
+     * @return \Zernio\V2\Model\ListCrmContacts200Response|\Zernio\V2\Model\Error
      */
     public function listCrmContacts($account_id, $properties = null, $include_raw = null, $q = null, $email = null, $phone = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listCrmContacts'][0])
     {
@@ -1478,7 +1534,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCrmContacts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCrmContacts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCrmContactsWithHttpInfo($account_id, $properties = null, $include_raw = null, $q = null, $email = null, $phone = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listCrmContacts'][0])
     {
@@ -1514,6 +1570,12 @@ class CRMRecordsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1542,6 +1604,14 @@ class CRMRecordsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCrmContacts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1856,7 +1926,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCrmDeals200Response
+     * @return \Zernio\V2\Model\ListCrmDeals200Response|\Zernio\V2\Model\Error
      */
     public function listCrmDeals($account_id, $properties = null, $include_raw = null, $stage = null, $updated_since = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listCrmDeals'][0])
     {
@@ -1880,7 +1950,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCrmDeals200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCrmDeals200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCrmDealsWithHttpInfo($account_id, $properties = null, $include_raw = null, $stage = null, $updated_since = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listCrmDeals'][0])
     {
@@ -1916,6 +1986,12 @@ class CRMRecordsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1944,6 +2020,14 @@ class CRMRecordsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCrmDeals200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2233,7 +2317,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCrmOwners200Response
+     * @return \Zernio\V2\Model\ListCrmOwners200Response|\Zernio\V2\Model\Error
      */
     public function listCrmOwners($account_id, $limit = 50, $cursor = null, $include_raw = null, string $contentType = self::contentTypes['listCrmOwners'][0])
     {
@@ -2254,7 +2338,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCrmOwners200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCrmOwners200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCrmOwnersWithHttpInfo($account_id, $limit = 50, $cursor = null, $include_raw = null, string $contentType = self::contentTypes['listCrmOwners'][0])
     {
@@ -2290,6 +2374,12 @@ class CRMRecordsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2318,6 +2408,14 @@ class CRMRecordsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCrmOwners200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2558,7 +2656,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CrmContact
+     * @return \Zernio\V2\Model\CrmContact|\Zernio\V2\Model\Error
      */
     public function updateCrmContact($account_id, $contact_id, $update_crm_contact_request, string $contentType = self::contentTypes['updateCrmContact'][0])
     {
@@ -2578,7 +2676,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CrmContact, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CrmContact|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateCrmContactWithHttpInfo($account_id, $contact_id, $update_crm_contact_request, string $contentType = self::contentTypes['updateCrmContact'][0])
     {
@@ -2614,6 +2712,12 @@ class CRMRecordsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2642,6 +2746,14 @@ class CRMRecordsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CrmContact',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2872,7 +2984,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CrmDeal
+     * @return \Zernio\V2\Model\CrmDeal|\Zernio\V2\Model\Error
      */
     public function updateCrmDeal($account_id, $deal_id, $update_crm_deal_request, string $contentType = self::contentTypes['updateCrmDeal'][0])
     {
@@ -2892,7 +3004,7 @@ class CRMRecordsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CrmDeal, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CrmDeal|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateCrmDealWithHttpInfo($account_id, $deal_id, $update_crm_deal_request, string $contentType = self::contentTypes['updateCrmDeal'][0])
     {
@@ -2928,6 +3040,12 @@ class CRMRecordsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2956,6 +3074,14 @@ class CRMRecordsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CrmDeal',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

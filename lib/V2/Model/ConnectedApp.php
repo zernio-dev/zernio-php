@@ -64,7 +64,7 @@ class ConnectedApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'authorized_at' => 'string',
         'last_used_at' => 'string',
         'token_count' => 'float',
-        'workspaces' => '\Zernio\V2\Model\VerifiedKeyWorkspace[]'
+        'workspaces' => '\Zernio\V2\Model\InstagramHashtagResearchHashtag[]'
     ];
 
     /**
@@ -572,7 +572,7 @@ class ConnectedApp implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets workspaces
      *
-     * @return \Zernio\V2\Model\VerifiedKeyWorkspace[]|null
+     * @return \Zernio\V2\Model\InstagramHashtagResearchHashtag[]|null
      */
     public function getWorkspaces()
     {
@@ -582,7 +582,7 @@ class ConnectedApp implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets workspaces
      *
-     * @param \Zernio\V2\Model\VerifiedKeyWorkspace[]|null $workspaces workspaces
+     * @param \Zernio\V2\Model\InstagramHashtagResearchHashtag[]|null $workspaces workspaces
      *
      * @return self
      */

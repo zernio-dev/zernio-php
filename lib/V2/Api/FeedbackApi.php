@@ -135,7 +135,7 @@ class FeedbackApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Feedback
+     * @return \Zernio\V2\Model\Feedback|\Zernio\V2\Model\Error
      */
     public function createFeedback($create_feedback_request, string $contentType = self::contentTypes['createFeedback'][0])
     {
@@ -153,7 +153,7 @@ class FeedbackApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Feedback, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Feedback|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createFeedbackWithHttpInfo($create_feedback_request, string $contentType = self::contentTypes['createFeedback'][0])
     {
@@ -189,6 +189,12 @@ class FeedbackApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -217,6 +223,14 @@ class FeedbackApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Feedback',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

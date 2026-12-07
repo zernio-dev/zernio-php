@@ -160,7 +160,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PayoutBatch
+     * @return \Zernio\V2\Model\PayoutBatch|\Zernio\V2\Model\Error
      */
     public function cancelPayoutBatch($batch_id, $idempotency_key = null, string $contentType = self::contentTypes['cancelPayoutBatch'][0])
     {
@@ -179,7 +179,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PayoutBatch, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PayoutBatch|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function cancelPayoutBatchWithHttpInfo($batch_id, $idempotency_key = null, string $contentType = self::contentTypes['cancelPayoutBatch'][0])
     {
@@ -215,6 +215,12 @@ class PayoutsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -243,6 +249,14 @@ class PayoutsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PayoutBatch',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -448,7 +462,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PayoutBatch
+     * @return \Zernio\V2\Model\PayoutBatch|\Zernio\V2\Model\Error
      */
     public function confirmPayoutBatch($batch_id, $idempotency_key = null, string $contentType = self::contentTypes['confirmPayoutBatch'][0])
     {
@@ -467,7 +481,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PayoutBatch, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PayoutBatch|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function confirmPayoutBatchWithHttpInfo($batch_id, $idempotency_key = null, string $contentType = self::contentTypes['confirmPayoutBatch'][0])
     {
@@ -503,6 +517,12 @@ class PayoutsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -531,6 +551,14 @@ class PayoutsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PayoutBatch',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -736,7 +764,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatePayoutBatch201Response
+     * @return \Zernio\V2\Model\CreatePayoutBatch201Response|\Zernio\V2\Model\Error
      */
     public function createPayoutBatch($create_payout_batch_request, $idempotency_key = null, string $contentType = self::contentTypes['createPayoutBatch'][0])
     {
@@ -755,7 +783,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatePayoutBatch201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatePayoutBatch201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPayoutBatchWithHttpInfo($create_payout_batch_request, $idempotency_key = null, string $contentType = self::contentTypes['createPayoutBatch'][0])
     {
@@ -791,6 +819,12 @@ class PayoutsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -819,6 +853,14 @@ class PayoutsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatePayoutBatch201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1024,7 +1066,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\LedgerScopeBalances
+     * @return \Zernio\V2\Model\LedgerScopeBalances|\Zernio\V2\Model\Error
      */
     public function getPayoutBalances($scope_type, $scope_id, $currency = null, string $contentType = self::contentTypes['getPayoutBalances'][0])
     {
@@ -1044,7 +1086,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\LedgerScopeBalances, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\LedgerScopeBalances|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPayoutBalancesWithHttpInfo($scope_type, $scope_id, $currency = null, string $contentType = self::contentTypes['getPayoutBalances'][0])
     {
@@ -1080,6 +1122,12 @@ class PayoutsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1108,6 +1156,14 @@ class PayoutsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\LedgerScopeBalances',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1349,7 +1405,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PayoutBatch
+     * @return \Zernio\V2\Model\PayoutBatch|\Zernio\V2\Model\Error
      */
     public function getPayoutBatch($batch_id, string $contentType = self::contentTypes['getPayoutBatch'][0])
     {
@@ -1367,7 +1423,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PayoutBatch, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PayoutBatch|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPayoutBatchWithHttpInfo($batch_id, string $contentType = self::contentTypes['getPayoutBatch'][0])
     {
@@ -1403,6 +1459,12 @@ class PayoutsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1431,6 +1493,14 @@ class PayoutsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PayoutBatch',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1624,7 +1694,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPayoutBatches200Response
+     * @return \Zernio\V2\Model\ListPayoutBatches200Response|\Zernio\V2\Model\Error
      */
     public function listPayoutBatches($limit = 50, $cursor = null, $campaign_id = null, $include = null, string $contentType = self::contentTypes['listPayoutBatches'][0])
     {
@@ -1645,7 +1715,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPayoutBatches200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPayoutBatches200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPayoutBatchesWithHttpInfo($limit = 50, $cursor = null, $campaign_id = null, $include = null, string $contentType = self::contentTypes['listPayoutBatches'][0])
     {
@@ -1681,6 +1751,12 @@ class PayoutsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1709,6 +1785,14 @@ class PayoutsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPayoutBatches200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1951,7 +2035,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPayoutLedgerEntries200Response
+     * @return \Zernio\V2\Model\ListPayoutLedgerEntries200Response|\Zernio\V2\Model\Error
      */
     public function listPayoutLedgerEntries($limit = 50, $cursor = null, $campaign_id = null, $participant_id = null, $scope_type = null, $scope_id = null, $kind = null, $reference_type = null, $reference_id = null, $include = null, string $contentType = self::contentTypes['listPayoutLedgerEntries'][0])
     {
@@ -1978,7 +2062,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPayoutLedgerEntries200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPayoutLedgerEntries200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPayoutLedgerEntriesWithHttpInfo($limit = 50, $cursor = null, $campaign_id = null, $participant_id = null, $scope_type = null, $scope_id = null, $kind = null, $reference_type = null, $reference_id = null, $include = null, string $contentType = self::contentTypes['listPayoutLedgerEntries'][0])
     {
@@ -2014,6 +2098,12 @@ class PayoutsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2042,6 +2132,14 @@ class PayoutsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPayoutLedgerEntries200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2380,7 +2478,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPayoutPayables200Response
+     * @return \Zernio\V2\Model\ListPayoutPayables200Response|\Zernio\V2\Model\Error
      */
     public function listPayoutPayables($campaign_id, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listPayoutPayables'][0])
     {
@@ -2401,7 +2499,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPayoutPayables200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPayoutPayables200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPayoutPayablesWithHttpInfo($campaign_id, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listPayoutPayables'][0])
     {
@@ -2437,6 +2535,12 @@ class PayoutsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2465,6 +2569,14 @@ class PayoutsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPayoutPayables200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2704,7 +2816,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PayoutBatchPreview
+     * @return \Zernio\V2\Model\PayoutBatchPreview|\Zernio\V2\Model\Error
      */
     public function previewPayoutBatch($preview_payout_batch_request, string $contentType = self::contentTypes['previewPayoutBatch'][0])
     {
@@ -2722,7 +2834,7 @@ class PayoutsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PayoutBatchPreview, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PayoutBatchPreview|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function previewPayoutBatchWithHttpInfo($preview_payout_batch_request, string $contentType = self::contentTypes['previewPayoutBatch'][0])
     {
@@ -2758,6 +2870,12 @@ class PayoutsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2786,6 +2904,14 @@ class PayoutsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PayoutBatchPreview',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

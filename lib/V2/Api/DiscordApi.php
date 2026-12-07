@@ -197,7 +197,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordMemberRole
+     * @return \Zernio\V2\Model\DiscordMemberRole|\Zernio\V2\Model\Error
      */
     public function addDiscordMemberRole($account_id, $user_id, $add_discord_member_role_request, string $contentType = self::contentTypes['addDiscordMemberRole'][0])
     {
@@ -217,7 +217,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordMemberRole, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordMemberRole|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addDiscordMemberRoleWithHttpInfo($account_id, $user_id, $add_discord_member_role_request, string $contentType = self::contentTypes['addDiscordMemberRole'][0])
     {
@@ -253,6 +253,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -281,6 +287,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordMemberRole',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -510,7 +524,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordScheduledEvent
+     * @return \Zernio\V2\Model\DiscordScheduledEvent|\Zernio\V2\Model\Error
      */
     public function createDiscordEvent($account_id, $create_discord_event_request, string $contentType = self::contentTypes['createDiscordEvent'][0])
     {
@@ -529,7 +543,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordScheduledEvent, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordScheduledEvent|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createDiscordEventWithHttpInfo($account_id, $create_discord_event_request, string $contentType = self::contentTypes['createDiscordEvent'][0])
     {
@@ -565,6 +579,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -593,6 +613,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordScheduledEvent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -801,7 +829,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordRole
+     * @return \Zernio\V2\Model\DiscordRole|\Zernio\V2\Model\Error
      */
     public function createDiscordRole($account_id, $create_discord_role_request, string $contentType = self::contentTypes['createDiscordRole'][0])
     {
@@ -820,7 +848,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordRole, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordRole|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createDiscordRoleWithHttpInfo($account_id, $create_discord_role_request, string $contentType = self::contentTypes['createDiscordRole'][0])
     {
@@ -856,6 +884,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -884,6 +918,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordRole',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1093,7 +1135,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordThread
+     * @return \Zernio\V2\Model\DiscordThread|\Zernio\V2\Model\Error
      */
     public function createDiscordThread($account_id, $channel_id, $create_discord_thread_request, string $contentType = self::contentTypes['createDiscordThread'][0])
     {
@@ -1113,7 +1155,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordThread, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordThread|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createDiscordThreadWithHttpInfo($account_id, $channel_id, $create_discord_thread_request, string $contentType = self::contentTypes['createDiscordThread'][0])
     {
@@ -1149,6 +1191,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1177,6 +1225,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordThread',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1407,7 +1463,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordMessage
+     * @return \Zernio\V2\Model\DiscordMessage|\Zernio\V2\Model\Error
      */
     public function crosspostDiscordMessage($account_id, $channel_id, $message_id, string $contentType = self::contentTypes['crosspostDiscordMessage'][0])
     {
@@ -1427,7 +1483,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function crosspostDiscordMessageWithHttpInfo($account_id, $channel_id, $message_id, string $contentType = self::contentTypes['crosspostDiscordMessage'][0])
     {
@@ -1463,6 +1519,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1491,6 +1553,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1724,7 +1794,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error
      */
     public function deleteDiscordEvent($account_id, $event_id, string $contentType = self::contentTypes['deleteDiscordEvent'][0])
     {
@@ -1743,7 +1813,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteDiscordEventWithHttpInfo($account_id, $event_id, string $contentType = self::contentTypes['deleteDiscordEvent'][0])
     {
@@ -1779,6 +1849,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1807,6 +1883,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentFaq200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2020,7 +2104,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error
      */
     public function deleteDiscordMessage($account_id, $channel_id, $message_id, string $contentType = self::contentTypes['deleteDiscordMessage'][0])
     {
@@ -2040,7 +2124,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteDiscordMessageWithHttpInfo($account_id, $channel_id, $message_id, string $contentType = self::contentTypes['deleteDiscordMessage'][0])
     {
@@ -2076,6 +2160,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2104,6 +2194,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentFaq200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2337,7 +2435,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error
      */
     public function deleteDiscordRole($account_id, $role_id, string $contentType = self::contentTypes['deleteDiscordRole'][0])
     {
@@ -2356,7 +2454,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteDiscordRoleWithHttpInfo($account_id, $role_id, string $contentType = self::contentTypes['deleteDiscordRole'][0])
     {
@@ -2392,6 +2490,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2420,6 +2524,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentFaq200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2632,7 +2744,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordScheduledEvent
+     * @return \Zernio\V2\Model\DiscordScheduledEvent|\Zernio\V2\Model\Error
      */
     public function getDiscordEvent($account_id, $event_id, string $contentType = self::contentTypes['getDiscordEvent'][0])
     {
@@ -2651,7 +2763,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordScheduledEvent, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordScheduledEvent|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getDiscordEventWithHttpInfo($account_id, $event_id, string $contentType = self::contentTypes['getDiscordEvent'][0])
     {
@@ -2687,6 +2799,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2715,6 +2833,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordScheduledEvent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2927,7 +3053,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordMember
+     * @return \Zernio\V2\Model\DiscordMember|\Zernio\V2\Model\Error
      */
     public function getDiscordMember($account_id, $user_id, string $contentType = self::contentTypes['getDiscordMember'][0])
     {
@@ -2946,7 +3072,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordMember, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordMember|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getDiscordMemberWithHttpInfo($account_id, $user_id, string $contentType = self::contentTypes['getDiscordMember'][0])
     {
@@ -2982,6 +3108,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3010,6 +3142,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordMember',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3222,7 +3362,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListDiscordEvents200Response
+     * @return \Zernio\V2\Model\ListDiscordEvents200Response|\Zernio\V2\Model\Error
      */
     public function listDiscordEvents($account_id, $with_user_count = null, string $contentType = self::contentTypes['listDiscordEvents'][0])
     {
@@ -3241,7 +3381,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListDiscordEvents200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListDiscordEvents200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listDiscordEventsWithHttpInfo($account_id, $with_user_count = null, string $contentType = self::contentTypes['listDiscordEvents'][0])
     {
@@ -3277,6 +3417,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3305,6 +3451,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListDiscordEvents200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3510,7 +3664,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListDiscordMembers200Response
+     * @return \Zernio\V2\Model\ListDiscordMembers200Response|\Zernio\V2\Model\Error
      */
     public function listDiscordMembers($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listDiscordMembers'][0])
     {
@@ -3530,7 +3684,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListDiscordMembers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListDiscordMembers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listDiscordMembersWithHttpInfo($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listDiscordMembers'][0])
     {
@@ -3566,6 +3720,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3594,6 +3754,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListDiscordMembers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3820,7 +3988,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListDiscordPins200Response
+     * @return \Zernio\V2\Model\ListDiscordPins200Response|\Zernio\V2\Model\Error
      */
     public function listDiscordPins($account_id, $channel_id, string $contentType = self::contentTypes['listDiscordPins'][0])
     {
@@ -3839,7 +4007,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListDiscordPins200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListDiscordPins200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listDiscordPinsWithHttpInfo($account_id, $channel_id, string $contentType = self::contentTypes['listDiscordPins'][0])
     {
@@ -3875,6 +4043,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3903,6 +4077,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListDiscordPins200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4114,7 +4296,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListDiscordRoles200Response
+     * @return \Zernio\V2\Model\ListDiscordRoles200Response|\Zernio\V2\Model\Error
      */
     public function listDiscordRoles($account_id, string $contentType = self::contentTypes['listDiscordRoles'][0])
     {
@@ -4132,7 +4314,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListDiscordRoles200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListDiscordRoles200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listDiscordRolesWithHttpInfo($account_id, string $contentType = self::contentTypes['listDiscordRoles'][0])
     {
@@ -4168,6 +4350,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4196,6 +4384,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListDiscordRoles200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4388,7 +4584,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordPin
+     * @return \Zernio\V2\Model\DiscordPin|\Zernio\V2\Model\Error
      */
     public function pinDiscordMessage($account_id, $channel_id, $pin_discord_message_request, string $contentType = self::contentTypes['pinDiscordMessage'][0])
     {
@@ -4408,7 +4604,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordPin, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordPin|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function pinDiscordMessageWithHttpInfo($account_id, $channel_id, $pin_discord_message_request, string $contentType = self::contentTypes['pinDiscordMessage'][0])
     {
@@ -4444,6 +4640,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4472,6 +4674,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordPin',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4702,7 +4912,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordMemberRole
+     * @return \Zernio\V2\Model\DiscordMemberRole|\Zernio\V2\Model\Error
      */
     public function removeDiscordMemberRole($account_id, $user_id, $role_id, string $contentType = self::contentTypes['removeDiscordMemberRole'][0])
     {
@@ -4722,7 +4932,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordMemberRole, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordMemberRole|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeDiscordMemberRoleWithHttpInfo($account_id, $user_id, $role_id, string $contentType = self::contentTypes['removeDiscordMemberRole'][0])
     {
@@ -4758,6 +4968,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4786,6 +5002,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordMemberRole',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5020,7 +5244,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SearchDiscordMembers200Response
+     * @return \Zernio\V2\Model\SearchDiscordMembers200Response|\Zernio\V2\Model\Error
      */
     public function searchDiscordMembers($account_id, $query, $limit = 25, string $contentType = self::contentTypes['searchDiscordMembers'][0])
     {
@@ -5040,7 +5264,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SearchDiscordMembers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SearchDiscordMembers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function searchDiscordMembersWithHttpInfo($account_id, $query, $limit = 25, string $contentType = self::contentTypes['searchDiscordMembers'][0])
     {
@@ -5076,6 +5300,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5104,6 +5334,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SearchDiscordMembers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5339,7 +5577,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordDirectMessage
+     * @return \Zernio\V2\Model\DiscordDirectMessage|\Zernio\V2\Model\Error
      */
     public function sendDiscordDirectMessage($account_id, $send_discord_direct_message_request, string $contentType = self::contentTypes['sendDiscordDirectMessage'][0])
     {
@@ -5358,7 +5596,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordDirectMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordDirectMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function sendDiscordDirectMessageWithHttpInfo($account_id, $send_discord_direct_message_request, string $contentType = self::contentTypes['sendDiscordDirectMessage'][0])
     {
@@ -5394,6 +5632,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5422,6 +5666,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordDirectMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5631,7 +5883,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordPin
+     * @return \Zernio\V2\Model\DiscordPin|\Zernio\V2\Model\Error
      */
     public function unpinDiscordMessage($account_id, $channel_id, $message_id, string $contentType = self::contentTypes['unpinDiscordMessage'][0])
     {
@@ -5651,7 +5903,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordPin, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordPin|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function unpinDiscordMessageWithHttpInfo($account_id, $channel_id, $message_id, string $contentType = self::contentTypes['unpinDiscordMessage'][0])
     {
@@ -5687,6 +5939,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5715,6 +5973,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordPin',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5949,7 +6215,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordScheduledEvent
+     * @return \Zernio\V2\Model\DiscordScheduledEvent|\Zernio\V2\Model\Error
      */
     public function updateDiscordEvent($account_id, $event_id, $update_discord_event_request, string $contentType = self::contentTypes['updateDiscordEvent'][0])
     {
@@ -5969,7 +6235,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordScheduledEvent, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordScheduledEvent|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateDiscordEventWithHttpInfo($account_id, $event_id, $update_discord_event_request, string $contentType = self::contentTypes['updateDiscordEvent'][0])
     {
@@ -6005,6 +6271,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6033,6 +6305,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordScheduledEvent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6263,7 +6543,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DiscordRole
+     * @return \Zernio\V2\Model\DiscordRole|\Zernio\V2\Model\Error
      */
     public function updateDiscordRole($account_id, $role_id, $update_discord_role_request, string $contentType = self::contentTypes['updateDiscordRole'][0])
     {
@@ -6283,7 +6563,7 @@ class DiscordApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DiscordRole, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DiscordRole|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateDiscordRoleWithHttpInfo($account_id, $role_id, $update_discord_role_request, string $contentType = self::contentTypes['updateDiscordRole'][0])
     {
@@ -6319,6 +6599,12 @@ class DiscordApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6347,6 +6633,14 @@ class DiscordApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DiscordRole',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

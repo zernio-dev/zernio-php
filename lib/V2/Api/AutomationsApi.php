@@ -264,7 +264,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Automation
+     * @return \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error
      */
     public function activateAutomation($automation_id, string $contentType = self::contentTypes['activateAutomation'][0])
     {
@@ -282,7 +282,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Automation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function activateAutomationWithHttpInfo($automation_id, string $contentType = self::contentTypes['activateAutomation'][0])
     {
@@ -318,6 +318,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -346,6 +352,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Automation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -539,7 +553,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationApprovalJob
+     * @return \Zernio\V2\Model\AutomationApprovalJob|\Zernio\V2\Model\Error
      */
     public function approveAutomationApproval($automation_id, $approval_id, $approve_automation_approval_request, $idempotency_key = null, string $contentType = self::contentTypes['approveAutomationApproval'][0])
     {
@@ -560,7 +574,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationApprovalJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationApprovalJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function approveAutomationApprovalWithHttpInfo($automation_id, $approval_id, $approve_automation_approval_request, $idempotency_key = null, string $contentType = self::contentTypes['approveAutomationApproval'][0])
     {
@@ -596,6 +610,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -624,6 +644,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationApprovalJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -864,7 +892,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function backtestAutomation($automation_id, $days = 30, string $contentType = self::contentTypes['backtestAutomation'][0])
     {
@@ -883,7 +911,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function backtestAutomationWithHttpInfo($automation_id, $days = 30, string $contentType = self::contentTypes['backtestAutomation'][0])
     {
@@ -919,6 +947,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -947,6 +981,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1157,7 +1199,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function backtestAutomationDraft($backtest_automation_draft_request, $days = 30, string $contentType = self::contentTypes['backtestAutomationDraft'][0])
     {
@@ -1176,7 +1218,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function backtestAutomationDraftWithHttpInfo($backtest_automation_draft_request, $days = 30, string $contentType = self::contentTypes['backtestAutomationDraft'][0])
     {
@@ -1212,6 +1254,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1240,6 +1288,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1449,7 +1505,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Automation
+     * @return \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error
      */
     public function createAutomation($preview_automation_draft_request, $idempotency_key = null, string $contentType = self::contentTypes['createAutomation'][0])
     {
@@ -1468,7 +1524,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Automation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAutomationWithHttpInfo($preview_automation_draft_request, $idempotency_key = null, string $contentType = self::contentTypes['createAutomation'][0])
     {
@@ -1504,6 +1560,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1532,6 +1594,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Automation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1736,7 +1806,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateAutomationDryRun200Response
+     * @return \Zernio\V2\Model\CreateAutomationDryRun200Response|\Zernio\V2\Model\Error
      */
     public function createAutomationDryRun($automation_id, $create_automation_dry_run_request, string $contentType = self::contentTypes['createAutomationDryRun'][0])
     {
@@ -1755,7 +1825,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateAutomationDryRun200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateAutomationDryRun200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAutomationDryRunWithHttpInfo($automation_id, $create_automation_dry_run_request, string $contentType = self::contentTypes['createAutomationDryRun'][0])
     {
@@ -1791,6 +1861,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1819,6 +1895,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateAutomationDryRun200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2028,7 +2112,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SequenceEnrollmentJob
+     * @return \Zernio\V2\Model\SequenceEnrollmentJob|\Zernio\V2\Model\Error
      */
     public function createAutomationEnrollment($automation_id, $create_automation_enrollment_request, $idempotency_key = null, string $contentType = self::contentTypes['createAutomationEnrollment'][0])
     {
@@ -2048,7 +2132,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SequenceEnrollmentJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SequenceEnrollmentJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAutomationEnrollmentWithHttpInfo($automation_id, $create_automation_enrollment_request, $idempotency_key = null, string $contentType = self::contentTypes['createAutomationEnrollment'][0])
     {
@@ -2084,6 +2168,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2112,6 +2202,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SequenceEnrollmentJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2334,7 +2432,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationTemplate
+     * @return \Zernio\V2\Model\AutomationTemplate|\Zernio\V2\Model\Error
      */
     public function createAutomationTemplate($create_automation_template_request, $idempotency_key = null, string $contentType = self::contentTypes['createAutomationTemplate'][0])
     {
@@ -2353,7 +2451,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationTemplate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationTemplate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAutomationTemplateWithHttpInfo($create_automation_template_request, $idempotency_key = null, string $contentType = self::contentTypes['createAutomationTemplate'][0])
     {
@@ -2389,6 +2487,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2417,6 +2521,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationTemplate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2620,7 +2732,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deleteAutomation($automation_id, string $contentType = self::contentTypes['deleteAutomation'][0])
     {
@@ -2638,7 +2750,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteAutomationWithHttpInfo($automation_id, string $contentType = self::contentTypes['deleteAutomation'][0])
     {
@@ -2674,6 +2786,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2702,6 +2820,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2893,7 +3019,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deleteAutomationEnrollment($automation_id, $contact_id, string $contentType = self::contentTypes['deleteAutomationEnrollment'][0])
     {
@@ -2912,7 +3038,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteAutomationEnrollmentWithHttpInfo($automation_id, $contact_id, string $contentType = self::contentTypes['deleteAutomationEnrollment'][0])
     {
@@ -2948,6 +3074,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2976,6 +3108,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3184,7 +3324,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deleteAutomationTemplate($template_id, string $contentType = self::contentTypes['deleteAutomationTemplate'][0])
     {
@@ -3202,7 +3342,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteAutomationTemplateWithHttpInfo($template_id, string $contentType = self::contentTypes['deleteAutomationTemplate'][0])
     {
@@ -3238,6 +3378,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3266,6 +3412,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3458,7 +3612,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Automation
+     * @return \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error
      */
     public function duplicateAutomation($automation_id, $duplicate_automation_request, $idempotency_key = null, string $contentType = self::contentTypes['duplicateAutomation'][0])
     {
@@ -3478,7 +3632,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Automation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function duplicateAutomationWithHttpInfo($automation_id, $duplicate_automation_request, $idempotency_key = null, string $contentType = self::contentTypes['duplicateAutomation'][0])
     {
@@ -3514,6 +3668,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3542,6 +3702,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Automation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3764,7 +3932,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Automation
+     * @return \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error
      */
     public function getAutomation($automation_id, $include = null, string $contentType = self::contentTypes['getAutomation'][0])
     {
@@ -3783,7 +3951,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Automation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAutomationWithHttpInfo($automation_id, $include = null, string $contentType = self::contentTypes['getAutomation'][0])
     {
@@ -3819,6 +3987,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3847,6 +4021,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Automation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4051,7 +4233,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationApproval
+     * @return \Zernio\V2\Model\AutomationApproval|\Zernio\V2\Model\Error
      */
     public function getAutomationApproval($automation_id, $approval_id, string $contentType = self::contentTypes['getAutomationApproval'][0])
     {
@@ -4070,7 +4252,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationApproval, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationApproval|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAutomationApprovalWithHttpInfo($automation_id, $approval_id, string $contentType = self::contentTypes['getAutomationApproval'][0])
     {
@@ -4106,6 +4288,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4134,6 +4322,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationApproval',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4342,7 +4538,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationCatalog
+     * @return \Zernio\V2\Model\AutomationCatalog|\Zernio\V2\Model\Error
      */
     public function getAutomationCatalog($if_none_match = null, string $contentType = self::contentTypes['getAutomationCatalog'][0])
     {
@@ -4360,7 +4556,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationCatalog, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationCatalog|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAutomationCatalogWithHttpInfo($if_none_match = null, string $contentType = self::contentTypes['getAutomationCatalog'][0])
     {
@@ -4396,6 +4592,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4424,6 +4626,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationCatalog',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4603,7 +4813,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationControls
+     * @return \Zernio\V2\Model\AutomationControls|\Zernio\V2\Model\Error
      */
     public function getAutomationControls(string $contentType = self::contentTypes['getAutomationControls'][0])
     {
@@ -4620,7 +4830,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationControls, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationControls|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAutomationControlsWithHttpInfo(string $contentType = self::contentTypes['getAutomationControls'][0])
     {
@@ -4656,6 +4866,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4684,6 +4900,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationControls',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4856,7 +5080,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetAutomationDryRunSample200Response
+     * @return \Zernio\V2\Model\GetAutomationDryRunSample200Response|\Zernio\V2\Model\Error
      */
     public function getAutomationDryRunSample($automation_id, string $contentType = self::contentTypes['getAutomationDryRunSample'][0])
     {
@@ -4874,7 +5098,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetAutomationDryRunSample200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetAutomationDryRunSample200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAutomationDryRunSampleWithHttpInfo($automation_id, string $contentType = self::contentTypes['getAutomationDryRunSample'][0])
     {
@@ -4910,6 +5134,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4938,6 +5168,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetAutomationDryRunSample200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5129,7 +5367,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationRunDetail
+     * @return \Zernio\V2\Model\AutomationRunDetail|\Zernio\V2\Model\Error
      */
     public function getAutomationRun($automation_id, $run_id, string $contentType = self::contentTypes['getAutomationRun'][0])
     {
@@ -5148,7 +5386,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationRunDetail, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationRunDetail|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAutomationRunWithHttpInfo($automation_id, $run_id, string $contentType = self::contentTypes['getAutomationRun'][0])
     {
@@ -5184,6 +5422,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5212,6 +5456,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationRunDetail',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5420,7 +5672,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationTemplate
+     * @return \Zernio\V2\Model\AutomationTemplate|\Zernio\V2\Model\Error
      */
     public function getAutomationTemplate($template_id, string $contentType = self::contentTypes['getAutomationTemplate'][0])
     {
@@ -5438,7 +5690,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationTemplate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationTemplate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAutomationTemplateWithHttpInfo($template_id, string $contentType = self::contentTypes['getAutomationTemplate'][0])
     {
@@ -5474,6 +5726,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5502,6 +5760,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationTemplate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5696,7 +5962,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationVersionDetail
+     * @return \Zernio\V2\Model\AutomationVersionDetail|\Zernio\V2\Model\Error
      */
     public function getAutomationVersion($automation_id, $version, string $contentType = self::contentTypes['getAutomationVersion'][0])
     {
@@ -5715,7 +5981,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationVersionDetail, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationVersionDetail|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAutomationVersionWithHttpInfo($automation_id, $version, string $contentType = self::contentTypes['getAutomationVersion'][0])
     {
@@ -5751,6 +6017,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5779,6 +6051,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationVersionDetail',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5993,7 +6273,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationTemplate
+     * @return \Zernio\V2\Model\AutomationTemplate|\Zernio\V2\Model\Error
      */
     public function getSharedAutomationTemplate($share_token, string $contentType = self::contentTypes['getSharedAutomationTemplate'][0])
     {
@@ -6011,7 +6291,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationTemplate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationTemplate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getSharedAutomationTemplateWithHttpInfo($share_token, string $contentType = self::contentTypes['getSharedAutomationTemplate'][0])
     {
@@ -6047,6 +6327,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6075,6 +6361,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationTemplate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6270,7 +6564,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function installAutomationTemplate($template_id, $install_automation_template_request, $idempotency_key = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
     {
@@ -6290,7 +6584,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function installAutomationTemplateWithHttpInfo($template_id, $install_automation_template_request, $idempotency_key = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
     {
@@ -6326,6 +6620,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6354,6 +6654,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6580,7 +6888,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function installSharedAutomationTemplate($share_token, $install_shared_automation_template_request, $idempotency_key = null, string $contentType = self::contentTypes['installSharedAutomationTemplate'][0])
     {
@@ -6600,7 +6908,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function installSharedAutomationTemplateWithHttpInfo($share_token, $install_shared_automation_template_request, $idempotency_key = null, string $contentType = self::contentTypes['installSharedAutomationTemplate'][0])
     {
@@ -6636,6 +6944,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6664,6 +6978,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6894,7 +7216,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAutomationActions200Response
+     * @return \Zernio\V2\Model\ListAutomationActions200Response|\Zernio\V2\Model\Error
      */
     public function listAutomationActions($limit = 50, $cursor = null, $automation_id = null, $account_id = null, $type = null, $from = null, $to = null, string $contentType = self::contentTypes['listAutomationActions'][0])
     {
@@ -6918,7 +7240,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAutomationActions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAutomationActions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAutomationActionsWithHttpInfo($limit = 50, $cursor = null, $automation_id = null, $account_id = null, $type = null, $from = null, $to = null, string $contentType = self::contentTypes['listAutomationActions'][0])
     {
@@ -6954,6 +7276,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6982,6 +7310,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAutomationActions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7267,7 +7603,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAutomationAlerts200Response
+     * @return \Zernio\V2\Model\ListAutomationAlerts200Response|\Zernio\V2\Model\Error
      */
     public function listAutomationAlerts($limit = 50, $cursor = null, $automation_id = null, $ad_account_id = null, $state = null, string $contentType = self::contentTypes['listAutomationAlerts'][0])
     {
@@ -7289,7 +7625,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAutomationAlerts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAutomationAlerts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAutomationAlertsWithHttpInfo($limit = 50, $cursor = null, $automation_id = null, $ad_account_id = null, $state = null, string $contentType = self::contentTypes['listAutomationAlerts'][0])
     {
@@ -7325,6 +7661,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7353,6 +7695,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAutomationAlerts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7602,7 +7952,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAutomationApprovals200Response
+     * @return \Zernio\V2\Model\ListAutomationApprovals200Response|\Zernio\V2\Model\Error
      */
     public function listAutomationApprovals($automation_id, $limit = 50, $cursor = null, $status = null, string $contentType = self::contentTypes['listAutomationApprovals'][0])
     {
@@ -7623,7 +7973,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAutomationApprovals200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAutomationApprovals200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAutomationApprovalsWithHttpInfo($automation_id, $limit = 50, $cursor = null, $status = null, string $contentType = self::contentTypes['listAutomationApprovals'][0])
     {
@@ -7659,6 +8009,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7687,6 +8043,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAutomationApprovals200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7927,7 +8291,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAutomationRunEvents200Response
+     * @return \Zernio\V2\Model\ListAutomationRunEvents200Response|\Zernio\V2\Model\Error
      */
     public function listAutomationRunEvents($automation_id, $run_id, $limit = 500, string $contentType = self::contentTypes['listAutomationRunEvents'][0])
     {
@@ -7947,7 +8311,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAutomationRunEvents200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAutomationRunEvents200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAutomationRunEventsWithHttpInfo($automation_id, $run_id, $limit = 500, string $contentType = self::contentTypes['listAutomationRunEvents'][0])
     {
@@ -7983,6 +8347,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8011,6 +8381,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAutomationRunEvents200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8241,7 +8619,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAutomationRuns200Response
+     * @return \Zernio\V2\Model\ListAutomationRuns200Response|\Zernio\V2\Model\Error
      */
     public function listAutomationRuns($automation_id, $limit = 50, $cursor = null, $status = null, string $contentType = self::contentTypes['listAutomationRuns'][0])
     {
@@ -8262,7 +8640,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAutomationRuns200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAutomationRuns200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAutomationRunsWithHttpInfo($automation_id, $limit = 50, $cursor = null, $status = null, string $contentType = self::contentTypes['listAutomationRuns'][0])
     {
@@ -8298,6 +8676,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8326,6 +8710,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAutomationRuns200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8566,7 +8958,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAutomationTemplates200Response
+     * @return \Zernio\V2\Model\ListAutomationTemplates200Response|\Zernio\V2\Model\Error
      */
     public function listAutomationTemplates($limit = 50, $cursor = null, $source = 'team', string $contentType = self::contentTypes['listAutomationTemplates'][0])
     {
@@ -8586,7 +8978,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAutomationTemplates200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAutomationTemplates200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAutomationTemplatesWithHttpInfo($limit = 50, $cursor = null, $source = 'team', string $contentType = self::contentTypes['listAutomationTemplates'][0])
     {
@@ -8622,6 +9014,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8650,6 +9048,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAutomationTemplates200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8871,7 +9277,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAutomationVersions200Response
+     * @return \Zernio\V2\Model\ListAutomationVersions200Response|\Zernio\V2\Model\Error
      */
     public function listAutomationVersions($automation_id, $limit = 100, string $contentType = self::contentTypes['listAutomationVersions'][0])
     {
@@ -8890,7 +9296,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAutomationVersions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAutomationVersions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAutomationVersionsWithHttpInfo($automation_id, $limit = 100, string $contentType = self::contentTypes['listAutomationVersions'][0])
     {
@@ -8926,6 +9332,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8954,6 +9366,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAutomationVersions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9167,7 +9587,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAutomations200Response
+     * @return \Zernio\V2\Model\ListAutomations200Response|\Zernio\V2\Model\Error
      */
     public function listAutomations($kind, $limit = 50, $cursor = null, $profile_id = null, $q = null, string $contentType = self::contentTypes['listAutomations'][0])
     {
@@ -9189,7 +9609,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAutomations200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAutomations200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAutomationsWithHttpInfo($kind, $limit = 50, $cursor = null, $profile_id = null, $q = null, string $contentType = self::contentTypes['listAutomations'][0])
     {
@@ -9225,6 +9645,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9253,6 +9679,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAutomations200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9511,7 +9945,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Automation
+     * @return \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error
      */
     public function pauseAutomation($automation_id, string $contentType = self::contentTypes['pauseAutomation'][0])
     {
@@ -9529,7 +9963,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Automation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function pauseAutomationWithHttpInfo($automation_id, string $contentType = self::contentTypes['pauseAutomation'][0])
     {
@@ -9565,6 +9999,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9593,6 +10033,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Automation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9784,7 +10232,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function previewAutomation($automation_id, $limit = 100, string $contentType = self::contentTypes['previewAutomation'][0])
     {
@@ -9803,7 +10251,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function previewAutomationWithHttpInfo($automation_id, $limit = 100, string $contentType = self::contentTypes['previewAutomation'][0])
     {
@@ -9839,6 +10287,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9867,6 +10321,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10077,7 +10539,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function previewAutomationDraft($preview_automation_draft_request, $limit = 100, string $contentType = self::contentTypes['previewAutomationDraft'][0])
     {
@@ -10096,7 +10558,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function previewAutomationDraftWithHttpInfo($preview_automation_draft_request, $limit = 100, string $contentType = self::contentTypes['previewAutomationDraft'][0])
     {
@@ -10132,6 +10594,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10160,6 +10628,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10370,7 +10846,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationApproval
+     * @return \Zernio\V2\Model\AutomationApproval|\Zernio\V2\Model\Error
      */
     public function rejectAutomationApproval($automation_id, $approval_id, $reject_automation_approval_request, string $contentType = self::contentTypes['rejectAutomationApproval'][0])
     {
@@ -10390,7 +10866,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationApproval, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationApproval|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function rejectAutomationApprovalWithHttpInfo($automation_id, $approval_id, $reject_automation_approval_request, string $contentType = self::contentTypes['rejectAutomationApproval'][0])
     {
@@ -10426,6 +10902,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10454,6 +10936,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationApproval',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10680,7 +11170,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Automation
+     * @return \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error
      */
     public function restoreAutomationVersion($automation_id, $version, string $contentType = self::contentTypes['restoreAutomationVersion'][0])
     {
@@ -10699,7 +11189,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Automation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function restoreAutomationVersionWithHttpInfo($automation_id, $version, string $contentType = self::contentTypes['restoreAutomationVersion'][0])
     {
@@ -10735,6 +11225,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10763,6 +11259,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Automation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10979,7 +11483,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StartAutomationManualRun201Response
+     * @return \Zernio\V2\Model\StartAutomationManualRun201Response|\Zernio\V2\Model\Error
      */
     public function startAutomationManualRun($automation_id, $start_automation_manual_run_request, $idempotency_key = null, string $contentType = self::contentTypes['startAutomationManualRun'][0])
     {
@@ -10999,7 +11503,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StartAutomationManualRun201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StartAutomationManualRun201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function startAutomationManualRunWithHttpInfo($automation_id, $start_automation_manual_run_request, $idempotency_key = null, string $contentType = self::contentTypes['startAutomationManualRun'][0])
     {
@@ -11035,6 +11539,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11063,6 +11573,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StartAutomationManualRun201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11286,7 +11804,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StartAutomationRun201Response
+     * @return \Zernio\V2\Model\StartAutomationRun201Response|\Zernio\V2\Model\Error
      */
     public function startAutomationRun($automation_id, $start_automation_run_request, $idempotency_key = null, string $contentType = self::contentTypes['startAutomationRun'][0])
     {
@@ -11306,7 +11824,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StartAutomationRun201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StartAutomationRun201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function startAutomationRunWithHttpInfo($automation_id, $start_automation_run_request, $idempotency_key = null, string $contentType = self::contentTypes['startAutomationRun'][0])
     {
@@ -11342,6 +11860,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11370,6 +11894,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StartAutomationRun201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11591,7 +12123,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TakeOverAutomation200Response
+     * @return \Zernio\V2\Model\TakeOverAutomation200Response|\Zernio\V2\Model\Error
      */
     public function takeOverAutomation($automation_id, string $contentType = self::contentTypes['takeOverAutomation'][0])
     {
@@ -11609,7 +12141,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TakeOverAutomation200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TakeOverAutomation200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function takeOverAutomationWithHttpInfo($automation_id, string $contentType = self::contentTypes['takeOverAutomation'][0])
     {
@@ -11645,6 +12177,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11673,6 +12211,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TakeOverAutomation200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11863,7 +12409,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationActionUndo|\Zernio\V2\Model\AutomationActionUndo
+     * @return \Zernio\V2\Model\AutomationActionUndo|\Zernio\V2\Model\AutomationActionUndo|\Zernio\V2\Model\Error
      */
     public function undoAutomationAction($action_id, string $contentType = self::contentTypes['undoAutomationAction'][0])
     {
@@ -11881,7 +12427,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationActionUndo|\Zernio\V2\Model\AutomationActionUndo, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationActionUndo|\Zernio\V2\Model\AutomationActionUndo|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function undoAutomationActionWithHttpInfo($action_id, string $contentType = self::contentTypes['undoAutomationAction'][0])
     {
@@ -11923,6 +12469,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11959,6 +12511,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationActionUndo',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12153,7 +12713,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationControls
+     * @return \Zernio\V2\Model\AutomationControls|\Zernio\V2\Model\Error
      */
     public function updateAdAccountAutomationControls($ad_account_id, $update_ad_account_automation_controls_request, string $contentType = self::contentTypes['updateAdAccountAutomationControls'][0])
     {
@@ -12172,7 +12732,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationControls, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationControls|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAdAccountAutomationControlsWithHttpInfo($ad_account_id, $update_ad_account_automation_controls_request, string $contentType = self::contentTypes['updateAdAccountAutomationControls'][0])
     {
@@ -12208,6 +12768,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12236,6 +12802,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationControls',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12445,7 +13019,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Automation
+     * @return \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error
      */
     public function updateAutomation($automation_id, $preview_automation_draft_request, $if_match = null, string $contentType = self::contentTypes['updateAutomation'][0])
     {
@@ -12465,7 +13039,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Automation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Automation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAutomationWithHttpInfo($automation_id, $preview_automation_draft_request, $if_match = null, string $contentType = self::contentTypes['updateAutomation'][0])
     {
@@ -12501,6 +13075,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12529,6 +13109,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Automation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12744,7 +13332,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationControls
+     * @return \Zernio\V2\Model\AutomationControls|\Zernio\V2\Model\Error
      */
     public function updateAutomationControls($update_automation_controls_request, string $contentType = self::contentTypes['updateAutomationControls'][0])
     {
@@ -12762,7 +13350,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationControls, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationControls|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAutomationControlsWithHttpInfo($update_automation_controls_request, string $contentType = self::contentTypes['updateAutomationControls'][0])
     {
@@ -12798,6 +13386,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12826,6 +13420,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationControls',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13017,7 +13619,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AutomationTemplate
+     * @return \Zernio\V2\Model\AutomationTemplate|\Zernio\V2\Model\Error
      */
     public function updateAutomationTemplate($template_id, $update_automation_template_request, $if_match = null, string $contentType = self::contentTypes['updateAutomationTemplate'][0])
     {
@@ -13037,7 +13639,7 @@ class AutomationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AutomationTemplate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AutomationTemplate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAutomationTemplateWithHttpInfo($template_id, $update_automation_template_request, $if_match = null, string $contentType = self::contentTypes['updateAutomationTemplate'][0])
     {
@@ -13073,6 +13675,12 @@ class AutomationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13101,6 +13709,14 @@ class AutomationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AutomationTemplate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

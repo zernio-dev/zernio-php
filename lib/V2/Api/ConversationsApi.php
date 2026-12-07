@@ -202,7 +202,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConversationLabel
+     * @return \Zernio\V2\Model\ConversationLabel|\Zernio\V2\Model\Error
      */
     public function createAccountConversationLabel($account_id, $create_account_conversation_label_request, string $contentType = self::contentTypes['createAccountConversationLabel'][0])
     {
@@ -221,7 +221,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConversationLabel, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConversationLabel|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAccountConversationLabelWithHttpInfo($account_id, $create_account_conversation_label_request, string $contentType = self::contentTypes['createAccountConversationLabel'][0])
     {
@@ -257,6 +257,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -285,6 +291,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConversationLabel',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -493,7 +507,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConversationLabelChange
+     * @return \Zernio\V2\Model\ConversationLabelChange|\Zernio\V2\Model\Error
      */
     public function createConversationLabel($conversation_id, $create_conversation_label_request, string $contentType = self::contentTypes['createConversationLabel'][0])
     {
@@ -512,7 +526,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConversationLabelChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConversationLabelChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConversationLabelWithHttpInfo($conversation_id, $create_conversation_label_request, string $contentType = self::contentTypes['createConversationLabel'][0])
     {
@@ -548,6 +562,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -576,6 +596,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConversationLabelChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -783,7 +811,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateConversationRead200Response
+     * @return \Zernio\V2\Model\CreateConversationRead200Response|\Zernio\V2\Model\Error
      */
     public function createConversationRead($conversation_id, string $contentType = self::contentTypes['createConversationRead'][0])
     {
@@ -801,7 +829,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateConversationRead200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateConversationRead200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConversationReadWithHttpInfo($conversation_id, string $contentType = self::contentTypes['createConversationRead'][0])
     {
@@ -837,6 +865,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -865,6 +899,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateConversationRead200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1057,7 +1099,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MessageReaction
+     * @return \Zernio\V2\Model\MessageReaction|\Zernio\V2\Model\Error
      */
     public function createMessageReaction($conversation_id, $message_id, $create_message_reaction_request, string $contentType = self::contentTypes['createMessageReaction'][0])
     {
@@ -1077,7 +1119,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MessageReaction, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MessageReaction|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createMessageReactionWithHttpInfo($conversation_id, $message_id, $create_message_reaction_request, string $contentType = self::contentTypes['createMessageReaction'][0])
     {
@@ -1113,6 +1155,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1141,6 +1189,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MessageReaction',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1373,7 +1429,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ThreadControlChange
+     * @return \Zernio\V2\Model\ThreadControlChange|\Zernio\V2\Model\Error
      */
     public function createThreadControlChange($conversation_id, $create_thread_control_change_request, string $contentType = self::contentTypes['createThreadControlChange'][0])
     {
@@ -1392,7 +1448,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ThreadControlChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ThreadControlChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createThreadControlChangeWithHttpInfo($conversation_id, $create_thread_control_change_request, string $contentType = self::contentTypes['createThreadControlChange'][0])
     {
@@ -1428,6 +1484,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1456,6 +1518,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ThreadControlChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1663,7 +1733,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TypingIndicator
+     * @return \Zernio\V2\Model\TypingIndicator|\Zernio\V2\Model\Error
      */
     public function createTypingIndicator($conversation_id, string $contentType = self::contentTypes['createTypingIndicator'][0])
     {
@@ -1681,7 +1751,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TypingIndicator, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TypingIndicator|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTypingIndicatorWithHttpInfo($conversation_id, string $contentType = self::contentTypes['createTypingIndicator'][0])
     {
@@ -1717,6 +1787,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1745,6 +1821,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TypingIndicator',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1936,7 +2020,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deleteAccountConversationLabel($account_id, $label_id, string $contentType = self::contentTypes['deleteAccountConversationLabel'][0])
     {
@@ -1955,7 +2039,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteAccountConversationLabelWithHttpInfo($account_id, $label_id, string $contentType = self::contentTypes['deleteAccountConversationLabel'][0])
     {
@@ -1991,6 +2075,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2019,6 +2109,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2230,7 +2328,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedConversation
+     * @return \Zernio\V2\Model\DeletedConversation|\Zernio\V2\Model\Error
      */
     public function deleteConversation($conversation_id, string $contentType = self::contentTypes['deleteConversation'][0])
     {
@@ -2248,7 +2346,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedConversation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedConversation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteConversationWithHttpInfo($conversation_id, string $contentType = self::contentTypes['deleteConversation'][0])
     {
@@ -2284,6 +2382,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2312,6 +2416,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedConversation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2503,7 +2615,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConversationLabelChange
+     * @return \Zernio\V2\Model\ConversationLabelChange|\Zernio\V2\Model\Error
      */
     public function deleteConversationLabel($conversation_id, $label_id, string $contentType = self::contentTypes['deleteConversationLabel'][0])
     {
@@ -2522,7 +2634,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConversationLabelChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConversationLabelChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteConversationLabelWithHttpInfo($conversation_id, $label_id, string $contentType = self::contentTypes['deleteConversationLabel'][0])
     {
@@ -2558,6 +2670,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2586,6 +2704,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConversationLabelChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2798,7 +2924,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deleteMessage($conversation_id, $message_id, string $contentType = self::contentTypes['deleteMessage'][0])
     {
@@ -2817,7 +2943,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteMessageWithHttpInfo($conversation_id, $message_id, string $contentType = self::contentTypes['deleteMessage'][0])
     {
@@ -2853,6 +2979,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2881,6 +3013,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3096,7 +3236,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedMessageReaction
+     * @return \Zernio\V2\Model\DeletedMessageReaction|\Zernio\V2\Model\Error
      */
     public function deleteMessageReaction($conversation_id, $message_id, string $contentType = self::contentTypes['deleteMessageReaction'][0])
     {
@@ -3115,7 +3255,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedMessageReaction, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedMessageReaction|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteMessageReactionWithHttpInfo($conversation_id, $message_id, string $contentType = self::contentTypes['deleteMessageReaction'][0])
     {
@@ -3151,6 +3291,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3179,6 +3325,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedMessageReaction',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3393,7 +3547,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConversationDetail
+     * @return \Zernio\V2\Model\ConversationDetail|\Zernio\V2\Model\Error
      */
     public function getConversation($conversation_id, string $contentType = self::contentTypes['getConversation'][0])
     {
@@ -3411,7 +3565,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConversationDetail, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConversationDetail|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConversationWithHttpInfo($conversation_id, string $contentType = self::contentTypes['getConversation'][0])
     {
@@ -3447,6 +3601,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3475,6 +3635,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConversationDetail',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3667,7 +3835,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MessageAttachment
+     * @return \Zernio\V2\Model\MessageAttachment|\Zernio\V2\Model\Error
      */
     public function getMessageAttachment($conversation_id, $message_id, $index, string $contentType = self::contentTypes['getMessageAttachment'][0])
     {
@@ -3687,7 +3855,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MessageAttachment, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MessageAttachment|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getMessageAttachmentWithHttpInfo($conversation_id, $message_id, $index, string $contentType = self::contentTypes['getMessageAttachment'][0])
     {
@@ -3723,6 +3891,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3751,6 +3925,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MessageAttachment',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3989,7 +4171,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MessengerContact
+     * @return \Zernio\V2\Model\MessengerContact|\Zernio\V2\Model\Error
      */
     public function getMessengerContact($conversation_id, string $contentType = self::contentTypes['getMessengerContact'][0])
     {
@@ -4007,7 +4189,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MessengerContact, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MessengerContact|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getMessengerContactWithHttpInfo($conversation_id, string $contentType = self::contentTypes['getMessengerContact'][0])
     {
@@ -4043,6 +4225,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4071,6 +4259,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MessengerContact',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4261,7 +4457,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccountConversationLabels200Response
+     * @return \Zernio\V2\Model\ListAccountConversationLabels200Response|\Zernio\V2\Model\Error
      */
     public function listAccountConversationLabels($account_id, string $contentType = self::contentTypes['listAccountConversationLabels'][0])
     {
@@ -4279,7 +4475,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccountConversationLabels200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccountConversationLabels200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountConversationLabelsWithHttpInfo($account_id, string $contentType = self::contentTypes['listAccountConversationLabels'][0])
     {
@@ -4315,6 +4511,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4343,6 +4545,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccountConversationLabels200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4533,7 +4743,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConversationLabels200Response
+     * @return \Zernio\V2\Model\ListConversationLabels200Response|\Zernio\V2\Model\Error
      */
     public function listConversationLabels($conversation_id, string $contentType = self::contentTypes['listConversationLabels'][0])
     {
@@ -4551,7 +4761,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConversationLabels200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConversationLabels200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConversationLabelsWithHttpInfo($conversation_id, string $contentType = self::contentTypes['listConversationLabels'][0])
     {
@@ -4587,6 +4797,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4615,6 +4831,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConversationLabels200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4809,7 +5033,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConversationMessages200Response
+     * @return \Zernio\V2\Model\ListConversationMessages200Response|\Zernio\V2\Model\Error
      */
     public function listConversationMessages($conversation_id, $limit = 50, $cursor = null, $sort = 'sent-asc', $include = null, string $contentType = self::contentTypes['listConversationMessages'][0])
     {
@@ -4831,7 +5055,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConversationMessages200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConversationMessages200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConversationMessagesWithHttpInfo($conversation_id, $limit = 50, $cursor = null, $sort = 'sent-asc', $include = null, string $contentType = self::contentTypes['listConversationMessages'][0])
     {
@@ -4867,6 +5091,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4895,6 +5125,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConversationMessages200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5156,7 +5394,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConversations200Response
+     * @return \Zernio\V2\Model\ListConversations200Response|\Zernio\V2\Model\Error
      */
     public function listConversations($limit = 50, $cursor = null, $profile_id = null, $account_id = null, $platform = null, $status = null, $folder = null, $tags = null, $unread = null, $sort = 'last-message-desc', $include = null, string $contentType = self::contentTypes['listConversations'][0])
     {
@@ -5184,7 +5422,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConversations200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConversations200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConversationsWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, $account_id = null, $platform = null, $status = null, $folder = null, $tags = null, $unread = null, $sort = 'last-message-desc', $include = null, string $contentType = self::contentTypes['listConversations'][0])
     {
@@ -5220,6 +5458,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5248,6 +5492,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConversations200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5575,7 +5827,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SearchConversations200Response
+     * @return \Zernio\V2\Model\SearchConversations200Response|\Zernio\V2\Model\Error
      */
     public function searchConversations($participant, $account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['searchConversations'][0])
     {
@@ -5596,7 +5848,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SearchConversations200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SearchConversations200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function searchConversationsWithHttpInfo($participant, $account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['searchConversations'][0])
     {
@@ -5632,6 +5884,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5660,6 +5918,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SearchConversations200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5918,7 +6184,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SearchMessages200Response
+     * @return \Zernio\V2\Model\SearchMessages200Response|\Zernio\V2\Model\Error
      */
     public function searchMessages($query, $from_date, $limit = 50, $cursor = null, $to_date = null, $account_id = null, $profile_id = null, $direction = null, string $contentType = self::contentTypes['searchMessages'][0])
     {
@@ -5943,7 +6209,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SearchMessages200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SearchMessages200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function searchMessagesWithHttpInfo($query, $from_date, $limit = 50, $cursor = null, $to_date = null, $account_id = null, $profile_id = null, $direction = null, string $contentType = self::contentTypes['searchMessages'][0])
     {
@@ -5979,6 +6245,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6007,6 +6279,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SearchMessages200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6317,7 +6597,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SentMessage
+     * @return \Zernio\V2\Model\SentMessage|\Zernio\V2\Model\Error
      */
     public function sendMessage($send_message_request, $idempotency_key = null, string $contentType = self::contentTypes['sendMessage'][0])
     {
@@ -6336,7 +6616,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SentMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SentMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function sendMessageWithHttpInfo($send_message_request, $idempotency_key = null, string $contentType = self::contentTypes['sendMessage'][0])
     {
@@ -6372,6 +6652,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6400,6 +6686,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SentMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6604,7 +6898,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UpdatedConversation
+     * @return \Zernio\V2\Model\UpdatedConversation|\Zernio\V2\Model\Error
      */
     public function updateConversation($conversation_id, $update_conversation_request, string $contentType = self::contentTypes['updateConversation'][0])
     {
@@ -6623,7 +6917,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UpdatedConversation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UpdatedConversation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateConversationWithHttpInfo($conversation_id, $update_conversation_request, string $contentType = self::contentTypes['updateConversation'][0])
     {
@@ -6659,6 +6953,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6687,6 +6987,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UpdatedConversation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6896,7 +7204,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UpdatedMessage
+     * @return \Zernio\V2\Model\UpdatedMessage|\Zernio\V2\Model\Error
      */
     public function updateMessage($conversation_id, $message_id, $update_message_request, string $contentType = self::contentTypes['updateMessage'][0])
     {
@@ -6916,7 +7224,7 @@ class ConversationsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UpdatedMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UpdatedMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateMessageWithHttpInfo($conversation_id, $message_id, $update_message_request, string $contentType = self::contentTypes['updateMessage'][0])
     {
@@ -6952,6 +7260,12 @@ class ConversationsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6980,6 +7294,14 @@ class ConversationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UpdatedMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

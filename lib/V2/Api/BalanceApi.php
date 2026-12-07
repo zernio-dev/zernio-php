@@ -163,7 +163,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BalanceTopUp
+     * @return \Zernio\V2\Model\BalanceTopUp|\Zernio\V2\Model\Error
      */
     public function cancelBalanceTopUp($topup_id, $idempotency_key = null, string $contentType = self::contentTypes['cancelBalanceTopUp'][0])
     {
@@ -182,7 +182,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BalanceTopUp, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BalanceTopUp|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function cancelBalanceTopUpWithHttpInfo($topup_id, $idempotency_key = null, string $contentType = self::contentTypes['cancelBalanceTopUp'][0])
     {
@@ -218,6 +218,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -246,6 +252,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BalanceTopUp',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -451,7 +465,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BalanceTopUp
+     * @return \Zernio\V2\Model\BalanceTopUp|\Zernio\V2\Model\Error
      */
     public function confirmBalanceTopUp($topup_id, $idempotency_key = null, string $contentType = self::contentTypes['confirmBalanceTopUp'][0])
     {
@@ -470,7 +484,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BalanceTopUp, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BalanceTopUp|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function confirmBalanceTopUpWithHttpInfo($topup_id, $idempotency_key = null, string $contentType = self::contentTypes['confirmBalanceTopUp'][0])
     {
@@ -506,6 +520,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -534,6 +554,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BalanceTopUp',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -739,7 +767,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BalanceTopUpPayment
+     * @return \Zernio\V2\Model\BalanceTopUpPayment|\Zernio\V2\Model\Error
      */
     public function createBalanceTopUp($create_balance_top_up_request, $idempotency_key = null, string $contentType = self::contentTypes['createBalanceTopUp'][0])
     {
@@ -758,7 +786,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BalanceTopUpPayment, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BalanceTopUpPayment|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBalanceTopUpWithHttpInfo($create_balance_top_up_request, $idempotency_key = null, string $contentType = self::contentTypes['createBalanceTopUp'][0])
     {
@@ -794,6 +822,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -822,6 +856,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BalanceTopUpPayment',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1024,7 +1066,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Balance
+     * @return \Zernio\V2\Model\Balance|\Zernio\V2\Model\Error
      */
     public function getBalance(string $contentType = self::contentTypes['getBalance'][0])
     {
@@ -1041,7 +1083,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Balance, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Balance|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBalanceWithHttpInfo(string $contentType = self::contentTypes['getBalance'][0])
     {
@@ -1077,6 +1119,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1105,6 +1153,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Balance',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1276,7 +1332,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BalanceAutoRecharge
+     * @return \Zernio\V2\Model\BalanceAutoRecharge|\Zernio\V2\Model\Error
      */
     public function getBalanceAutoRecharge(string $contentType = self::contentTypes['getBalanceAutoRecharge'][0])
     {
@@ -1293,7 +1349,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BalanceAutoRecharge, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BalanceAutoRecharge|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBalanceAutoRechargeWithHttpInfo(string $contentType = self::contentTypes['getBalanceAutoRecharge'][0])
     {
@@ -1329,6 +1385,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1357,6 +1419,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BalanceAutoRecharge',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1529,7 +1599,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BalanceTopUpInvoice
+     * @return \Zernio\V2\Model\BalanceTopUpInvoice|\Zernio\V2\Model\Error
      */
     public function getBalanceTopUpInvoice($topup_id, string $contentType = self::contentTypes['getBalanceTopUpInvoice'][0])
     {
@@ -1547,7 +1617,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BalanceTopUpInvoice, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BalanceTopUpInvoice|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBalanceTopUpInvoiceWithHttpInfo($topup_id, string $contentType = self::contentTypes['getBalanceTopUpInvoice'][0])
     {
@@ -1583,6 +1653,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1611,6 +1687,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BalanceTopUpInvoice',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1801,7 +1885,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BalanceTopUpReceipt
+     * @return \Zernio\V2\Model\BalanceTopUpReceipt|\Zernio\V2\Model\Error
      */
     public function getBalanceTopUpReceipt($topup_id, string $contentType = self::contentTypes['getBalanceTopUpReceipt'][0])
     {
@@ -1819,7 +1903,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BalanceTopUpReceipt, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BalanceTopUpReceipt|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBalanceTopUpReceiptWithHttpInfo($topup_id, string $contentType = self::contentTypes['getBalanceTopUpReceipt'][0])
     {
@@ -1855,6 +1939,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1883,6 +1973,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BalanceTopUpReceipt',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2075,7 +2173,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBalanceTopUps200Response
+     * @return \Zernio\V2\Model\ListBalanceTopUps200Response|\Zernio\V2\Model\Error
      */
     public function listBalanceTopUps($limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listBalanceTopUps'][0])
     {
@@ -2095,7 +2193,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBalanceTopUps200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBalanceTopUps200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBalanceTopUpsWithHttpInfo($limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listBalanceTopUps'][0])
     {
@@ -2131,6 +2229,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2159,6 +2263,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBalanceTopUps200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2379,7 +2491,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BalanceTopUpPreview
+     * @return \Zernio\V2\Model\BalanceTopUpPreview|\Zernio\V2\Model\Error
      */
     public function previewBalanceTopUp($preview_balance_top_up_request, string $contentType = self::contentTypes['previewBalanceTopUp'][0])
     {
@@ -2397,7 +2509,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BalanceTopUpPreview, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BalanceTopUpPreview|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function previewBalanceTopUpWithHttpInfo($preview_balance_top_up_request, string $contentType = self::contentTypes['previewBalanceTopUp'][0])
     {
@@ -2433,6 +2545,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2461,6 +2579,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BalanceTopUpPreview',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2651,7 +2777,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BalanceAutoRecharge
+     * @return \Zernio\V2\Model\BalanceAutoRecharge|\Zernio\V2\Model\Error
      */
     public function updateBalanceAutoRecharge($update_balance_auto_recharge_request, $idempotency_key = null, string $contentType = self::contentTypes['updateBalanceAutoRecharge'][0])
     {
@@ -2670,7 +2796,7 @@ class BalanceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BalanceAutoRecharge, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BalanceAutoRecharge|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBalanceAutoRechargeWithHttpInfo($update_balance_auto_recharge_request, $idempotency_key = null, string $contentType = self::contentTypes['updateBalanceAutoRecharge'][0])
     {
@@ -2706,6 +2832,12 @@ class BalanceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2734,6 +2866,14 @@ class BalanceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BalanceAutoRecharge',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

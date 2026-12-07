@@ -184,7 +184,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response
+     * @return \Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response|\Zernio\V2\Model\Error
      */
     public function addBrandedCallingIdentityNumbers($identity_id, $add_branded_calling_identity_numbers_request, string $contentType = self::contentTypes['addBrandedCallingIdentityNumbers'][0])
     {
@@ -203,7 +203,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addBrandedCallingIdentityNumbersWithHttpInfo($identity_id, $add_branded_calling_identity_numbers_request, string $contentType = self::contentTypes['addBrandedCallingIdentityNumbers'][0])
     {
@@ -239,6 +239,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -267,6 +273,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -474,7 +488,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CheckBrandedCallingIdentity200Response
+     * @return \Zernio\V2\Model\CheckBrandedCallingIdentity200Response|\Zernio\V2\Model\Error
      */
     public function checkBrandedCallingIdentity($check_branded_calling_identity_request, string $contentType = self::contentTypes['checkBrandedCallingIdentity'][0])
     {
@@ -492,7 +506,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CheckBrandedCallingIdentity200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CheckBrandedCallingIdentity200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function checkBrandedCallingIdentityWithHttpInfo($check_branded_calling_identity_request, string $contentType = self::contentTypes['checkBrandedCallingIdentity'][0])
     {
@@ -528,6 +542,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -556,6 +576,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CheckBrandedCallingIdentity200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -746,7 +774,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateBrandedCallingBusiness201Response
+     * @return \Zernio\V2\Model\CreateBrandedCallingBusiness201Response|\Zernio\V2\Model\Error
      */
     public function createBrandedCallingBusiness($create_branded_calling_business_request, $idempotency_key = null, string $contentType = self::contentTypes['createBrandedCallingBusiness'][0])
     {
@@ -765,7 +793,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateBrandedCallingBusiness201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateBrandedCallingBusiness201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBrandedCallingBusinessWithHttpInfo($create_branded_calling_business_request, $idempotency_key = null, string $contentType = self::contentTypes['createBrandedCallingBusiness'][0])
     {
@@ -801,6 +829,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -829,6 +863,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateBrandedCallingBusiness201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1033,7 +1075,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateBrandedCallingIdentity201Response
+     * @return \Zernio\V2\Model\CreateBrandedCallingIdentity201Response|\Zernio\V2\Model\Error
      */
     public function createBrandedCallingIdentity($create_branded_calling_identity_request, $idempotency_key = null, string $contentType = self::contentTypes['createBrandedCallingIdentity'][0])
     {
@@ -1052,7 +1094,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateBrandedCallingIdentity201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateBrandedCallingIdentity201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBrandedCallingIdentityWithHttpInfo($create_branded_calling_identity_request, $idempotency_key = null, string $contentType = self::contentTypes['createBrandedCallingIdentity'][0])
     {
@@ -1088,6 +1130,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1116,6 +1164,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateBrandedCallingIdentity201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1319,7 +1375,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateBrandedCallingLink201Response
+     * @return \Zernio\V2\Model\CreateBrandedCallingLink201Response|\Zernio\V2\Model\Error
      */
     public function createBrandedCallingLink($create_branded_calling_link_request, string $contentType = self::contentTypes['createBrandedCallingLink'][0])
     {
@@ -1337,7 +1393,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateBrandedCallingLink201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateBrandedCallingLink201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBrandedCallingLinkWithHttpInfo($create_branded_calling_link_request, string $contentType = self::contentTypes['createBrandedCallingLink'][0])
     {
@@ -1373,6 +1429,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1401,6 +1463,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateBrandedCallingLink201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1590,7 +1660,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteBrandedCallingBusiness($business_id, string $contentType = self::contentTypes['deleteBrandedCallingBusiness'][0])
     {
@@ -1608,7 +1678,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBrandedCallingBusinessWithHttpInfo($business_id, string $contentType = self::contentTypes['deleteBrandedCallingBusiness'][0])
     {
@@ -1644,6 +1714,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1672,6 +1748,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1862,7 +1946,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteBrandedCallingIdentity($identity_id, string $contentType = self::contentTypes['deleteBrandedCallingIdentity'][0])
     {
@@ -1880,7 +1964,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBrandedCallingIdentityWithHttpInfo($identity_id, string $contentType = self::contentTypes['deleteBrandedCallingIdentity'][0])
     {
@@ -1916,6 +2000,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1944,6 +2034,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2134,7 +2232,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateBrandedCallingBusiness201Response
+     * @return \Zernio\V2\Model\CreateBrandedCallingBusiness201Response|\Zernio\V2\Model\Error
      */
     public function getBrandedCallingBusiness($business_id, string $contentType = self::contentTypes['getBrandedCallingBusiness'][0])
     {
@@ -2152,7 +2250,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateBrandedCallingBusiness201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateBrandedCallingBusiness201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBrandedCallingBusinessWithHttpInfo($business_id, string $contentType = self::contentTypes['getBrandedCallingBusiness'][0])
     {
@@ -2188,6 +2286,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2216,6 +2320,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateBrandedCallingBusiness201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2406,7 +2518,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateBrandedCallingIdentity201Response
+     * @return \Zernio\V2\Model\CreateBrandedCallingIdentity201Response|\Zernio\V2\Model\Error
      */
     public function getBrandedCallingIdentity($identity_id, string $contentType = self::contentTypes['getBrandedCallingIdentity'][0])
     {
@@ -2424,7 +2536,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateBrandedCallingIdentity201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateBrandedCallingIdentity201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBrandedCallingIdentityWithHttpInfo($identity_id, string $contentType = self::contentTypes['getBrandedCallingIdentity'][0])
     {
@@ -2460,6 +2572,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2488,6 +2606,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateBrandedCallingIdentity201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2677,7 +2803,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBrandedCallingBusinesses200Response
+     * @return \Zernio\V2\Model\ListBrandedCallingBusinesses200Response|\Zernio\V2\Model\Error
      */
     public function listBrandedCallingBusinesses(string $contentType = self::contentTypes['listBrandedCallingBusinesses'][0])
     {
@@ -2694,7 +2820,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBrandedCallingBusinesses200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBrandedCallingBusinesses200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBrandedCallingBusinessesWithHttpInfo(string $contentType = self::contentTypes['listBrandedCallingBusinesses'][0])
     {
@@ -2730,6 +2856,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2758,6 +2890,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBrandedCallingBusinesses200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2929,7 +3069,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBrandedCallingCallReasons200Response
+     * @return \Zernio\V2\Model\ListBrandedCallingCallReasons200Response|\Zernio\V2\Model\Error
      */
     public function listBrandedCallingCallReasons(string $contentType = self::contentTypes['listBrandedCallingCallReasons'][0])
     {
@@ -2946,7 +3086,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBrandedCallingCallReasons200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBrandedCallingCallReasons200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBrandedCallingCallReasonsWithHttpInfo(string $contentType = self::contentTypes['listBrandedCallingCallReasons'][0])
     {
@@ -2982,6 +3122,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3010,6 +3156,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBrandedCallingCallReasons200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3181,7 +3335,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBrandedCallingIdentities200Response
+     * @return \Zernio\V2\Model\ListBrandedCallingIdentities200Response|\Zernio\V2\Model\Error
      */
     public function listBrandedCallingIdentities(string $contentType = self::contentTypes['listBrandedCallingIdentities'][0])
     {
@@ -3198,7 +3352,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBrandedCallingIdentities200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBrandedCallingIdentities200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBrandedCallingIdentitiesWithHttpInfo(string $contentType = self::contentTypes['listBrandedCallingIdentities'][0])
     {
@@ -3234,6 +3388,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3262,6 +3422,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBrandedCallingIdentities200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3434,7 +3602,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response
+     * @return \Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response|\Zernio\V2\Model\Error
      */
     public function listBrandedCallingIdentityNumbers($identity_id, string $contentType = self::contentTypes['listBrandedCallingIdentityNumbers'][0])
     {
@@ -3452,7 +3620,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBrandedCallingIdentityNumbersWithHttpInfo($identity_id, string $contentType = self::contentTypes['listBrandedCallingIdentityNumbers'][0])
     {
@@ -3488,6 +3656,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3516,6 +3690,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBrandedCallingIdentityNumbers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3707,7 +3889,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RemoveBrandedCallingIdentityNumbers200Response
+     * @return \Zernio\V2\Model\RemoveBrandedCallingIdentityNumbers200Response|\Zernio\V2\Model\Error
      */
     public function removeBrandedCallingIdentityNumbers($identity_id, $phone_numbers, string $contentType = self::contentTypes['removeBrandedCallingIdentityNumbers'][0])
     {
@@ -3726,7 +3908,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RemoveBrandedCallingIdentityNumbers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RemoveBrandedCallingIdentityNumbers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeBrandedCallingIdentityNumbersWithHttpInfo($identity_id, $phone_numbers, string $contentType = self::contentTypes['removeBrandedCallingIdentityNumbers'][0])
     {
@@ -3762,6 +3944,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3790,6 +3978,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RemoveBrandedCallingIdentityNumbers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4002,7 +4198,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SendBrandedCallingEmailVerification200Response
+     * @return \Zernio\V2\Model\SendBrandedCallingEmailVerification200Response|\Zernio\V2\Model\Error
      */
     public function sendBrandedCallingEmailVerification($identity_id, string $contentType = self::contentTypes['sendBrandedCallingEmailVerification'][0])
     {
@@ -4020,7 +4216,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SendBrandedCallingEmailVerification200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SendBrandedCallingEmailVerification200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function sendBrandedCallingEmailVerificationWithHttpInfo($identity_id, string $contentType = self::contentTypes['sendBrandedCallingEmailVerification'][0])
     {
@@ -4056,6 +4252,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4084,6 +4286,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SendBrandedCallingEmailVerification200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4275,7 +4485,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateBrandedCallingIdentity201Response
+     * @return \Zernio\V2\Model\CreateBrandedCallingIdentity201Response|\Zernio\V2\Model\Error
      */
     public function updateBrandedCallingIdentity($identity_id, $update_branded_calling_identity_request, string $contentType = self::contentTypes['updateBrandedCallingIdentity'][0])
     {
@@ -4294,7 +4504,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateBrandedCallingIdentity201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateBrandedCallingIdentity201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBrandedCallingIdentityWithHttpInfo($identity_id, $update_branded_calling_identity_request, string $contentType = self::contentTypes['updateBrandedCallingIdentity'][0])
     {
@@ -4330,6 +4540,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4358,6 +4574,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateBrandedCallingIdentity201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4566,7 +4790,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateBrandedCallingIdentity201Response
+     * @return \Zernio\V2\Model\CreateBrandedCallingIdentity201Response|\Zernio\V2\Model\Error
      */
     public function verifyBrandedCallingEmail($identity_id, $verify_branded_calling_email_request, string $contentType = self::contentTypes['verifyBrandedCallingEmail'][0])
     {
@@ -4585,7 +4809,7 @@ class BrandedCallingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateBrandedCallingIdentity201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateBrandedCallingIdentity201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function verifyBrandedCallingEmailWithHttpInfo($identity_id, $verify_branded_calling_email_request, string $contentType = self::contentTypes['verifyBrandedCallingEmail'][0])
     {
@@ -4621,6 +4845,12 @@ class BrandedCallingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4649,6 +4879,14 @@ class BrandedCallingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateBrandedCallingIdentity201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

@@ -143,7 +143,7 @@ class MentionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateAdAccountCreative201Response
+     * @return \Zernio\V2\Model\CreateAdAccountCreative201Response|\Zernio\V2\Model\Error
      */
     public function createMentionReply($mention_id, $create_mention_reply_request, $idempotency_key = null, string $contentType = self::contentTypes['createMentionReply'][0])
     {
@@ -163,7 +163,7 @@ class MentionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateAdAccountCreative201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateAdAccountCreative201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createMentionReplyWithHttpInfo($mention_id, $create_mention_reply_request, $idempotency_key = null, string $contentType = self::contentTypes['createMentionReply'][0])
     {
@@ -199,6 +199,12 @@ class MentionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -227,6 +233,14 @@ class MentionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateAdAccountCreative201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -455,7 +469,7 @@ class MentionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListMentions200Response
+     * @return \Zernio\V2\Model\ListMentions200Response|\Zernio\V2\Model\Error
      */
     public function listMentions($limit = 50, $cursor = null, $account_id = null, $profile_id = null, $order = 'desc', string $contentType = self::contentTypes['listMentions'][0])
     {
@@ -477,7 +491,7 @@ class MentionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListMentions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListMentions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listMentionsWithHttpInfo($limit = 50, $cursor = null, $account_id = null, $profile_id = null, $order = 'desc', string $contentType = self::contentTypes['listMentions'][0])
     {
@@ -513,6 +527,12 @@ class MentionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -541,6 +561,14 @@ class MentionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListMentions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -787,7 +815,7 @@ class MentionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SyncMentions202Response
+     * @return \Zernio\V2\Model\SyncMentions202Response|\Zernio\V2\Model\Error
      */
     public function syncMentions($sync_mentions_request, string $contentType = self::contentTypes['syncMentions'][0])
     {
@@ -805,7 +833,7 @@ class MentionsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SyncMentions202Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SyncMentions202Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function syncMentionsWithHttpInfo($sync_mentions_request, string $contentType = self::contentTypes['syncMentions'][0])
     {
@@ -841,6 +869,12 @@ class MentionsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -869,6 +903,14 @@ class MentionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SyncMentions202Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

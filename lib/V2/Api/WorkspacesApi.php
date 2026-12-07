@@ -151,7 +151,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Workspace
+     * @return \Zernio\V2\Model\Workspace|\Zernio\V2\Model\Error
      */
     public function createWorkspace($create_workspace_request, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspace'][0])
     {
@@ -170,7 +170,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Workspace, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Workspace|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWorkspaceWithHttpInfo($create_workspace_request, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspace'][0])
     {
@@ -206,6 +206,12 @@ class WorkspacesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -234,6 +240,14 @@ class WorkspacesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Workspace',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -438,7 +452,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatedApiKey
+     * @return \Zernio\V2\Model\CreatedApiKey|\Zernio\V2\Model\Error
      */
     public function createWorkspaceApiKey($workspace_id, $create_workspace_api_key_request, string $contentType = self::contentTypes['createWorkspaceApiKey'][0])
     {
@@ -457,7 +471,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatedApiKey, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatedApiKey|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWorkspaceApiKeyWithHttpInfo($workspace_id, $create_workspace_api_key_request, string $contentType = self::contentTypes['createWorkspaceApiKey'][0])
     {
@@ -493,6 +507,12 @@ class WorkspacesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -521,6 +541,14 @@ class WorkspacesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatedApiKey',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -731,7 +759,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Workspace
+     * @return \Zernio\V2\Model\Workspace|\Zernio\V2\Model\Error
      */
     public function deleteWorkspace($workspace_id, $move_balance_to = null, $forfeit_balance = null, $idempotency_key = null, string $contentType = self::contentTypes['deleteWorkspace'][0])
     {
@@ -752,7 +780,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Workspace, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Workspace|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteWorkspaceWithHttpInfo($workspace_id, $move_balance_to = null, $forfeit_balance = null, $idempotency_key = null, string $contentType = self::contentTypes['deleteWorkspace'][0])
     {
@@ -788,6 +816,12 @@ class WorkspacesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -816,6 +850,14 @@ class WorkspacesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Workspace',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1046,7 +1088,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Workspace
+     * @return \Zernio\V2\Model\Workspace|\Zernio\V2\Model\Error
      */
     public function getWorkspace($workspace_id, string $contentType = self::contentTypes['getWorkspace'][0])
     {
@@ -1064,7 +1106,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Workspace, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Workspace|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWorkspaceWithHttpInfo($workspace_id, string $contentType = self::contentTypes['getWorkspace'][0])
     {
@@ -1100,6 +1142,12 @@ class WorkspacesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1128,6 +1176,14 @@ class WorkspacesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Workspace',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1319,7 +1375,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWorkspaces200Response
+     * @return \Zernio\V2\Model\ListWorkspaces200Response|\Zernio\V2\Model\Error
      */
     public function listWorkspaces($limit = 50, $cursor = null, string $contentType = self::contentTypes['listWorkspaces'][0])
     {
@@ -1338,7 +1394,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWorkspaces200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWorkspaces200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWorkspacesWithHttpInfo($limit = 50, $cursor = null, string $contentType = self::contentTypes['listWorkspaces'][0])
     {
@@ -1374,6 +1430,12 @@ class WorkspacesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1402,6 +1464,14 @@ class WorkspacesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWorkspaces200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1610,7 +1680,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Workspace
+     * @return \Zernio\V2\Model\Workspace|\Zernio\V2\Model\Error
      */
     public function updateWorkspace($workspace_id, $update_workspace_request, string $contentType = self::contentTypes['updateWorkspace'][0])
     {
@@ -1629,7 +1699,7 @@ class WorkspacesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Workspace, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Workspace|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWorkspaceWithHttpInfo($workspace_id, $update_workspace_request, string $contentType = self::contentTypes['updateWorkspace'][0])
     {
@@ -1665,6 +1735,12 @@ class WorkspacesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1693,6 +1769,14 @@ class WorkspacesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Workspace',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

@@ -142,7 +142,7 @@ class SupportApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StartedSupportRunJob
+     * @return \Zernio\V2\Model\StartedSupportRunJob|\Zernio\V2\Model\Error
      */
     public function createSupportRun($create_support_run_request, $idempotency_key = null, string $contentType = self::contentTypes['createSupportRun'][0])
     {
@@ -161,7 +161,7 @@ class SupportApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StartedSupportRunJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StartedSupportRunJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createSupportRunWithHttpInfo($create_support_run_request, $idempotency_key = null, string $contentType = self::contentTypes['createSupportRun'][0])
     {
@@ -197,6 +197,12 @@ class SupportApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -225,6 +231,14 @@ class SupportApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StartedSupportRunJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -428,7 +442,7 @@ class SupportApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SupportRun
+     * @return \Zernio\V2\Model\SupportRun|\Zernio\V2\Model\Error
      */
     public function getSupportRun($run_id, string $contentType = self::contentTypes['getSupportRun'][0])
     {
@@ -446,7 +460,7 @@ class SupportApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SupportRun, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SupportRun|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getSupportRunWithHttpInfo($run_id, string $contentType = self::contentTypes['getSupportRun'][0])
     {
@@ -482,6 +496,12 @@ class SupportApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -510,6 +530,14 @@ class SupportApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SupportRun',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -702,7 +730,7 @@ class SupportApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListSupportRuns200Response
+     * @return \Zernio\V2\Model\ListSupportRuns200Response|\Zernio\V2\Model\Error
      */
     public function listSupportRuns($thread_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listSupportRuns'][0])
     {
@@ -722,7 +750,7 @@ class SupportApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListSupportRuns200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListSupportRuns200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listSupportRunsWithHttpInfo($thread_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listSupportRuns'][0])
     {
@@ -758,6 +786,12 @@ class SupportApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -786,6 +820,14 @@ class SupportApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListSupportRuns200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

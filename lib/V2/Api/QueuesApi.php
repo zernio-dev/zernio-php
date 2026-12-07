@@ -158,7 +158,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Queue
+     * @return \Zernio\V2\Model\Queue|\Zernio\V2\Model\Error
      */
     public function createQueue($profile_id, $create_queue_request, $idempotency_key = null, string $contentType = self::contentTypes['createQueue'][0])
     {
@@ -178,7 +178,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Queue, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Queue|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createQueueWithHttpInfo($profile_id, $create_queue_request, $idempotency_key = null, string $contentType = self::contentTypes['createQueue'][0])
     {
@@ -214,6 +214,12 @@ class QueuesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -242,6 +248,14 @@ class QueuesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Queue',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -465,7 +479,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\QueueDeleteJob
+     * @return \Zernio\V2\Model\QueueDeleteJob|\Zernio\V2\Model\Error
      */
     public function deleteQueue($profile_id, $queue_id, $idempotency_key = null, string $contentType = self::contentTypes['deleteQueue'][0])
     {
@@ -485,7 +499,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\QueueDeleteJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\QueueDeleteJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteQueueWithHttpInfo($profile_id, $queue_id, $idempotency_key = null, string $contentType = self::contentTypes['deleteQueue'][0])
     {
@@ -521,6 +535,12 @@ class QueuesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -549,6 +569,14 @@ class QueuesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\QueueDeleteJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -772,7 +800,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\QueueDeleteAllJob
+     * @return \Zernio\V2\Model\QueueDeleteAllJob|\Zernio\V2\Model\Error
      */
     public function deleteQueues($profile_id, $idempotency_key = null, string $contentType = self::contentTypes['deleteQueues'][0])
     {
@@ -791,7 +819,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\QueueDeleteAllJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\QueueDeleteAllJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteQueuesWithHttpInfo($profile_id, $idempotency_key = null, string $contentType = self::contentTypes['deleteQueues'][0])
     {
@@ -827,6 +855,12 @@ class QueuesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -855,6 +889,14 @@ class QueuesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\QueueDeleteAllJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1060,7 +1102,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\NextQueueSlot
+     * @return \Zernio\V2\Model\NextQueueSlot|\Zernio\V2\Model\Error
      */
     public function getNextQueueSlot($profile_id, $queue_id, string $contentType = self::contentTypes['getNextQueueSlot'][0])
     {
@@ -1079,7 +1121,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\NextQueueSlot, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\NextQueueSlot|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getNextQueueSlotWithHttpInfo($profile_id, $queue_id, string $contentType = self::contentTypes['getNextQueueSlot'][0])
     {
@@ -1115,6 +1157,12 @@ class QueuesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1143,6 +1191,14 @@ class QueuesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\NextQueueSlot',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1352,7 +1408,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Queue
+     * @return \Zernio\V2\Model\Queue|\Zernio\V2\Model\Error
      */
     public function getQueue($profile_id, $queue_id, string $contentType = self::contentTypes['getQueue'][0])
     {
@@ -1371,7 +1427,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Queue, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Queue|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getQueueWithHttpInfo($profile_id, $queue_id, string $contentType = self::contentTypes['getQueue'][0])
     {
@@ -1407,6 +1463,12 @@ class QueuesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1435,6 +1497,14 @@ class QueuesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Queue',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1645,7 +1715,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\QueueSlotPreview
+     * @return \Zernio\V2\Model\QueueSlotPreview|\Zernio\V2\Model\Error
      */
     public function listQueueSlots($profile_id, $queue_id, $count = 20, string $contentType = self::contentTypes['listQueueSlots'][0])
     {
@@ -1665,7 +1735,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\QueueSlotPreview, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\QueueSlotPreview|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listQueueSlotsWithHttpInfo($profile_id, $queue_id, $count = 20, string $contentType = self::contentTypes['listQueueSlots'][0])
     {
@@ -1701,6 +1771,12 @@ class QueuesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1729,6 +1805,14 @@ class QueuesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\QueueSlotPreview',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1958,7 +2042,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListQueues200Response
+     * @return \Zernio\V2\Model\ListQueues200Response|\Zernio\V2\Model\Error
      */
     public function listQueues($profile_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listQueues'][0])
     {
@@ -1978,7 +2062,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListQueues200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListQueues200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listQueuesWithHttpInfo($profile_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listQueues'][0])
     {
@@ -2014,6 +2098,12 @@ class QueuesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2042,6 +2132,14 @@ class QueuesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListQueues200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2269,7 +2367,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Queue
+     * @return \Zernio\V2\Model\Queue|\Zernio\V2\Model\Error
      */
     public function updateQueue($profile_id, $queue_id, $update_queue_request, string $contentType = self::contentTypes['updateQueue'][0])
     {
@@ -2289,7 +2387,7 @@ class QueuesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Queue, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Queue|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateQueueWithHttpInfo($profile_id, $queue_id, $update_queue_request, string $contentType = self::contentTypes['updateQueue'][0])
     {
@@ -2325,6 +2423,12 @@ class QueuesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2353,6 +2457,14 @@ class QueuesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Queue',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

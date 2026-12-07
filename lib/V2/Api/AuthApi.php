@@ -134,7 +134,7 @@ class AuthApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\VerifiedKey
+     * @return \Zernio\V2\Model\VerifiedKey|\Zernio\V2\Model\Error
      */
     public function verifyAuth(string $contentType = self::contentTypes['verifyAuth'][0])
     {
@@ -151,7 +151,7 @@ class AuthApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\VerifiedKey, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\VerifiedKey|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function verifyAuthWithHttpInfo(string $contentType = self::contentTypes['verifyAuth'][0])
     {
@@ -187,6 +187,12 @@ class AuthApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -215,6 +221,14 @@ class AuthApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\VerifiedKey',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

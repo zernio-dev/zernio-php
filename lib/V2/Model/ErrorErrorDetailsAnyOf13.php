@@ -455,7 +455,7 @@ class ErrorErrorDetailsAnyOf13 implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets pricing
      *
-     * @param array<string,mixed>|null $pricing With include=details: the listing the platform returned at the last discovery, such as minimumDailyBudget, selectable and unusableReason on Meta.
+     * @param array<string,mixed>|null $pricing The plan paid today against usage-based billing; null when it cannot be read.
      *
      * @return self
      */

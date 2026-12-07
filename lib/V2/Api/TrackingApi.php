@@ -364,7 +364,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AssignTrackingTagUser200Response
+     * @return \Zernio\V2\Model\AssignTrackingTagUser200Response|\Zernio\V2\Model\Error
      */
     public function assignTrackingTagUser($tag_id, $user_id, $ad_account_id, $assign_tracking_tag_user_request, $connection_id = null, string $contentType = self::contentTypes['assignTrackingTagUser'][0])
     {
@@ -386,7 +386,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AssignTrackingTagUser200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AssignTrackingTagUser200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function assignTrackingTagUserWithHttpInfo($tag_id, $user_id, $ad_account_id, $assign_tracking_tag_user_request, $connection_id = null, string $contentType = self::contentTypes['assignTrackingTagUser'][0])
     {
@@ -422,6 +422,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -450,6 +456,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AssignTrackingTagUser200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -713,7 +727,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateConversionAdjustments200Response
+     * @return \Zernio\V2\Model\CreateConversionAdjustments200Response|\Zernio\V2\Model\Error
      */
     public function createConversionAdjustments($create_conversion_adjustments_request, string $contentType = self::contentTypes['createConversionAdjustments'][0])
     {
@@ -731,7 +745,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateConversionAdjustments200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateConversionAdjustments200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConversionAdjustmentsWithHttpInfo($create_conversion_adjustments_request, string $contentType = self::contentTypes['createConversionAdjustments'][0])
     {
@@ -767,6 +781,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -795,6 +815,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateConversionAdjustments200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -985,7 +1013,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConversionAuditScanJob
+     * @return \Zernio\V2\Model\ConversionAuditScanJob|\Zernio\V2\Model\Error
      */
     public function createConversionAudit($create_conversion_audit_request, $idempotency_key = null, string $contentType = self::contentTypes['createConversionAudit'][0])
     {
@@ -1004,7 +1032,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConversionAuditScanJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConversionAuditScanJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConversionAuditWithHttpInfo($create_conversion_audit_request, $idempotency_key = null, string $contentType = self::contentTypes['createConversionAudit'][0])
     {
@@ -1040,6 +1068,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1068,6 +1102,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConversionAuditScanJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1271,7 +1313,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConversionAuditMonitor|\Zernio\V2\Model\ConversionAuditMonitor
+     * @return \Zernio\V2\Model\ConversionAuditMonitor|\Zernio\V2\Model\ConversionAuditMonitor|\Zernio\V2\Model\Error
      */
     public function createConversionAuditMonitor($create_conversion_audit_monitor_request, string $contentType = self::contentTypes['createConversionAuditMonitor'][0])
     {
@@ -1289,7 +1331,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConversionAuditMonitor|\Zernio\V2\Model\ConversionAuditMonitor, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConversionAuditMonitor|\Zernio\V2\Model\ConversionAuditMonitor|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConversionAuditMonitorWithHttpInfo($create_conversion_audit_monitor_request, string $contentType = self::contentTypes['createConversionAuditMonitor'][0])
     {
@@ -1331,6 +1373,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1367,6 +1415,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConversionAuditMonitor',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1556,7 +1612,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateConversions200Response
+     * @return \Zernio\V2\Model\CreateConversions200Response|\Zernio\V2\Model\Error
      */
     public function createConversions($create_conversions_request, string $contentType = self::contentTypes['createConversions'][0])
     {
@@ -1574,7 +1630,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateConversions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateConversions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createConversionsWithHttpInfo($create_conversions_request, string $contentType = self::contentTypes['createConversions'][0])
     {
@@ -1610,6 +1666,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1638,6 +1700,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateConversions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1827,7 +1897,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ForwardingRule
+     * @return \Zernio\V2\Model\ForwardingRule|\Zernio\V2\Model\Error
      */
     public function createForwardingRule($create_forwarding_rule_request, string $contentType = self::contentTypes['createForwardingRule'][0])
     {
@@ -1845,7 +1915,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ForwardingRule, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ForwardingRule|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createForwardingRuleWithHttpInfo($create_forwarding_rule_request, string $contentType = self::contentTypes['createForwardingRule'][0])
     {
@@ -1881,6 +1951,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1909,6 +1985,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ForwardingRule',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2099,7 +2183,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingConversionAction201Response|\Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\CreateTrackingConversionAction201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function createTrackingConversionAction($create_tracking_conversion_action_request, $stage = null, string $contentType = self::contentTypes['createTrackingConversionAction'][0])
     {
@@ -2118,7 +2202,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingConversionAction201Response|\Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingConversionAction201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTrackingConversionActionWithHttpInfo($create_tracking_conversion_action_request, $stage = null, string $contentType = self::contentTypes['createTrackingConversionAction'][0])
     {
@@ -2160,6 +2244,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2196,6 +2286,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2398,7 +2496,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingCustomConversion201Response
+     * @return \Zernio\V2\Model\CreateTrackingCustomConversion201Response|\Zernio\V2\Model\Error
      */
     public function createTrackingCustomConversion($create_tracking_custom_conversion_request, string $contentType = self::contentTypes['createTrackingCustomConversion'][0])
     {
@@ -2416,7 +2514,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingCustomConversion201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingCustomConversion201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTrackingCustomConversionWithHttpInfo($create_tracking_custom_conversion_request, string $contentType = self::contentTypes['createTrackingCustomConversion'][0])
     {
@@ -2452,6 +2550,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2480,6 +2584,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateTrackingCustomConversion201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2670,7 +2782,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingCustomGoal201Response|\Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\CreateTrackingCustomGoal201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function createTrackingCustomGoal($create_tracking_custom_goal_request, $stage = null, string $contentType = self::contentTypes['createTrackingCustomGoal'][0])
     {
@@ -2689,7 +2801,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingCustomGoal201Response|\Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingCustomGoal201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTrackingCustomGoalWithHttpInfo($create_tracking_custom_goal_request, $stage = null, string $contentType = self::contentTypes['createTrackingCustomGoal'][0])
     {
@@ -2731,6 +2843,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2767,6 +2885,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2970,7 +3096,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingDestination200Response|\Zernio\V2\Model\CreateTrackingDestination201Response|\Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\CreateTrackingDestination200Response|\Zernio\V2\Model\CreateTrackingDestination201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function createTrackingDestination($create_tracking_destination_request, $stage = null, string $contentType = self::contentTypes['createTrackingDestination'][0])
     {
@@ -2989,7 +3115,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingDestination200Response|\Zernio\V2\Model\CreateTrackingDestination201Response|\Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingDestination200Response|\Zernio\V2\Model\CreateTrackingDestination201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTrackingDestinationWithHttpInfo($create_tracking_destination_request, $stage = null, string $contentType = self::contentTypes['createTrackingDestination'][0])
     {
@@ -3037,6 +3163,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3081,6 +3213,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3284,7 +3424,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingEvents202Response
+     * @return \Zernio\V2\Model\CreateTrackingEvents202Response|\Zernio\V2\Model\Error
      */
     public function createTrackingEvents($create_tracking_events_request, $idempotency_key = null, string $contentType = self::contentTypes['createTrackingEvents'][0])
     {
@@ -3303,7 +3443,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingEvents202Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingEvents202Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTrackingEventsWithHttpInfo($create_tracking_events_request, $idempotency_key = null, string $contentType = self::contentTypes['createTrackingEvents'][0])
     {
@@ -3339,6 +3479,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3367,6 +3513,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateTrackingEvents202Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3571,7 +3725,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingLink
+     * @return \Zernio\V2\Model\TrackingLink|\Zernio\V2\Model\Error
      */
     public function createTrackingLink($create_tracking_link_request, $idempotency_key = null, string $contentType = self::contentTypes['createTrackingLink'][0])
     {
@@ -3590,7 +3744,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingLink, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingLink|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTrackingLinkWithHttpInfo($create_tracking_link_request, $idempotency_key = null, string $contentType = self::contentTypes['createTrackingLink'][0])
     {
@@ -3626,6 +3780,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3654,6 +3814,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingLink',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3858,7 +4026,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingSite
+     * @return \Zernio\V2\Model\TrackingSite|\Zernio\V2\Model\Error
      */
     public function createTrackingSite($create_tracking_site_request, $idempotency_key = null, string $contentType = self::contentTypes['createTrackingSite'][0])
     {
@@ -3877,7 +4045,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingSite, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingSite|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTrackingSiteWithHttpInfo($create_tracking_site_request, $idempotency_key = null, string $contentType = self::contentTypes['createTrackingSite'][0])
     {
@@ -3913,6 +4081,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3941,6 +4115,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingSite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4144,7 +4326,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingTag201Response
+     * @return \Zernio\V2\Model\CreateTrackingTag201Response|\Zernio\V2\Model\Error
      */
     public function createTrackingTag($create_tracking_tag_request, string $contentType = self::contentTypes['createTrackingTag'][0])
     {
@@ -4162,7 +4344,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingTag201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingTag201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTrackingTagWithHttpInfo($create_tracking_tag_request, string $contentType = self::contentTypes['createTrackingTag'][0])
     {
@@ -4198,6 +4380,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4226,6 +4414,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateTrackingTag201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4416,7 +4612,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner
+     * @return \Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner|\Zernio\V2\Model\Error
      */
     public function createTrackingTagEvent($tag_id, $create_tracking_tag_event_request, string $contentType = self::contentTypes['createTrackingTagEvent'][0])
     {
@@ -4435,7 +4631,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTrackingTagEventWithHttpInfo($tag_id, $create_tracking_tag_event_request, string $contentType = self::contentTypes['createTrackingTagEvent'][0])
     {
@@ -4471,6 +4667,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4499,6 +4701,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4758,6 +4968,14 @@ class TrackingApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -4865,7 +5083,7 @@ class TrackingApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );
@@ -4980,6 +5198,14 @@ class TrackingApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -5087,7 +5313,7 @@ class TrackingApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );
@@ -5156,7 +5382,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function deleteTrackingConversionAction($action_id, $ad_account_id, $connection_id = null, $stage = null, string $contentType = self::contentTypes['deleteTrackingConversionAction'][0])
     {
@@ -5177,7 +5403,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteTrackingConversionActionWithHttpInfo($action_id, $ad_account_id, $connection_id = null, $stage = null, string $contentType = self::contentTypes['deleteTrackingConversionAction'][0])
     {
@@ -5213,6 +5439,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5241,6 +5473,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5532,6 +5772,14 @@ class TrackingApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -5674,7 +5922,7 @@ class TrackingApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );
@@ -5743,7 +5991,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function deleteTrackingCustomGoal($goal_id, $ad_account_id, $connection_id = null, $stage = null, string $contentType = self::contentTypes['deleteTrackingCustomGoal'][0])
     {
@@ -5764,7 +6012,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteTrackingCustomGoalWithHttpInfo($goal_id, $ad_account_id, $connection_id = null, $stage = null, string $contentType = self::contentTypes['deleteTrackingCustomGoal'][0])
     {
@@ -5800,6 +6048,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5828,6 +6082,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6069,7 +6331,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function deleteTrackingDestination($destination_id, $ad_account_id, $connection_id = null, $stage = null, string $contentType = self::contentTypes['deleteTrackingDestination'][0])
     {
@@ -6090,7 +6352,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteTrackingDestinationWithHttpInfo($destination_id, $ad_account_id, $connection_id = null, $stage = null, string $contentType = self::contentTypes['deleteTrackingDestination'][0])
     {
@@ -6126,6 +6388,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6154,6 +6422,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6396,7 +6672,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteTrackingEvent200Response
+     * @return \Zernio\V2\Model\DeleteTrackingEvent200Response|\Zernio\V2\Model\Error
      */
     public function deleteTrackingEvent($event_id, $profile_id, string $contentType = self::contentTypes['deleteTrackingEvent'][0])
     {
@@ -6415,7 +6691,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteTrackingEvent200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteTrackingEvent200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteTrackingEventWithHttpInfo($event_id, $profile_id, string $contentType = self::contentTypes['deleteTrackingEvent'][0])
     {
@@ -6451,6 +6727,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6479,6 +6761,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteTrackingEvent200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6743,6 +7033,14 @@ class TrackingApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -6850,7 +7148,7 @@ class TrackingApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );
@@ -6965,6 +7263,14 @@ class TrackingApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -7072,7 +7378,7 @@ class TrackingApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );
@@ -7141,7 +7447,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteTrackingTagEvent200Response
+     * @return \Zernio\V2\Model\DeleteTrackingTagEvent200Response|\Zernio\V2\Model\Error
      */
     public function deleteTrackingTagEvent($tag_id, $event_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['deleteTrackingTagEvent'][0])
     {
@@ -7162,7 +7468,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteTrackingTagEvent200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteTrackingTagEvent200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteTrackingTagEventWithHttpInfo($tag_id, $event_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['deleteTrackingTagEvent'][0])
     {
@@ -7198,6 +7504,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7226,6 +7538,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteTrackingTagEvent200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7472,7 +7792,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ConversionAudit
+     * @return \Zernio\V2\Model\ConversionAudit|\Zernio\V2\Model\Error
      */
     public function getConversionAudit($host, string $contentType = self::contentTypes['getConversionAudit'][0])
     {
@@ -7490,7 +7810,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ConversionAudit, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ConversionAudit|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConversionAuditWithHttpInfo($host, string $contentType = self::contentTypes['getConversionAudit'][0])
     {
@@ -7526,6 +7846,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7554,6 +7880,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ConversionAudit',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7747,7 +8081,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ForwardingRule
+     * @return \Zernio\V2\Model\ForwardingRule|\Zernio\V2\Model\Error
      */
     public function getForwardingRule($rule_id, string $contentType = self::contentTypes['getForwardingRule'][0])
     {
@@ -7765,7 +8099,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ForwardingRule, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ForwardingRule|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getForwardingRuleWithHttpInfo($rule_id, string $contentType = self::contentTypes['getForwardingRule'][0])
     {
@@ -7801,6 +8135,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7829,6 +8169,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ForwardingRule',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8021,7 +8369,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingCustomConversion200Response
+     * @return \Zernio\V2\Model\GetTrackingCustomConversion200Response|\Zernio\V2\Model\Error
      */
     public function getTrackingCustomConversion($custom_conversion_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingCustomConversion'][0])
     {
@@ -8041,7 +8389,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingCustomConversion200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingCustomConversion200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingCustomConversionWithHttpInfo($custom_conversion_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingCustomConversion'][0])
     {
@@ -8077,6 +8425,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8105,6 +8459,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetTrackingCustomConversion200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8332,7 +8694,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingDestination200Response
+     * @return \Zernio\V2\Model\GetTrackingDestination200Response|\Zernio\V2\Model\Error
      */
     public function getTrackingDestination($destination_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingDestination'][0])
     {
@@ -8352,7 +8714,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingDestination200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingDestination200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingDestinationWithHttpInfo($destination_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingDestination'][0])
     {
@@ -8388,6 +8750,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8416,6 +8784,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetTrackingDestination200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8645,7 +9021,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingEvent200Response
+     * @return \Zernio\V2\Model\GetTrackingEvent200Response|\Zernio\V2\Model\Error
      */
     public function getTrackingEvent($event_id, $profile_id, string $contentType = self::contentTypes['getTrackingEvent'][0])
     {
@@ -8664,7 +9040,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingEvent200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingEvent200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingEventWithHttpInfo($event_id, $profile_id, string $contentType = self::contentTypes['getTrackingEvent'][0])
     {
@@ -8700,6 +9076,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8728,6 +9110,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetTrackingEvent200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8943,7 +9333,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingLink
+     * @return \Zernio\V2\Model\TrackingLink|\Zernio\V2\Model\Error
      */
     public function getTrackingLink($link_id, string $contentType = self::contentTypes['getTrackingLink'][0])
     {
@@ -8961,7 +9351,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingLink, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingLink|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingLinkWithHttpInfo($link_id, string $contentType = self::contentTypes['getTrackingLink'][0])
     {
@@ -8997,6 +9387,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9025,6 +9421,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingLink',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9217,7 +9621,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingLinkStats
+     * @return \Zernio\V2\Model\TrackingLinkStats|\Zernio\V2\Model\Error
      */
     public function getTrackingLinkStats($link_id, $from_date, $to_date, string $contentType = self::contentTypes['getTrackingLinkStats'][0])
     {
@@ -9237,7 +9641,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingLinkStats, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingLinkStats|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingLinkStatsWithHttpInfo($link_id, $from_date, $to_date, string $contentType = self::contentTypes['getTrackingLinkStats'][0])
     {
@@ -9273,6 +9677,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9301,6 +9711,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingLinkStats',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9535,7 +9953,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingSite
+     * @return \Zernio\V2\Model\TrackingSite|\Zernio\V2\Model\Error
      */
     public function getTrackingSite($site_id, string $contentType = self::contentTypes['getTrackingSite'][0])
     {
@@ -9553,7 +9971,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingSite, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingSite|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingSiteWithHttpInfo($site_id, string $contentType = self::contentTypes['getTrackingSite'][0])
     {
@@ -9589,6 +10007,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9617,6 +10041,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingSite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9807,7 +10239,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingSiteDnsSetup
+     * @return \Zernio\V2\Model\TrackingSiteDnsSetup|\Zernio\V2\Model\Error
      */
     public function getTrackingSiteDnsSetup($site_id, string $contentType = self::contentTypes['getTrackingSiteDnsSetup'][0])
     {
@@ -9825,7 +10257,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingSiteDnsSetup, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingSiteDnsSetup|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingSiteDnsSetupWithHttpInfo($site_id, string $contentType = self::contentTypes['getTrackingSiteDnsSetup'][0])
     {
@@ -9861,6 +10293,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9889,6 +10327,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingSiteDnsSetup',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10081,7 +10527,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingTag201Response
+     * @return \Zernio\V2\Model\CreateTrackingTag201Response|\Zernio\V2\Model\Error
      */
     public function getTrackingTag($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingTag'][0])
     {
@@ -10101,7 +10547,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingTag201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingTag201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingTagWithHttpInfo($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingTag'][0])
     {
@@ -10137,6 +10583,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10165,6 +10617,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateTrackingTag201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10392,7 +10852,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingTagAudit
+     * @return \Zernio\V2\Model\TrackingTagAudit|\Zernio\V2\Model\Error
      */
     public function getTrackingTagAudit($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingTagAudit'][0])
     {
@@ -10412,7 +10872,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingTagAudit, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingTagAudit|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingTagAuditWithHttpInfo($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingTagAudit'][0])
     {
@@ -10448,6 +10908,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10476,6 +10942,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingTagAudit',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10703,7 +11177,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingTagDiagnostics200Response
+     * @return \Zernio\V2\Model\GetTrackingTagDiagnostics200Response|\Zernio\V2\Model\Error
      */
     public function getTrackingTagDiagnostics($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingTagDiagnostics'][0])
     {
@@ -10723,7 +11197,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingTagDiagnostics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingTagDiagnostics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingTagDiagnosticsWithHttpInfo($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingTagDiagnostics'][0])
     {
@@ -10759,6 +11233,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10787,6 +11267,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetTrackingTagDiagnostics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11015,7 +11503,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingTagInstall200Response
+     * @return \Zernio\V2\Model\GetTrackingTagInstall200Response|\Zernio\V2\Model\Error
      */
     public function getTrackingTagInstall($tag_id, $store_account_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingTagInstall'][0])
     {
@@ -11036,7 +11524,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingTagInstall200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingTagInstall200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingTagInstallWithHttpInfo($tag_id, $store_account_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['getTrackingTagInstall'][0])
     {
@@ -11072,6 +11560,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11100,6 +11594,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetTrackingTagInstall200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11348,7 +11850,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingTagStats200Response
+     * @return \Zernio\V2\Model\GetTrackingTagStats200Response|\Zernio\V2\Model\Error
      */
     public function getTrackingTagStats($tag_id, $ad_account_id, $connection_id = null, $aggregation = null, $start_time = null, $end_time = null, string $contentType = self::contentTypes['getTrackingTagStats'][0])
     {
@@ -11371,7 +11873,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingTagStats200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingTagStats200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingTagStatsWithHttpInfo($tag_id, $ad_account_id, $connection_id = null, $aggregation = null, $start_time = null, $end_time = null, string $contentType = self::contentTypes['getTrackingTagStats'][0])
     {
@@ -11407,6 +11909,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11435,6 +11943,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetTrackingTagStats200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11712,7 +12228,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\InstallTrackingTag200Response
+     * @return \Zernio\V2\Model\InstallTrackingTag200Response|\Zernio\V2\Model\Error
      */
     public function installTrackingTag($tag_id, $install_tracking_tag_request, string $contentType = self::contentTypes['installTrackingTag'][0])
     {
@@ -11731,7 +12247,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\InstallTrackingTag200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\InstallTrackingTag200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function installTrackingTagWithHttpInfo($tag_id, $install_tracking_tag_request, string $contentType = self::contentTypes['installTrackingTag'][0])
     {
@@ -11767,6 +12283,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11795,6 +12317,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\InstallTrackingTag200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12009,7 +12539,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\LinkTrackingDestinationCampaigns200Response|\Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\LinkTrackingDestinationCampaigns200Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function linkTrackingDestinationCampaigns($destination_id, $ad_account_id, $link_tracking_destination_campaigns_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['linkTrackingDestinationCampaigns'][0])
     {
@@ -12031,7 +12561,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\LinkTrackingDestinationCampaigns200Response|\Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\LinkTrackingDestinationCampaigns200Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function linkTrackingDestinationCampaignsWithHttpInfo($destination_id, $ad_account_id, $link_tracking_destination_campaigns_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['linkTrackingDestinationCampaigns'][0])
     {
@@ -12073,6 +12603,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12109,6 +12645,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12366,7 +12910,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConversionAuditMonitors200Response
+     * @return \Zernio\V2\Model\ListConversionAuditMonitors200Response|\Zernio\V2\Model\Error
      */
     public function listConversionAuditMonitors(string $contentType = self::contentTypes['listConversionAuditMonitors'][0])
     {
@@ -12383,7 +12927,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConversionAuditMonitors200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConversionAuditMonitors200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConversionAuditMonitorsWithHttpInfo(string $contentType = self::contentTypes['listConversionAuditMonitors'][0])
     {
@@ -12419,6 +12963,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12447,6 +12997,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConversionAuditMonitors200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12621,7 +13179,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConversions200Response
+     * @return \Zernio\V2\Model\ListConversions200Response|\Zernio\V2\Model\Error
      */
     public function listConversions($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listConversions'][0])
     {
@@ -12641,7 +13199,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConversions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConversions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConversionsWithHttpInfo($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listConversions'][0])
     {
@@ -12677,6 +13235,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12705,6 +13269,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConversions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12933,7 +13505,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListForwardingRules200Response
+     * @return \Zernio\V2\Model\ListForwardingRules200Response|\Zernio\V2\Model\Error
      */
     public function listForwardingRules($profile_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listForwardingRules'][0])
     {
@@ -12953,7 +13525,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListForwardingRules200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListForwardingRules200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listForwardingRulesWithHttpInfo($profile_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listForwardingRules'][0])
     {
@@ -12989,6 +13561,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13017,6 +13595,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListForwardingRules200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13247,7 +13833,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingConversionActions200Response
+     * @return \Zernio\V2\Model\ListTrackingConversionActions200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingConversionActions($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, $type = null, string $contentType = self::contentTypes['listTrackingConversionActions'][0])
     {
@@ -13269,7 +13855,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingConversionActions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingConversionActions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingConversionActionsWithHttpInfo($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, $type = null, string $contentType = self::contentTypes['listTrackingConversionActions'][0])
     {
@@ -13305,6 +13891,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13333,6 +13925,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingConversionActions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13591,7 +14191,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingCustomConversions200Response
+     * @return \Zernio\V2\Model\ListTrackingCustomConversions200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingCustomConversions($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingCustomConversions'][0])
     {
@@ -13612,7 +14212,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingCustomConversions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingCustomConversions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingCustomConversionsWithHttpInfo($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingCustomConversions'][0])
     {
@@ -13648,6 +14248,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13676,6 +14282,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingCustomConversions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13918,7 +14532,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingCustomGoals200Response
+     * @return \Zernio\V2\Model\ListTrackingCustomGoals200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingCustomGoals($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingCustomGoals'][0])
     {
@@ -13939,7 +14553,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingCustomGoals200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingCustomGoals200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingCustomGoalsWithHttpInfo($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingCustomGoals'][0])
     {
@@ -13975,6 +14589,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14003,6 +14623,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingCustomGoals200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14244,7 +14872,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingDestinationCampaigns200Response
+     * @return \Zernio\V2\Model\ListTrackingDestinationCampaigns200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingDestinationCampaigns($destination_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingDestinationCampaigns'][0])
     {
@@ -14264,7 +14892,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingDestinationCampaigns200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingDestinationCampaigns200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingDestinationCampaignsWithHttpInfo($destination_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingDestinationCampaigns'][0])
     {
@@ -14300,6 +14928,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14328,6 +14962,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingDestinationCampaigns200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14560,7 +15202,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingDestinations200Response
+     * @return \Zernio\V2\Model\ListTrackingDestinations200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingDestinations($limit = 50, $cursor = null, $ad_account_id = null, $account_id = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingDestinations'][0])
     {
@@ -14582,7 +15224,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingDestinations200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingDestinations200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingDestinationsWithHttpInfo($limit = 50, $cursor = null, $ad_account_id = null, $account_id = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingDestinations'][0])
     {
@@ -14618,6 +15260,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14646,6 +15294,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingDestinations200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14902,7 +15558,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingEvents200Response
+     * @return \Zernio\V2\Model\ListTrackingEvents200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingEvents($limit = 50, $cursor = null, $profile_id = null, $from = null, $to = null, $event_name = null, $source = null, $platform = null, $delivery_status = null, $from_ad = null, $campaign_id = null, string $contentType = self::contentTypes['listTrackingEvents'][0])
     {
@@ -14930,7 +15586,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingEvents200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingEvents200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingEventsWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, $from = null, $to = null, $event_name = null, $source = null, $platform = null, $delivery_status = null, $from_ad = null, $campaign_id = null, string $contentType = self::contentTypes['listTrackingEvents'][0])
     {
@@ -14966,6 +15622,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14994,6 +15656,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingEvents200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15342,7 +16012,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingGoals200Response
+     * @return \Zernio\V2\Model\ListTrackingGoals200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingGoals($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingGoals'][0])
     {
@@ -15363,7 +16033,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingGoals200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingGoals200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingGoalsWithHttpInfo($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingGoals'][0])
     {
@@ -15399,6 +16069,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15427,6 +16103,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingGoals200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15669,7 +16353,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingLinks200Response
+     * @return \Zernio\V2\Model\ListTrackingLinks200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingLinks($limit = 50, $cursor = null, $profile_id = null, $site_id = null, string $contentType = self::contentTypes['listTrackingLinks'][0])
     {
@@ -15690,7 +16374,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingLinks200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingLinks200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingLinksWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, $site_id = null, string $contentType = self::contentTypes['listTrackingLinks'][0])
     {
@@ -15726,6 +16410,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15754,6 +16444,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingLinks200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15987,7 +16685,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingSiteRecentHits200Response
+     * @return \Zernio\V2\Model\ListTrackingSiteRecentHits200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingSiteRecentHits($site_id, string $contentType = self::contentTypes['listTrackingSiteRecentHits'][0])
     {
@@ -16005,7 +16703,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingSiteRecentHits200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingSiteRecentHits200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingSiteRecentHitsWithHttpInfo($site_id, string $contentType = self::contentTypes['listTrackingSiteRecentHits'][0])
     {
@@ -16041,6 +16739,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16069,6 +16773,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingSiteRecentHits200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16261,7 +16973,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingSites200Response
+     * @return \Zernio\V2\Model\ListTrackingSites200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingSites($profile_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listTrackingSites'][0])
     {
@@ -16281,7 +16993,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingSites200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingSites200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingSitesWithHttpInfo($profile_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listTrackingSites'][0])
     {
@@ -16317,6 +17029,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16345,6 +17063,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingSites200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16573,7 +17299,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingTagEvents200Response
+     * @return \Zernio\V2\Model\ListTrackingTagEvents200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingTagEvents($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingTagEvents'][0])
     {
@@ -16593,7 +17319,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingTagEvents200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingTagEvents200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingTagEventsWithHttpInfo($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingTagEvents'][0])
     {
@@ -16629,6 +17355,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16657,6 +17389,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingTagEvents200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16884,7 +17624,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingTagPartners200Response
+     * @return \Zernio\V2\Model\ListTrackingTagPartners200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingTagPartners($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingTagPartners'][0])
     {
@@ -16904,7 +17644,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingTagPartners200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingTagPartners200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingTagPartnersWithHttpInfo($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingTagPartners'][0])
     {
@@ -16940,6 +17680,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16968,6 +17714,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingTagPartners200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17195,7 +17949,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingTagSharedAccounts200Response
+     * @return \Zernio\V2\Model\ListTrackingTagSharedAccounts200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingTagSharedAccounts($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingTagSharedAccounts'][0])
     {
@@ -17215,7 +17969,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingTagSharedAccounts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingTagSharedAccounts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingTagSharedAccountsWithHttpInfo($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingTagSharedAccounts'][0])
     {
@@ -17251,6 +18005,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -17279,6 +18039,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingTagSharedAccounts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17506,7 +18274,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPageUsers200Response
+     * @return \Zernio\V2\Model\ListPageUsers200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingTagUsers($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingTagUsers'][0])
     {
@@ -17526,7 +18294,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPageUsers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPageUsers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingTagUsersWithHttpInfo($tag_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['listTrackingTagUsers'][0])
     {
@@ -17562,6 +18330,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -17590,6 +18364,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPageUsers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17818,7 +18600,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListTrackingTags200Response
+     * @return \Zernio\V2\Model\ListTrackingTags200Response|\Zernio\V2\Model\Error
      */
     public function listTrackingTags($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingTags'][0])
     {
@@ -17839,7 +18621,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListTrackingTags200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListTrackingTags200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTrackingTagsWithHttpInfo($ad_account_id, $limit = 50, $cursor = null, $connection_id = null, string $contentType = self::contentTypes['listTrackingTags'][0])
     {
@@ -17875,6 +18657,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -17903,6 +18691,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListTrackingTags200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -18145,7 +18941,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingTagInstall200Response
+     * @return \Zernio\V2\Model\GetTrackingTagInstall200Response|\Zernio\V2\Model\Error
      */
     public function removeTrackingTagInstall($tag_id, $store_account_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['removeTrackingTagInstall'][0])
     {
@@ -18166,7 +18962,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingTagInstall200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingTagInstall200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeTrackingTagInstallWithHttpInfo($tag_id, $store_account_id, $ad_account_id, $connection_id = null, string $contentType = self::contentTypes['removeTrackingTagInstall'][0])
     {
@@ -18202,6 +18998,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -18230,6 +19032,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetTrackingTagInstall200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -18474,7 +19284,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingLink
+     * @return \Zernio\V2\Model\TrackingLink|\Zernio\V2\Model\Error
      */
     public function rotateTrackingLinkPostbackToken($link_id, $idempotency_key = null, string $contentType = self::contentTypes['rotateTrackingLinkPostbackToken'][0])
     {
@@ -18493,7 +19303,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingLink, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingLink|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function rotateTrackingLinkPostbackTokenWithHttpInfo($link_id, $idempotency_key = null, string $contentType = self::contentTypes['rotateTrackingLinkPostbackToken'][0])
     {
@@ -18529,6 +19339,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -18557,6 +19373,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingLink',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -18762,7 +19586,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingSite
+     * @return \Zernio\V2\Model\TrackingSite|\Zernio\V2\Model\Error
      */
     public function rotateTrackingSiteKey($site_id, $idempotency_key = null, string $contentType = self::contentTypes['rotateTrackingSiteKey'][0])
     {
@@ -18781,7 +19605,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingSite, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingSite|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function rotateTrackingSiteKeyWithHttpInfo($site_id, $idempotency_key = null, string $contentType = self::contentTypes['rotateTrackingSiteKey'][0])
     {
@@ -18817,6 +19641,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -18845,6 +19675,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingSite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -19104,6 +19942,14 @@ class TrackingApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -19256,7 +20102,7 @@ class TrackingApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );
@@ -19333,7 +20179,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UnlinkTrackingDestinationCampaigns200Response|\Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\UnlinkTrackingDestinationCampaigns200Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function unlinkTrackingDestinationCampaigns($destination_id, $ad_account_id, $unlink_tracking_destination_campaigns_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['unlinkTrackingDestinationCampaigns'][0])
     {
@@ -19355,7 +20201,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UnlinkTrackingDestinationCampaigns200Response|\Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UnlinkTrackingDestinationCampaigns200Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function unlinkTrackingDestinationCampaignsWithHttpInfo($destination_id, $ad_account_id, $unlink_tracking_destination_campaigns_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['unlinkTrackingDestinationCampaigns'][0])
     {
@@ -19397,6 +20243,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -19433,6 +20285,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -19746,6 +20606,14 @@ class TrackingApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -19906,7 +20774,7 @@ class TrackingApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );
@@ -19973,7 +20841,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ForwardingRule
+     * @return \Zernio\V2\Model\ForwardingRule|\Zernio\V2\Model\Error
      */
     public function updateForwardingRule($rule_id, $update_forwarding_rule_request, string $contentType = self::contentTypes['updateForwardingRule'][0])
     {
@@ -19992,7 +20860,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ForwardingRule, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ForwardingRule|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateForwardingRuleWithHttpInfo($rule_id, $update_forwarding_rule_request, string $contentType = self::contentTypes['updateForwardingRule'][0])
     {
@@ -20028,6 +20896,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -20056,6 +20930,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ForwardingRule',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -20267,7 +21149,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingConversionAction201Response|\Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\CreateTrackingConversionAction201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function updateTrackingConversionAction($action_id, $ad_account_id, $update_tracking_conversion_action_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['updateTrackingConversionAction'][0])
     {
@@ -20289,7 +21171,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingConversionAction201Response|\Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingConversionAction201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingConversionActionWithHttpInfo($action_id, $ad_account_id, $update_tracking_conversion_action_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['updateTrackingConversionAction'][0])
     {
@@ -20331,6 +21213,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -20367,6 +21255,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -20625,7 +21521,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingCustomConversion200Response
+     * @return \Zernio\V2\Model\GetTrackingCustomConversion200Response|\Zernio\V2\Model\Error
      */
     public function updateTrackingCustomConversion($custom_conversion_id, $ad_account_id, $update_tracking_custom_conversion_request, $connection_id = null, string $contentType = self::contentTypes['updateTrackingCustomConversion'][0])
     {
@@ -20646,7 +21542,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingCustomConversion200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingCustomConversion200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingCustomConversionWithHttpInfo($custom_conversion_id, $ad_account_id, $update_tracking_custom_conversion_request, $connection_id = null, string $contentType = self::contentTypes['updateTrackingCustomConversion'][0])
     {
@@ -20682,6 +21578,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -20710,6 +21612,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetTrackingCustomConversion200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -20956,7 +21866,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingCustomGoal201Response|\Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\CreateTrackingCustomGoal201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function updateTrackingCustomGoal($goal_id, $ad_account_id, $update_tracking_custom_goal_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['updateTrackingCustomGoal'][0])
     {
@@ -20978,7 +21888,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingCustomGoal201Response|\Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingCustomGoal201Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingCustomGoalWithHttpInfo($goal_id, $ad_account_id, $update_tracking_custom_goal_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['updateTrackingCustomGoal'][0])
     {
@@ -21020,6 +21930,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -21056,6 +21972,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21315,7 +22239,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingDestination200Response|\Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\GetTrackingDestination200Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function updateTrackingDestination($destination_id, $ad_account_id, $update_tracking_destination_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['updateTrackingDestination'][0])
     {
@@ -21337,7 +22261,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingDestination200Response|\Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingDestination200Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingDestinationWithHttpInfo($destination_id, $ad_account_id, $update_tracking_destination_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['updateTrackingDestination'][0])
     {
@@ -21379,6 +22303,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -21415,6 +22345,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21674,7 +22612,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UpdateTrackingEvent200Response
+     * @return \Zernio\V2\Model\UpdateTrackingEvent200Response|\Zernio\V2\Model\Error
      */
     public function updateTrackingEvent($event_id, $update_tracking_event_request, string $contentType = self::contentTypes['updateTrackingEvent'][0])
     {
@@ -21693,7 +22631,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UpdateTrackingEvent200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UpdateTrackingEvent200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingEventWithHttpInfo($event_id, $update_tracking_event_request, string $contentType = self::contentTypes['updateTrackingEvent'][0])
     {
@@ -21729,6 +22667,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -21757,6 +22701,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UpdateTrackingEvent200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21973,7 +22925,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UpdateTrackingGoals200Response|\Zernio\V2\Model\AdChange
+     * @return \Zernio\V2\Model\UpdateTrackingGoals200Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error
      */
     public function updateTrackingGoals($ad_account_id, $update_tracking_goals_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['updateTrackingGoals'][0])
     {
@@ -21994,7 +22946,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UpdateTrackingGoals200Response|\Zernio\V2\Model\AdChange, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UpdateTrackingGoals200Response|\Zernio\V2\Model\AdChange|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingGoalsWithHttpInfo($ad_account_id, $update_tracking_goals_request, $connection_id = null, $stage = null, string $contentType = self::contentTypes['updateTrackingGoals'][0])
     {
@@ -22036,6 +22988,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -22072,6 +23030,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -22307,7 +23273,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingLink
+     * @return \Zernio\V2\Model\TrackingLink|\Zernio\V2\Model\Error
      */
     public function updateTrackingLink($link_id, $update_tracking_link_request, string $contentType = self::contentTypes['updateTrackingLink'][0])
     {
@@ -22326,7 +23292,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingLink, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingLink|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingLinkWithHttpInfo($link_id, $update_tracking_link_request, string $contentType = self::contentTypes['updateTrackingLink'][0])
     {
@@ -22362,6 +23328,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -22390,6 +23362,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingLink',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -22598,7 +23578,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrackingSite
+     * @return \Zernio\V2\Model\TrackingSite|\Zernio\V2\Model\Error
      */
     public function updateTrackingSite($site_id, $update_tracking_site_request, string $contentType = self::contentTypes['updateTrackingSite'][0])
     {
@@ -22617,7 +23597,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrackingSite, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrackingSite|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingSiteWithHttpInfo($site_id, $update_tracking_site_request, string $contentType = self::contentTypes['updateTrackingSite'][0])
     {
@@ -22653,6 +23633,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -22681,6 +23667,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrackingSite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -22891,7 +23885,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingTag201Response
+     * @return \Zernio\V2\Model\CreateTrackingTag201Response|\Zernio\V2\Model\Error
      */
     public function updateTrackingTag($tag_id, $ad_account_id, $update_tracking_tag_request, $connection_id = null, string $contentType = self::contentTypes['updateTrackingTag'][0])
     {
@@ -22912,7 +23906,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingTag201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingTag201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingTagWithHttpInfo($tag_id, $ad_account_id, $update_tracking_tag_request, $connection_id = null, string $contentType = self::contentTypes['updateTrackingTag'][0])
     {
@@ -22948,6 +23942,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -22976,6 +23976,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateTrackingTag201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -23222,7 +24230,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner
+     * @return \Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner|\Zernio\V2\Model\Error
      */
     public function updateTrackingTagEvent($tag_id, $event_id, $ad_account_id, $update_tracking_tag_event_request, $connection_id = null, string $contentType = self::contentTypes['updateTrackingTagEvent'][0])
     {
@@ -23244,7 +24252,7 @@ class TrackingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateTrackingTagEventWithHttpInfo($tag_id, $event_id, $ad_account_id, $update_tracking_tag_event_request, $connection_id = null, string $contentType = self::contentTypes['updateTrackingTagEvent'][0])
     {
@@ -23280,6 +24288,12 @@ class TrackingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -23308,6 +24322,14 @@ class TrackingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateTrackingTag201ResponseEventsInner',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

@@ -1,6 +1,6 @@
 <?php
 /**
- * VerifiedKeyWorkspace
+ * InstagramHashtagResearchHashtag
  *
  * PHP version 8.1
  *
@@ -32,7 +32,7 @@ use \ArrayAccess;
 use \Zernio\V2\ObjectSerializer;
 
 /**
- * VerifiedKeyWorkspace Class Doc Comment
+ * InstagramHashtagResearchHashtag Class Doc Comment
  *
  * @category Class
  * @description The workspace the key acts in, as GET /v1/users/me names it. null while the account has no workspace yet, or when it cannot be read.
@@ -41,7 +41,7 @@ use \Zernio\V2\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class VerifiedKeyWorkspace implements ModelInterface, ArrayAccess, \JsonSerializable
+class InstagramHashtagResearchHashtag implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class VerifiedKeyWorkspace implements ModelInterface, ArrayAccess, \JsonSerializ
      *
      * @var string
      */
-    protected static $openAPIModelName = 'VerifiedKey_workspace';
+    protected static $openAPIModelName = 'InstagramHashtagResearch_hashtag';
 
     /**
      * Array of property to type mappings. Used for (de)serialization

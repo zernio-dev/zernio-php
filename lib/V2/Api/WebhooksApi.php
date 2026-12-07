@@ -157,7 +157,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatedWebhook
+     * @return \Zernio\V2\Model\CreatedWebhook|\Zernio\V2\Model\Error
      */
     public function createWebhook($create_webhook_request, $idempotency_key = null, string $contentType = self::contentTypes['createWebhook'][0])
     {
@@ -176,7 +176,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatedWebhook, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatedWebhook|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWebhookWithHttpInfo($create_webhook_request, $idempotency_key = null, string $contentType = self::contentTypes['createWebhook'][0])
     {
@@ -212,6 +212,12 @@ class WebhooksApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -240,6 +246,14 @@ class WebhooksApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatedWebhook',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -445,7 +459,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateWebhookRedelivery201Response
+     * @return \Zernio\V2\Model\CreateWebhookRedelivery201Response|\Zernio\V2\Model\Error
      */
     public function createWebhookRedelivery($webhook_id, $delivery_id, $idempotency_key = null, string $contentType = self::contentTypes['createWebhookRedelivery'][0])
     {
@@ -465,7 +479,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateWebhookRedelivery201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateWebhookRedelivery201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWebhookRedeliveryWithHttpInfo($webhook_id, $delivery_id, $idempotency_key = null, string $contentType = self::contentTypes['createWebhookRedelivery'][0])
     {
@@ -501,6 +515,12 @@ class WebhooksApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -529,6 +549,14 @@ class WebhooksApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateWebhookRedelivery201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -755,7 +783,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WebhookTest
+     * @return \Zernio\V2\Model\WebhookTest|\Zernio\V2\Model\Error
      */
     public function createWebhookTest($webhook_id, $create_webhook_test_request, string $contentType = self::contentTypes['createWebhookTest'][0])
     {
@@ -774,7 +802,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WebhookTest, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WebhookTest|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWebhookTestWithHttpInfo($webhook_id, $create_webhook_test_request, string $contentType = self::contentTypes['createWebhookTest'][0])
     {
@@ -810,6 +838,12 @@ class WebhooksApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -838,6 +872,14 @@ class WebhooksApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WebhookTest',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1045,7 +1087,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deleteWebhook($webhook_id, string $contentType = self::contentTypes['deleteWebhook'][0])
     {
@@ -1063,7 +1105,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteWebhookWithHttpInfo($webhook_id, string $contentType = self::contentTypes['deleteWebhook'][0])
     {
@@ -1099,6 +1141,12 @@ class WebhooksApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1127,6 +1175,14 @@ class WebhooksApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1317,7 +1373,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Webhook
+     * @return \Zernio\V2\Model\Webhook|\Zernio\V2\Model\Error
      */
     public function getWebhook($webhook_id, string $contentType = self::contentTypes['getWebhook'][0])
     {
@@ -1335,7 +1391,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Webhook, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Webhook|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWebhookWithHttpInfo($webhook_id, string $contentType = self::contentTypes['getWebhook'][0])
     {
@@ -1371,6 +1427,12 @@ class WebhooksApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1399,6 +1461,14 @@ class WebhooksApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Webhook',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1597,7 +1667,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWebhookDeliveries200Response
+     * @return \Zernio\V2\Model\ListWebhookDeliveries200Response|\Zernio\V2\Model\Error
      */
     public function listWebhookDeliveries($webhook_id, $limit = 50, $cursor = null, $from_date = null, $to_date = null, $status = null, $event = null, $event_id = null, $include = null, string $contentType = self::contentTypes['listWebhookDeliveries'][0])
     {
@@ -1623,7 +1693,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWebhookDeliveries200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWebhookDeliveries200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWebhookDeliveriesWithHttpInfo($webhook_id, $limit = 50, $cursor = null, $from_date = null, $to_date = null, $status = null, $event = null, $event_id = null, $include = null, string $contentType = self::contentTypes['listWebhookDeliveries'][0])
     {
@@ -1659,6 +1729,12 @@ class WebhooksApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1687,6 +1763,14 @@ class WebhooksApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWebhookDeliveries200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2009,7 +2093,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWebhooks200Response
+     * @return \Zernio\V2\Model\ListWebhooks200Response|\Zernio\V2\Model\Error
      */
     public function listWebhooks($limit = 50, $cursor = null, string $contentType = self::contentTypes['listWebhooks'][0])
     {
@@ -2028,7 +2112,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWebhooks200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWebhooks200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWebhooksWithHttpInfo($limit = 50, $cursor = null, string $contentType = self::contentTypes['listWebhooks'][0])
     {
@@ -2064,6 +2148,12 @@ class WebhooksApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2092,6 +2182,14 @@ class WebhooksApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWebhooks200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2300,7 +2398,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Webhook
+     * @return \Zernio\V2\Model\Webhook|\Zernio\V2\Model\Error
      */
     public function updateWebhook($webhook_id, $update_webhook_request, string $contentType = self::contentTypes['updateWebhook'][0])
     {
@@ -2319,7 +2417,7 @@ class WebhooksApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Webhook, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Webhook|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWebhookWithHttpInfo($webhook_id, $update_webhook_request, string $contentType = self::contentTypes['updateWebhook'][0])
     {
@@ -2355,6 +2453,12 @@ class WebhooksApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2383,6 +2487,14 @@ class WebhooksApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Webhook',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

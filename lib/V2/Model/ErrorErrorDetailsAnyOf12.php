@@ -567,7 +567,7 @@ class ErrorErrorDetailsAnyOf12 implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets guidance
      *
-     * @param array<string,mixed>|null $guidance With include=details: the listing the platform returned at the last discovery, such as minimumDailyBudget, selectable and unusableReason on Meta.
+     * @param array<string,mixed>|null $guidance The provider's fix (providerId, providerName, summary, steps, helpUrl, appPassword, preflight) when Zernio knows one; null otherwise.
      *
      * @return self
      */

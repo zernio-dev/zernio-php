@@ -240,7 +240,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailSharedMailbox
+     * @return \Zernio\V2\Model\EmailSharedMailbox|\Zernio\V2\Model\Error
      */
     public function addEmailSharedMailbox($add_email_shared_mailbox_request, string $contentType = self::contentTypes['addEmailSharedMailbox'][0])
     {
@@ -258,7 +258,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailSharedMailbox, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailSharedMailbox|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addEmailSharedMailboxWithHttpInfo($add_email_shared_mailbox_request, string $contentType = self::contentTypes['addEmailSharedMailbox'][0])
     {
@@ -294,6 +294,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -322,6 +328,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailSharedMailbox',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -512,7 +526,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ScheduledEmail
+     * @return \Zernio\V2\Model\ScheduledEmail|\Zernio\V2\Model\Error
      */
     public function cancelScheduledEmailMessage($schedule_id, $account_id, string $contentType = self::contentTypes['cancelScheduledEmailMessage'][0])
     {
@@ -531,7 +545,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ScheduledEmail, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ScheduledEmail|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function cancelScheduledEmailMessageWithHttpInfo($schedule_id, $account_id, string $contentType = self::contentTypes['cancelScheduledEmailMessage'][0])
     {
@@ -567,6 +581,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -595,6 +615,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ScheduledEmail',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -805,7 +833,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailDraft
+     * @return \Zernio\V2\Model\EmailDraft|\Zernio\V2\Model\Error
      */
     public function createEmailDraft($create_email_draft_request, $idempotency_key = null, string $contentType = self::contentTypes['createEmailDraft'][0])
     {
@@ -824,7 +852,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailDraft, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailDraft|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createEmailDraftWithHttpInfo($create_email_draft_request, $idempotency_key = null, string $contentType = self::contentTypes['createEmailDraft'][0])
     {
@@ -860,6 +888,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -888,6 +922,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailDraft',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1091,7 +1133,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailLabel
+     * @return \Zernio\V2\Model\EmailLabel|\Zernio\V2\Model\Error
      */
     public function createEmailLabel($create_email_label_request, string $contentType = self::contentTypes['createEmailLabel'][0])
     {
@@ -1109,7 +1151,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailLabel, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailLabel|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createEmailLabelWithHttpInfo($create_email_label_request, string $contentType = self::contentTypes['createEmailLabel'][0])
     {
@@ -1145,6 +1187,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1173,6 +1221,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailLabel',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1362,7 +1418,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailSignature
+     * @return \Zernio\V2\Model\EmailSignature|\Zernio\V2\Model\Error
      */
     public function createEmailSignature($create_email_signature_request, string $contentType = self::contentTypes['createEmailSignature'][0])
     {
@@ -1380,7 +1436,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailSignature, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailSignature|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createEmailSignatureWithHttpInfo($create_email_signature_request, string $contentType = self::contentTypes['createEmailSignature'][0])
     {
@@ -1416,6 +1472,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1444,6 +1506,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailSignature',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1633,7 +1703,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailSendAsIdentity
+     * @return \Zernio\V2\Model\EmailSendAsIdentity|\Zernio\V2\Model\Error
      */
     public function declareEmailSendAs($declare_email_send_as_request, string $contentType = self::contentTypes['declareEmailSendAs'][0])
     {
@@ -1651,7 +1721,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailSendAsIdentity, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailSendAsIdentity|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function declareEmailSendAsWithHttpInfo($declare_email_send_as_request, string $contentType = self::contentTypes['declareEmailSendAs'][0])
     {
@@ -1687,6 +1757,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1715,6 +1791,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailSendAsIdentity',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1905,7 +1989,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailDraft200Response
+     * @return \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error
      */
     public function deleteEmailDraft($draft_id, $account_id, string $contentType = self::contentTypes['deleteEmailDraft'][0])
     {
@@ -1924,7 +2008,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteEmailDraftWithHttpInfo($draft_id, $account_id, string $contentType = self::contentTypes['deleteEmailDraft'][0])
     {
@@ -1960,6 +2044,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1988,6 +2078,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailDraft200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2204,7 +2302,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailDraft200Response
+     * @return \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error
      */
     public function deleteEmailLabel($label_id, $account_id, string $contentType = self::contentTypes['deleteEmailLabel'][0])
     {
@@ -2223,7 +2321,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteEmailLabelWithHttpInfo($label_id, $account_id, string $contentType = self::contentTypes['deleteEmailLabel'][0])
     {
@@ -2259,6 +2357,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2287,6 +2391,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailDraft200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2502,7 +2614,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailSignature200Response
+     * @return \Zernio\V2\Model\DeleteEmailSignature200Response|\Zernio\V2\Model\Error
      */
     public function deleteEmailSignature($signature_id, string $contentType = self::contentTypes['deleteEmailSignature'][0])
     {
@@ -2520,7 +2632,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailSignature200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailSignature200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteEmailSignatureWithHttpInfo($signature_id, string $contentType = self::contentTypes['deleteEmailSignature'][0])
     {
@@ -2556,6 +2668,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2584,6 +2702,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailSignature200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2776,7 +2902,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \SplFileObject
+     * @return \SplFileObject|\Zernio\V2\Model\Error
      */
     public function downloadEmailAttachment($message_id, $attachment_id, $account_id, string $contentType = self::contentTypes['downloadEmailAttachment'][0])
     {
@@ -2796,7 +2922,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \SplFileObject, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function downloadEmailAttachmentWithHttpInfo($message_id, $attachment_id, $account_id, string $contentType = self::contentTypes['downloadEmailAttachment'][0])
     {
@@ -2832,6 +2958,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2860,6 +2992,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\SplFileObject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3033,7 +3173,7 @@ class EmailApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/octet-stream', ],
+            ['application/octet-stream', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -3101,7 +3241,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailMessage
+     * @return \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error
      */
     public function forwardEmailMessage($message_id, $forward_email_message_request, $idempotency_key = null, string $contentType = self::contentTypes['forwardEmailMessage'][0])
     {
@@ -3121,7 +3261,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function forwardEmailMessageWithHttpInfo($message_id, $forward_email_message_request, $idempotency_key = null, string $contentType = self::contentTypes['forwardEmailMessage'][0])
     {
@@ -3157,6 +3297,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3185,6 +3331,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3413,7 +3567,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailDraft
+     * @return \Zernio\V2\Model\EmailDraft|\Zernio\V2\Model\Error
      */
     public function getEmailDraft($draft_id, $account_id, string $contentType = self::contentTypes['getEmailDraft'][0])
     {
@@ -3432,7 +3586,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailDraft, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailDraft|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getEmailDraftWithHttpInfo($draft_id, $account_id, string $contentType = self::contentTypes['getEmailDraft'][0])
     {
@@ -3468,6 +3622,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3496,6 +3656,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailDraft',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3715,7 +3883,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailMessage
+     * @return \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error
      */
     public function getEmailMessage($message_id, $account_id, $include_headers = null, $raw = null, $clean = null, string $contentType = self::contentTypes['getEmailMessage'][0])
     {
@@ -3737,7 +3905,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getEmailMessageWithHttpInfo($message_id, $account_id, $include_headers = null, $raw = null, $clean = null, string $contentType = self::contentTypes['getEmailMessage'][0])
     {
@@ -3773,6 +3941,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3801,6 +3975,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4055,7 +4237,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailSignature
+     * @return \Zernio\V2\Model\EmailSignature|\Zernio\V2\Model\Error
      */
     public function getEmailSignature($signature_id, string $contentType = self::contentTypes['getEmailSignature'][0])
     {
@@ -4073,7 +4255,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailSignature, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailSignature|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getEmailSignatureWithHttpInfo($signature_id, string $contentType = self::contentTypes['getEmailSignature'][0])
     {
@@ -4109,6 +4291,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4137,6 +4325,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailSignature',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4329,7 +4525,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailThreadWithMessages
+     * @return \Zernio\V2\Model\EmailThreadWithMessages|\Zernio\V2\Model\Error
      */
     public function getEmailThread($thread_id, $account_id, $clean = null, string $contentType = self::contentTypes['getEmailThread'][0])
     {
@@ -4349,7 +4545,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailThreadWithMessages, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailThreadWithMessages|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getEmailThreadWithHttpInfo($thread_id, $account_id, $clean = null, string $contentType = self::contentTypes['getEmailThread'][0])
     {
@@ -4385,6 +4581,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4413,6 +4615,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailThreadWithMessages',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4642,7 +4852,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ScheduledEmail
+     * @return \Zernio\V2\Model\ScheduledEmail|\Zernio\V2\Model\Error
      */
     public function getScheduledEmailMessage($schedule_id, $account_id, string $contentType = self::contentTypes['getScheduledEmailMessage'][0])
     {
@@ -4661,7 +4871,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ScheduledEmail, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ScheduledEmail|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getScheduledEmailMessageWithHttpInfo($schedule_id, $account_id, string $contentType = self::contentTypes['getScheduledEmailMessage'][0])
     {
@@ -4697,6 +4907,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4725,6 +4941,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ScheduledEmail',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4934,7 +5158,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImportEmailSignatures200Response
+     * @return \Zernio\V2\Model\ImportEmailSignatures200Response|\Zernio\V2\Model\Error
      */
     public function importEmailSignatures($import_email_signatures_request, string $contentType = self::contentTypes['importEmailSignatures'][0])
     {
@@ -4952,7 +5176,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImportEmailSignatures200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImportEmailSignatures200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function importEmailSignaturesWithHttpInfo($import_email_signatures_request, string $contentType = self::contentTypes['importEmailSignatures'][0])
     {
@@ -4988,6 +5212,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5016,6 +5246,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImportEmailSignatures200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5207,7 +5445,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListEmailDrafts200Response
+     * @return \Zernio\V2\Model\ListEmailDrafts200Response|\Zernio\V2\Model\Error
      */
     public function listEmailDrafts($account_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listEmailDrafts'][0])
     {
@@ -5227,7 +5465,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListEmailDrafts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListEmailDrafts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailDraftsWithHttpInfo($account_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listEmailDrafts'][0])
     {
@@ -5263,6 +5501,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5291,6 +5535,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListEmailDrafts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5517,7 +5769,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListEmailFolders200Response
+     * @return \Zernio\V2\Model\ListEmailFolders200Response|\Zernio\V2\Model\Error
      */
     public function listEmailFolders($account_id, string $contentType = self::contentTypes['listEmailFolders'][0])
     {
@@ -5535,7 +5787,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListEmailFolders200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListEmailFolders200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailFoldersWithHttpInfo($account_id, string $contentType = self::contentTypes['listEmailFolders'][0])
     {
@@ -5571,6 +5823,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5599,6 +5857,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListEmailFolders200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5790,7 +6056,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListEmailLabels200Response
+     * @return \Zernio\V2\Model\ListEmailLabels200Response|\Zernio\V2\Model\Error
      */
     public function listEmailLabels($account_id, string $contentType = self::contentTypes['listEmailLabels'][0])
     {
@@ -5808,7 +6074,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListEmailLabels200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListEmailLabels200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailLabelsWithHttpInfo($account_id, string $contentType = self::contentTypes['listEmailLabels'][0])
     {
@@ -5844,6 +6110,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5872,6 +6144,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListEmailLabels200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6079,7 +6359,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListEmailMessages200Response
+     * @return \Zernio\V2\Model\ListEmailMessages200Response|\Zernio\V2\Model\Error
      */
     public function listEmailMessages($account_id, $limit = 50, $cursor = null, $folder = null, $unread = null, $starred = null, $has_attachment = null, $subject = null, $from = null, $to = null, $cc = null, $bcc = null, $any_email = null, $after = null, $before = null, $search_query_native = null, $sort_order = 'desc', string $contentType = self::contentTypes['listEmailMessages'][0])
     {
@@ -6113,7 +6393,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListEmailMessages200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListEmailMessages200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailMessagesWithHttpInfo($account_id, $limit = 50, $cursor = null, $folder = null, $unread = null, $starred = null, $has_attachment = null, $subject = null, $from = null, $to = null, $cc = null, $bcc = null, $any_email = null, $after = null, $before = null, $search_query_native = null, $sort_order = 'desc', string $contentType = self::contentTypes['listEmailMessages'][0])
     {
@@ -6149,6 +6429,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6177,6 +6463,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListEmailMessages200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6618,7 +6912,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListEmailSendAs200Response
+     * @return \Zernio\V2\Model\ListEmailSendAs200Response|\Zernio\V2\Model\Error
      */
     public function listEmailSendAs($account_id, string $contentType = self::contentTypes['listEmailSendAs'][0])
     {
@@ -6636,7 +6930,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListEmailSendAs200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListEmailSendAs200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailSendAsWithHttpInfo($account_id, string $contentType = self::contentTypes['listEmailSendAs'][0])
     {
@@ -6672,6 +6966,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6700,6 +7000,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListEmailSendAs200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6891,7 +7199,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListEmailSharedMailboxes200Response
+     * @return \Zernio\V2\Model\ListEmailSharedMailboxes200Response|\Zernio\V2\Model\Error
      */
     public function listEmailSharedMailboxes($account_id, string $contentType = self::contentTypes['listEmailSharedMailboxes'][0])
     {
@@ -6909,7 +7217,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListEmailSharedMailboxes200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListEmailSharedMailboxes200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailSharedMailboxesWithHttpInfo($account_id, string $contentType = self::contentTypes['listEmailSharedMailboxes'][0])
     {
@@ -6945,6 +7253,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6973,6 +7287,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListEmailSharedMailboxes200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7164,7 +7486,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListEmailSignatures200Response
+     * @return \Zernio\V2\Model\ListEmailSignatures200Response|\Zernio\V2\Model\Error
      */
     public function listEmailSignatures($account_id = null, string $contentType = self::contentTypes['listEmailSignatures'][0])
     {
@@ -7182,7 +7504,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListEmailSignatures200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListEmailSignatures200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailSignaturesWithHttpInfo($account_id = null, string $contentType = self::contentTypes['listEmailSignatures'][0])
     {
@@ -7218,6 +7540,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7246,6 +7574,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListEmailSignatures200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7447,7 +7783,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListEmailThreads200Response
+     * @return \Zernio\V2\Model\ListEmailThreads200Response|\Zernio\V2\Model\Error
      */
     public function listEmailThreads($account_id, $limit = 50, $cursor = null, $folder = null, $unread = null, $starred = null, $has_attachment = null, $subject = null, $from = null, $to = null, $cc = null, $bcc = null, $any_email = null, $after = null, $before = null, $search_query_native = null, $sort_order = 'desc', string $contentType = self::contentTypes['listEmailThreads'][0])
     {
@@ -7481,7 +7817,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListEmailThreads200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListEmailThreads200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailThreadsWithHttpInfo($account_id, $limit = 50, $cursor = null, $folder = null, $unread = null, $starred = null, $has_attachment = null, $subject = null, $from = null, $to = null, $cc = null, $bcc = null, $any_email = null, $after = null, $before = null, $search_query_native = null, $sort_order = 'desc', string $contentType = self::contentTypes['listEmailThreads'][0])
     {
@@ -7517,6 +7853,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7545,6 +7887,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListEmailThreads200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7989,7 +8339,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListScheduledEmailMessages200Response
+     * @return \Zernio\V2\Model\ListScheduledEmailMessages200Response|\Zernio\V2\Model\Error
      */
     public function listScheduledEmailMessages($account_id, $limit = 50, $cursor = null, $status = null, string $contentType = self::contentTypes['listScheduledEmailMessages'][0])
     {
@@ -8010,7 +8360,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListScheduledEmailMessages200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListScheduledEmailMessages200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listScheduledEmailMessagesWithHttpInfo($account_id, $limit = 50, $cursor = null, $status = null, string $contentType = self::contentTypes['listScheduledEmailMessages'][0])
     {
@@ -8046,6 +8396,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8074,6 +8430,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListScheduledEmailMessages200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8314,7 +8678,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RemoveEmailSendAs200Response
+     * @return \Zernio\V2\Model\RemoveEmailSendAs200Response|\Zernio\V2\Model\Error
      */
     public function removeEmailSendAs($email, $account_id, string $contentType = self::contentTypes['removeEmailSendAs'][0])
     {
@@ -8333,7 +8697,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RemoveEmailSendAs200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RemoveEmailSendAs200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeEmailSendAsWithHttpInfo($email, $account_id, string $contentType = self::contentTypes['removeEmailSendAs'][0])
     {
@@ -8369,6 +8733,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8397,6 +8767,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RemoveEmailSendAs200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8611,7 +8989,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailMessage
+     * @return \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error
      */
     public function replyToEmailMessage($message_id, $reply_to_email_message_request, $idempotency_key = null, string $contentType = self::contentTypes['replyToEmailMessage'][0])
     {
@@ -8631,7 +9009,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function replyToEmailMessageWithHttpInfo($message_id, $reply_to_email_message_request, $idempotency_key = null, string $contentType = self::contentTypes['replyToEmailMessage'][0])
     {
@@ -8667,6 +9045,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8695,6 +9079,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8924,7 +9316,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ScheduledEmail
+     * @return \Zernio\V2\Model\ScheduledEmail|\Zernio\V2\Model\Error
      */
     public function scheduleEmailMessage($schedule_email_message_request, $idempotency_key = null, $if_match = null, string $contentType = self::contentTypes['scheduleEmailMessage'][0])
     {
@@ -8944,7 +9336,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ScheduledEmail, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ScheduledEmail|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function scheduleEmailMessageWithHttpInfo($schedule_email_message_request, $idempotency_key = null, $if_match = null, string $contentType = self::contentTypes['scheduleEmailMessage'][0])
     {
@@ -8980,6 +9372,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9008,6 +9406,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ScheduledEmail',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9222,7 +9628,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailMessage
+     * @return \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error
      */
     public function sendEmailDraft($draft_id, $import_email_signatures_request, $idempotency_key = null, $if_match = null, string $contentType = self::contentTypes['sendEmailDraft'][0])
     {
@@ -9243,7 +9649,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function sendEmailDraftWithHttpInfo($draft_id, $import_email_signatures_request, $idempotency_key = null, $if_match = null, string $contentType = self::contentTypes['sendEmailDraft'][0])
     {
@@ -9279,6 +9685,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9307,6 +9719,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9543,7 +9963,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailMessage
+     * @return \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error
      */
     public function sendEmailMessage($send_email_message_request, $idempotency_key = null, string $contentType = self::contentTypes['sendEmailMessage'][0])
     {
@@ -9562,7 +9982,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function sendEmailMessageWithHttpInfo($send_email_message_request, $idempotency_key = null, string $contentType = self::contentTypes['sendEmailMessage'][0])
     {
@@ -9598,6 +10018,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9626,6 +10052,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9830,7 +10264,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrashEmailMessage200Response
+     * @return \Zernio\V2\Model\TrashEmailMessage200Response|\Zernio\V2\Model\Error
      */
     public function trashEmailMessage($message_id, $account_id, string $contentType = self::contentTypes['trashEmailMessage'][0])
     {
@@ -9849,7 +10283,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrashEmailMessage200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrashEmailMessage200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function trashEmailMessageWithHttpInfo($message_id, $account_id, string $contentType = self::contentTypes['trashEmailMessage'][0])
     {
@@ -9885,6 +10319,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9913,6 +10353,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrashEmailMessage200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10130,7 +10578,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailDraft
+     * @return \Zernio\V2\Model\EmailDraft|\Zernio\V2\Model\Error
      */
     public function updateEmailDraft($draft_id, $update_email_draft_request, $if_match = null, string $contentType = self::contentTypes['updateEmailDraft'][0])
     {
@@ -10150,7 +10598,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailDraft, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailDraft|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateEmailDraftWithHttpInfo($draft_id, $update_email_draft_request, $if_match = null, string $contentType = self::contentTypes['updateEmailDraft'][0])
     {
@@ -10186,6 +10634,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10214,6 +10668,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailDraft',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10436,7 +10898,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailMessage
+     * @return \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error
      */
     public function updateEmailMessage($message_id, $update_email_message_request, string $contentType = self::contentTypes['updateEmailMessage'][0])
     {
@@ -10455,7 +10917,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailMessage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailMessage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateEmailMessageWithHttpInfo($message_id, $update_email_message_request, string $contentType = self::contentTypes['updateEmailMessage'][0])
     {
@@ -10491,6 +10953,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10519,6 +10987,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailMessage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10733,7 +11209,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailSignature
+     * @return \Zernio\V2\Model\EmailSignature|\Zernio\V2\Model\Error
      */
     public function updateEmailSignature($signature_id, $update_email_signature_request, string $contentType = self::contentTypes['updateEmailSignature'][0])
     {
@@ -10752,7 +11228,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailSignature, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailSignature|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateEmailSignatureWithHttpInfo($signature_id, $update_email_signature_request, string $contentType = self::contentTypes['updateEmailSignature'][0])
     {
@@ -10788,6 +11264,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10816,6 +11298,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailSignature',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11024,7 +11514,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EmailThread
+     * @return \Zernio\V2\Model\EmailThread|\Zernio\V2\Model\Error
      */
     public function updateEmailThread($thread_id, $update_email_thread_request, string $contentType = self::contentTypes['updateEmailThread'][0])
     {
@@ -11043,7 +11533,7 @@ class EmailApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EmailThread, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EmailThread|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateEmailThreadWithHttpInfo($thread_id, $update_email_thread_request, string $contentType = self::contentTypes['updateEmailThread'][0])
     {
@@ -11079,6 +11569,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11107,6 +11603,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EmailThread',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

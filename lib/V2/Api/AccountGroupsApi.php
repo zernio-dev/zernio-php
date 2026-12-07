@@ -148,7 +148,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountGroup
+     * @return \Zernio\V2\Model\AccountGroup|\Zernio\V2\Model\Error
      */
     public function createAccountGroup($create_account_group_request, $idempotency_key = null, string $contentType = self::contentTypes['createAccountGroup'][0])
     {
@@ -167,7 +167,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountGroup, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountGroup|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAccountGroupWithHttpInfo($create_account_group_request, $idempotency_key = null, string $contentType = self::contentTypes['createAccountGroup'][0])
     {
@@ -203,6 +203,12 @@ class AccountGroupsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -231,6 +237,14 @@ class AccountGroupsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountGroup',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -434,7 +448,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deleteAccountGroup($group_id, string $contentType = self::contentTypes['deleteAccountGroup'][0])
     {
@@ -452,7 +466,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteAccountGroupWithHttpInfo($group_id, string $contentType = self::contentTypes['deleteAccountGroup'][0])
     {
@@ -488,6 +502,12 @@ class AccountGroupsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -516,6 +536,14 @@ class AccountGroupsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -706,7 +734,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountGroup
+     * @return \Zernio\V2\Model\AccountGroup|\Zernio\V2\Model\Error
      */
     public function getAccountGroup($group_id, string $contentType = self::contentTypes['getAccountGroup'][0])
     {
@@ -724,7 +752,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountGroup, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountGroup|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAccountGroupWithHttpInfo($group_id, string $contentType = self::contentTypes['getAccountGroup'][0])
     {
@@ -760,6 +788,12 @@ class AccountGroupsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -788,6 +822,14 @@ class AccountGroupsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountGroup',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -979,7 +1021,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccountGroups200Response
+     * @return \Zernio\V2\Model\ListAccountGroups200Response|\Zernio\V2\Model\Error
      */
     public function listAccountGroups($limit = 50, $cursor = null, string $contentType = self::contentTypes['listAccountGroups'][0])
     {
@@ -998,7 +1040,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccountGroups200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccountGroups200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountGroupsWithHttpInfo($limit = 50, $cursor = null, string $contentType = self::contentTypes['listAccountGroups'][0])
     {
@@ -1034,6 +1076,12 @@ class AccountGroupsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1062,6 +1110,14 @@ class AccountGroupsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccountGroups200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1270,7 +1326,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountGroup
+     * @return \Zernio\V2\Model\AccountGroup|\Zernio\V2\Model\Error
      */
     public function updateAccountGroup($group_id, $update_account_group_request, string $contentType = self::contentTypes['updateAccountGroup'][0])
     {
@@ -1289,7 +1345,7 @@ class AccountGroupsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountGroup, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountGroup|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAccountGroupWithHttpInfo($group_id, $update_account_group_request, string $contentType = self::contentTypes['updateAccountGroup'][0])
     {
@@ -1325,6 +1381,12 @@ class AccountGroupsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1353,6 +1415,14 @@ class AccountGroupsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountGroup',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

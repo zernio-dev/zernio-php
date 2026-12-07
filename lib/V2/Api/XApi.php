@@ -157,7 +157,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\XBookmark
+     * @return \Zernio\V2\Model\XBookmark|\Zernio\V2\Model\Error
      */
     public function bookmarkXTweet($account_id, $bookmark_x_tweet_request, string $contentType = self::contentTypes['bookmarkXTweet'][0])
     {
@@ -176,7 +176,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\XBookmark, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\XBookmark|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function bookmarkXTweetWithHttpInfo($account_id, $bookmark_x_tweet_request, string $contentType = self::contentTypes['bookmarkXTweet'][0])
     {
@@ -212,6 +212,12 @@ class XApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -240,6 +246,14 @@ class XApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\XBookmark',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -448,7 +462,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\XFollow
+     * @return \Zernio\V2\Model\XFollow|\Zernio\V2\Model\Error
      */
     public function followXUser($account_id, $follow_x_user_request, string $contentType = self::contentTypes['followXUser'][0])
     {
@@ -467,7 +481,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\XFollow, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\XFollow|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function followXUserWithHttpInfo($account_id, $follow_x_user_request, string $contentType = self::contentTypes['followXUser'][0])
     {
@@ -503,6 +517,12 @@ class XApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -531,6 +551,14 @@ class XApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\XFollow',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -739,7 +767,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\XTweet
+     * @return \Zernio\V2\Model\XTweet|\Zernio\V2\Model\Error
      */
     public function getXTweet($account_id, $tweet_id, string $contentType = self::contentTypes['getXTweet'][0])
     {
@@ -758,7 +786,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\XTweet, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\XTweet|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getXTweetWithHttpInfo($account_id, $tweet_id, string $contentType = self::contentTypes['getXTweet'][0])
     {
@@ -794,6 +822,12 @@ class XApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -822,6 +856,14 @@ class XApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\XTweet',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1034,7 +1076,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\XBookmark
+     * @return \Zernio\V2\Model\XBookmark|\Zernio\V2\Model\Error
      */
     public function removeXBookmark($account_id, $tweet_id, string $contentType = self::contentTypes['removeXBookmark'][0])
     {
@@ -1053,7 +1095,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\XBookmark, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\XBookmark|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeXBookmarkWithHttpInfo($account_id, $tweet_id, string $contentType = self::contentTypes['removeXBookmark'][0])
     {
@@ -1089,6 +1131,12 @@ class XApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1117,6 +1165,14 @@ class XApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\XBookmark',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1329,7 +1385,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\XRetweet
+     * @return \Zernio\V2\Model\XRetweet|\Zernio\V2\Model\Error
      */
     public function retweetXTweet($account_id, $retweet_x_tweet_request, string $contentType = self::contentTypes['retweetXTweet'][0])
     {
@@ -1348,7 +1404,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\XRetweet, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\XRetweet|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function retweetXTweetWithHttpInfo($account_id, $retweet_x_tweet_request, string $contentType = self::contentTypes['retweetXTweet'][0])
     {
@@ -1384,6 +1440,12 @@ class XApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1412,6 +1474,14 @@ class XApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\XRetweet',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1627,7 +1697,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SearchXTweets200Response
+     * @return \Zernio\V2\Model\SearchXTweets200Response|\Zernio\V2\Model\Error
      */
     public function searchXTweets($account_id, $query, $limit = 10, $cursor = null, $since_id = null, $until_id = null, $start_time = null, $end_time = null, $sort_order = null, string $contentType = self::contentTypes['searchXTweets'][0])
     {
@@ -1653,7 +1723,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SearchXTweets200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SearchXTweets200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function searchXTweetsWithHttpInfo($account_id, $query, $limit = 10, $cursor = null, $since_id = null, $until_id = null, $start_time = null, $end_time = null, $sort_order = null, string $contentType = self::contentTypes['searchXTweets'][0])
     {
@@ -1689,6 +1759,12 @@ class XApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1717,6 +1793,14 @@ class XApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SearchXTweets200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2045,7 +2129,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\XRetweet
+     * @return \Zernio\V2\Model\XRetweet|\Zernio\V2\Model\Error
      */
     public function undoXRetweet($account_id, $tweet_id, string $contentType = self::contentTypes['undoXRetweet'][0])
     {
@@ -2064,7 +2148,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\XRetweet, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\XRetweet|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function undoXRetweetWithHttpInfo($account_id, $tweet_id, string $contentType = self::contentTypes['undoXRetweet'][0])
     {
@@ -2100,6 +2184,12 @@ class XApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2128,6 +2218,14 @@ class XApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\XRetweet',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2340,7 +2438,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\XFollow
+     * @return \Zernio\V2\Model\XFollow|\Zernio\V2\Model\Error
      */
     public function unfollowXUser($account_id, $user_id, string $contentType = self::contentTypes['unfollowXUser'][0])
     {
@@ -2359,7 +2457,7 @@ class XApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\XFollow, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\XFollow|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function unfollowXUserWithHttpInfo($account_id, $user_id, string $contentType = self::contentTypes['unfollowXUser'][0])
     {
@@ -2395,6 +2493,12 @@ class XApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2423,6 +2527,14 @@ class XApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\XFollow',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

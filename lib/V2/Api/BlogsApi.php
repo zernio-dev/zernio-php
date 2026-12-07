@@ -163,7 +163,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Blog
+     * @return \Zernio\V2\Model\Blog|\Zernio\V2\Model\Error
      */
     public function createBlog($create_blog_request, $idempotency_key = null, string $contentType = self::contentTypes['createBlog'][0])
     {
@@ -182,7 +182,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Blog, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Blog|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBlogWithHttpInfo($create_blog_request, $idempotency_key = null, string $contentType = self::contentTypes['createBlog'][0])
     {
@@ -218,6 +218,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -246,6 +252,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Blog',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -451,7 +465,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BlogArticle
+     * @return \Zernio\V2\Model\BlogArticle|\Zernio\V2\Model\Error
      */
     public function createBlogArticle($blog_id, $create_blog_article_request, $idempotency_key = null, string $contentType = self::contentTypes['createBlogArticle'][0])
     {
@@ -471,7 +485,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BlogArticle, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BlogArticle|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBlogArticleWithHttpInfo($blog_id, $create_blog_article_request, $idempotency_key = null, string $contentType = self::contentTypes['createBlogArticle'][0])
     {
@@ -507,6 +521,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -535,6 +555,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BlogArticle',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -759,7 +787,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deleteBlog($blog_id, string $contentType = self::contentTypes['deleteBlog'][0])
     {
@@ -777,7 +805,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBlogWithHttpInfo($blog_id, string $contentType = self::contentTypes['deleteBlog'][0])
     {
@@ -813,6 +841,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -841,6 +875,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1035,7 +1077,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedBlogArticle
+     * @return \Zernio\V2\Model\DeletedBlogArticle|\Zernio\V2\Model\Error
      */
     public function deleteBlogArticle($blog_id, $article_id, string $contentType = self::contentTypes['deleteBlogArticle'][0])
     {
@@ -1054,7 +1096,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedBlogArticle, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedBlogArticle|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBlogArticleWithHttpInfo($blog_id, $article_id, string $contentType = self::contentTypes['deleteBlogArticle'][0])
     {
@@ -1090,6 +1132,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1118,6 +1166,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedBlogArticle',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1332,7 +1388,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Blog
+     * @return \Zernio\V2\Model\Blog|\Zernio\V2\Model\Error
      */
     public function getBlog($blog_id, string $contentType = self::contentTypes['getBlog'][0])
     {
@@ -1350,7 +1406,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Blog, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Blog|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBlogWithHttpInfo($blog_id, string $contentType = self::contentTypes['getBlog'][0])
     {
@@ -1386,6 +1442,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1414,6 +1476,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Blog',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1608,7 +1678,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BlogArticle
+     * @return \Zernio\V2\Model\BlogArticle|\Zernio\V2\Model\Error
      */
     public function getBlogArticle($blog_id, $article_id, string $contentType = self::contentTypes['getBlogArticle'][0])
     {
@@ -1627,7 +1697,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BlogArticle, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BlogArticle|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBlogArticleWithHttpInfo($blog_id, $article_id, string $contentType = self::contentTypes['getBlogArticle'][0])
     {
@@ -1663,6 +1733,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1691,6 +1767,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BlogArticle',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1908,7 +1992,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBlogArticles200Response
+     * @return \Zernio\V2\Model\ListBlogArticles200Response|\Zernio\V2\Model\Error
      */
     public function listBlogArticles($blog_id, $limit = 20, $cursor = null, $handle = null, string $contentType = self::contentTypes['listBlogArticles'][0])
     {
@@ -1929,7 +2013,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBlogArticles200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBlogArticles200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBlogArticlesWithHttpInfo($blog_id, $limit = 20, $cursor = null, $handle = null, string $contentType = self::contentTypes['listBlogArticles'][0])
     {
@@ -1965,6 +2049,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1993,6 +2083,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBlogArticles200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2242,7 +2340,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBlogs200Response
+     * @return \Zernio\V2\Model\ListBlogs200Response|\Zernio\V2\Model\Error
      */
     public function listBlogs($account_id, $limit = 20, $cursor = null, string $contentType = self::contentTypes['listBlogs'][0])
     {
@@ -2262,7 +2360,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBlogs200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBlogs200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBlogsWithHttpInfo($account_id, $limit = 20, $cursor = null, string $contentType = self::contentTypes['listBlogs'][0])
     {
@@ -2298,6 +2396,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2326,6 +2430,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBlogs200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2553,7 +2665,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Blog
+     * @return \Zernio\V2\Model\Blog|\Zernio\V2\Model\Error
      */
     public function updateBlog($blog_id, $update_blog_request, string $contentType = self::contentTypes['updateBlog'][0])
     {
@@ -2572,7 +2684,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Blog, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Blog|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBlogWithHttpInfo($blog_id, $update_blog_request, string $contentType = self::contentTypes['updateBlog'][0])
     {
@@ -2608,6 +2720,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2636,6 +2754,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Blog',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2848,7 +2974,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BlogArticle
+     * @return \Zernio\V2\Model\BlogArticle|\Zernio\V2\Model\Error
      */
     public function updateBlogArticle($blog_id, $article_id, $update_blog_article_request, string $contentType = self::contentTypes['updateBlogArticle'][0])
     {
@@ -2868,7 +2994,7 @@ class BlogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BlogArticle, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BlogArticle|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBlogArticleWithHttpInfo($blog_id, $article_id, $update_blog_article_request, string $contentType = self::contentTypes['updateBlogArticle'][0])
     {
@@ -2904,6 +3030,12 @@ class BlogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2932,6 +3064,14 @@ class BlogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BlogArticle',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

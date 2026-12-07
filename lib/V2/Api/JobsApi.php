@@ -135,7 +135,7 @@ class JobsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Job
+     * @return \Zernio\V2\Model\Job|\Zernio\V2\Model\Error
      */
     public function getJob($job_id, string $contentType = self::contentTypes['getJob'][0])
     {
@@ -153,7 +153,7 @@ class JobsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Job, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Job|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getJobWithHttpInfo($job_id, string $contentType = self::contentTypes['getJob'][0])
     {
@@ -189,6 +189,12 @@ class JobsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -217,6 +223,14 @@ class JobsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Job',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

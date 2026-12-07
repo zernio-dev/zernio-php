@@ -393,7 +393,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ZernioV2ModelProduct
+     * @return \ZernioV2ModelProduct|\Zernio\V2\Model\Error
      */
     public function addProductImages($account_id, $product_id, $add_product_images_request, $idempotency_key = null, string $contentType = self::contentTypes['addProductImages'][0])
     {
@@ -414,7 +414,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ZernioV2ModelProduct, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ZernioV2ModelProduct|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addProductImagesWithHttpInfo($account_id, $product_id, $add_product_images_request, $idempotency_key = null, string $contentType = self::contentTypes['addProductImages'][0])
     {
@@ -450,6 +450,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -478,6 +484,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\ZernioV2ModelProduct',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -723,7 +737,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ReorderProductImages200Response
+     * @return \Zernio\V2\Model\ReorderProductImages200Response|\Zernio\V2\Model\Error
      */
     public function addStoreDiscountCodes($account_id, $discount_id, $add_store_discount_codes_request, $idempotency_key = null, string $contentType = self::contentTypes['addStoreDiscountCodes'][0])
     {
@@ -744,7 +758,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ReorderProductImages200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ReorderProductImages200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addStoreDiscountCodesWithHttpInfo($account_id, $discount_id, $add_store_discount_codes_request, $idempotency_key = null, string $contentType = self::contentTypes['addStoreDiscountCodes'][0])
     {
@@ -780,6 +794,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -808,6 +828,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ReorderProductImages200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1053,7 +1081,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AddStoreMarketingEngagement201Response
+     * @return \Zernio\V2\Model\AddStoreMarketingEngagement201Response|\Zernio\V2\Model\Error
      */
     public function addStoreMarketingEngagement($account_id, $remote_id, $add_store_marketing_engagement_request, $idempotency_key = null, string $contentType = self::contentTypes['addStoreMarketingEngagement'][0])
     {
@@ -1074,7 +1102,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AddStoreMarketingEngagement201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AddStoreMarketingEngagement201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addStoreMarketingEngagementWithHttpInfo($account_id, $remote_id, $add_store_marketing_engagement_request, $idempotency_key = null, string $contentType = self::contentTypes['addStoreMarketingEngagement'][0])
     {
@@ -1110,6 +1138,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1138,6 +1172,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AddStoreMarketingEngagement201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1386,7 +1428,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OrderCancelJob
+     * @return \Zernio\V2\Model\OrderCancelJob|\Zernio\V2\Model\Error
      */
     public function cancelStoreOrder($account_id, $order_id, $cancel_store_order_request, $idempotency_key = null, string $contentType = self::contentTypes['cancelStoreOrder'][0])
     {
@@ -1407,7 +1449,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OrderCancelJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OrderCancelJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function cancelStoreOrderWithHttpInfo($account_id, $order_id, $cancel_store_order_request, $idempotency_key = null, string $contentType = self::contentTypes['cancelStoreOrder'][0])
     {
@@ -1443,6 +1485,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1471,6 +1519,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OrderCancelJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1715,7 +1771,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ChangeCollectionChannels200Response
+     * @return \Zernio\V2\Model\ChangeCollectionChannels200Response|\Zernio\V2\Model\Error
      */
     public function changeCollectionChannels($account_id, $collection_id, $change_collection_channels_request, string $contentType = self::contentTypes['changeCollectionChannels'][0])
     {
@@ -1735,7 +1791,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ChangeCollectionChannels200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ChangeCollectionChannels200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function changeCollectionChannelsWithHttpInfo($account_id, $collection_id, $change_collection_channels_request, string $contentType = self::contentTypes['changeCollectionChannels'][0])
     {
@@ -1771,6 +1827,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1799,6 +1861,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ChangeCollectionChannels200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2030,7 +2100,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CollectionProductsChangeJob
+     * @return \Zernio\V2\Model\CollectionProductsChangeJob|\Zernio\V2\Model\Error
      */
     public function changeCollectionProducts($account_id, $collection_id, $change_collection_products_request, $idempotency_key = null, string $contentType = self::contentTypes['changeCollectionProducts'][0])
     {
@@ -2051,7 +2121,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CollectionProductsChangeJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CollectionProductsChangeJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function changeCollectionProductsWithHttpInfo($account_id, $collection_id, $change_collection_products_request, $idempotency_key = null, string $contentType = self::contentTypes['changeCollectionProducts'][0])
     {
@@ -2087,6 +2157,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2115,6 +2191,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CollectionProductsChangeJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2359,7 +2443,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ChangeProductChannels200Response
+     * @return \Zernio\V2\Model\ChangeProductChannels200Response|\Zernio\V2\Model\Error
      */
     public function changeProductChannels($account_id, $product_id, $change_product_channels_request, string $contentType = self::contentTypes['changeProductChannels'][0])
     {
@@ -2379,7 +2463,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ChangeProductChannels200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ChangeProductChannels200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function changeProductChannelsWithHttpInfo($account_id, $product_id, $change_product_channels_request, string $contentType = self::contentTypes['changeProductChannels'][0])
     {
@@ -2415,6 +2499,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2443,6 +2533,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ChangeProductChannels200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2674,7 +2772,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetProductInventory200Response
+     * @return \Zernio\V2\Model\GetProductInventory200Response|\Zernio\V2\Model\Error
      */
     public function changeProductInventory($account_id, $product_id, $change_product_inventory_request, $idempotency_key = null, string $contentType = self::contentTypes['changeProductInventory'][0])
     {
@@ -2695,7 +2793,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetProductInventory200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetProductInventory200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function changeProductInventoryWithHttpInfo($account_id, $product_id, $change_product_inventory_request, $idempotency_key = null, string $contentType = self::contentTypes['changeProductInventory'][0])
     {
@@ -2731,6 +2829,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2759,6 +2863,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetProductInventory200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3003,7 +3115,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Collection
+     * @return \Zernio\V2\Model\Collection|\Zernio\V2\Model\Error
      */
     public function createCollection($account_id, $create_collection_request, $idempotency_key = null, string $contentType = self::contentTypes['createCollection'][0])
     {
@@ -3023,7 +3135,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Collection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Collection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCollectionWithHttpInfo($account_id, $create_collection_request, $idempotency_key = null, string $contentType = self::contentTypes['createCollection'][0])
     {
@@ -3059,6 +3171,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3087,6 +3205,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Collection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3310,7 +3436,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Product
+     * @return \Zernio\V2\Model\Product|\Zernio\V2\Model\Error
      */
     public function createProduct($account_id, $create_product_request, $idempotency_key = null, string $contentType = self::contentTypes['createProduct'][0])
     {
@@ -3330,7 +3456,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Product, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Product|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createProductWithHttpInfo($account_id, $create_product_request, $idempotency_key = null, string $contentType = self::contentTypes['createProduct'][0])
     {
@@ -3366,6 +3492,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3394,6 +3526,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Product',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3617,7 +3757,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateProductOperation202Response
+     * @return \Zernio\V2\Model\CreateProductOperation202Response|\Zernio\V2\Model\Error
      */
     public function createProductOperation($account_id, $create_product_operation_request, $idempotency_key = null, string $contentType = self::contentTypes['createProductOperation'][0])
     {
@@ -3637,7 +3777,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateProductOperation202Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateProductOperation202Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createProductOperationWithHttpInfo($account_id, $create_product_operation_request, $idempotency_key = null, string $contentType = self::contentTypes['createProductOperation'][0])
     {
@@ -3673,6 +3813,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3701,6 +3847,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateProductOperation202Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3925,7 +4079,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Product
+     * @return \Zernio\V2\Model\Product|\Zernio\V2\Model\Error
      */
     public function createProductOptions($account_id, $product_id, $create_product_options_request, $idempotency_key = null, string $contentType = self::contentTypes['createProductOptions'][0])
     {
@@ -3946,7 +4100,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Product, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Product|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createProductOptionsWithHttpInfo($account_id, $product_id, $create_product_options_request, $idempotency_key = null, string $contentType = self::contentTypes['createProductOptions'][0])
     {
@@ -3982,6 +4136,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4010,6 +4170,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Product',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4254,7 +4422,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CatalogSyncRunJob
+     * @return \Zernio\V2\Model\CatalogSyncRunJob|\Zernio\V2\Model\Error
      */
     public function createStoreCatalogSync($account_id, $create_store_catalog_sync_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreCatalogSync'][0])
     {
@@ -4274,7 +4442,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CatalogSyncRunJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CatalogSyncRunJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createStoreCatalogSyncWithHttpInfo($account_id, $create_store_catalog_sync_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreCatalogSync'][0])
     {
@@ -4310,6 +4478,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4338,6 +4512,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CatalogSyncRunJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4561,7 +4743,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreDiscount
+     * @return \Zernio\V2\Model\StoreDiscount|\Zernio\V2\Model\Error
      */
     public function createStoreDiscount($account_id, $create_store_discount_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreDiscount'][0])
     {
@@ -4581,7 +4763,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreDiscount, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreDiscount|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createStoreDiscountWithHttpInfo($account_id, $create_store_discount_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreDiscount'][0])
     {
@@ -4617,6 +4799,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4645,6 +4833,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreDiscount',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4868,7 +5064,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreDraftOrder
+     * @return \Zernio\V2\Model\StoreDraftOrder|\Zernio\V2\Model\Error
      */
     public function createStoreDraftOrder($account_id, $create_store_draft_order_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreDraftOrder'][0])
     {
@@ -4888,7 +5084,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreDraftOrder, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreDraftOrder|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createStoreDraftOrderWithHttpInfo($account_id, $create_store_draft_order_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreDraftOrder'][0])
     {
@@ -4924,6 +5120,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4952,6 +5154,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreDraftOrder',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5175,7 +5385,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreMenu
+     * @return \Zernio\V2\Model\StoreMenu|\Zernio\V2\Model\Error
      */
     public function createStoreMenu($account_id, $create_store_menu_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreMenu'][0])
     {
@@ -5195,7 +5405,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreMenu, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreMenu|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createStoreMenuWithHttpInfo($account_id, $create_store_menu_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreMenu'][0])
     {
@@ -5231,6 +5441,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5259,6 +5475,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreMenu',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5482,7 +5706,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreMetaobject
+     * @return \Zernio\V2\Model\StoreMetaobject|\Zernio\V2\Model\Error
      */
     public function createStoreMetaobject($account_id, $create_store_metaobject_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreMetaobject'][0])
     {
@@ -5502,7 +5726,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreMetaobject, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreMetaobject|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createStoreMetaobjectWithHttpInfo($account_id, $create_store_metaobject_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreMetaobject'][0])
     {
@@ -5538,6 +5762,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5566,6 +5796,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreMetaobject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5790,7 +6028,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateStoreOrderRefund201Response
+     * @return \Zernio\V2\Model\CreateStoreOrderRefund201Response|\Zernio\V2\Model\Error
      */
     public function createStoreOrderRefund($account_id, $order_id, $create_store_order_refund_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreOrderRefund'][0])
     {
@@ -5811,7 +6049,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateStoreOrderRefund201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateStoreOrderRefund201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createStoreOrderRefundWithHttpInfo($account_id, $order_id, $create_store_order_refund_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreOrderRefund'][0])
     {
@@ -5847,6 +6085,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5875,6 +6119,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateStoreOrderRefund201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6119,7 +6371,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StorePage
+     * @return \Zernio\V2\Model\StorePage|\Zernio\V2\Model\Error
      */
     public function createStorePage($account_id, $create_store_page_request, $idempotency_key = null, string $contentType = self::contentTypes['createStorePage'][0])
     {
@@ -6139,7 +6391,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StorePage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StorePage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createStorePageWithHttpInfo($account_id, $create_store_page_request, $idempotency_key = null, string $contentType = self::contentTypes['createStorePage'][0])
     {
@@ -6175,6 +6427,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6203,6 +6461,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StorePage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6426,7 +6692,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreRedirect
+     * @return \Zernio\V2\Model\StoreRedirect|\Zernio\V2\Model\Error
      */
     public function createStoreRedirect($account_id, $create_store_redirect_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreRedirect'][0])
     {
@@ -6446,7 +6712,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreRedirect, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreRedirect|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createStoreRedirectWithHttpInfo($account_id, $create_store_redirect_request, $idempotency_key = null, string $contentType = self::contentTypes['createStoreRedirect'][0])
     {
@@ -6482,6 +6748,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6510,6 +6782,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreRedirect',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6734,7 +7014,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateVariants201Response
+     * @return \Zernio\V2\Model\CreateVariants201Response|\Zernio\V2\Model\Error
      */
     public function createVariants($account_id, $product_id, $create_variants_request, $idempotency_key = null, string $contentType = self::contentTypes['createVariants'][0])
     {
@@ -6755,7 +7035,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateVariants201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateVariants201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createVariantsWithHttpInfo($account_id, $product_id, $create_variants_request, $idempotency_key = null, string $contentType = self::contentTypes['createVariants'][0])
     {
@@ -6791,6 +7071,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6819,6 +7105,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateVariants201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7062,7 +7356,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteCollection200Response
+     * @return \Zernio\V2\Model\DeleteCollection200Response|\Zernio\V2\Model\Error
      */
     public function deleteCollection($account_id, $collection_id, string $contentType = self::contentTypes['deleteCollection'][0])
     {
@@ -7081,7 +7375,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteCollection200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteCollection200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteCollectionWithHttpInfo($account_id, $collection_id, string $contentType = self::contentTypes['deleteCollection'][0])
     {
@@ -7117,6 +7411,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7145,6 +7445,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteCollection200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7358,7 +7666,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteProductMetafields200Response
+     * @return \Zernio\V2\Model\DeleteProductMetafields200Response|\Zernio\V2\Model\Error
      */
     public function deleteCollectionMetafields($account_id, $collection_id, $delete_collection_metafields_request, string $contentType = self::contentTypes['deleteCollectionMetafields'][0])
     {
@@ -7378,7 +7686,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteProductMetafields200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteProductMetafields200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteCollectionMetafieldsWithHttpInfo($account_id, $collection_id, $delete_collection_metafields_request, string $contentType = self::contentTypes['deleteCollectionMetafields'][0])
     {
@@ -7414,6 +7722,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7442,6 +7756,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteProductMetafields200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7672,7 +7994,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteProductMetafields200Response
+     * @return \Zernio\V2\Model\DeleteProductMetafields200Response|\Zernio\V2\Model\Error
      */
     public function deleteProductMetafields($account_id, $product_id, $delete_product_metafields_request, string $contentType = self::contentTypes['deleteProductMetafields'][0])
     {
@@ -7692,7 +8014,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteProductMetafields200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteProductMetafields200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteProductMetafieldsWithHttpInfo($account_id, $product_id, $delete_product_metafields_request, string $contentType = self::contentTypes['deleteProductMetafields'][0])
     {
@@ -7728,6 +8050,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7756,6 +8084,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteProductMetafields200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7986,7 +8322,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Product
+     * @return \Zernio\V2\Model\Product|\Zernio\V2\Model\Error
      */
     public function deleteProductOptions($account_id, $product_id, $delete_product_options_request, string $contentType = self::contentTypes['deleteProductOptions'][0])
     {
@@ -8006,7 +8342,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Product, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Product|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteProductOptionsWithHttpInfo($account_id, $product_id, $delete_product_options_request, string $contentType = self::contentTypes['deleteProductOptions'][0])
     {
@@ -8042,6 +8378,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8070,6 +8412,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Product',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8299,7 +8649,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteStoreCatalogSync200Response
+     * @return \Zernio\V2\Model\DeleteStoreCatalogSync200Response|\Zernio\V2\Model\Error
      */
     public function deleteStoreCatalogSync($account_id, $sync_id, string $contentType = self::contentTypes['deleteStoreCatalogSync'][0])
     {
@@ -8318,7 +8668,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteStoreCatalogSync200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteStoreCatalogSync200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteStoreCatalogSyncWithHttpInfo($account_id, $sync_id, string $contentType = self::contentTypes['deleteStoreCatalogSync'][0])
     {
@@ -8354,6 +8704,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8382,6 +8738,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteStoreCatalogSync200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8591,7 +8955,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteStoreDiscount200Response
+     * @return \Zernio\V2\Model\DeleteStoreDiscount200Response|\Zernio\V2\Model\Error
      */
     public function deleteStoreDiscount($account_id, $discount_id, string $contentType = self::contentTypes['deleteStoreDiscount'][0])
     {
@@ -8610,7 +8974,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteStoreDiscount200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteStoreDiscount200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteStoreDiscountWithHttpInfo($account_id, $discount_id, string $contentType = self::contentTypes['deleteStoreDiscount'][0])
     {
@@ -8646,6 +9010,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8674,6 +9044,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteStoreDiscount200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8886,7 +9264,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteStoreMarketingActivity200Response
+     * @return \Zernio\V2\Model\DeleteStoreMarketingActivity200Response|\Zernio\V2\Model\Error
      */
     public function deleteStoreMarketingActivity($account_id, $remote_id, string $contentType = self::contentTypes['deleteStoreMarketingActivity'][0])
     {
@@ -8905,7 +9283,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteStoreMarketingActivity200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteStoreMarketingActivity200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteStoreMarketingActivityWithHttpInfo($account_id, $remote_id, string $contentType = self::contentTypes['deleteStoreMarketingActivity'][0])
     {
@@ -8941,6 +9319,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8969,6 +9353,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteStoreMarketingActivity200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9184,7 +9576,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteStoreMenu200Response
+     * @return \Zernio\V2\Model\DeleteStoreMenu200Response|\Zernio\V2\Model\Error
      */
     public function deleteStoreMenu($account_id, $menu_id, string $contentType = self::contentTypes['deleteStoreMenu'][0])
     {
@@ -9203,7 +9595,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteStoreMenu200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteStoreMenu200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteStoreMenuWithHttpInfo($account_id, $menu_id, string $contentType = self::contentTypes['deleteStoreMenu'][0])
     {
@@ -9239,6 +9631,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9267,6 +9665,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteStoreMenu200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9479,7 +9885,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteStoreMetaobject200Response
+     * @return \Zernio\V2\Model\DeleteStoreMetaobject200Response|\Zernio\V2\Model\Error
      */
     public function deleteStoreMetaobject($account_id, $metaobject_id, string $contentType = self::contentTypes['deleteStoreMetaobject'][0])
     {
@@ -9498,7 +9904,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteStoreMetaobject200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteStoreMetaobject200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteStoreMetaobjectWithHttpInfo($account_id, $metaobject_id, string $contentType = self::contentTypes['deleteStoreMetaobject'][0])
     {
@@ -9534,6 +9940,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9562,6 +9974,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteStoreMetaobject200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9774,7 +10194,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteStorePage200Response
+     * @return \Zernio\V2\Model\DeleteStorePage200Response|\Zernio\V2\Model\Error
      */
     public function deleteStorePage($account_id, $page_id, string $contentType = self::contentTypes['deleteStorePage'][0])
     {
@@ -9793,7 +10213,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteStorePage200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteStorePage200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteStorePageWithHttpInfo($account_id, $page_id, string $contentType = self::contentTypes['deleteStorePage'][0])
     {
@@ -9829,6 +10249,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9857,6 +10283,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteStorePage200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10070,7 +10504,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteStorePriceListPrices200Response
+     * @return \Zernio\V2\Model\DeleteStorePriceListPrices200Response|\Zernio\V2\Model\Error
      */
     public function deleteStorePriceListPrices($account_id, $price_list_id, $delete_store_price_list_prices_request, string $contentType = self::contentTypes['deleteStorePriceListPrices'][0])
     {
@@ -10090,7 +10524,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteStorePriceListPrices200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteStorePriceListPrices200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteStorePriceListPricesWithHttpInfo($account_id, $price_list_id, $delete_store_price_list_prices_request, string $contentType = self::contentTypes['deleteStorePriceListPrices'][0])
     {
@@ -10126,6 +10560,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10154,6 +10594,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteStorePriceListPrices200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10383,7 +10831,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteStoreRedirect200Response
+     * @return \Zernio\V2\Model\DeleteStoreRedirect200Response|\Zernio\V2\Model\Error
      */
     public function deleteStoreRedirect($account_id, $redirect_id, string $contentType = self::contentTypes['deleteStoreRedirect'][0])
     {
@@ -10402,7 +10850,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteStoreRedirect200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteStoreRedirect200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteStoreRedirectWithHttpInfo($account_id, $redirect_id, string $contentType = self::contentTypes['deleteStoreRedirect'][0])
     {
@@ -10438,6 +10886,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10466,6 +10920,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteStoreRedirect200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10679,7 +11141,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteVariants200Response
+     * @return \Zernio\V2\Model\DeleteVariants200Response|\Zernio\V2\Model\Error
      */
     public function deleteVariants($account_id, $product_id, $delete_variants_request, string $contentType = self::contentTypes['deleteVariants'][0])
     {
@@ -10699,7 +11161,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteVariants200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteVariants200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteVariantsWithHttpInfo($account_id, $product_id, $delete_variants_request, string $contentType = self::contentTypes['deleteVariants'][0])
     {
@@ -10735,6 +11197,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10763,6 +11231,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteVariants200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10994,7 +11470,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Product
+     * @return \Zernio\V2\Model\Product|\Zernio\V2\Model\Error
      */
     public function duplicateProduct($account_id, $product_id, $duplicate_product_request, $idempotency_key = null, string $contentType = self::contentTypes['duplicateProduct'][0])
     {
@@ -11015,7 +11491,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Product, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Product|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function duplicateProductWithHttpInfo($account_id, $product_id, $duplicate_product_request, $idempotency_key = null, string $contentType = self::contentTypes['duplicateProduct'][0])
     {
@@ -11051,6 +11527,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11079,6 +11561,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Product',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11324,7 +11814,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\OrderEditJob
+     * @return \Zernio\V2\Model\OrderEditJob|\Zernio\V2\Model\Error
      */
     public function editStoreOrder($account_id, $order_id, $edit_store_order_request, $idempotency_key = null, string $contentType = self::contentTypes['editStoreOrder'][0])
     {
@@ -11345,7 +11835,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\OrderEditJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\OrderEditJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function editStoreOrderWithHttpInfo($account_id, $order_id, $edit_store_order_request, $idempotency_key = null, string $contentType = self::contentTypes['editStoreOrder'][0])
     {
@@ -11381,6 +11871,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11409,6 +11905,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\OrderEditJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11652,7 +12156,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Collection
+     * @return \Zernio\V2\Model\Collection|\Zernio\V2\Model\Error
      */
     public function getCollection($account_id, $collection_id, string $contentType = self::contentTypes['getCollection'][0])
     {
@@ -11671,7 +12175,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Collection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Collection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCollectionWithHttpInfo($account_id, $collection_id, string $contentType = self::contentTypes['getCollection'][0])
     {
@@ -11707,6 +12211,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11735,6 +12245,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Collection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11947,7 +12465,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Product
+     * @return \Zernio\V2\Model\Product|\Zernio\V2\Model\Error
      */
     public function getProduct($account_id, $product_id, string $contentType = self::contentTypes['getProduct'][0])
     {
@@ -11966,7 +12484,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Product, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Product|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getProductWithHttpInfo($account_id, $product_id, string $contentType = self::contentTypes['getProduct'][0])
     {
@@ -12002,6 +12520,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12030,6 +12554,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Product',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12242,7 +12774,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetProductInventory200Response
+     * @return \Zernio\V2\Model\GetProductInventory200Response|\Zernio\V2\Model\Error
      */
     public function getProductInventory($account_id, $product_id, string $contentType = self::contentTypes['getProductInventory'][0])
     {
@@ -12261,7 +12793,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetProductInventory200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetProductInventory200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getProductInventoryWithHttpInfo($account_id, $product_id, string $contentType = self::contentTypes['getProductInventory'][0])
     {
@@ -12297,6 +12829,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12325,6 +12863,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetProductInventory200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12536,7 +13082,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Store
+     * @return \Zernio\V2\Model\Store|\Zernio\V2\Model\Error
      */
     public function getStore($account_id, string $contentType = self::contentTypes['getStore'][0])
     {
@@ -12554,7 +13100,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Store, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Store|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getStoreWithHttpInfo($account_id, string $contentType = self::contentTypes['getStore'][0])
     {
@@ -12590,6 +13136,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12618,6 +13170,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Store',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12809,7 +13369,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CatalogSync
+     * @return \Zernio\V2\Model\CatalogSync|\Zernio\V2\Model\Error
      */
     public function getStoreCatalogSync($account_id, $sync_id, string $contentType = self::contentTypes['getStoreCatalogSync'][0])
     {
@@ -12828,7 +13388,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CatalogSync, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CatalogSync|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getStoreCatalogSyncWithHttpInfo($account_id, $sync_id, string $contentType = self::contentTypes['getStoreCatalogSync'][0])
     {
@@ -12864,6 +13424,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12892,6 +13458,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CatalogSync',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13101,7 +13675,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreCustomer
+     * @return \Zernio\V2\Model\StoreCustomer|\Zernio\V2\Model\Error
      */
     public function getStoreCustomer($account_id, $customer_id, string $contentType = self::contentTypes['getStoreCustomer'][0])
     {
@@ -13120,7 +13694,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreCustomer, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreCustomer|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getStoreCustomerWithHttpInfo($account_id, $customer_id, string $contentType = self::contentTypes['getStoreCustomer'][0])
     {
@@ -13156,6 +13730,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13184,6 +13764,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreCustomer',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13396,7 +13984,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreDiscount
+     * @return \Zernio\V2\Model\StoreDiscount|\Zernio\V2\Model\Error
      */
     public function getStoreDiscount($account_id, $discount_id, string $contentType = self::contentTypes['getStoreDiscount'][0])
     {
@@ -13415,7 +14003,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreDiscount, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreDiscount|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getStoreDiscountWithHttpInfo($account_id, $discount_id, string $contentType = self::contentTypes['getStoreDiscount'][0])
     {
@@ -13451,6 +14039,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13479,6 +14073,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreDiscount',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13691,7 +14293,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreDraftOrder
+     * @return \Zernio\V2\Model\StoreDraftOrder|\Zernio\V2\Model\Error
      */
     public function getStoreDraftOrder($account_id, $draft_order_id, string $contentType = self::contentTypes['getStoreDraftOrder'][0])
     {
@@ -13710,7 +14312,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreDraftOrder, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreDraftOrder|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getStoreDraftOrderWithHttpInfo($account_id, $draft_order_id, string $contentType = self::contentTypes['getStoreDraftOrder'][0])
     {
@@ -13746,6 +14348,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13774,6 +14382,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreDraftOrder',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13986,7 +14602,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreMenu
+     * @return \Zernio\V2\Model\StoreMenu|\Zernio\V2\Model\Error
      */
     public function getStoreMenu($account_id, $menu_id, string $contentType = self::contentTypes['getStoreMenu'][0])
     {
@@ -14005,7 +14621,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreMenu, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreMenu|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getStoreMenuWithHttpInfo($account_id, $menu_id, string $contentType = self::contentTypes['getStoreMenu'][0])
     {
@@ -14041,6 +14657,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14069,6 +14691,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreMenu',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14281,7 +14911,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreMetaobject
+     * @return \Zernio\V2\Model\StoreMetaobject|\Zernio\V2\Model\Error
      */
     public function getStoreMetaobject($account_id, $metaobject_id, string $contentType = self::contentTypes['getStoreMetaobject'][0])
     {
@@ -14300,7 +14930,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreMetaobject, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreMetaobject|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getStoreMetaobjectWithHttpInfo($account_id, $metaobject_id, string $contentType = self::contentTypes['getStoreMetaobject'][0])
     {
@@ -14336,6 +14966,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14364,6 +15000,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreMetaobject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14576,7 +15220,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreOrder
+     * @return \Zernio\V2\Model\StoreOrder|\Zernio\V2\Model\Error
      */
     public function getStoreOrder($account_id, $order_id, string $contentType = self::contentTypes['getStoreOrder'][0])
     {
@@ -14595,7 +15239,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreOrder, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreOrder|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getStoreOrderWithHttpInfo($account_id, $order_id, string $contentType = self::contentTypes['getStoreOrder'][0])
     {
@@ -14631,6 +15275,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14659,6 +15309,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreOrder',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14871,7 +15529,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StorePage
+     * @return \Zernio\V2\Model\StorePage|\Zernio\V2\Model\Error
      */
     public function getStorePage($account_id, $page_id, string $contentType = self::contentTypes['getStorePage'][0])
     {
@@ -14890,7 +15548,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StorePage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StorePage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getStorePageWithHttpInfo($account_id, $page_id, string $contentType = self::contentTypes['getStorePage'][0])
     {
@@ -14926,6 +15584,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14954,6 +15618,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StorePage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15166,7 +15838,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCollectionMetafields200Response
+     * @return \Zernio\V2\Model\ListCollectionMetafields200Response|\Zernio\V2\Model\Error
      */
     public function listCollectionMetafields($account_id, $collection_id, string $contentType = self::contentTypes['listCollectionMetafields'][0])
     {
@@ -15185,7 +15857,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCollectionMetafields200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCollectionMetafields200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCollectionMetafieldsWithHttpInfo($account_id, $collection_id, string $contentType = self::contentTypes['listCollectionMetafields'][0])
     {
@@ -15221,6 +15893,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15249,6 +15927,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCollectionMetafields200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15463,7 +16149,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCollections200Response
+     * @return \Zernio\V2\Model\ListCollections200Response|\Zernio\V2\Model\Error
      */
     public function listCollections($account_id, $limit = 50, $cursor = null, $query = null, string $contentType = self::contentTypes['listCollections'][0])
     {
@@ -15484,7 +16170,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCollections200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCollections200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCollectionsWithHttpInfo($account_id, $limit = 50, $cursor = null, $query = null, string $contentType = self::contentTypes['listCollections'][0])
     {
@@ -15520,6 +16206,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15548,6 +16240,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCollections200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15793,7 +16493,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListProductMetafields200Response
+     * @return \Zernio\V2\Model\ListProductMetafields200Response|\Zernio\V2\Model\Error
      */
     public function listProductMetafields($account_id, $product_id, string $contentType = self::contentTypes['listProductMetafields'][0])
     {
@@ -15812,7 +16512,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListProductMetafields200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListProductMetafields200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listProductMetafieldsWithHttpInfo($account_id, $product_id, string $contentType = self::contentTypes['listProductMetafields'][0])
     {
@@ -15848,6 +16548,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15876,6 +16582,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListProductMetafields200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16092,7 +16806,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListProducts200Response
+     * @return \Zernio\V2\Model\ListProducts200Response|\Zernio\V2\Model\Error
      */
     public function listProducts($account_id, $limit = 50, $cursor = null, $status = null, $query = null, $collection_id = null, string $contentType = self::contentTypes['listProducts'][0])
     {
@@ -16115,7 +16829,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListProducts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListProducts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listProductsWithHttpInfo($account_id, $limit = 50, $cursor = null, $status = null, $query = null, $collection_id = null, string $contentType = self::contentTypes['listProducts'][0])
     {
@@ -16151,6 +16865,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16179,6 +16899,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListProducts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16452,7 +17180,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreCatalogSyncs200Response
+     * @return \Zernio\V2\Model\ListStoreCatalogSyncs200Response|\Zernio\V2\Model\Error
      */
     public function listStoreCatalogSyncs($account_id, string $contentType = self::contentTypes['listStoreCatalogSyncs'][0])
     {
@@ -16470,7 +17198,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreCatalogSyncs200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreCatalogSyncs200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreCatalogSyncsWithHttpInfo($account_id, string $contentType = self::contentTypes['listStoreCatalogSyncs'][0])
     {
@@ -16506,6 +17234,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16534,6 +17268,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreCatalogSyncs200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16724,7 +17466,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreChannels200Response
+     * @return \Zernio\V2\Model\ListStoreChannels200Response|\Zernio\V2\Model\Error
      */
     public function listStoreChannels($account_id, string $contentType = self::contentTypes['listStoreChannels'][0])
     {
@@ -16742,7 +17484,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreChannels200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreChannels200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreChannelsWithHttpInfo($account_id, string $contentType = self::contentTypes['listStoreChannels'][0])
     {
@@ -16778,6 +17520,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16806,6 +17554,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreChannels200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17001,7 +17757,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreCustomers200Response
+     * @return \Zernio\V2\Model\ListStoreCustomers200Response|\Zernio\V2\Model\Error
      */
     public function listStoreCustomers($account_id, $limit = 50, $cursor = null, $email = null, $phone = null, $search = null, string $contentType = self::contentTypes['listStoreCustomers'][0])
     {
@@ -17024,7 +17780,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreCustomers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreCustomers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreCustomersWithHttpInfo($account_id, $limit = 50, $cursor = null, $email = null, $phone = null, $search = null, string $contentType = self::contentTypes['listStoreCustomers'][0])
     {
@@ -17060,6 +17816,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -17088,6 +17850,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreCustomers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17373,7 +18143,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreDiscounts200Response
+     * @return \Zernio\V2\Model\ListStoreDiscounts200Response|\Zernio\V2\Model\Error
      */
     public function listStoreDiscounts($account_id, $limit = 50, $cursor = null, $query = null, string $contentType = self::contentTypes['listStoreDiscounts'][0])
     {
@@ -17394,7 +18164,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreDiscounts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreDiscounts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreDiscountsWithHttpInfo($account_id, $limit = 50, $cursor = null, $query = null, string $contentType = self::contentTypes['listStoreDiscounts'][0])
     {
@@ -17430,6 +18200,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -17458,6 +18234,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreDiscounts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17702,7 +18486,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreLocations200Response
+     * @return \Zernio\V2\Model\ListStoreLocations200Response|\Zernio\V2\Model\Error
      */
     public function listStoreLocations($account_id, string $contentType = self::contentTypes['listStoreLocations'][0])
     {
@@ -17720,7 +18504,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreLocations200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreLocations200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreLocationsWithHttpInfo($account_id, string $contentType = self::contentTypes['listStoreLocations'][0])
     {
@@ -17756,6 +18540,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -17784,6 +18574,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreLocations200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17974,7 +18772,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreMarkets200Response
+     * @return \Zernio\V2\Model\ListStoreMarkets200Response|\Zernio\V2\Model\Error
      */
     public function listStoreMarkets($account_id, string $contentType = self::contentTypes['listStoreMarkets'][0])
     {
@@ -17992,7 +18790,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreMarkets200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreMarkets200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreMarketsWithHttpInfo($account_id, string $contentType = self::contentTypes['listStoreMarkets'][0])
     {
@@ -18028,6 +18826,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -18056,6 +18860,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreMarkets200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -18246,7 +19058,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreMenus200Response
+     * @return \Zernio\V2\Model\ListStoreMenus200Response|\Zernio\V2\Model\Error
      */
     public function listStoreMenus($account_id, string $contentType = self::contentTypes['listStoreMenus'][0])
     {
@@ -18264,7 +19076,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreMenus200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreMenus200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreMenusWithHttpInfo($account_id, string $contentType = self::contentTypes['listStoreMenus'][0])
     {
@@ -18300,6 +19112,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -18328,6 +19146,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreMenus200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -18518,7 +19344,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreMetaobjectDefinitions200Response
+     * @return \Zernio\V2\Model\ListStoreMetaobjectDefinitions200Response|\Zernio\V2\Model\Error
      */
     public function listStoreMetaobjectDefinitions($account_id, string $contentType = self::contentTypes['listStoreMetaobjectDefinitions'][0])
     {
@@ -18536,7 +19362,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreMetaobjectDefinitions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreMetaobjectDefinitions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreMetaobjectDefinitionsWithHttpInfo($account_id, string $contentType = self::contentTypes['listStoreMetaobjectDefinitions'][0])
     {
@@ -18572,6 +19398,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -18600,6 +19432,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreMetaobjectDefinitions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -18793,7 +19633,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreMetaobjects200Response
+     * @return \Zernio\V2\Model\ListStoreMetaobjects200Response|\Zernio\V2\Model\Error
      */
     public function listStoreMetaobjects($account_id, $type, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listStoreMetaobjects'][0])
     {
@@ -18814,7 +19654,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreMetaobjects200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreMetaobjects200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreMetaobjectsWithHttpInfo($account_id, $type, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listStoreMetaobjects'][0])
     {
@@ -18850,6 +19690,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -18878,6 +19724,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreMetaobjects200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -19133,7 +19987,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreOrders200Response
+     * @return \Zernio\V2\Model\ListStoreOrders200Response|\Zernio\V2\Model\Error
      */
     public function listStoreOrders($account_id, $limit = 25, $cursor = null, $created_after = null, $created_before = null, $updated_after = null, $customer_id = null, $email = null, $number = null, string $contentType = self::contentTypes['listStoreOrders'][0])
     {
@@ -19159,7 +20013,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreOrders200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreOrders200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreOrdersWithHttpInfo($account_id, $limit = 25, $cursor = null, $created_after = null, $created_before = null, $updated_after = null, $customer_id = null, $email = null, $number = null, string $contentType = self::contentTypes['listStoreOrders'][0])
     {
@@ -19195,6 +20049,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -19223,6 +20083,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreOrders200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -19550,7 +20418,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStorePages200Response
+     * @return \Zernio\V2\Model\ListStorePages200Response|\Zernio\V2\Model\Error
      */
     public function listStorePages($account_id, $limit = 50, $cursor = null, $query = null, string $contentType = self::contentTypes['listStorePages'][0])
     {
@@ -19571,7 +20439,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStorePages200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStorePages200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStorePagesWithHttpInfo($account_id, $limit = 50, $cursor = null, $query = null, string $contentType = self::contentTypes['listStorePages'][0])
     {
@@ -19607,6 +20475,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -19635,6 +20509,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStorePages200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -19879,7 +20761,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStorePriceLists200Response
+     * @return \Zernio\V2\Model\ListStorePriceLists200Response|\Zernio\V2\Model\Error
      */
     public function listStorePriceLists($account_id, string $contentType = self::contentTypes['listStorePriceLists'][0])
     {
@@ -19897,7 +20779,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStorePriceLists200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStorePriceLists200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStorePriceListsWithHttpInfo($account_id, string $contentType = self::contentTypes['listStorePriceLists'][0])
     {
@@ -19933,6 +20815,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -19961,6 +20849,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStorePriceLists200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -20154,7 +21050,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStoreRedirects200Response
+     * @return \Zernio\V2\Model\ListStoreRedirects200Response|\Zernio\V2\Model\Error
      */
     public function listStoreRedirects($account_id, $limit = 50, $cursor = null, $query = null, string $contentType = self::contentTypes['listStoreRedirects'][0])
     {
@@ -20175,7 +21071,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStoreRedirects200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStoreRedirects200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStoreRedirectsWithHttpInfo($account_id, $limit = 50, $cursor = null, $query = null, string $contentType = self::contentTypes['listStoreRedirects'][0])
     {
@@ -20211,6 +21107,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -20239,6 +21141,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStoreRedirects200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -20485,7 +21395,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Product
+     * @return \Zernio\V2\Model\Product|\Zernio\V2\Model\Error
      */
     public function removeProductImages($account_id, $product_id, $remove_product_images_request, string $contentType = self::contentTypes['removeProductImages'][0])
     {
@@ -20505,7 +21415,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Product, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Product|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeProductImagesWithHttpInfo($account_id, $product_id, $remove_product_images_request, string $contentType = self::contentTypes['removeProductImages'][0])
     {
@@ -20541,6 +21451,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -20569,6 +21485,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Product',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -20799,7 +21723,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ReorderProductImages200Response
+     * @return \Zernio\V2\Model\ReorderProductImages200Response|\Zernio\V2\Model\Error
      */
     public function reorderCollectionProducts($account_id, $collection_id, $reorder_collection_products_request, string $contentType = self::contentTypes['reorderCollectionProducts'][0])
     {
@@ -20819,7 +21743,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ReorderProductImages200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ReorderProductImages200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reorderCollectionProductsWithHttpInfo($account_id, $collection_id, $reorder_collection_products_request, string $contentType = self::contentTypes['reorderCollectionProducts'][0])
     {
@@ -20855,6 +21779,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -20883,6 +21813,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ReorderProductImages200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21113,7 +22051,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ReorderProductImages200Response
+     * @return \Zernio\V2\Model\ReorderProductImages200Response|\Zernio\V2\Model\Error
      */
     public function reorderProductImages($account_id, $product_id, $reorder_product_images_request, string $contentType = self::contentTypes['reorderProductImages'][0])
     {
@@ -21133,7 +22071,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ReorderProductImages200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ReorderProductImages200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reorderProductImagesWithHttpInfo($account_id, $product_id, $reorder_product_images_request, string $contentType = self::contentTypes['reorderProductImages'][0])
     {
@@ -21169,6 +22107,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -21197,6 +22141,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ReorderProductImages200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21427,7 +22379,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreMenu
+     * @return \Zernio\V2\Model\StoreMenu|\Zernio\V2\Model\Error
      */
     public function replaceStoreMenu($account_id, $menu_id, $replace_store_menu_request, string $contentType = self::contentTypes['replaceStoreMenu'][0])
     {
@@ -21447,7 +22399,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreMenu, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreMenu|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function replaceStoreMenuWithHttpInfo($account_id, $menu_id, $replace_store_menu_request, string $contentType = self::contentTypes['replaceStoreMenu'][0])
     {
@@ -21483,6 +22435,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -21511,6 +22469,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreMenu',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21741,7 +22707,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CatalogSyncRunJob
+     * @return \Zernio\V2\Model\CatalogSyncRunJob|\Zernio\V2\Model\Error
      */
     public function runStoreCatalogSync($account_id, $sync_id, $idempotency_key = null, string $contentType = self::contentTypes['runStoreCatalogSync'][0])
     {
@@ -21761,7 +22727,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CatalogSyncRunJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CatalogSyncRunJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function runStoreCatalogSyncWithHttpInfo($account_id, $sync_id, $idempotency_key = null, string $contentType = self::contentTypes['runStoreCatalogSync'][0])
     {
@@ -21797,6 +22763,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -21825,6 +22797,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CatalogSyncRunJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -22050,7 +23030,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreDraftOrder
+     * @return \Zernio\V2\Model\StoreDraftOrder|\Zernio\V2\Model\Error
      */
     public function sendStoreDraftOrderInvoice($account_id, $draft_order_id, $send_store_draft_order_invoice_request, $idempotency_key = null, string $contentType = self::contentTypes['sendStoreDraftOrderInvoice'][0])
     {
@@ -22071,7 +23051,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreDraftOrder, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreDraftOrder|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function sendStoreDraftOrderInvoiceWithHttpInfo($account_id, $draft_order_id, $send_store_draft_order_invoice_request, $idempotency_key = null, string $contentType = self::contentTypes['sendStoreDraftOrderInvoice'][0])
     {
@@ -22107,6 +23087,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -22135,6 +23121,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreDraftOrder',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -22379,7 +23373,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SetCollectionMetafields200Response
+     * @return \Zernio\V2\Model\SetCollectionMetafields200Response|\Zernio\V2\Model\Error
      */
     public function setCollectionMetafields($account_id, $collection_id, $set_collection_metafields_request, string $contentType = self::contentTypes['setCollectionMetafields'][0])
     {
@@ -22399,7 +23393,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SetCollectionMetafields200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SetCollectionMetafields200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function setCollectionMetafieldsWithHttpInfo($account_id, $collection_id, $set_collection_metafields_request, string $contentType = self::contentTypes['setCollectionMetafields'][0])
     {
@@ -22435,6 +23429,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -22463,6 +23463,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SetCollectionMetafields200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -22693,7 +23701,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListProductMetafields200Response
+     * @return \Zernio\V2\Model\ListProductMetafields200Response|\Zernio\V2\Model\Error
      */
     public function setProductMetafields($account_id, $product_id, $set_product_metafields_request, string $contentType = self::contentTypes['setProductMetafields'][0])
     {
@@ -22713,7 +23721,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListProductMetafields200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListProductMetafields200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function setProductMetafieldsWithHttpInfo($account_id, $product_id, $set_product_metafields_request, string $contentType = self::contentTypes['setProductMetafields'][0])
     {
@@ -22749,6 +23757,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -22777,6 +23791,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListProductMetafields200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -23007,7 +24029,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreDiscount
+     * @return \Zernio\V2\Model\StoreDiscount|\Zernio\V2\Model\Error
      */
     public function setStoreDiscountState($account_id, $discount_id, $set_store_discount_state_request, string $contentType = self::contentTypes['setStoreDiscountState'][0])
     {
@@ -23027,7 +24049,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreDiscount, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreDiscount|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function setStoreDiscountStateWithHttpInfo($account_id, $discount_id, $set_store_discount_state_request, string $contentType = self::contentTypes['setStoreDiscountState'][0])
     {
@@ -23063,6 +24085,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -23091,6 +24119,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreDiscount',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -23321,7 +24357,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SetStorePriceListPrices200Response
+     * @return \Zernio\V2\Model\SetStorePriceListPrices200Response|\Zernio\V2\Model\Error
      */
     public function setStorePriceListPrices($account_id, $price_list_id, $set_store_price_list_prices_request, string $contentType = self::contentTypes['setStorePriceListPrices'][0])
     {
@@ -23341,7 +24377,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SetStorePriceListPrices200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SetStorePriceListPrices200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function setStorePriceListPricesWithHttpInfo($account_id, $price_list_id, $set_store_price_list_prices_request, string $contentType = self::contentTypes['setStorePriceListPrices'][0])
     {
@@ -23377,6 +24413,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -23405,6 +24447,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SetStorePriceListPrices200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -23635,7 +24685,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Collection
+     * @return \Zernio\V2\Model\Collection|\Zernio\V2\Model\Error
      */
     public function updateCollection($account_id, $collection_id, $update_collection_request, string $contentType = self::contentTypes['updateCollection'][0])
     {
@@ -23655,7 +24705,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Collection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Collection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateCollectionWithHttpInfo($account_id, $collection_id, $update_collection_request, string $contentType = self::contentTypes['updateCollection'][0])
     {
@@ -23691,6 +24741,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -23719,6 +24775,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Collection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -23949,7 +25013,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Product
+     * @return \Zernio\V2\Model\Product|\Zernio\V2\Model\Error
      */
     public function updateProduct($account_id, $product_id, $update_product_request, string $contentType = self::contentTypes['updateProduct'][0])
     {
@@ -23969,7 +25033,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Product, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Product|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateProductWithHttpInfo($account_id, $product_id, $update_product_request, string $contentType = self::contentTypes['updateProduct'][0])
     {
@@ -24005,6 +25069,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -24033,6 +25103,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Product',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -24263,7 +25341,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreDiscount
+     * @return \Zernio\V2\Model\StoreDiscount|\Zernio\V2\Model\Error
      */
     public function updateStoreDiscount($account_id, $discount_id, $update_store_discount_request, string $contentType = self::contentTypes['updateStoreDiscount'][0])
     {
@@ -24283,7 +25361,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreDiscount, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreDiscount|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateStoreDiscountWithHttpInfo($account_id, $discount_id, $update_store_discount_request, string $contentType = self::contentTypes['updateStoreDiscount'][0])
     {
@@ -24319,6 +25397,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -24347,6 +25431,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreDiscount',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -24577,7 +25669,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreMetaobject
+     * @return \Zernio\V2\Model\StoreMetaobject|\Zernio\V2\Model\Error
      */
     public function updateStoreMetaobject($account_id, $metaobject_id, $update_store_metaobject_request, string $contentType = self::contentTypes['updateStoreMetaobject'][0])
     {
@@ -24597,7 +25689,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreMetaobject, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreMetaobject|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateStoreMetaobjectWithHttpInfo($account_id, $metaobject_id, $update_store_metaobject_request, string $contentType = self::contentTypes['updateStoreMetaobject'][0])
     {
@@ -24633,6 +25725,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -24661,6 +25759,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreMetaobject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -24891,7 +25997,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreOrder
+     * @return \Zernio\V2\Model\StoreOrder|\Zernio\V2\Model\Error
      */
     public function updateStoreOrder($account_id, $order_id, $update_store_order_request, string $contentType = self::contentTypes['updateStoreOrder'][0])
     {
@@ -24911,7 +26017,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreOrder, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreOrder|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateStoreOrderWithHttpInfo($account_id, $order_id, $update_store_order_request, string $contentType = self::contentTypes['updateStoreOrder'][0])
     {
@@ -24947,6 +26053,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -24975,6 +26087,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreOrder',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -25205,7 +26325,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StorePage
+     * @return \Zernio\V2\Model\StorePage|\Zernio\V2\Model\Error
      */
     public function updateStorePage($account_id, $page_id, $update_store_page_request, string $contentType = self::contentTypes['updateStorePage'][0])
     {
@@ -25225,7 +26345,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StorePage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StorePage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateStorePageWithHttpInfo($account_id, $page_id, $update_store_page_request, string $contentType = self::contentTypes['updateStorePage'][0])
     {
@@ -25261,6 +26381,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -25289,6 +26415,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StorePage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -25519,7 +26653,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreRedirect
+     * @return \Zernio\V2\Model\StoreRedirect|\Zernio\V2\Model\Error
      */
     public function updateStoreRedirect($account_id, $redirect_id, $update_store_redirect_request, string $contentType = self::contentTypes['updateStoreRedirect'][0])
     {
@@ -25539,7 +26673,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreRedirect, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreRedirect|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateStoreRedirectWithHttpInfo($account_id, $redirect_id, $update_store_redirect_request, string $contentType = self::contentTypes['updateStoreRedirect'][0])
     {
@@ -25575,6 +26709,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -25603,6 +26743,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreRedirect',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -25833,7 +26981,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UpdateVariantPrices200Response
+     * @return \Zernio\V2\Model\UpdateVariantPrices200Response|\Zernio\V2\Model\Error
      */
     public function updateVariantPrices($account_id, $product_id, $update_variant_prices_request, string $contentType = self::contentTypes['updateVariantPrices'][0])
     {
@@ -25853,7 +27001,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UpdateVariantPrices200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UpdateVariantPrices200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateVariantPricesWithHttpInfo($account_id, $product_id, $update_variant_prices_request, string $contentType = self::contentTypes['updateVariantPrices'][0])
     {
@@ -25889,6 +27037,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -25917,6 +27071,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UpdateVariantPrices200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -26147,7 +27309,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreMarketingActivity
+     * @return \Zernio\V2\Model\StoreMarketingActivity|\Zernio\V2\Model\Error
      */
     public function upsertStoreMarketingActivity($account_id, $remote_id, $upsert_store_marketing_activity_request, string $contentType = self::contentTypes['upsertStoreMarketingActivity'][0])
     {
@@ -26167,7 +27329,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreMarketingActivity, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreMarketingActivity|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function upsertStoreMarketingActivityWithHttpInfo($account_id, $remote_id, $upsert_store_marketing_activity_request, string $contentType = self::contentTypes['upsertStoreMarketingActivity'][0])
     {
@@ -26203,6 +27365,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -26231,6 +27399,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreMarketingActivity',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -26464,7 +27640,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreOrderEditPreview
+     * @return \Zernio\V2\Model\StoreOrderEditPreview|\Zernio\V2\Model\Error
      */
     public function validateStoreOrderEdit($account_id, $order_id, $validate_store_order_edit_request, string $contentType = self::contentTypes['validateStoreOrderEdit'][0])
     {
@@ -26484,7 +27660,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreOrderEditPreview, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreOrderEditPreview|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function validateStoreOrderEditWithHttpInfo($account_id, $order_id, $validate_store_order_edit_request, string $contentType = self::contentTypes['validateStoreOrderEdit'][0])
     {
@@ -26520,6 +27696,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -26548,6 +27730,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreOrderEditPreview',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -26778,7 +27968,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StoreRefundPreview
+     * @return \Zernio\V2\Model\StoreRefundPreview|\Zernio\V2\Model\Error
      */
     public function validateStoreOrderRefund($account_id, $order_id, $validate_store_order_refund_request, string $contentType = self::contentTypes['validateStoreOrderRefund'][0])
     {
@@ -26798,7 +27988,7 @@ class CommerceApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StoreRefundPreview, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StoreRefundPreview|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function validateStoreOrderRefundWithHttpInfo($account_id, $order_id, $validate_store_order_refund_request, string $contentType = self::contentTypes['validateStoreOrderRefund'][0])
     {
@@ -26834,6 +28024,12 @@ class CommerceApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -26862,6 +28058,14 @@ class CommerceApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StoreRefundPreview',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

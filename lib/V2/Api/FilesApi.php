@@ -160,7 +160,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\File
+     * @return \Zernio\V2\Model\File|\Zernio\V2\Model\Error
      */
     public function createFileFolder($create_file_folder_request, $idempotency_key = null, string $contentType = self::contentTypes['createFileFolder'][0])
     {
@@ -179,7 +179,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\File, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\File|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createFileFolderWithHttpInfo($create_file_folder_request, $idempotency_key = null, string $contentType = self::contentTypes['createFileFolder'][0])
     {
@@ -215,6 +215,12 @@ class FilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -243,6 +249,14 @@ class FilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\File',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -447,7 +461,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\FileShareLink
+     * @return \Zernio\V2\Model\FileShareLink|\Zernio\V2\Model\Error
      */
     public function createFileShareLink($file_id, $import_email_signatures_request, string $contentType = self::contentTypes['createFileShareLink'][0])
     {
@@ -466,7 +480,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\FileShareLink, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\FileShareLink|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createFileShareLinkWithHttpInfo($file_id, $import_email_signatures_request, string $contentType = self::contentTypes['createFileShareLink'][0])
     {
@@ -502,6 +516,12 @@ class FilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -530,6 +550,14 @@ class FilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\FileShareLink',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -743,7 +771,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PickerSession
+     * @return \Zernio\V2\Model\PickerSession|\Zernio\V2\Model\Error
      */
     public function createPickerSession($create_picker_session_request, string $contentType = self::contentTypes['createPickerSession'][0])
     {
@@ -761,7 +789,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PickerSession, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PickerSession|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPickerSessionWithHttpInfo($create_picker_session_request, string $contentType = self::contentTypes['createPickerSession'][0])
     {
@@ -797,6 +825,12 @@ class FilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -825,6 +859,14 @@ class FilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PickerSession',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1015,7 +1057,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TrashedFile
+     * @return \Zernio\V2\Model\TrashedFile|\Zernio\V2\Model\Error
      */
     public function deleteFile($file_id, $account_id, string $contentType = self::contentTypes['deleteFile'][0])
     {
@@ -1034,7 +1076,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TrashedFile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TrashedFile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteFileWithHttpInfo($file_id, $account_id, string $contentType = self::contentTypes['deleteFile'][0])
     {
@@ -1070,6 +1112,12 @@ class FilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1098,6 +1146,14 @@ class FilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TrashedFile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1314,7 +1370,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \SplFileObject
+     * @return \SplFileObject|\Zernio\V2\Model\Error
      */
     public function downloadFile($file_id, $account_id, string $contentType = self::contentTypes['downloadFile'][0])
     {
@@ -1333,7 +1389,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \SplFileObject, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function downloadFileWithHttpInfo($file_id, $account_id, string $contentType = self::contentTypes['downloadFile'][0])
     {
@@ -1369,6 +1425,12 @@ class FilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1397,6 +1459,14 @@ class FilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\SplFileObject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1546,7 +1616,7 @@ class FilesApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/octet-stream', ],
+            ['application/octet-stream', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -1613,7 +1683,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\File
+     * @return \Zernio\V2\Model\File|\Zernio\V2\Model\Error
      */
     public function getFile($file_id, $account_id, string $contentType = self::contentTypes['getFile'][0])
     {
@@ -1632,7 +1702,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\File, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\File|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getFileWithHttpInfo($file_id, $account_id, string $contentType = self::contentTypes['getFile'][0])
     {
@@ -1668,6 +1738,12 @@ class FilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1696,6 +1772,14 @@ class FilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\File',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1915,7 +1999,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListFiles200Response
+     * @return \Zernio\V2\Model\ListFiles200Response|\Zernio\V2\Model\Error
      */
     public function listFiles($account_id, $folder_id = null, $q = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listFiles'][0])
     {
@@ -1937,7 +2021,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListFiles200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListFiles200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listFilesWithHttpInfo($account_id, $folder_id = null, $q = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listFiles'][0])
     {
@@ -1973,6 +2057,12 @@ class FilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2001,6 +2091,14 @@ class FilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListFiles200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2266,7 +2364,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\File
+     * @return \Zernio\V2\Model\File|\Zernio\V2\Model\Error
      */
     public function updateFile($file_id, $update_file_request, string $contentType = self::contentTypes['updateFile'][0])
     {
@@ -2285,7 +2383,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\File, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\File|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateFileWithHttpInfo($file_id, $update_file_request, string $contentType = self::contentTypes['updateFile'][0])
     {
@@ -2321,6 +2419,12 @@ class FilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2349,6 +2453,14 @@ class FilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\File',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2563,7 +2675,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\File
+     * @return \Zernio\V2\Model\File|\Zernio\V2\Model\Error
      */
     public function uploadFile($upload_file_request, $idempotency_key = null, string $contentType = self::contentTypes['uploadFile'][0])
     {
@@ -2582,7 +2694,7 @@ class FilesApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\File, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\File|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function uploadFileWithHttpInfo($upload_file_request, $idempotency_key = null, string $contentType = self::contentTypes['uploadFile'][0])
     {
@@ -2618,6 +2730,12 @@ class FilesApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2646,6 +2764,14 @@ class FilesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\File',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

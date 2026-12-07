@@ -166,7 +166,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BroadcastRecipientsAdded
+     * @return \Zernio\V2\Model\BroadcastRecipientsAdded|\Zernio\V2\Model\Error
      */
     public function addBroadcastRecipients($broadcast_id, $create_broadcast_request_recipients, string $contentType = self::contentTypes['addBroadcastRecipients'][0])
     {
@@ -185,7 +185,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BroadcastRecipientsAdded, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BroadcastRecipientsAdded|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addBroadcastRecipientsWithHttpInfo($broadcast_id, $create_broadcast_request_recipients, string $contentType = self::contentTypes['addBroadcastRecipients'][0])
     {
@@ -221,6 +221,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -249,6 +255,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BroadcastRecipientsAdded',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -456,7 +470,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Broadcast
+     * @return \Zernio\V2\Model\Broadcast|\Zernio\V2\Model\Error
      */
     public function cancelBroadcast($broadcast_id, string $contentType = self::contentTypes['cancelBroadcast'][0])
     {
@@ -474,7 +488,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Broadcast, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Broadcast|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function cancelBroadcastWithHttpInfo($broadcast_id, string $contentType = self::contentTypes['cancelBroadcast'][0])
     {
@@ -510,6 +524,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -538,6 +558,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Broadcast',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -729,7 +757,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatedBroadcast|\Zernio\V2\Model\CreatedBroadcast
+     * @return \Zernio\V2\Model\CreatedBroadcast|\Zernio\V2\Model\CreatedBroadcast|\Zernio\V2\Model\Error
      */
     public function createBroadcast($create_broadcast_request, $idempotency_key = null, string $contentType = self::contentTypes['createBroadcast'][0])
     {
@@ -748,7 +776,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatedBroadcast|\Zernio\V2\Model\CreatedBroadcast, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatedBroadcast|\Zernio\V2\Model\CreatedBroadcast|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBroadcastWithHttpInfo($create_broadcast_request, $idempotency_key = null, string $contentType = self::contentTypes['createBroadcast'][0])
     {
@@ -790,6 +818,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -826,6 +860,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatedBroadcast',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1031,7 +1073,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BroadcastRecipientImportJob
+     * @return \Zernio\V2\Model\BroadcastRecipientImportJob|\Zernio\V2\Model\Error
      */
     public function createBroadcastRecipientImport($broadcast_id, $create_broadcast_recipient_import_request, $idempotency_key = null, string $contentType = self::contentTypes['createBroadcastRecipientImport'][0])
     {
@@ -1051,7 +1093,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BroadcastRecipientImportJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BroadcastRecipientImportJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBroadcastRecipientImportWithHttpInfo($broadcast_id, $create_broadcast_recipient_import_request, $idempotency_key = null, string $contentType = self::contentTypes['createBroadcastRecipientImport'][0])
     {
@@ -1087,6 +1129,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1115,6 +1163,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BroadcastRecipientImportJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1336,7 +1392,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailDraft200Response
+     * @return \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error
      */
     public function deleteBroadcast($broadcast_id, string $contentType = self::contentTypes['deleteBroadcast'][0])
     {
@@ -1354,7 +1410,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBroadcastWithHttpInfo($broadcast_id, string $contentType = self::contentTypes['deleteBroadcast'][0])
     {
@@ -1390,6 +1446,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1418,6 +1480,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailDraft200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1608,7 +1678,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Broadcast
+     * @return \Zernio\V2\Model\Broadcast|\Zernio\V2\Model\Error
      */
     public function getBroadcast($broadcast_id, string $contentType = self::contentTypes['getBroadcast'][0])
     {
@@ -1626,7 +1696,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Broadcast, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Broadcast|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBroadcastWithHttpInfo($broadcast_id, string $contentType = self::contentTypes['getBroadcast'][0])
     {
@@ -1662,6 +1732,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1690,6 +1766,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Broadcast',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1883,7 +1967,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBroadcastRecipients200Response
+     * @return \Zernio\V2\Model\ListBroadcastRecipients200Response|\Zernio\V2\Model\Error
      */
     public function listBroadcastRecipients($broadcast_id, $limit = 50, $cursor = null, $status = null, string $contentType = self::contentTypes['listBroadcastRecipients'][0])
     {
@@ -1904,7 +1988,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBroadcastRecipients200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBroadcastRecipients200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBroadcastRecipientsWithHttpInfo($broadcast_id, $limit = 50, $cursor = null, $status = null, string $contentType = self::contentTypes['listBroadcastRecipients'][0])
     {
@@ -1940,6 +2024,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1968,6 +2058,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBroadcastRecipients200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2210,7 +2308,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBroadcasts200Response
+     * @return \Zernio\V2\Model\ListBroadcasts200Response|\Zernio\V2\Model\Error
      */
     public function listBroadcasts($limit = 50, $cursor = null, $profile_id = null, $status = null, $platform = null, string $contentType = self::contentTypes['listBroadcasts'][0])
     {
@@ -2232,7 +2330,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBroadcasts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBroadcasts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBroadcastsWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, $status = null, $platform = null, string $contentType = self::contentTypes['listBroadcasts'][0])
     {
@@ -2268,6 +2366,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2296,6 +2400,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBroadcasts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2543,7 +2655,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Broadcast
+     * @return \Zernio\V2\Model\Broadcast|\Zernio\V2\Model\Error
      */
     public function scheduleBroadcast($broadcast_id, $schedule_broadcast_request, string $contentType = self::contentTypes['scheduleBroadcast'][0])
     {
@@ -2562,7 +2674,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Broadcast, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Broadcast|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function scheduleBroadcastWithHttpInfo($broadcast_id, $schedule_broadcast_request, string $contentType = self::contentTypes['scheduleBroadcast'][0])
     {
@@ -2598,6 +2710,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2626,6 +2744,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Broadcast',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2834,7 +2960,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BroadcastSendJob
+     * @return \Zernio\V2\Model\BroadcastSendJob|\Zernio\V2\Model\Error
      */
     public function sendBroadcast($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['sendBroadcast'][0])
     {
@@ -2853,7 +2979,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BroadcastSendJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BroadcastSendJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function sendBroadcastWithHttpInfo($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['sendBroadcast'][0])
     {
@@ -2889,6 +3015,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2917,6 +3049,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BroadcastSendJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3122,7 +3262,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Broadcast
+     * @return \Zernio\V2\Model\Broadcast|\Zernio\V2\Model\Error
      */
     public function updateBroadcast($broadcast_id, $update_broadcast_request, string $contentType = self::contentTypes['updateBroadcast'][0])
     {
@@ -3141,7 +3281,7 @@ class BroadcastsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Broadcast, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Broadcast|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBroadcastWithHttpInfo($broadcast_id, $update_broadcast_request, string $contentType = self::contentTypes['updateBroadcast'][0])
     {
@@ -3177,6 +3317,12 @@ class BroadcastsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3205,6 +3351,14 @@ class BroadcastsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Broadcast',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

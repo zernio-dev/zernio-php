@@ -57,7 +57,7 @@ class InstagramHashtagResearch implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $openAPITypes = [
-        'hashtag' => '\Zernio\V2\Model\UpdateCreative200Response',
+        'hashtag' => '\Zernio\V2\Model\InstagramHashtagResearchHashtag',
         'top_media' => '\Zernio\V2\Model\InstagramHashtagMedia[]',
         'recent_media' => '\Zernio\V2\Model\InstagramHashtagMedia[]',
         'recently_searched_count' => 'int',
@@ -85,7 +85,7 @@ class InstagramHashtagResearch implements ModelInterface, ArrayAccess, \JsonSeri
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'hashtag' => false,
+        'hashtag' => true,
         'top_media' => false,
         'recent_media' => false,
         'recently_searched_count' => true,
@@ -302,8 +302,8 @@ class InstagramHashtagResearch implements ModelInterface, ArrayAccess, \JsonSeri
     {
         $invalidProperties = [];
 
-        if ($this->container['hashtag'] === null) {
-            $invalidProperties[] = "'hashtag' can't be null";
+        if ($this->container['hashtag'] === null && !$this->isNullableSetToNull('hashtag')) {
+            $invalidProperties[] = "'hashtag' is required";
         }
         if ($this->container['top_media'] === null) {
             $invalidProperties[] = "'top_media' can't be null";
@@ -351,7 +351,7 @@ class InstagramHashtagResearch implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets hashtag
      *
-     * @return \Zernio\V2\Model\UpdateCreative200Response
+     * @return \Zernio\V2\Model\InstagramHashtagResearchHashtag|null
      */
     public function getHashtag()
     {
@@ -361,14 +361,21 @@ class InstagramHashtagResearch implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets hashtag
      *
-     * @param \Zernio\V2\Model\UpdateCreative200Response $hashtag hashtag
+     * @param \Zernio\V2\Model\InstagramHashtagResearchHashtag|null $hashtag hashtag
      *
      * @return self
      */
     public function setHashtag($hashtag)
     {
         if (is_null($hashtag)) {
-            throw new \InvalidArgumentException('non-nullable hashtag cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'hashtag');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('hashtag', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['hashtag'] = $hashtag;
 

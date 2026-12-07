@@ -145,7 +145,7 @@ class ReviewsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Review
+     * @return \Zernio\V2\Model\Review|\Zernio\V2\Model\Error
      */
     public function createReviewReply($review_id, $create_review_reply_request, string $contentType = self::contentTypes['createReviewReply'][0])
     {
@@ -164,7 +164,7 @@ class ReviewsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Review, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Review|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createReviewReplyWithHttpInfo($review_id, $create_review_reply_request, string $contentType = self::contentTypes['createReviewReply'][0])
     {
@@ -200,6 +200,12 @@ class ReviewsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -228,6 +234,14 @@ class ReviewsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Review',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -438,7 +452,7 @@ class ReviewsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Review
+     * @return \Zernio\V2\Model\Review|\Zernio\V2\Model\Error
      */
     public function deleteReviewReply($review_id, string $contentType = self::contentTypes['deleteReviewReply'][0])
     {
@@ -456,7 +470,7 @@ class ReviewsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Review, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Review|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteReviewReplyWithHttpInfo($review_id, string $contentType = self::contentTypes['deleteReviewReply'][0])
     {
@@ -492,6 +506,12 @@ class ReviewsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -520,6 +540,14 @@ class ReviewsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Review',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -713,7 +741,7 @@ class ReviewsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Review
+     * @return \Zernio\V2\Model\Review|\Zernio\V2\Model\Error
      */
     public function getReview($review_id, string $contentType = self::contentTypes['getReview'][0])
     {
@@ -731,7 +759,7 @@ class ReviewsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Review, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Review|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getReviewWithHttpInfo($review_id, string $contentType = self::contentTypes['getReview'][0])
     {
@@ -767,6 +795,12 @@ class ReviewsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -795,6 +829,14 @@ class ReviewsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Review',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -998,7 +1040,7 @@ class ReviewsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListReviews200Response
+     * @return \Zernio\V2\Model\ListReviews200Response|\Zernio\V2\Model\Error
      */
     public function listReviews($limit = 50, $cursor = null, $account_id = null, $locations = null, $profile_id = null, $min_rating = null, $max_rating = null, $has_reply = null, $platform = null, $recommendation = null, $include = null, string $contentType = self::contentTypes['listReviews'][0])
     {
@@ -1026,7 +1068,7 @@ class ReviewsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListReviews200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListReviews200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listReviewsWithHttpInfo($limit = 50, $cursor = null, $account_id = null, $locations = null, $profile_id = null, $min_rating = null, $max_rating = null, $has_reply = null, $platform = null, $recommendation = null, $include = null, string $contentType = self::contentTypes['listReviews'][0])
     {
@@ -1062,6 +1104,12 @@ class ReviewsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1090,6 +1138,14 @@ class ReviewsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListReviews200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

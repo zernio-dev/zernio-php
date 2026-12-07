@@ -140,7 +140,7 @@ class ExternalPostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ExternalPostsSyncJob
+     * @return \Zernio\V2\Model\ExternalPostsSyncJob|\Zernio\V2\Model\Error
      */
     public function createExternalPostsSync($account_id, $create_external_posts_sync_request, $idempotency_key = null, string $contentType = self::contentTypes['createExternalPostsSync'][0])
     {
@@ -160,7 +160,7 @@ class ExternalPostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ExternalPostsSyncJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ExternalPostsSyncJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createExternalPostsSyncWithHttpInfo($account_id, $create_external_posts_sync_request, $idempotency_key = null, string $contentType = self::contentTypes['createExternalPostsSync'][0])
     {
@@ -196,6 +196,12 @@ class ExternalPostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -224,6 +230,14 @@ class ExternalPostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ExternalPostsSyncJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -448,7 +462,7 @@ class ExternalPostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListExternalPosts200Response
+     * @return \Zernio\V2\Model\ListExternalPosts200Response|\Zernio\V2\Model\Error
      */
     public function listExternalPosts($account_id, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listExternalPosts'][0])
     {
@@ -469,7 +483,7 @@ class ExternalPostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListExternalPosts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListExternalPosts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listExternalPostsWithHttpInfo($account_id, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listExternalPosts'][0])
     {
@@ -505,6 +519,12 @@ class ExternalPostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -533,6 +553,14 @@ class ExternalPostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListExternalPosts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

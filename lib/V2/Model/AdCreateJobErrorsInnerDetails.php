@@ -59,7 +59,7 @@ class AdCreateJobErrorsInnerDetails implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $openAPITypes = [
         'stage' => 'string',
-        'created_objects' => '\Zernio\V2\Model\AdCreateJobErrorsInnerDetailsCreatedObjectsInner[]'
+        'created_objects' => '\Zernio\V2\Model\ErrorErrorDetailsAnyOf8CreatedObjectsInner[]'
     ];
 
     /**
@@ -377,7 +377,7 @@ class AdCreateJobErrorsInnerDetails implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets created_objects
      *
-     * @return \Zernio\V2\Model\AdCreateJobErrorsInnerDetailsCreatedObjectsInner[]
+     * @return \Zernio\V2\Model\ErrorErrorDetailsAnyOf8CreatedObjectsInner[]
      */
     public function getCreatedObjects()
     {
@@ -387,7 +387,7 @@ class AdCreateJobErrorsInnerDetails implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets created_objects
      *
-     * @param \Zernio\V2\Model\AdCreateJobErrorsInnerDetailsCreatedObjectsInner[] $created_objects Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
+     * @param \Zernio\V2\Model\ErrorErrorDetailsAnyOf8CreatedObjectsInner[] $created_objects Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
      *
      * @return self
      */

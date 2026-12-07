@@ -60,7 +60,7 @@ class VerifiedKey implements ModelInterface, ArrayAccess, \JsonSerializable
         'key' => '\Zernio\V2\Model\VerifiedKeyKey',
         'user' => '\Zernio\V2\Model\VerifiedKeyUser',
         'team' => '\Zernio\V2\Model\VerifiedKeyTeam',
-        'workspace' => '\Zernio\V2\Model\VerifiedKeyWorkspace',
+        'workspace' => '\Zernio\V2\Model\InstagramHashtagResearchHashtag',
         'limits' => '\Zernio\V2\Model\VerifiedKeyLimits'
     ];
 
@@ -416,7 +416,7 @@ class VerifiedKey implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets workspace
      *
-     * @return \Zernio\V2\Model\VerifiedKeyWorkspace|null
+     * @return \Zernio\V2\Model\InstagramHashtagResearchHashtag|null
      */
     public function getWorkspace()
     {
@@ -426,7 +426,7 @@ class VerifiedKey implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets workspace
      *
-     * @param \Zernio\V2\Model\VerifiedKeyWorkspace|null $workspace workspace
+     * @param \Zernio\V2\Model\InstagramHashtagResearchHashtag|null $workspace workspace
      *
      * @return self
      */

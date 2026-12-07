@@ -142,7 +142,7 @@ class VerifyApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatedVerification
+     * @return \Zernio\V2\Model\CreatedVerification|\Zernio\V2\Model\Error
      */
     public function createVerification($create_verification_request, $idempotency_key = null, string $contentType = self::contentTypes['createVerification'][0])
     {
@@ -161,7 +161,7 @@ class VerifyApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatedVerification, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatedVerification|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createVerificationWithHttpInfo($create_verification_request, $idempotency_key = null, string $contentType = self::contentTypes['createVerification'][0])
     {
@@ -197,6 +197,12 @@ class VerifyApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -225,6 +231,14 @@ class VerifyApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatedVerification',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -429,7 +443,7 @@ class VerifyApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\VerificationCheck
+     * @return \Zernio\V2\Model\VerificationCheck|\Zernio\V2\Model\Error
      */
     public function createVerificationCheck($verification_id, $create_verification_check_request, string $contentType = self::contentTypes['createVerificationCheck'][0])
     {
@@ -448,7 +462,7 @@ class VerifyApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\VerificationCheck, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\VerificationCheck|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createVerificationCheckWithHttpInfo($verification_id, $create_verification_check_request, string $contentType = self::contentTypes['createVerificationCheck'][0])
     {
@@ -484,6 +498,12 @@ class VerifyApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -512,6 +532,14 @@ class VerifyApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\VerificationCheck',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -719,7 +747,7 @@ class VerifyApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Verification
+     * @return \Zernio\V2\Model\Verification|\Zernio\V2\Model\Error
      */
     public function getVerification($verification_id, string $contentType = self::contentTypes['getVerification'][0])
     {
@@ -737,7 +765,7 @@ class VerifyApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Verification, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Verification|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getVerificationWithHttpInfo($verification_id, string $contentType = self::contentTypes['getVerification'][0])
     {
@@ -773,6 +801,12 @@ class VerifyApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -801,6 +835,14 @@ class VerifyApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Verification',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

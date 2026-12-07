@@ -196,7 +196,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CampaignResultsUploadJob
+     * @return \Zernio\V2\Model\CampaignResultsUploadJob|\Zernio\V2\Model\Error
      */
     public function createCampaignResultsUpload($create_campaign_results_upload_request, $idempotency_key = null, string $contentType = self::contentTypes['createCampaignResultsUpload'][0])
     {
@@ -215,7 +215,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CampaignResultsUploadJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CampaignResultsUploadJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCampaignResultsUploadWithHttpInfo($create_campaign_results_upload_request, $idempotency_key = null, string $contentType = self::contentTypes['createCampaignResultsUpload'][0])
     {
@@ -251,6 +251,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -279,6 +285,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CampaignResultsUploadJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -483,7 +497,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MetricReportJob
+     * @return \Zernio\V2\Model\MetricReportJob|\Zernio\V2\Model\Error
      */
     public function createMetricReport($create_metric_report_request, $idempotency_key = null, string $contentType = self::contentTypes['createMetricReport'][0])
     {
@@ -502,7 +516,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MetricReportJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MetricReportJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createMetricReportWithHttpInfo($create_metric_report_request, $idempotency_key = null, string $contentType = self::contentTypes['createMetricReport'][0])
     {
@@ -538,6 +552,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -566,6 +586,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MetricReportJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -779,7 +807,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetAccountMetrics200Response
+     * @return \Zernio\V2\Model\GetAccountMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getAccountMetrics($account_id = null, $profile_id = null, $metrics = null, $group_by = null, $from_date = null, $to_date = null, $platform = null, $granularity = 'total', $attribution = 'publish', $limit = 50, $cursor = null, string $contentType = self::contentTypes['getAccountMetrics'][0])
     {
@@ -807,7 +835,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetAccountMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetAccountMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAccountMetricsWithHttpInfo($account_id = null, $profile_id = null, $metrics = null, $group_by = null, $from_date = null, $to_date = null, $platform = null, $granularity = 'total', $attribution = 'publish', $limit = 50, $cursor = null, string $contentType = self::contentTypes['getAccountMetrics'][0])
     {
@@ -843,6 +871,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -871,6 +905,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetAccountMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1220,7 +1262,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetAdAccountMetrics200Response
+     * @return \Zernio\V2\Model\GetAdAccountMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getAdAccountMetrics($from_date, $to_date, $ad_account_id = null, $granularity = null, $goal = null, $compare = null, $model = null, $connection_id = null, string $contentType = self::contentTypes['getAdAccountMetrics'][0])
     {
@@ -1245,7 +1287,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetAdAccountMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetAdAccountMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAdAccountMetricsWithHttpInfo($from_date, $to_date, $ad_account_id = null, $granularity = null, $goal = null, $compare = null, $model = null, $connection_id = null, string $contentType = self::contentTypes['getAdAccountMetrics'][0])
     {
@@ -1281,6 +1323,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1309,6 +1357,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetAdAccountMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1614,7 +1670,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetAdMetrics200Response
+     * @return \Zernio\V2\Model\GetAdMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getAdMetrics($ad_id, $granularity = 'total', $from_date = null, $to_date = null, $breakdowns = null, $attribution_windows = null, string $contentType = self::contentTypes['getAdMetrics'][0])
     {
@@ -1637,7 +1693,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetAdMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetAdMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAdMetricsWithHttpInfo($ad_id, $granularity = 'total', $from_date = null, $to_date = null, $breakdowns = null, $attribution_windows = null, string $contentType = self::contentTypes['getAdMetrics'][0])
     {
@@ -1673,6 +1729,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1701,6 +1763,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetAdMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1979,7 +2049,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetAdSetMetrics200Response
+     * @return \Zernio\V2\Model\GetAdSetMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getAdSetMetrics($from_date, $to_date, $metrics, $limit = 50, $cursor = null, $ad_set_id = null, $campaign_id = null, $granularity = 'total', string $contentType = self::contentTypes['getAdSetMetrics'][0])
     {
@@ -2004,7 +2074,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetAdSetMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetAdSetMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAdSetMetricsWithHttpInfo($from_date, $to_date, $metrics, $limit = 50, $cursor = null, $ad_set_id = null, $campaign_id = null, $granularity = 'total', string $contentType = self::contentTypes['getAdSetMetrics'][0])
     {
@@ -2040,6 +2110,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2068,6 +2144,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetAdSetMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2394,7 +2478,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetCampaignMetrics200Response
+     * @return \Zernio\V2\Model\GetCampaignMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getCampaignMetrics($from_date, $to_date, $limit = 50, $cursor = null, $campaign_id = null, $metrics = null, $granularity = 'total', $breakdowns = null, $model = null, string $contentType = self::contentTypes['getCampaignMetrics'][0])
     {
@@ -2420,7 +2504,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetCampaignMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetCampaignMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCampaignMetricsWithHttpInfo($from_date, $to_date, $limit = 50, $cursor = null, $campaign_id = null, $metrics = null, $granularity = 'total', $breakdowns = null, $model = null, string $contentType = self::contentTypes['getCampaignMetrics'][0])
     {
@@ -2456,6 +2540,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2484,6 +2574,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetCampaignMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2816,7 +2914,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetCreatorCampaignMetrics200Response
+     * @return \Zernio\V2\Model\GetCreatorCampaignMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getCreatorCampaignMetrics($campaign_id, $limit = 50, $cursor = null, $group_by = 'campaign', $include = null, $from_date = null, $to_date = null, $rank_by = null, string $contentType = self::contentTypes['getCreatorCampaignMetrics'][0])
     {
@@ -2841,7 +2939,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetCreatorCampaignMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetCreatorCampaignMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCreatorCampaignMetricsWithHttpInfo($campaign_id, $limit = 50, $cursor = null, $group_by = 'campaign', $include = null, $from_date = null, $to_date = null, $rank_by = null, string $contentType = self::contentTypes['getCreatorCampaignMetrics'][0])
     {
@@ -2877,6 +2975,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2905,6 +3009,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetCreatorCampaignMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3206,7 +3318,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetEventsDaily200Response
+     * @return \Zernio\V2\Model\GetEventsDaily200Response|\Zernio\V2\Model\Error
      */
     public function getEventsDaily($profile_id, $period = '7d', $event_name = null, $sources = null, $platform = null, string $contentType = self::contentTypes['getEventsDaily'][0])
     {
@@ -3228,7 +3340,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetEventsDaily200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetEventsDaily200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getEventsDailyWithHttpInfo($profile_id, $period = '7d', $event_name = null, $sources = null, $platform = null, string $contentType = self::contentTypes['getEventsDaily'][0])
     {
@@ -3264,6 +3376,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3292,6 +3410,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetEventsDaily200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3551,7 +3677,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetEventsDeliveryAccuracy200Response
+     * @return \Zernio\V2\Model\GetEventsDeliveryAccuracy200Response|\Zernio\V2\Model\Error
      */
     public function getEventsDeliveryAccuracy($profile_id, $period = '7d', string $contentType = self::contentTypes['getEventsDeliveryAccuracy'][0])
     {
@@ -3570,7 +3696,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetEventsDeliveryAccuracy200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetEventsDeliveryAccuracy200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getEventsDeliveryAccuracyWithHttpInfo($profile_id, $period = '7d', string $contentType = self::contentTypes['getEventsDeliveryAccuracy'][0])
     {
@@ -3606,6 +3732,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3634,6 +3766,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetEventsDeliveryAccuracy200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3838,7 +3978,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetEventsOverview200Response
+     * @return \Zernio\V2\Model\GetEventsOverview200Response|\Zernio\V2\Model\Error
      */
     public function getEventsOverview($profile_id, string $contentType = self::contentTypes['getEventsOverview'][0])
     {
@@ -3856,7 +3996,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetEventsOverview200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetEventsOverview200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getEventsOverviewWithHttpInfo($profile_id, string $contentType = self::contentTypes['getEventsOverview'][0])
     {
@@ -3892,6 +4032,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3920,6 +4066,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetEventsOverview200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4124,7 +4278,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetInboxMetrics200Response
+     * @return \Zernio\V2\Model\GetInboxMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getInboxMetrics($conversation_id = null, $account_id = null, $profile_id = null, $metrics = null, $group_by = null, $from_date = null, $to_date = null, $platform = null, $source = null, $granularity = 'total', $sort = null, $include = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInboxMetrics'][0])
     {
@@ -4155,7 +4309,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetInboxMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetInboxMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getInboxMetricsWithHttpInfo($conversation_id = null, $account_id = null, $profile_id = null, $metrics = null, $group_by = null, $from_date = null, $to_date = null, $platform = null, $source = null, $granularity = 'total', $sort = null, $include = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['getInboxMetrics'][0])
     {
@@ -4191,6 +4345,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4219,6 +4379,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetInboxMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4631,7 +4799,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetInsightsMetrics200Response
+     * @return \Zernio\V2\Model\GetInsightsMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getInsightsMetrics($account_id, $metrics = null, $platform_post_id = null, $granularity = null, $group_by = null, $breakdown = null, $timeframe = null, $cursor = null, $limit = null, $from_date = null, $to_date = null, string $contentType = self::contentTypes['getInsightsMetrics'][0])
     {
@@ -4659,7 +4827,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetInsightsMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetInsightsMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getInsightsMetricsWithHttpInfo($account_id, $metrics = null, $platform_post_id = null, $granularity = null, $group_by = null, $breakdown = null, $timeframe = null, $cursor = null, $limit = null, $from_date = null, $to_date = null, string $contentType = self::contentTypes['getInsightsMetrics'][0])
     {
@@ -4695,6 +4863,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4723,6 +4897,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetInsightsMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5076,7 +5258,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PlatformQueryPage
+     * @return \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error
      */
     public function getJobResult($job_id, $limit = 500, $cursor = null, string $contentType = self::contentTypes['getJobResult'][0])
     {
@@ -5096,7 +5278,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PlatformQueryPage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getJobResultWithHttpInfo($job_id, $limit = 500, $cursor = null, string $contentType = self::contentTypes['getJobResult'][0])
     {
@@ -5132,6 +5314,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5160,6 +5348,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PlatformQueryPage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5389,7 +5585,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetMetricsCatalog200Response
+     * @return \Zernio\V2\Model\GetMetricsCatalog200Response|\Zernio\V2\Model\Error
      */
     public function getMetricsCatalog($entity = null, $platform = null, string $contentType = self::contentTypes['getMetricsCatalog'][0])
     {
@@ -5408,7 +5604,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetMetricsCatalog200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetMetricsCatalog200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getMetricsCatalogWithHttpInfo($entity = null, $platform = null, string $contentType = self::contentTypes['getMetricsCatalog'][0])
     {
@@ -5444,6 +5640,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5472,6 +5674,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetMetricsCatalog200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5685,7 +5895,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPostMetrics200Response
+     * @return \Zernio\V2\Model\GetPostMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getPostMetrics($post_id = null, $platform_post_id = null, $account_id = null, $profile_id = null, $metrics = null, $group_by = null, $from_date = null, $to_date = null, $platform = null, $granularity = 'total', $origin = null, $sort = null, $include = null, $changed_since = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['getPostMetrics'][0])
     {
@@ -5718,7 +5928,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPostMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPostMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPostMetricsWithHttpInfo($post_id = null, $platform_post_id = null, $account_id = null, $profile_id = null, $metrics = null, $group_by = null, $from_date = null, $to_date = null, $platform = null, $granularity = 'total', $origin = null, $sort = null, $include = null, $changed_since = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['getPostMetrics'][0])
     {
@@ -5754,6 +5964,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5782,6 +5998,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPostMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6213,7 +6437,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetTrackingMetrics200Response
+     * @return \Zernio\V2\Model\GetTrackingMetrics200Response|\Zernio\V2\Model\Error
      */
     public function getTrackingMetrics($from_date, $to_date, $ad_account_id = null, $account_id = null, $connection_id = null, $destination_id = null, $granularity = 'total', string $contentType = self::contentTypes['getTrackingMetrics'][0])
     {
@@ -6237,7 +6461,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetTrackingMetrics200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetTrackingMetrics200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTrackingMetricsWithHttpInfo($from_date, $to_date, $ad_account_id = null, $account_id = null, $connection_id = null, $destination_id = null, $granularity = 'total', string $contentType = self::contentTypes['getTrackingMetrics'][0])
     {
@@ -6273,6 +6497,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6301,6 +6531,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetTrackingMetrics200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6588,7 +6826,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PlatformQueryPage
+     * @return \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error
      */
     public function queryGoogleAds($query_google_ads_request, string $contentType = self::contentTypes['queryGoogleAds'][0])
     {
@@ -6606,7 +6844,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PlatformQueryPage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function queryGoogleAdsWithHttpInfo($query_google_ads_request, string $contentType = self::contentTypes['queryGoogleAds'][0])
     {
@@ -6642,6 +6880,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6670,6 +6914,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PlatformQueryPage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6859,7 +7111,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PlatformQueryPage
+     * @return \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error
      */
     public function queryGoogleAnalytics($query_google_analytics_request, string $contentType = self::contentTypes['queryGoogleAnalytics'][0])
     {
@@ -6877,7 +7129,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PlatformQueryPage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function queryGoogleAnalyticsWithHttpInfo($query_google_analytics_request, string $contentType = self::contentTypes['queryGoogleAnalytics'][0])
     {
@@ -6913,6 +7165,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6941,6 +7199,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PlatformQueryPage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7130,7 +7396,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PlatformQueryPage
+     * @return \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error
      */
     public function queryMetaAds($query_meta_ads_request, string $contentType = self::contentTypes['queryMetaAds'][0])
     {
@@ -7148,7 +7414,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PlatformQueryPage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function queryMetaAdsWithHttpInfo($query_meta_ads_request, string $contentType = self::contentTypes['queryMetaAds'][0])
     {
@@ -7184,6 +7450,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7212,6 +7484,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PlatformQueryPage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7401,7 +7681,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PlatformQueryPage
+     * @return \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error
      */
     public function queryTikTokAds($query_tik_tok_ads_request, string $contentType = self::contentTypes['queryTikTokAds'][0])
     {
@@ -7419,7 +7699,7 @@ class MetricsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PlatformQueryPage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PlatformQueryPage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function queryTikTokAdsWithHttpInfo($query_tik_tok_ads_request, string $contentType = self::contentTypes['queryTikTokAds'][0])
     {
@@ -7455,6 +7735,12 @@ class MetricsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7483,6 +7769,14 @@ class MetricsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PlatformQueryPage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

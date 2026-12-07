@@ -202,7 +202,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessVerification
+     * @return \Zernio\V2\Model\GoogleBusinessVerification|\Zernio\V2\Model\Error
      */
     public function completeGoogleBusinessVerification($account_id, $location_id, $verification_id, $complete_google_business_verification_request, $idempotency_key = null, string $contentType = self::contentTypes['completeGoogleBusinessVerification'][0])
     {
@@ -224,7 +224,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessVerification, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessVerification|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function completeGoogleBusinessVerificationWithHttpInfo($account_id, $location_id, $verification_id, $complete_google_business_verification_request, $idempotency_key = null, string $contentType = self::contentTypes['completeGoogleBusinessVerification'][0])
     {
@@ -260,6 +260,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -288,6 +294,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessVerification',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -553,7 +567,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessMediaItem
+     * @return \Zernio\V2\Model\GoogleBusinessMediaItem|\Zernio\V2\Model\Error
      */
     public function createGoogleBusinessMedia($account_id, $location_id, $create_google_business_media_request, string $contentType = self::contentTypes['createGoogleBusinessMedia'][0])
     {
@@ -573,7 +587,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessMediaItem, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessMediaItem|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createGoogleBusinessMediaWithHttpInfo($account_id, $location_id, $create_google_business_media_request, string $contentType = self::contentTypes['createGoogleBusinessMedia'][0])
     {
@@ -609,6 +623,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -637,6 +657,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessMediaItem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -867,7 +895,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessPlaceAction
+     * @return \Zernio\V2\Model\GoogleBusinessPlaceAction|\Zernio\V2\Model\Error
      */
     public function createGoogleBusinessPlaceAction($account_id, $location_id, $create_google_business_place_action_request, string $contentType = self::contentTypes['createGoogleBusinessPlaceAction'][0])
     {
@@ -887,7 +915,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessPlaceAction, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessPlaceAction|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createGoogleBusinessPlaceActionWithHttpInfo($account_id, $location_id, $create_google_business_place_action_request, string $contentType = self::contentTypes['createGoogleBusinessPlaceAction'][0])
     {
@@ -923,6 +951,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -951,6 +985,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessPlaceAction',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1181,7 +1223,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteGoogleBusinessMedia($account_id, $location_id, $media_id, string $contentType = self::contentTypes['deleteGoogleBusinessMedia'][0])
     {
@@ -1201,7 +1243,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteGoogleBusinessMediaWithHttpInfo($account_id, $location_id, $media_id, string $contentType = self::contentTypes['deleteGoogleBusinessMedia'][0])
     {
@@ -1237,6 +1279,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1265,6 +1313,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1502,7 +1558,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteGoogleBusinessPlaceAction($account_id, $location_id, $place_action_id, string $contentType = self::contentTypes['deleteGoogleBusinessPlaceAction'][0])
     {
@@ -1522,7 +1578,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteGoogleBusinessPlaceActionWithHttpInfo($account_id, $location_id, $place_action_id, string $contentType = self::contentTypes['deleteGoogleBusinessPlaceAction'][0])
     {
@@ -1558,6 +1614,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1586,6 +1648,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1820,7 +1890,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessVerificationOptions
+     * @return \Zernio\V2\Model\GoogleBusinessVerificationOptions|\Zernio\V2\Model\Error
      */
     public function fetchGoogleBusinessVerificationOptions($account_id, $location_id, $fetch_google_business_verification_options_request, string $contentType = self::contentTypes['fetchGoogleBusinessVerificationOptions'][0])
     {
@@ -1840,7 +1910,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessVerificationOptions, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessVerificationOptions|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function fetchGoogleBusinessVerificationOptionsWithHttpInfo($account_id, $location_id, $fetch_google_business_verification_options_request, string $contentType = self::contentTypes['fetchGoogleBusinessVerificationOptions'][0])
     {
@@ -1876,6 +1946,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1904,6 +1980,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessVerificationOptions',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2133,7 +2217,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessAttributes
+     * @return \Zernio\V2\Model\GoogleBusinessAttributes|\Zernio\V2\Model\Error
      */
     public function getGoogleBusinessAttributes($account_id, $location_id, string $contentType = self::contentTypes['getGoogleBusinessAttributes'][0])
     {
@@ -2152,7 +2236,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessAttributes, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessAttributes|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getGoogleBusinessAttributesWithHttpInfo($account_id, $location_id, string $contentType = self::contentTypes['getGoogleBusinessAttributes'][0])
     {
@@ -2188,6 +2272,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2216,6 +2306,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessAttributes',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2428,7 +2526,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessFoodMenus
+     * @return \Zernio\V2\Model\GoogleBusinessFoodMenus|\Zernio\V2\Model\Error
      */
     public function getGoogleBusinessFoodMenus($account_id, $location_id, string $contentType = self::contentTypes['getGoogleBusinessFoodMenus'][0])
     {
@@ -2447,7 +2545,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessFoodMenus, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessFoodMenus|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getGoogleBusinessFoodMenusWithHttpInfo($account_id, $location_id, string $contentType = self::contentTypes['getGoogleBusinessFoodMenus'][0])
     {
@@ -2483,6 +2581,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2511,6 +2615,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessFoodMenus',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2725,7 +2837,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessLocationDetails
+     * @return \Zernio\V2\Model\GoogleBusinessLocationDetails|\Zernio\V2\Model\Error
      */
     public function getGoogleBusinessLocation($account_id, $location_id, $fields = null, $refresh = null, string $contentType = self::contentTypes['getGoogleBusinessLocation'][0])
     {
@@ -2746,7 +2858,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessLocationDetails, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessLocationDetails|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getGoogleBusinessLocationWithHttpInfo($account_id, $location_id, $fields = null, $refresh = null, string $contentType = self::contentTypes['getGoogleBusinessLocation'][0])
     {
@@ -2782,6 +2894,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2810,6 +2928,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessLocationDetails',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3048,7 +3174,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessServices
+     * @return \Zernio\V2\Model\GoogleBusinessServices|\Zernio\V2\Model\Error
      */
     public function getGoogleBusinessServices($account_id, $location_id, string $contentType = self::contentTypes['getGoogleBusinessServices'][0])
     {
@@ -3067,7 +3193,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessServices, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessServices|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getGoogleBusinessServicesWithHttpInfo($account_id, $location_id, string $contentType = self::contentTypes['getGoogleBusinessServices'][0])
     {
@@ -3103,6 +3229,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3131,6 +3263,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessServices',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3343,7 +3483,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessVerifications
+     * @return \Zernio\V2\Model\GoogleBusinessVerifications|\Zernio\V2\Model\Error
      */
     public function getGoogleBusinessVerifications($account_id, $location_id, string $contentType = self::contentTypes['getGoogleBusinessVerifications'][0])
     {
@@ -3362,7 +3502,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessVerifications, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessVerifications|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getGoogleBusinessVerificationsWithHttpInfo($account_id, $location_id, string $contentType = self::contentTypes['getGoogleBusinessVerifications'][0])
     {
@@ -3398,6 +3538,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3426,6 +3572,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessVerifications',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3640,7 +3794,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response
+     * @return \Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response|\Zernio\V2\Model\Error
      */
     public function listGoogleBusinessAttributeMetadata($account_id, $location_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listGoogleBusinessAttributeMetadata'][0])
     {
@@ -3661,7 +3815,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listGoogleBusinessAttributeMetadataWithHttpInfo($account_id, $location_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listGoogleBusinessAttributeMetadata'][0])
     {
@@ -3697,6 +3851,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3725,6 +3885,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3976,7 +4144,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListGoogleBusinessCategories200Response
+     * @return \Zernio\V2\Model\ListGoogleBusinessCategories200Response|\Zernio\V2\Model\Error
      */
     public function listGoogleBusinessCategories($account_id, $region_code, $language_code, $limit = 50, $cursor = null, $search = null, string $contentType = self::contentTypes['listGoogleBusinessCategories'][0])
     {
@@ -3999,7 +4167,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListGoogleBusinessCategories200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListGoogleBusinessCategories200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listGoogleBusinessCategoriesWithHttpInfo($account_id, $region_code, $language_code, $limit = 50, $cursor = null, $search = null, string $contentType = self::contentTypes['listGoogleBusinessCategories'][0])
     {
@@ -4035,6 +4203,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4063,6 +4237,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListGoogleBusinessCategories200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4359,7 +4541,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response
+     * @return \Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response|\Zernio\V2\Model\Error
      */
     public function listGoogleBusinessCategoryAttributeMetadata($account_id, $category_id, $region_code, $limit = 50, $cursor = null, $language_code = null, string $contentType = self::contentTypes['listGoogleBusinessCategoryAttributeMetadata'][0])
     {
@@ -4382,7 +4564,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listGoogleBusinessCategoryAttributeMetadataWithHttpInfo($account_id, $category_id, $region_code, $limit = 50, $cursor = null, $language_code = null, string $contentType = self::contentTypes['listGoogleBusinessCategoryAttributeMetadata'][0])
     {
@@ -4418,6 +4600,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4446,6 +4634,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListGoogleBusinessAttributeMetadata200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4736,7 +4932,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListGoogleBusinessMedia200Response
+     * @return \Zernio\V2\Model\ListGoogleBusinessMedia200Response|\Zernio\V2\Model\Error
      */
     public function listGoogleBusinessMedia($account_id, $location_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listGoogleBusinessMedia'][0])
     {
@@ -4757,7 +4953,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListGoogleBusinessMedia200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListGoogleBusinessMedia200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listGoogleBusinessMediaWithHttpInfo($account_id, $location_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listGoogleBusinessMedia'][0])
     {
@@ -4793,6 +4989,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4821,6 +5023,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListGoogleBusinessMedia200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5070,7 +5280,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListGoogleBusinessPlaceActions200Response
+     * @return \Zernio\V2\Model\ListGoogleBusinessPlaceActions200Response|\Zernio\V2\Model\Error
      */
     public function listGoogleBusinessPlaceActions($account_id, $location_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listGoogleBusinessPlaceActions'][0])
     {
@@ -5091,7 +5301,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListGoogleBusinessPlaceActions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListGoogleBusinessPlaceActions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listGoogleBusinessPlaceActionsWithHttpInfo($account_id, $location_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listGoogleBusinessPlaceActions'][0])
     {
@@ -5127,6 +5337,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5155,6 +5371,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListGoogleBusinessPlaceActions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5404,7 +5628,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessVerification
+     * @return \Zernio\V2\Model\GoogleBusinessVerification|\Zernio\V2\Model\Error
      */
     public function startGoogleBusinessVerification($account_id, $location_id, $start_google_business_verification_request, $idempotency_key = null, string $contentType = self::contentTypes['startGoogleBusinessVerification'][0])
     {
@@ -5425,7 +5649,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessVerification, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessVerification|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function startGoogleBusinessVerificationWithHttpInfo($account_id, $location_id, $start_google_business_verification_request, $idempotency_key = null, string $contentType = self::contentTypes['startGoogleBusinessVerification'][0])
     {
@@ -5461,6 +5685,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5489,6 +5719,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessVerification',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5733,7 +5971,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessAttributes
+     * @return \Zernio\V2\Model\GoogleBusinessAttributes|\Zernio\V2\Model\Error
      */
     public function updateGoogleBusinessAttributes($account_id, $location_id, $update_google_business_attributes_request, string $contentType = self::contentTypes['updateGoogleBusinessAttributes'][0])
     {
@@ -5753,7 +5991,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessAttributes, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessAttributes|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateGoogleBusinessAttributesWithHttpInfo($account_id, $location_id, $update_google_business_attributes_request, string $contentType = self::contentTypes['updateGoogleBusinessAttributes'][0])
     {
@@ -5789,6 +6027,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5817,6 +6061,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessAttributes',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6047,7 +6299,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessFoodMenus
+     * @return \Zernio\V2\Model\GoogleBusinessFoodMenus|\Zernio\V2\Model\Error
      */
     public function updateGoogleBusinessFoodMenus($account_id, $location_id, $update_google_business_food_menus_request, string $contentType = self::contentTypes['updateGoogleBusinessFoodMenus'][0])
     {
@@ -6067,7 +6319,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessFoodMenus, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessFoodMenus|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateGoogleBusinessFoodMenusWithHttpInfo($account_id, $location_id, $update_google_business_food_menus_request, string $contentType = self::contentTypes['updateGoogleBusinessFoodMenus'][0])
     {
@@ -6103,6 +6355,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6131,6 +6389,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessFoodMenus',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6361,7 +6627,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessLocationDetails
+     * @return \Zernio\V2\Model\GoogleBusinessLocationDetails|\Zernio\V2\Model\Error
      */
     public function updateGoogleBusinessLocation($account_id, $location_id, $update_google_business_location_request, string $contentType = self::contentTypes['updateGoogleBusinessLocation'][0])
     {
@@ -6381,7 +6647,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessLocationDetails, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessLocationDetails|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateGoogleBusinessLocationWithHttpInfo($account_id, $location_id, $update_google_business_location_request, string $contentType = self::contentTypes['updateGoogleBusinessLocation'][0])
     {
@@ -6417,6 +6683,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6445,6 +6717,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessLocationDetails',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6676,7 +6956,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessPlaceAction
+     * @return \Zernio\V2\Model\GoogleBusinessPlaceAction|\Zernio\V2\Model\Error
      */
     public function updateGoogleBusinessPlaceAction($account_id, $location_id, $place_action_id, $update_google_business_place_action_request, string $contentType = self::contentTypes['updateGoogleBusinessPlaceAction'][0])
     {
@@ -6697,7 +6977,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessPlaceAction, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessPlaceAction|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateGoogleBusinessPlaceActionWithHttpInfo($account_id, $location_id, $place_action_id, $update_google_business_place_action_request, string $contentType = self::contentTypes['updateGoogleBusinessPlaceAction'][0])
     {
@@ -6733,6 +7013,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6761,6 +7047,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessPlaceAction',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7012,7 +7306,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GoogleBusinessServices
+     * @return \Zernio\V2\Model\GoogleBusinessServices|\Zernio\V2\Model\Error
      */
     public function updateGoogleBusinessServices($account_id, $location_id, $update_google_business_services_request, string $contentType = self::contentTypes['updateGoogleBusinessServices'][0])
     {
@@ -7032,7 +7326,7 @@ class GoogleBusinessApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GoogleBusinessServices, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GoogleBusinessServices|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateGoogleBusinessServicesWithHttpInfo($account_id, $location_id, $update_google_business_services_request, string $contentType = self::contentTypes['updateGoogleBusinessServices'][0])
     {
@@ -7068,6 +7362,12 @@ class GoogleBusinessApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7096,6 +7396,14 @@ class GoogleBusinessApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GoogleBusinessServices',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

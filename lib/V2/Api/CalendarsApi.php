@@ -141,7 +141,7 @@ class CalendarsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CalendarAvailability
+     * @return \Zernio\V2\Model\CalendarAvailability|\Zernio\V2\Model\Error
      */
     public function createCalendarAvailabilityQuery($create_calendar_availability_query_request, string $contentType = self::contentTypes['createCalendarAvailabilityQuery'][0])
     {
@@ -159,7 +159,7 @@ class CalendarsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CalendarAvailability, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CalendarAvailability|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCalendarAvailabilityQueryWithHttpInfo($create_calendar_availability_query_request, string $contentType = self::contentTypes['createCalendarAvailabilityQuery'][0])
     {
@@ -195,6 +195,12 @@ class CalendarsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -223,6 +229,14 @@ class CalendarsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CalendarAvailability',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -412,7 +426,7 @@ class CalendarsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateCalendarFreeBusyQuery200Response
+     * @return \Zernio\V2\Model\CreateCalendarFreeBusyQuery200Response|\Zernio\V2\Model\Error
      */
     public function createCalendarFreeBusyQuery($create_calendar_free_busy_query_request, string $contentType = self::contentTypes['createCalendarFreeBusyQuery'][0])
     {
@@ -430,7 +444,7 @@ class CalendarsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateCalendarFreeBusyQuery200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateCalendarFreeBusyQuery200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCalendarFreeBusyQueryWithHttpInfo($create_calendar_free_busy_query_request, string $contentType = self::contentTypes['createCalendarFreeBusyQuery'][0])
     {
@@ -466,6 +480,12 @@ class CalendarsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -494,6 +514,14 @@ class CalendarsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateCalendarFreeBusyQuery200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -684,7 +712,7 @@ class CalendarsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCalendars200Response
+     * @return \Zernio\V2\Model\ListCalendars200Response|\Zernio\V2\Model\Error
      */
     public function listCalendars($account_id, $timezone = null, string $contentType = self::contentTypes['listCalendars'][0])
     {
@@ -703,7 +731,7 @@ class CalendarsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCalendars200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCalendars200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCalendarsWithHttpInfo($account_id, $timezone = null, string $contentType = self::contentTypes['listCalendars'][0])
     {
@@ -739,6 +767,12 @@ class CalendarsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -767,6 +801,14 @@ class CalendarsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCalendars200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

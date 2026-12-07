@@ -176,7 +176,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BrowserCallSession
+     * @return \Zernio\V2\Model\BrowserCallSession|\Zernio\V2\Model\Error
      */
     public function createBrowserCallSession(string $contentType = self::contentTypes['createBrowserCallSession'][0])
     {
@@ -193,7 +193,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BrowserCallSession, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BrowserCallSession|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBrowserCallSessionWithHttpInfo(string $contentType = self::contentTypes['createBrowserCallSession'][0])
     {
@@ -229,6 +229,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -257,6 +263,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BrowserCallSession',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -430,7 +444,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DialedCall
+     * @return \Zernio\V2\Model\DialedCall|\Zernio\V2\Model\Error
      */
     public function createCall($create_call_request, $idempotency_key = null, string $contentType = self::contentTypes['createCall'][0])
     {
@@ -449,7 +463,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DialedCall, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DialedCall|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCallWithHttpInfo($create_call_request, $idempotency_key = null, string $contentType = self::contentTypes['createCall'][0])
     {
@@ -485,6 +499,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -513,6 +533,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DialedCall',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -717,7 +745,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CallPermissionRequest
+     * @return \Zernio\V2\Model\CallPermissionRequest|\Zernio\V2\Model\Error
      */
     public function createCallPermissionRequest($create_call_permission_request_request, $idempotency_key = null, string $contentType = self::contentTypes['createCallPermissionRequest'][0])
     {
@@ -736,7 +764,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CallPermissionRequest, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CallPermissionRequest|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCallPermissionRequestWithHttpInfo($create_call_permission_request_request, $idempotency_key = null, string $contentType = self::contentTypes['createCallPermissionRequest'][0])
     {
@@ -772,6 +800,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -800,6 +834,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CallPermissionRequest',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1003,7 +1045,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\InboundBrowserSession
+     * @return \Zernio\V2\Model\InboundBrowserSession|\Zernio\V2\Model\Error
      */
     public function createInboundBrowserSession($create_inbound_browser_session_request, string $contentType = self::contentTypes['createInboundBrowserSession'][0])
     {
@@ -1021,7 +1063,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\InboundBrowserSession, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\InboundBrowserSession|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createInboundBrowserSessionWithHttpInfo($create_inbound_browser_session_request, string $contentType = self::contentTypes['createInboundBrowserSession'][0])
     {
@@ -1057,6 +1099,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1085,6 +1133,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\InboundBrowserSession',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1275,7 +1331,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PlacedWhatsAppCall
+     * @return \Zernio\V2\Model\PlacedWhatsAppCall|\Zernio\V2\Model\Error
      */
     public function createWhatsAppCall($create_whats_app_call_request, $idempotency_key = null, string $contentType = self::contentTypes['createWhatsAppCall'][0])
     {
@@ -1294,7 +1350,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PlacedWhatsAppCall, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PlacedWhatsAppCall|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWhatsAppCallWithHttpInfo($create_whats_app_call_request, $idempotency_key = null, string $contentType = self::contentTypes['createWhatsAppCall'][0])
     {
@@ -1330,6 +1386,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1358,6 +1420,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PlacedWhatsAppCall',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1563,7 +1633,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BrowserDialedCall
+     * @return \Zernio\V2\Model\BrowserDialedCall|\Zernio\V2\Model\Error
      */
     public function dialFromBrowserSession($credential_id, $dial_from_browser_session_request, $idempotency_key = null, string $contentType = self::contentTypes['dialFromBrowserSession'][0])
     {
@@ -1583,7 +1653,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BrowserDialedCall, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BrowserDialedCall|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function dialFromBrowserSessionWithHttpInfo($credential_id, $dial_from_browser_session_request, $idempotency_key = null, string $contentType = self::contentTypes['dialFromBrowserSession'][0])
     {
@@ -1619,6 +1689,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1647,6 +1723,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BrowserDialedCall',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1871,7 +1955,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RespondToPhoneNumberRemediation200ResponsePhoneNumber
+     * @return \Zernio\V2\Model\RespondToPhoneNumberRemediation200ResponsePhoneNumber|\Zernio\V2\Model\Error
      */
     public function endCall($call_id, string $contentType = self::contentTypes['endCall'][0])
     {
@@ -1889,7 +1973,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RespondToPhoneNumberRemediation200ResponsePhoneNumber, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RespondToPhoneNumberRemediation200ResponsePhoneNumber|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function endCallWithHttpInfo($call_id, string $contentType = self::contentTypes['endCall'][0])
     {
@@ -1925,6 +2009,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1953,6 +2043,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RespondToPhoneNumberRemediation200ResponsePhoneNumber',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2151,7 +2249,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CallEstimate
+     * @return \Zernio\V2\Model\CallEstimate|\Zernio\V2\Model\Error
      */
     public function estimateCall($to, $from = null, $from_number_id = null, $trunk_id = null, $via = null, $forward_to = null, $minutes = null, $recording = null, $transcription = null, string $contentType = self::contentTypes['estimateCall'][0])
     {
@@ -2177,7 +2275,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CallEstimate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CallEstimate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function estimateCallWithHttpInfo($to, $from = null, $from_number_id = null, $trunk_id = null, $via = null, $forward_to = null, $minutes = null, $recording = null, $transcription = null, string $contentType = self::contentTypes['estimateCall'][0])
     {
@@ -2213,6 +2311,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2241,6 +2345,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CallEstimate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2551,7 +2663,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppCallEstimate
+     * @return \Zernio\V2\Model\WhatsAppCallEstimate|\Zernio\V2\Model\Error
      */
     public function estimateWhatsAppCall($account_id, $to, $minutes = null, $recording = null, string $contentType = self::contentTypes['estimateWhatsAppCall'][0])
     {
@@ -2572,7 +2684,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppCallEstimate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppCallEstimate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function estimateWhatsAppCallWithHttpInfo($account_id, $to, $minutes = null, $recording = null, string $contentType = self::contentTypes['estimateWhatsAppCall'][0])
     {
@@ -2608,6 +2720,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2636,6 +2754,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppCallEstimate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2881,7 +3007,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Call
+     * @return \Zernio\V2\Model\Call|\Zernio\V2\Model\Error
      */
     public function getCall($call_id, string $contentType = self::contentTypes['getCall'][0])
     {
@@ -2899,7 +3025,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Call, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Call|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCallWithHttpInfo($call_id, string $contentType = self::contentTypes['getCall'][0])
     {
@@ -2935,6 +3061,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2963,6 +3095,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Call',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3154,7 +3294,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CallPermissions
+     * @return \Zernio\V2\Model\CallPermissions|\Zernio\V2\Model\Error
      */
     public function getCallPermissions($account_id, $to, string $contentType = self::contentTypes['getCallPermissions'][0])
     {
@@ -3173,7 +3313,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CallPermissions, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CallPermissions|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCallPermissionsWithHttpInfo($account_id, $to, string $contentType = self::contentTypes['getCallPermissions'][0])
     {
@@ -3209,6 +3349,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3237,6 +3383,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CallPermissions',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3450,7 +3604,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetCallRecording200Response
+     * @return \Zernio\V2\Model\GetCallRecording200Response|\Zernio\V2\Model\Error
      */
     public function getCallRecording($call_id, string $contentType = self::contentTypes['getCallRecording'][0])
     {
@@ -3468,7 +3622,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetCallRecording200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetCallRecording200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCallRecordingWithHttpInfo($call_id, string $contentType = self::contentTypes['getCallRecording'][0])
     {
@@ -3504,6 +3658,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3532,6 +3692,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetCallRecording200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3722,7 +3890,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ProfileCallLimits
+     * @return \Zernio\V2\Model\ProfileCallLimits|\Zernio\V2\Model\Error
      */
     public function getProfileCallLimits($profile_id, string $contentType = self::contentTypes['getProfileCallLimits'][0])
     {
@@ -3740,7 +3908,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ProfileCallLimits, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ProfileCallLimits|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getProfileCallLimitsWithHttpInfo($profile_id, string $contentType = self::contentTypes['getProfileCallLimits'][0])
     {
@@ -3776,6 +3944,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3804,6 +3978,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ProfileCallLimits',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4000,7 +4182,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCalls200Response
+     * @return \Zernio\V2\Model\ListCalls200Response|\Zernio\V2\Model\Error
      */
     public function listCalls($limit = 50, $cursor = null, $profile_id = null, $channel = null, $status = null, $direction = null, $number = null, string $contentType = self::contentTypes['listCalls'][0])
     {
@@ -4024,7 +4206,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCalls200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCalls200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCallsWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, $channel = null, $status = null, $direction = null, $number = null, string $contentType = self::contentTypes['listCalls'][0])
     {
@@ -4060,6 +4242,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4088,6 +4276,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCalls200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4364,7 +4560,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\TransferCall200Response
+     * @return \Zernio\V2\Model\TransferCall200Response|\Zernio\V2\Model\Error
      */
     public function transferCall($call_id, $transfer_call_request, string $contentType = self::contentTypes['transferCall'][0])
     {
@@ -4383,7 +4579,7 @@ class CallsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\TransferCall200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\TransferCall200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function transferCallWithHttpInfo($call_id, $transfer_call_request, string $contentType = self::contentTypes['transferCall'][0])
     {
@@ -4419,6 +4615,12 @@ class CallsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4447,6 +4649,14 @@ class CallsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\TransferCall200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

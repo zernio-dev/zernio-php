@@ -169,7 +169,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RcsTestDevice
+     * @return \Zernio\V2\Model\RcsTestDevice|\Zernio\V2\Model\Error
      */
     public function addRcsTestDevice($agent_id, $add_rcs_test_device_request, string $contentType = self::contentTypes['addRcsTestDevice'][0])
     {
@@ -188,7 +188,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RcsTestDevice, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RcsTestDevice|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addRcsTestDeviceWithHttpInfo($agent_id, $add_rcs_test_device_request, string $contentType = self::contentTypes['addRcsTestDevice'][0])
     {
@@ -224,6 +224,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -252,6 +258,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RcsTestDevice',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -460,7 +474,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CheckRcsCapabilities200Response
+     * @return \Zernio\V2\Model\CheckRcsCapabilities200Response|\Zernio\V2\Model\Error
      */
     public function checkRcsCapabilities($agent_id, $check_rcs_capabilities_request, string $contentType = self::contentTypes['checkRcsCapabilities'][0])
     {
@@ -479,7 +493,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CheckRcsCapabilities200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CheckRcsCapabilities200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function checkRcsCapabilitiesWithHttpInfo($agent_id, $check_rcs_capabilities_request, string $contentType = self::contentTypes['checkRcsCapabilities'][0])
     {
@@ -515,6 +529,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -543,6 +563,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CheckRcsCapabilities200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -751,7 +779,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RcsAgent
+     * @return \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error
      */
     public function createRcsAgent($create_rcs_agent_request, $idempotency_key = null, string $contentType = self::contentTypes['createRcsAgent'][0])
     {
@@ -770,7 +798,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RcsAgent, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createRcsAgentWithHttpInfo($create_rcs_agent_request, $idempotency_key = null, string $contentType = self::contentTypes['createRcsAgent'][0])
     {
@@ -806,6 +834,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -834,6 +868,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RcsAgent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1037,7 +1079,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RcsAgent
+     * @return \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error
      */
     public function deactivateRcsAgent($agent_id, string $contentType = self::contentTypes['deactivateRcsAgent'][0])
     {
@@ -1055,7 +1097,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RcsAgent, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deactivateRcsAgentWithHttpInfo($agent_id, string $contentType = self::contentTypes['deactivateRcsAgent'][0])
     {
@@ -1091,6 +1133,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1119,6 +1167,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RcsAgent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1309,7 +1365,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RcsAgent
+     * @return \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error
      */
     public function getRcsAgent($agent_id, string $contentType = self::contentTypes['getRcsAgent'][0])
     {
@@ -1327,7 +1383,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RcsAgent, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getRcsAgentWithHttpInfo($agent_id, string $contentType = self::contentTypes['getRcsAgent'][0])
     {
@@ -1363,6 +1419,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1391,6 +1453,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RcsAgent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1581,7 +1651,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListRcsAgents200Response
+     * @return \Zernio\V2\Model\ListRcsAgents200Response|\Zernio\V2\Model\Error
      */
     public function listRcsAgents($include_closed = null, string $contentType = self::contentTypes['listRcsAgents'][0])
     {
@@ -1599,7 +1669,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListRcsAgents200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListRcsAgents200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listRcsAgentsWithHttpInfo($include_closed = null, string $contentType = self::contentTypes['listRcsAgents'][0])
     {
@@ -1635,6 +1705,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1663,6 +1739,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListRcsAgents200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1847,7 +1931,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListRcsBrands200Response
+     * @return \Zernio\V2\Model\ListRcsBrands200Response|\Zernio\V2\Model\Error
      */
     public function listRcsBrands(string $contentType = self::contentTypes['listRcsBrands'][0])
     {
@@ -1864,7 +1948,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListRcsBrands200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListRcsBrands200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listRcsBrandsWithHttpInfo(string $contentType = self::contentTypes['listRcsBrands'][0])
     {
@@ -1900,6 +1984,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1928,6 +2018,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListRcsBrands200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2100,7 +2198,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListRcsTestDevices200Response
+     * @return \Zernio\V2\Model\ListRcsTestDevices200Response|\Zernio\V2\Model\Error
      */
     public function listRcsTestDevices($agent_id, string $contentType = self::contentTypes['listRcsTestDevices'][0])
     {
@@ -2118,7 +2216,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListRcsTestDevices200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListRcsTestDevices200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listRcsTestDevicesWithHttpInfo($agent_id, string $contentType = self::contentTypes['listRcsTestDevices'][0])
     {
@@ -2154,6 +2252,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2182,6 +2286,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListRcsTestDevices200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2373,7 +2485,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error
      */
     public function removeRcsTestDevice($agent_id, $test_device_id, string $contentType = self::contentTypes['removeRcsTestDevice'][0])
     {
@@ -2392,7 +2504,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeRcsTestDeviceWithHttpInfo($agent_id, $test_device_id, string $contentType = self::contentTypes['removeRcsTestDevice'][0])
     {
@@ -2428,6 +2540,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2456,6 +2574,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentFaq200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2668,7 +2794,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RcsAgent
+     * @return \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error
      */
     public function requestRcsAgentLaunch($agent_id, $request_rcs_agent_launch_request, string $contentType = self::contentTypes['requestRcsAgentLaunch'][0])
     {
@@ -2687,7 +2813,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RcsAgent, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function requestRcsAgentLaunchWithHttpInfo($agent_id, $request_rcs_agent_launch_request, string $contentType = self::contentTypes['requestRcsAgentLaunch'][0])
     {
@@ -2723,6 +2849,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2751,6 +2883,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RcsAgent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2959,7 +3099,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RcsAgent
+     * @return \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error
      */
     public function updateRcsAgent($agent_id, $update_rcs_agent_request, string $contentType = self::contentTypes['updateRcsAgent'][0])
     {
@@ -2978,7 +3118,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RcsAgent, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RcsAgent|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateRcsAgentWithHttpInfo($agent_id, $update_rcs_agent_request, string $contentType = self::contentTypes['updateRcsAgent'][0])
     {
@@ -3014,6 +3154,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3042,6 +3188,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RcsAgent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3249,7 +3403,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UploadRcsAsset201Response
+     * @return \Zernio\V2\Model\UploadRcsAsset201Response|\Zernio\V2\Model\Error
      */
     public function uploadRcsAsset($upload_rcs_asset_request, string $contentType = self::contentTypes['uploadRcsAsset'][0])
     {
@@ -3267,7 +3421,7 @@ class RCSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UploadRcsAsset201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UploadRcsAsset201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function uploadRcsAssetWithHttpInfo($upload_rcs_asset_request, string $contentType = self::contentTypes['uploadRcsAsset'][0])
     {
@@ -3303,6 +3457,12 @@ class RCSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3331,6 +3491,14 @@ class RCSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UploadRcsAsset201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

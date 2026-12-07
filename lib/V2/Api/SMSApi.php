@@ -184,7 +184,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AppealSmsRegistration200Response
+     * @return \Zernio\V2\Model\AppealSmsRegistration200Response|\Zernio\V2\Model\Error
      */
     public function appealSmsRegistration($registration_id, $appeal_sms_registration_request, string $contentType = self::contentTypes['appealSmsRegistration'][0])
     {
@@ -203,7 +203,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AppealSmsRegistration200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AppealSmsRegistration200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function appealSmsRegistrationWithHttpInfo($registration_id, $appeal_sms_registration_request, string $contentType = self::contentTypes['appealSmsRegistration'][0])
     {
@@ -239,6 +239,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -267,6 +273,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AppealSmsRegistration200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -474,7 +488,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SmsRegistrationCheck
+     * @return \Zernio\V2\Model\SmsRegistrationCheck|\Zernio\V2\Model\Error
      */
     public function checkSmsRegistration($check_sms_registration_request, string $contentType = self::contentTypes['checkSmsRegistration'][0])
     {
@@ -492,7 +506,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SmsRegistrationCheck, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SmsRegistrationCheck|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function checkSmsRegistrationWithHttpInfo($check_sms_registration_request, string $contentType = self::contentTypes['checkSmsRegistration'][0])
     {
@@ -528,6 +542,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -556,6 +576,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SmsRegistrationCheck',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -746,7 +774,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SmsRegistrationSubmission
+     * @return \Zernio\V2\Model\SmsRegistrationSubmission|\Zernio\V2\Model\Error
      */
     public function createSmsRegistration($create_sms_registration_request, $idempotency_key = null, string $contentType = self::contentTypes['createSmsRegistration'][0])
     {
@@ -765,7 +793,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SmsRegistrationSubmission, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SmsRegistrationSubmission|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createSmsRegistrationWithHttpInfo($create_sms_registration_request, $idempotency_key = null, string $contentType = self::contentTypes['createSmsRegistration'][0])
     {
@@ -801,6 +829,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -829,6 +863,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SmsRegistrationSubmission',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1032,7 +1074,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SmsRegistrationLink
+     * @return \Zernio\V2\Model\SmsRegistrationLink|\Zernio\V2\Model\Error
      */
     public function createSmsRegistrationLink($create_sms_registration_link_request, string $contentType = self::contentTypes['createSmsRegistrationLink'][0])
     {
@@ -1050,7 +1092,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SmsRegistrationLink, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SmsRegistrationLink|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createSmsRegistrationLinkWithHttpInfo($create_sms_registration_link_request, string $contentType = self::contentTypes['createSmsRegistrationLink'][0])
     {
@@ -1086,6 +1128,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1114,6 +1162,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SmsRegistrationLink',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1303,7 +1359,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SmsSenderId
+     * @return \Zernio\V2\Model\SmsSenderId|\Zernio\V2\Model\Error
      */
     public function createSmsSenderId($create_sms_sender_id_request, string $contentType = self::contentTypes['createSmsSenderId'][0])
     {
@@ -1321,7 +1377,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SmsSenderId, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SmsSenderId|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createSmsSenderIdWithHttpInfo($create_sms_sender_id_request, string $contentType = self::contentTypes['createSmsSenderId'][0])
     {
@@ -1357,6 +1413,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1385,6 +1447,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SmsSenderId',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1574,7 +1644,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeactivateSmsRegistration200Response
+     * @return \Zernio\V2\Model\DeactivateSmsRegistration200Response|\Zernio\V2\Model\Error
      */
     public function deactivateSmsRegistration($registration_id, string $contentType = self::contentTypes['deactivateSmsRegistration'][0])
     {
@@ -1592,7 +1662,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeactivateSmsRegistration200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeactivateSmsRegistration200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deactivateSmsRegistrationWithHttpInfo($registration_id, string $contentType = self::contentTypes['deactivateSmsRegistration'][0])
     {
@@ -1628,6 +1698,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1656,6 +1732,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeactivateSmsRegistration200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1846,7 +1930,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error
      */
     public function deleteSmsSenderId($account_id, string $contentType = self::contentTypes['deleteSmsSenderId'][0])
     {
@@ -1864,7 +1948,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteSmsSenderIdWithHttpInfo($account_id, string $contentType = self::contentTypes['deleteSmsSenderId'][0])
     {
@@ -1900,6 +1984,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1928,6 +2018,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentFaq200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2118,7 +2216,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SmsRegistrationDetail
+     * @return \Zernio\V2\Model\SmsRegistrationDetail|\Zernio\V2\Model\Error
      */
     public function getSmsRegistration($registration_id, string $contentType = self::contentTypes['getSmsRegistration'][0])
     {
@@ -2136,7 +2234,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SmsRegistrationDetail, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SmsRegistrationDetail|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getSmsRegistrationWithHttpInfo($registration_id, string $contentType = self::contentTypes['getSmsRegistration'][0])
     {
@@ -2172,6 +2270,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2200,6 +2304,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SmsRegistrationDetail',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2390,7 +2502,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\HostSmsOptInProof201Response
+     * @return \Zernio\V2\Model\HostSmsOptInProof201Response|\Zernio\V2\Model\Error
      */
     public function hostSmsOptInProof($host_sms_opt_in_proof_request, string $contentType = self::contentTypes['hostSmsOptInProof'][0])
     {
@@ -2408,7 +2520,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\HostSmsOptInProof201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\HostSmsOptInProof201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function hostSmsOptInProofWithHttpInfo($host_sms_opt_in_proof_request, string $contentType = self::contentTypes['hostSmsOptInProof'][0])
     {
@@ -2444,6 +2556,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2472,6 +2590,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\HostSmsOptInProof201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2663,7 +2789,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListSmsCarrierOptOuts200Response
+     * @return \Zernio\V2\Model\ListSmsCarrierOptOuts200Response|\Zernio\V2\Model\Error
      */
     public function listSmsCarrierOptOuts($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listSmsCarrierOptOuts'][0])
     {
@@ -2683,7 +2809,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListSmsCarrierOptOuts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListSmsCarrierOptOuts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listSmsCarrierOptOutsWithHttpInfo($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listSmsCarrierOptOuts'][0])
     {
@@ -2719,6 +2845,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2747,6 +2879,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListSmsCarrierOptOuts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2973,7 +3113,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListSmsRegistrations200Response
+     * @return \Zernio\V2\Model\ListSmsRegistrations200Response|\Zernio\V2\Model\Error
      */
     public function listSmsRegistrations($include_deactivated = null, string $contentType = self::contentTypes['listSmsRegistrations'][0])
     {
@@ -2991,7 +3131,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListSmsRegistrations200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListSmsRegistrations200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listSmsRegistrationsWithHttpInfo($include_deactivated = null, string $contentType = self::contentTypes['listSmsRegistrations'][0])
     {
@@ -3027,6 +3167,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3055,6 +3201,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListSmsRegistrations200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3239,7 +3393,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListSmsSenderIds200Response
+     * @return \Zernio\V2\Model\ListSmsSenderIds200Response|\Zernio\V2\Model\Error
      */
     public function listSmsSenderIds(string $contentType = self::contentTypes['listSmsSenderIds'][0])
     {
@@ -3256,7 +3410,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListSmsSenderIds200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListSmsSenderIds200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listSmsSenderIdsWithHttpInfo(string $contentType = self::contentTypes['listSmsSenderIds'][0])
     {
@@ -3292,6 +3446,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3320,6 +3480,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListSmsSenderIds200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3492,7 +3660,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SmsNumberLookup
+     * @return \Zernio\V2\Model\SmsNumberLookup|\Zernio\V2\Model\Error
      */
     public function lookupSmsNumber($number, string $contentType = self::contentTypes['lookupSmsNumber'][0])
     {
@@ -3510,7 +3678,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SmsNumberLookup, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SmsNumberLookup|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function lookupSmsNumberWithHttpInfo($number, string $contentType = self::contentTypes['lookupSmsNumber'][0])
     {
@@ -3546,6 +3714,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3574,6 +3748,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SmsNumberLookup',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3771,7 +3953,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RequestSmsSenderIdLimit201Response
+     * @return \Zernio\V2\Model\RequestSmsSenderIdLimit201Response|\Zernio\V2\Model\Error
      */
     public function requestSmsSenderIdLimit($request_sms_sender_id_limit_request, string $contentType = self::contentTypes['requestSmsSenderIdLimit'][0])
     {
@@ -3789,7 +3971,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RequestSmsSenderIdLimit201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RequestSmsSenderIdLimit201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function requestSmsSenderIdLimitWithHttpInfo($request_sms_sender_id_limit_request, string $contentType = self::contentTypes['requestSmsSenderIdLimit'][0])
     {
@@ -3825,6 +4007,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3853,6 +4041,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RequestSmsSenderIdLimit201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4042,7 +4238,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ResendSmsRegistrationCode200Response
+     * @return \Zernio\V2\Model\ResendSmsRegistrationCode200Response|\Zernio\V2\Model\Error
      */
     public function resendSmsRegistrationCode($registration_id, string $contentType = self::contentTypes['resendSmsRegistrationCode'][0])
     {
@@ -4060,7 +4256,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ResendSmsRegistrationCode200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ResendSmsRegistrationCode200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function resendSmsRegistrationCodeWithHttpInfo($registration_id, string $contentType = self::contentTypes['resendSmsRegistrationCode'][0])
     {
@@ -4096,6 +4292,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4124,6 +4326,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ResendSmsRegistrationCode200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4315,7 +4525,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RespondToSmsRegistrationReview200Response
+     * @return \Zernio\V2\Model\RespondToSmsRegistrationReview200Response|\Zernio\V2\Model\Error
      */
     public function respondToSmsRegistrationReview($registration_id, $respond_to_sms_registration_review_request, string $contentType = self::contentTypes['respondToSmsRegistrationReview'][0])
     {
@@ -4334,7 +4544,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RespondToSmsRegistrationReview200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RespondToSmsRegistrationReview200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function respondToSmsRegistrationReviewWithHttpInfo($registration_id, $respond_to_sms_registration_review_request, string $contentType = self::contentTypes['respondToSmsRegistrationReview'][0])
     {
@@ -4370,6 +4580,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4398,6 +4614,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RespondToSmsRegistrationReview200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4606,7 +4830,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\VerifySmsRegistrationCode200Response
+     * @return \Zernio\V2\Model\VerifySmsRegistrationCode200Response|\Zernio\V2\Model\Error
      */
     public function verifySmsRegistrationCode($registration_id, $verify_sms_registration_code_request, string $contentType = self::contentTypes['verifySmsRegistrationCode'][0])
     {
@@ -4625,7 +4849,7 @@ class SMSApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\VerifySmsRegistrationCode200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\VerifySmsRegistrationCode200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function verifySmsRegistrationCodeWithHttpInfo($registration_id, $verify_sms_registration_code_request, string $contentType = self::contentTypes['verifySmsRegistrationCode'][0])
     {
@@ -4661,6 +4885,12 @@ class SMSApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4689,6 +4919,14 @@ class SMSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\VerifySmsRegistrationCode200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

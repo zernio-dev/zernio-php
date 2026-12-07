@@ -150,7 +150,7 @@ class LogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListLogs200Response
+     * @return \Zernio\V2\Model\ListLogs200Response|\Zernio\V2\Model\Error
      */
     public function listLogs($type, $limit = 50, $cursor = null, $from_date = null, $to_date = null, $status = null, $platform = null, $account_id = null, $profile_id = null, $post_id = null, $request_id = null, $include_read_receipts = null, $include = null, string $contentType = self::contentTypes['listLogs'][0])
     {
@@ -180,7 +180,7 @@ class LogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListLogs200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListLogs200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listLogsWithHttpInfo($type, $limit = 50, $cursor = null, $from_date = null, $to_date = null, $status = null, $platform = null, $account_id = null, $profile_id = null, $post_id = null, $request_id = null, $include_read_receipts = null, $include = null, string $contentType = self::contentTypes['listLogs'][0])
     {
@@ -216,6 +216,12 @@ class LogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -244,6 +250,14 @@ class LogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListLogs200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -627,7 +641,7 @@ class LogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPostLogs200Response
+     * @return \Zernio\V2\Model\ListPostLogs200Response|\Zernio\V2\Model\Error
      */
     public function listPostLogs($post_id, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listPostLogs'][0])
     {
@@ -648,7 +662,7 @@ class LogsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPostLogs200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPostLogs200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPostLogsWithHttpInfo($post_id, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listPostLogs'][0])
     {
@@ -684,6 +698,12 @@ class LogsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -712,6 +732,14 @@ class LogsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPostLogs200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

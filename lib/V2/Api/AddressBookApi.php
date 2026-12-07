@@ -138,7 +138,7 @@ class AddressBookApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAddressBookGroups200Response
+     * @return \Zernio\V2\Model\ListAddressBookGroups200Response|\Zernio\V2\Model\Error
      */
     public function listAddressBookGroups($account_id, string $contentType = self::contentTypes['listAddressBookGroups'][0])
     {
@@ -156,7 +156,7 @@ class AddressBookApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAddressBookGroups200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAddressBookGroups200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAddressBookGroupsWithHttpInfo($account_id, string $contentType = self::contentTypes['listAddressBookGroups'][0])
     {
@@ -192,6 +192,12 @@ class AddressBookApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -220,6 +226,14 @@ class AddressBookApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAddressBookGroups200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -413,7 +427,7 @@ class AddressBookApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SearchAddressBookPeople200Response
+     * @return \Zernio\V2\Model\SearchAddressBookPeople200Response|\Zernio\V2\Model\Error
      */
     public function searchAddressBookPeople($account_id, $q, $limit = 10, string $contentType = self::contentTypes['searchAddressBookPeople'][0])
     {
@@ -433,7 +447,7 @@ class AddressBookApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SearchAddressBookPeople200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SearchAddressBookPeople200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function searchAddressBookPeopleWithHttpInfo($account_id, $q, $limit = 10, string $contentType = self::contentTypes['searchAddressBookPeople'][0])
     {
@@ -469,6 +483,12 @@ class AddressBookApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -497,6 +517,14 @@ class AddressBookApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SearchAddressBookPeople200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

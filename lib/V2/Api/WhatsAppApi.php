@@ -308,7 +308,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response
+     * @return \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error
      */
     public function addWhatsAppGroupParticipants($account_id, $group_id, $add_whats_app_group_participants_request, string $contentType = self::contentTypes['addWhatsAppGroupParticipants'][0])
     {
@@ -328,7 +328,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addWhatsAppGroupParticipantsWithHttpInfo($account_id, $group_id, $add_whats_app_group_participants_request, string $contentType = self::contentTypes['addWhatsAppGroupParticipants'][0])
     {
@@ -364,6 +364,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -392,6 +398,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -622,7 +636,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response
+     * @return \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error
      */
     public function approveWhatsAppGroupJoinRequests($account_id, $group_id, $approve_whats_app_group_join_requests_request, string $contentType = self::contentTypes['approveWhatsAppGroupJoinRequests'][0])
     {
@@ -642,7 +656,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function approveWhatsAppGroupJoinRequestsWithHttpInfo($account_id, $group_id, $approve_whats_app_group_join_requests_request, string $contentType = self::contentTypes['approveWhatsAppGroupJoinRequests'][0])
     {
@@ -678,6 +692,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -706,6 +726,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -935,7 +963,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BlockWhatsAppUsers200Response
+     * @return \Zernio\V2\Model\BlockWhatsAppUsers200Response|\Zernio\V2\Model\Error
      */
     public function blockWhatsAppUsers($account_id, $block_whats_app_users_request, string $contentType = self::contentTypes['blockWhatsAppUsers'][0])
     {
@@ -954,7 +982,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BlockWhatsAppUsers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BlockWhatsAppUsers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function blockWhatsAppUsersWithHttpInfo($account_id, $block_whats_app_users_request, string $contentType = self::contentTypes['blockWhatsAppUsers'][0])
     {
@@ -990,6 +1018,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1018,6 +1052,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BlockWhatsAppUsers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1225,7 +1267,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response
+     * @return \Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response|\Zernio\V2\Model\Error
      */
     public function clearWhatsAppConversationalAutomation($account_id, string $contentType = self::contentTypes['clearWhatsAppConversationalAutomation'][0])
     {
@@ -1243,7 +1285,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function clearWhatsAppConversationalAutomationWithHttpInfo($account_id, string $contentType = self::contentTypes['clearWhatsAppConversationalAutomation'][0])
     {
@@ -1279,6 +1321,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1307,6 +1355,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1499,7 +1555,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppFlow
+     * @return \Zernio\V2\Model\WhatsAppFlow|\Zernio\V2\Model\Error
      */
     public function createWhatsAppFlow($account_id, $create_whats_app_flow_request, $idempotency_key = null, string $contentType = self::contentTypes['createWhatsAppFlow'][0])
     {
@@ -1519,7 +1575,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppFlow, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppFlow|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWhatsAppFlowWithHttpInfo($account_id, $create_whats_app_flow_request, $idempotency_key = null, string $contentType = self::contentTypes['createWhatsAppFlow'][0])
     {
@@ -1555,6 +1611,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1583,6 +1645,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppFlow',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1805,7 +1875,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateWhatsAppGroup201Response
+     * @return \Zernio\V2\Model\CreateWhatsAppGroup201Response|\Zernio\V2\Model\Error
      */
     public function createWhatsAppGroup($account_id, $create_whats_app_group_request, string $contentType = self::contentTypes['createWhatsAppGroup'][0])
     {
@@ -1824,7 +1894,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateWhatsAppGroup201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateWhatsAppGroup201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWhatsAppGroupWithHttpInfo($account_id, $create_whats_app_group_request, string $contentType = self::contentTypes['createWhatsAppGroup'][0])
     {
@@ -1860,6 +1930,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1888,6 +1964,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateWhatsAppGroup201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2096,7 +2180,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateWhatsAppGroupInviteLink201Response
+     * @return \Zernio\V2\Model\CreateWhatsAppGroupInviteLink201Response|\Zernio\V2\Model\Error
      */
     public function createWhatsAppGroupInviteLink($account_id, $group_id, string $contentType = self::contentTypes['createWhatsAppGroupInviteLink'][0])
     {
@@ -2115,7 +2199,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateWhatsAppGroupInviteLink201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateWhatsAppGroupInviteLink201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWhatsAppGroupInviteLinkWithHttpInfo($account_id, $group_id, string $contentType = self::contentTypes['createWhatsAppGroupInviteLink'][0])
     {
@@ -2151,6 +2235,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2179,6 +2269,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateWhatsAppGroupInviteLink201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2392,7 +2490,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppTemplate
+     * @return \Zernio\V2\Model\WhatsAppTemplate|\Zernio\V2\Model\Error
      */
     public function createWhatsAppTemplate($account_id, $create_whats_app_template_request, $idempotency_key = null, string $contentType = self::contentTypes['createWhatsAppTemplate'][0])
     {
@@ -2412,7 +2510,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppTemplate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppTemplate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWhatsAppTemplateWithHttpInfo($account_id, $create_whats_app_template_request, $idempotency_key = null, string $contentType = self::contentTypes['createWhatsAppTemplate'][0])
     {
@@ -2448,6 +2546,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2476,6 +2580,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppTemplate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2698,7 +2810,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailDraft200Response
+     * @return \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error
      */
     public function deleteWhatsAppFlow($account_id, $flow_id, string $contentType = self::contentTypes['deleteWhatsAppFlow'][0])
     {
@@ -2717,7 +2829,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteWhatsAppFlowWithHttpInfo($account_id, $flow_id, string $contentType = self::contentTypes['deleteWhatsAppFlow'][0])
     {
@@ -2753,6 +2865,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2781,6 +2899,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailDraft200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2993,7 +3119,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailDraft200Response
+     * @return \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error
      */
     public function deleteWhatsAppGroup($account_id, $group_id, string $contentType = self::contentTypes['deleteWhatsAppGroup'][0])
     {
@@ -3012,7 +3138,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteWhatsAppGroupWithHttpInfo($account_id, $group_id, string $contentType = self::contentTypes['deleteWhatsAppGroup'][0])
     {
@@ -3048,6 +3174,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3076,6 +3208,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailDraft200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3287,7 +3427,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailDraft200Response
+     * @return \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error
      */
     public function deleteWhatsAppSandboxSession($session_id, string $contentType = self::contentTypes['deleteWhatsAppSandboxSession'][0])
     {
@@ -3305,7 +3445,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteWhatsAppSandboxSessionWithHttpInfo($session_id, string $contentType = self::contentTypes['deleteWhatsAppSandboxSession'][0])
     {
@@ -3341,6 +3481,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3369,6 +3515,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailDraft200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3560,7 +3714,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailDraft200Response
+     * @return \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error
      */
     public function deleteWhatsAppTemplate($account_id, $template_id, string $contentType = self::contentTypes['deleteWhatsAppTemplate'][0])
     {
@@ -3579,7 +3733,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteWhatsAppTemplateWithHttpInfo($account_id, $template_id, string $contentType = self::contentTypes['deleteWhatsAppTemplate'][0])
     {
@@ -3615,6 +3769,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3643,6 +3803,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailDraft200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3854,7 +4022,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppCalling200Response
+     * @return \Zernio\V2\Model\GetWhatsAppCalling200Response|\Zernio\V2\Model\Error
      */
     public function disableWhatsAppCalling($account_id, string $contentType = self::contentTypes['disableWhatsAppCalling'][0])
     {
@@ -3872,7 +4040,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppCalling200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppCalling200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function disableWhatsAppCallingWithHttpInfo($account_id, string $contentType = self::contentTypes['disableWhatsAppCalling'][0])
     {
@@ -3908,6 +4076,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3936,6 +4110,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppCalling200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4127,7 +4309,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \SplFileObject
+     * @return \SplFileObject|\Zernio\V2\Model\Error
      */
     public function downloadWhatsAppMedia($account_id, $media_id, string $contentType = self::contentTypes['downloadWhatsAppMedia'][0])
     {
@@ -4146,7 +4328,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \SplFileObject, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function downloadWhatsAppMediaWithHttpInfo($account_id, $media_id, string $contentType = self::contentTypes['downloadWhatsAppMedia'][0])
     {
@@ -4182,6 +4364,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4210,6 +4398,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\SplFileObject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4355,7 +4551,7 @@ class WhatsAppApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/octet-stream', ],
+            ['application/octet-stream', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -4422,7 +4618,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EnableWhatsAppCalling200Response
+     * @return \Zernio\V2\Model\EnableWhatsAppCalling200Response|\Zernio\V2\Model\Error
      */
     public function enableWhatsAppCalling($account_id, $enable_whats_app_calling_request, string $contentType = self::contentTypes['enableWhatsAppCalling'][0])
     {
@@ -4441,7 +4637,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EnableWhatsAppCalling200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EnableWhatsAppCalling200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function enableWhatsAppCallingWithHttpInfo($account_id, $enable_whats_app_calling_request, string $contentType = self::contentTypes['enableWhatsAppCalling'][0])
     {
@@ -4477,6 +4673,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4505,6 +4707,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EnableWhatsAppCalling200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4712,7 +4922,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppAccount200Response
+     * @return \Zernio\V2\Model\GetWhatsAppAccount200Response|\Zernio\V2\Model\Error
      */
     public function getWhatsAppAccount($account_id, string $contentType = self::contentTypes['getWhatsAppAccount'][0])
     {
@@ -4730,7 +4940,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppAccount200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppAccount200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppAccountWithHttpInfo($account_id, string $contentType = self::contentTypes['getWhatsAppAccount'][0])
     {
@@ -4766,6 +4976,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4794,6 +5010,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppAccount200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4985,7 +5209,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppBlockedUser200Response
+     * @return \Zernio\V2\Model\GetWhatsAppBlockedUser200Response|\Zernio\V2\Model\Error
      */
     public function getWhatsAppBlockedUser($account_id, $user, string $contentType = self::contentTypes['getWhatsAppBlockedUser'][0])
     {
@@ -5004,7 +5228,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppBlockedUser200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppBlockedUser200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppBlockedUserWithHttpInfo($account_id, $user, string $contentType = self::contentTypes['getWhatsAppBlockedUser'][0])
     {
@@ -5040,6 +5264,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5068,6 +5298,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppBlockedUser200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5280,7 +5518,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppBusinessProfile
+     * @return \Zernio\V2\Model\WhatsAppBusinessProfile|\Zernio\V2\Model\Error
      */
     public function getWhatsAppBusinessProfile($account_id, $include = null, string $contentType = self::contentTypes['getWhatsAppBusinessProfile'][0])
     {
@@ -5299,7 +5537,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppBusinessProfile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppBusinessProfile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppBusinessProfileWithHttpInfo($account_id, $include = null, string $contentType = self::contentTypes['getWhatsAppBusinessProfile'][0])
     {
@@ -5335,6 +5573,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5363,6 +5607,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppBusinessProfile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5566,7 +5818,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppCalling200Response
+     * @return \Zernio\V2\Model\GetWhatsAppCalling200Response|\Zernio\V2\Model\Error
      */
     public function getWhatsAppCalling($account_id, string $contentType = self::contentTypes['getWhatsAppCalling'][0])
     {
@@ -5584,7 +5836,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppCalling200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppCalling200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppCallingWithHttpInfo($account_id, string $contentType = self::contentTypes['getWhatsAppCalling'][0])
     {
@@ -5620,6 +5872,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5648,6 +5906,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppCalling200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5839,7 +6105,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppCommerceSettings200Response
+     * @return \Zernio\V2\Model\GetWhatsAppCommerceSettings200Response|\Zernio\V2\Model\Error
      */
     public function getWhatsAppCommerceSettings($account_id, $catalog_account_id = null, string $contentType = self::contentTypes['getWhatsAppCommerceSettings'][0])
     {
@@ -5858,7 +6124,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppCommerceSettings200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppCommerceSettings200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppCommerceSettingsWithHttpInfo($account_id, $catalog_account_id = null, string $contentType = self::contentTypes['getWhatsAppCommerceSettings'][0])
     {
@@ -5894,6 +6160,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5922,6 +6194,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppCommerceSettings200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6125,7 +6405,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response
+     * @return \Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response|\Zernio\V2\Model\Error
      */
     public function getWhatsAppConversationalAutomation($account_id, string $contentType = self::contentTypes['getWhatsAppConversationalAutomation'][0])
     {
@@ -6143,7 +6423,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppConversationalAutomationWithHttpInfo($account_id, string $contentType = self::contentTypes['getWhatsAppConversationalAutomation'][0])
     {
@@ -6179,6 +6459,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6207,6 +6493,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppConversationalAutomation200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6398,7 +6692,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppFlow
+     * @return \Zernio\V2\Model\WhatsAppFlow|\Zernio\V2\Model\Error
      */
     public function getWhatsAppFlow($account_id, $flow_id, string $contentType = self::contentTypes['getWhatsAppFlow'][0])
     {
@@ -6417,7 +6711,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppFlow, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppFlow|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppFlowWithHttpInfo($account_id, $flow_id, string $contentType = self::contentTypes['getWhatsAppFlow'][0])
     {
@@ -6453,6 +6747,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6481,6 +6781,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppFlow',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6694,7 +7002,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppFlowPreview
+     * @return \Zernio\V2\Model\WhatsAppFlowPreview|\Zernio\V2\Model\Error
      */
     public function getWhatsAppFlowPreview($account_id, $flow_id, $invalidate = null, string $contentType = self::contentTypes['getWhatsAppFlowPreview'][0])
     {
@@ -6714,7 +7022,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppFlowPreview, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppFlowPreview|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppFlowPreviewWithHttpInfo($account_id, $flow_id, $invalidate = null, string $contentType = self::contentTypes['getWhatsAppFlowPreview'][0])
     {
@@ -6750,6 +7058,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6778,6 +7092,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppFlowPreview',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7002,7 +7324,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppFlowsEncryptionKey
+     * @return \Zernio\V2\Model\WhatsAppFlowsEncryptionKey|\Zernio\V2\Model\Error
      */
     public function getWhatsAppFlowsEncryptionKey($account_id, string $contentType = self::contentTypes['getWhatsAppFlowsEncryptionKey'][0])
     {
@@ -7020,7 +7342,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppFlowsEncryptionKey, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppFlowsEncryptionKey|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppFlowsEncryptionKeyWithHttpInfo($account_id, string $contentType = self::contentTypes['getWhatsAppFlowsEncryptionKey'][0])
     {
@@ -7056,6 +7378,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7084,6 +7412,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppFlowsEncryptionKey',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7275,7 +7611,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppGroup200Response
+     * @return \Zernio\V2\Model\GetWhatsAppGroup200Response|\Zernio\V2\Model\Error
      */
     public function getWhatsAppGroup($account_id, $group_id, string $contentType = self::contentTypes['getWhatsAppGroup'][0])
     {
@@ -7294,7 +7630,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppGroup200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppGroup200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppGroupWithHttpInfo($account_id, $group_id, string $contentType = self::contentTypes['getWhatsAppGroup'][0])
     {
@@ -7330,6 +7666,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7358,6 +7700,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppGroup200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7571,7 +7921,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppLibraryTemplate
+     * @return \Zernio\V2\Model\WhatsAppLibraryTemplate|\Zernio\V2\Model\Error
      */
     public function getWhatsAppLibraryTemplate($account_id, $name, $language = null, string $contentType = self::contentTypes['getWhatsAppLibraryTemplate'][0])
     {
@@ -7591,7 +7941,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppLibraryTemplate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppLibraryTemplate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppLibraryTemplateWithHttpInfo($account_id, $name, $language = null, string $contentType = self::contentTypes['getWhatsAppLibraryTemplate'][0])
     {
@@ -7627,6 +7977,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7655,6 +8011,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppLibraryTemplate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7889,7 +8253,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppTemplate
+     * @return \Zernio\V2\Model\WhatsAppTemplate|\Zernio\V2\Model\Error
      */
     public function getWhatsAppTemplate($account_id, $template_id, string $contentType = self::contentTypes['getWhatsAppTemplate'][0])
     {
@@ -7908,7 +8272,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppTemplate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppTemplate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWhatsAppTemplateWithHttpInfo($account_id, $template_id, string $contentType = self::contentTypes['getWhatsAppTemplate'][0])
     {
@@ -7944,6 +8308,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7972,6 +8342,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppTemplate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8184,7 +8562,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppCatalogs200Response
+     * @return \Zernio\V2\Model\ListWhatsAppCatalogs200Response|\Zernio\V2\Model\Error
      */
     public function linkWhatsAppCatalog($account_id, $link_whats_app_catalog_request, string $contentType = self::contentTypes['linkWhatsAppCatalog'][0])
     {
@@ -8203,7 +8581,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppCatalogs200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppCatalogs200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function linkWhatsAppCatalogWithHttpInfo($account_id, $link_whats_app_catalog_request, string $contentType = self::contentTypes['linkWhatsAppCatalog'][0])
     {
@@ -8239,6 +8617,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8267,6 +8651,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppCatalogs200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8476,7 +8868,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppAccountEvents200Response
+     * @return \Zernio\V2\Model\ListWhatsAppAccountEvents200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppAccountEvents($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listWhatsAppAccountEvents'][0])
     {
@@ -8496,7 +8888,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppAccountEvents200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppAccountEvents200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppAccountEventsWithHttpInfo($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listWhatsAppAccountEvents'][0])
     {
@@ -8532,6 +8924,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8560,6 +8958,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppAccountEvents200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8787,7 +9193,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppBlockedUsers200Response
+     * @return \Zernio\V2\Model\ListWhatsAppBlockedUsers200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppBlockedUsers($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listWhatsAppBlockedUsers'][0])
     {
@@ -8807,7 +9213,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppBlockedUsers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppBlockedUsers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppBlockedUsersWithHttpInfo($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listWhatsAppBlockedUsers'][0])
     {
@@ -8843,6 +9249,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8871,6 +9283,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppBlockedUsers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9097,7 +9517,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppCatalogs200Response
+     * @return \Zernio\V2\Model\ListWhatsAppCatalogs200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppCatalogs($account_id, $catalog_account_id = null, string $contentType = self::contentTypes['listWhatsAppCatalogs'][0])
     {
@@ -9116,7 +9536,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppCatalogs200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppCatalogs200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppCatalogsWithHttpInfo($account_id, $catalog_account_id = null, string $contentType = self::contentTypes['listWhatsAppCatalogs'][0])
     {
@@ -9152,6 +9572,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9180,6 +9606,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppCatalogs200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9384,7 +9818,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppFlowAssets200Response
+     * @return \Zernio\V2\Model\ListWhatsAppFlowAssets200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppFlowAssets($account_id, $flow_id, string $contentType = self::contentTypes['listWhatsAppFlowAssets'][0])
     {
@@ -9403,7 +9837,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppFlowAssets200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppFlowAssets200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppFlowAssetsWithHttpInfo($account_id, $flow_id, string $contentType = self::contentTypes['listWhatsAppFlowAssets'][0])
     {
@@ -9439,6 +9873,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9467,6 +9907,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppFlowAssets200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9683,7 +10131,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppFlowResponses200Response
+     * @return \Zernio\V2\Model\ListWhatsAppFlowResponses200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppFlowResponses($account_id, $limit = 50, $cursor = null, $flow_id = null, $from_date = null, $sort = 'received-desc', string $contentType = self::contentTypes['listWhatsAppFlowResponses'][0])
     {
@@ -9706,7 +10154,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppFlowResponses200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppFlowResponses200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppFlowResponsesWithHttpInfo($account_id, $limit = 50, $cursor = null, $flow_id = null, $from_date = null, $sort = 'received-desc', string $contentType = self::contentTypes['listWhatsAppFlowResponses'][0])
     {
@@ -9742,6 +10190,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9770,6 +10224,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppFlowResponses200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10041,7 +10503,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppFlowVersions200Response
+     * @return \Zernio\V2\Model\ListWhatsAppFlowVersions200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppFlowVersions($account_id, $flow_id, string $contentType = self::contentTypes['listWhatsAppFlowVersions'][0])
     {
@@ -10060,7 +10522,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppFlowVersions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppFlowVersions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppFlowVersionsWithHttpInfo($account_id, $flow_id, string $contentType = self::contentTypes['listWhatsAppFlowVersions'][0])
     {
@@ -10096,6 +10558,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10124,6 +10592,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppFlowVersions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10337,7 +10813,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppFlows200Response
+     * @return \Zernio\V2\Model\ListWhatsAppFlows200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppFlows($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listWhatsAppFlows'][0])
     {
@@ -10357,7 +10833,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppFlows200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppFlows200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppFlowsWithHttpInfo($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listWhatsAppFlows'][0])
     {
@@ -10393,6 +10869,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10421,6 +10903,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppFlows200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10647,7 +11137,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppGroupJoinRequests200Response
+     * @return \Zernio\V2\Model\ListWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppGroupJoinRequests($account_id, $group_id, string $contentType = self::contentTypes['listWhatsAppGroupJoinRequests'][0])
     {
@@ -10666,7 +11156,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppGroupJoinRequests200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppGroupJoinRequestsWithHttpInfo($account_id, $group_id, string $contentType = self::contentTypes['listWhatsAppGroupJoinRequests'][0])
     {
@@ -10702,6 +11192,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10730,6 +11226,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppGroupJoinRequests200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10943,7 +11447,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppGroups200Response
+     * @return \Zernio\V2\Model\ListWhatsAppGroups200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppGroups($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listWhatsAppGroups'][0])
     {
@@ -10963,7 +11467,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppGroups200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppGroups200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppGroupsWithHttpInfo($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listWhatsAppGroups'][0])
     {
@@ -10999,6 +11503,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11027,6 +11537,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppGroups200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11251,7 +11769,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppSandboxSessions200Response
+     * @return \Zernio\V2\Model\ListWhatsAppSandboxSessions200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppSandboxSessions(string $contentType = self::contentTypes['listWhatsAppSandboxSessions'][0])
     {
@@ -11268,7 +11786,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppSandboxSessions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppSandboxSessions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppSandboxSessionsWithHttpInfo(string $contentType = self::contentTypes['listWhatsAppSandboxSessions'][0])
     {
@@ -11304,6 +11822,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11332,6 +11856,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppSandboxSessions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11509,7 +12041,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppTemplates200Response
+     * @return \Zernio\V2\Model\ListWhatsAppTemplates200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppTemplates($account_id, $limit = 50, $cursor = null, $name = null, $status = null, $language = null, string $contentType = self::contentTypes['listWhatsAppTemplates'][0])
     {
@@ -11532,7 +12064,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppTemplates200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppTemplates200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppTemplatesWithHttpInfo($account_id, $limit = 50, $cursor = null, $name = null, $status = null, $language = null, string $contentType = self::contentTypes['listWhatsAppTemplates'][0])
     {
@@ -11568,6 +12100,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11596,6 +12134,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppTemplates200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11869,7 +12415,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListWhatsAppUsernameSuggestions200Response
+     * @return \Zernio\V2\Model\ListWhatsAppUsernameSuggestions200Response|\Zernio\V2\Model\Error
      */
     public function listWhatsAppUsernameSuggestions($account_id, string $contentType = self::contentTypes['listWhatsAppUsernameSuggestions'][0])
     {
@@ -11887,7 +12433,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListWhatsAppUsernameSuggestions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListWhatsAppUsernameSuggestions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listWhatsAppUsernameSuggestionsWithHttpInfo($account_id, string $contentType = self::contentTypes['listWhatsAppUsernameSuggestions'][0])
     {
@@ -11923,6 +12469,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11951,6 +12503,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListWhatsAppUsernameSuggestions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12142,7 +12702,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RegisterWhatsAppNumber200Response
+     * @return \Zernio\V2\Model\RegisterWhatsAppNumber200Response|\Zernio\V2\Model\Error
      */
     public function registerWhatsAppNumber($account_id, $register_whats_app_number_request, string $contentType = self::contentTypes['registerWhatsAppNumber'][0])
     {
@@ -12161,7 +12721,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RegisterWhatsAppNumber200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RegisterWhatsAppNumber200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function registerWhatsAppNumberWithHttpInfo($account_id, $register_whats_app_number_request, string $contentType = self::contentTypes['registerWhatsAppNumber'][0])
     {
@@ -12197,6 +12757,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12225,6 +12791,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RegisterWhatsAppNumber200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12434,7 +13008,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response
+     * @return \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error
      */
     public function rejectWhatsAppGroupJoinRequests($account_id, $group_id, $reject_whats_app_group_join_requests_request, string $contentType = self::contentTypes['rejectWhatsAppGroupJoinRequests'][0])
     {
@@ -12454,7 +13028,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function rejectWhatsAppGroupJoinRequestsWithHttpInfo($account_id, $group_id, $reject_whats_app_group_join_requests_request, string $contentType = self::contentTypes['rejectWhatsAppGroupJoinRequests'][0])
     {
@@ -12490,6 +13064,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12518,6 +13098,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12748,7 +13336,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response
+     * @return \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error
      */
     public function removeWhatsAppGroupParticipants($account_id, $group_id, $remove_whats_app_group_participants_request, string $contentType = self::contentTypes['removeWhatsAppGroupParticipants'][0])
     {
@@ -12768,7 +13356,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeWhatsAppGroupParticipantsWithHttpInfo($account_id, $group_id, $remove_whats_app_group_participants_request, string $contentType = self::contentTypes['removeWhatsAppGroupParticipants'][0])
     {
@@ -12804,6 +13392,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12832,6 +13426,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ApproveWhatsAppGroupJoinRequests200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13061,7 +13663,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RequestWhatsAppVerificationCode200Response
+     * @return \Zernio\V2\Model\RequestWhatsAppVerificationCode200Response|\Zernio\V2\Model\Error
      */
     public function requestWhatsAppVerificationCode($account_id, $request_whats_app_verification_code_request, string $contentType = self::contentTypes['requestWhatsAppVerificationCode'][0])
     {
@@ -13080,7 +13682,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RequestWhatsAppVerificationCode200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RequestWhatsAppVerificationCode200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function requestWhatsAppVerificationCodeWithHttpInfo($account_id, $request_whats_app_verification_code_request, string $contentType = self::contentTypes['requestWhatsAppVerificationCode'][0])
     {
@@ -13116,6 +13718,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13144,6 +13752,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RequestWhatsAppVerificationCode200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13352,7 +13968,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StartWhatsAppCallerIdVerification200Response
+     * @return \Zernio\V2\Model\StartWhatsAppCallerIdVerification200Response|\Zernio\V2\Model\Error
      */
     public function startWhatsAppCallerIdVerification($account_id, $start_whats_app_caller_id_verification_request, string $contentType = self::contentTypes['startWhatsAppCallerIdVerification'][0])
     {
@@ -13371,7 +13987,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StartWhatsAppCallerIdVerification200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StartWhatsAppCallerIdVerification200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function startWhatsAppCallerIdVerificationWithHttpInfo($account_id, $start_whats_app_caller_id_verification_request, string $contentType = self::contentTypes['startWhatsAppCallerIdVerification'][0])
     {
@@ -13407,6 +14023,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13435,6 +14057,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StartWhatsAppCallerIdVerification200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13642,7 +14272,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\StartWhatsAppSandboxSession201Response
+     * @return \Zernio\V2\Model\StartWhatsAppSandboxSession201Response|\Zernio\V2\Model\Error
      */
     public function startWhatsAppSandboxSession($start_whats_app_sandbox_session_request, string $contentType = self::contentTypes['startWhatsAppSandboxSession'][0])
     {
@@ -13660,7 +14290,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\StartWhatsAppSandboxSession201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\StartWhatsAppSandboxSession201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function startWhatsAppSandboxSessionWithHttpInfo($start_whats_app_sandbox_session_request, string $contentType = self::contentTypes['startWhatsAppSandboxSession'][0])
     {
@@ -13696,6 +14326,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13724,6 +14360,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\StartWhatsAppSandboxSession201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13914,7 +14558,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UnblockWhatsAppUsers200Response
+     * @return \Zernio\V2\Model\UnblockWhatsAppUsers200Response|\Zernio\V2\Model\Error
      */
     public function unblockWhatsAppUsers($account_id, $unblock_whats_app_users_request, string $contentType = self::contentTypes['unblockWhatsAppUsers'][0])
     {
@@ -13933,7 +14577,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UnblockWhatsAppUsers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UnblockWhatsAppUsers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function unblockWhatsAppUsersWithHttpInfo($account_id, $unblock_whats_app_users_request, string $contentType = self::contentTypes['unblockWhatsAppUsers'][0])
     {
@@ -13969,6 +14613,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13997,6 +14647,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UnblockWhatsAppUsers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14206,7 +14864,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailDraft200Response
+     * @return \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error
      */
     public function unlinkWhatsAppCatalog($account_id, $catalog_id, $catalog_account_id = null, string $contentType = self::contentTypes['unlinkWhatsAppCatalog'][0])
     {
@@ -14226,7 +14884,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function unlinkWhatsAppCatalogWithHttpInfo($account_id, $catalog_id, $catalog_account_id = null, string $contentType = self::contentTypes['unlinkWhatsAppCatalog'][0])
     {
@@ -14262,6 +14920,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14290,6 +14954,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailDraft200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14515,7 +15187,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppBusinessProfile
+     * @return \Zernio\V2\Model\WhatsAppBusinessProfile|\Zernio\V2\Model\Error
      */
     public function updateWhatsAppBusinessProfile($account_id, $update_whats_app_business_profile_request, string $contentType = self::contentTypes['updateWhatsAppBusinessProfile'][0])
     {
@@ -14534,7 +15206,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppBusinessProfile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppBusinessProfile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWhatsAppBusinessProfileWithHttpInfo($account_id, $update_whats_app_business_profile_request, string $contentType = self::contentTypes['updateWhatsAppBusinessProfile'][0])
     {
@@ -14570,6 +15242,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14598,6 +15276,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppBusinessProfile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14806,7 +15492,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppCalling200Response
+     * @return \Zernio\V2\Model\GetWhatsAppCalling200Response|\Zernio\V2\Model\Error
      */
     public function updateWhatsAppCalling($account_id, $update_whats_app_calling_request, string $contentType = self::contentTypes['updateWhatsAppCalling'][0])
     {
@@ -14825,7 +15511,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppCalling200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppCalling200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWhatsAppCallingWithHttpInfo($account_id, $update_whats_app_calling_request, string $contentType = self::contentTypes['updateWhatsAppCalling'][0])
     {
@@ -14861,6 +15547,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14889,6 +15581,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppCalling200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15097,7 +15797,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UpdateWhatsAppCommerceSettings200Response
+     * @return \Zernio\V2\Model\UpdateWhatsAppCommerceSettings200Response|\Zernio\V2\Model\Error
      */
     public function updateWhatsAppCommerceSettings($account_id, $update_whats_app_commerce_settings_request, string $contentType = self::contentTypes['updateWhatsAppCommerceSettings'][0])
     {
@@ -15116,7 +15816,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UpdateWhatsAppCommerceSettings200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UpdateWhatsAppCommerceSettings200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWhatsAppCommerceSettingsWithHttpInfo($account_id, $update_whats_app_commerce_settings_request, string $contentType = self::contentTypes['updateWhatsAppCommerceSettings'][0])
     {
@@ -15152,6 +15852,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15180,6 +15886,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UpdateWhatsAppCommerceSettings200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15388,7 +16102,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UpdateWhatsAppConversationalAutomation200Response
+     * @return \Zernio\V2\Model\UpdateWhatsAppConversationalAutomation200Response|\Zernio\V2\Model\Error
      */
     public function updateWhatsAppConversationalAutomation($account_id, $update_whats_app_conversational_automation_request, string $contentType = self::contentTypes['updateWhatsAppConversationalAutomation'][0])
     {
@@ -15407,7 +16121,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UpdateWhatsAppConversationalAutomation200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UpdateWhatsAppConversationalAutomation200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWhatsAppConversationalAutomationWithHttpInfo($account_id, $update_whats_app_conversational_automation_request, string $contentType = self::contentTypes['updateWhatsAppConversationalAutomation'][0])
     {
@@ -15443,6 +16157,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15471,6 +16191,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UpdateWhatsAppConversationalAutomation200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15680,7 +16408,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppFlow
+     * @return \Zernio\V2\Model\WhatsAppFlow|\Zernio\V2\Model\Error
      */
     public function updateWhatsAppFlow($account_id, $flow_id, $update_whats_app_flow_request, string $contentType = self::contentTypes['updateWhatsAppFlow'][0])
     {
@@ -15700,7 +16428,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppFlow, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppFlow|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWhatsAppFlowWithHttpInfo($account_id, $flow_id, $update_whats_app_flow_request, string $contentType = self::contentTypes['updateWhatsAppFlow'][0])
     {
@@ -15736,6 +16464,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15764,6 +16498,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppFlow',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15993,7 +16735,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppFlowsEncryptionKey
+     * @return \Zernio\V2\Model\WhatsAppFlowsEncryptionKey|\Zernio\V2\Model\Error
      */
     public function updateWhatsAppFlowsEncryptionKey($account_id, $update_whats_app_flows_encryption_key_request, string $contentType = self::contentTypes['updateWhatsAppFlowsEncryptionKey'][0])
     {
@@ -16012,7 +16754,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppFlowsEncryptionKey, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppFlowsEncryptionKey|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWhatsAppFlowsEncryptionKeyWithHttpInfo($account_id, $update_whats_app_flows_encryption_key_request, string $contentType = self::contentTypes['updateWhatsAppFlowsEncryptionKey'][0])
     {
@@ -16048,6 +16790,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16076,6 +16824,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppFlowsEncryptionKey',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16285,7 +17041,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetWhatsAppGroup200Response
+     * @return \Zernio\V2\Model\GetWhatsAppGroup200Response|\Zernio\V2\Model\Error
      */
     public function updateWhatsAppGroup($account_id, $group_id, $update_whats_app_group_request, string $contentType = self::contentTypes['updateWhatsAppGroup'][0])
     {
@@ -16305,7 +17061,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetWhatsAppGroup200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetWhatsAppGroup200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWhatsAppGroupWithHttpInfo($account_id, $group_id, $update_whats_app_group_request, string $contentType = self::contentTypes['updateWhatsAppGroup'][0])
     {
@@ -16341,6 +17097,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16369,6 +17131,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetWhatsAppGroup200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16599,7 +17369,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WhatsAppTemplate
+     * @return \Zernio\V2\Model\WhatsAppTemplate|\Zernio\V2\Model\Error
      */
     public function updateWhatsAppTemplate($account_id, $template_id, $update_whats_app_template_request, string $contentType = self::contentTypes['updateWhatsAppTemplate'][0])
     {
@@ -16619,7 +17389,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WhatsAppTemplate, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WhatsAppTemplate|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateWhatsAppTemplateWithHttpInfo($account_id, $template_id, $update_whats_app_template_request, string $contentType = self::contentTypes['updateWhatsAppTemplate'][0])
     {
@@ -16655,6 +17425,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16683,6 +17459,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WhatsAppTemplate',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16912,7 +17696,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\VerifyWhatsAppCallerId200Response
+     * @return \Zernio\V2\Model\VerifyWhatsAppCallerId200Response|\Zernio\V2\Model\Error
      */
     public function verifyWhatsAppCallerId($account_id, $verify_whats_app_caller_id_request, string $contentType = self::contentTypes['verifyWhatsAppCallerId'][0])
     {
@@ -16931,7 +17715,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\VerifyWhatsAppCallerId200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\VerifyWhatsAppCallerId200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function verifyWhatsAppCallerIdWithHttpInfo($account_id, $verify_whats_app_caller_id_request, string $contentType = self::contentTypes['verifyWhatsAppCallerId'][0])
     {
@@ -16967,6 +17751,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16995,6 +17785,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\VerifyWhatsAppCallerId200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17203,7 +18001,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\VerifyWhatsAppVerificationCode200Response
+     * @return \Zernio\V2\Model\VerifyWhatsAppVerificationCode200Response|\Zernio\V2\Model\Error
      */
     public function verifyWhatsAppVerificationCode($account_id, $verify_whats_app_verification_code_request, string $contentType = self::contentTypes['verifyWhatsAppVerificationCode'][0])
     {
@@ -17222,7 +18020,7 @@ class WhatsAppApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\VerifyWhatsAppVerificationCode200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\VerifyWhatsAppVerificationCode200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function verifyWhatsAppVerificationCodeWithHttpInfo($account_id, $verify_whats_app_verification_code_request, string $contentType = self::contentTypes['verifyWhatsAppVerificationCode'][0])
     {
@@ -17258,6 +18056,12 @@ class WhatsAppApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -17286,6 +18090,14 @@ class WhatsAppApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\VerifyWhatsAppVerificationCode200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

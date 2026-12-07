@@ -138,7 +138,7 @@ class ConnectedAppsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RevokedConnectedApp
+     * @return \Zernio\V2\Model\RevokedConnectedApp|\Zernio\V2\Model\Error
      */
     public function deleteConnectedApp($client_id, string $contentType = self::contentTypes['deleteConnectedApp'][0])
     {
@@ -156,7 +156,7 @@ class ConnectedAppsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RevokedConnectedApp, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RevokedConnectedApp|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteConnectedAppWithHttpInfo($client_id, string $contentType = self::contentTypes['deleteConnectedApp'][0])
     {
@@ -192,6 +192,12 @@ class ConnectedAppsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -220,6 +226,14 @@ class ConnectedAppsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RevokedConnectedApp',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -415,7 +429,7 @@ class ConnectedAppsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListConnectedApps200Response
+     * @return \Zernio\V2\Model\ListConnectedApps200Response|\Zernio\V2\Model\Error
      */
     public function listConnectedApps(string $contentType = self::contentTypes['listConnectedApps'][0])
     {
@@ -432,7 +446,7 @@ class ConnectedAppsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListConnectedApps200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListConnectedApps200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConnectedAppsWithHttpInfo(string $contentType = self::contentTypes['listConnectedApps'][0])
     {
@@ -468,6 +482,12 @@ class ConnectedAppsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -496,6 +516,14 @@ class ConnectedAppsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListConnectedApps200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

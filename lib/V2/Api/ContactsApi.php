@@ -178,7 +178,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatedContact
+     * @return \Zernio\V2\Model\CreatedContact|\Zernio\V2\Model\Error
      */
     public function createContact($create_contact_request, $idempotency_key = null, string $contentType = self::contentTypes['createContact'][0])
     {
@@ -197,7 +197,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatedContact, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatedContact|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createContactWithHttpInfo($create_contact_request, $idempotency_key = null, string $contentType = self::contentTypes['createContact'][0])
     {
@@ -233,6 +233,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -261,6 +267,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatedContact',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -465,7 +479,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ContactField
+     * @return \Zernio\V2\Model\ContactField|\Zernio\V2\Model\Error
      */
     public function createContactField($create_contact_field_request, $idempotency_key = null, string $contentType = self::contentTypes['createContactField'][0])
     {
@@ -484,7 +498,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ContactField, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ContactField|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createContactFieldWithHttpInfo($create_contact_field_request, $idempotency_key = null, string $contentType = self::contentTypes['createContactField'][0])
     {
@@ -520,6 +534,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -548,6 +568,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ContactField',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -752,7 +780,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ContactImportJob
+     * @return \Zernio\V2\Model\ContactImportJob|\Zernio\V2\Model\Error
      */
     public function createContactImport($create_contact_import_request, $idempotency_key = null, string $contentType = self::contentTypes['createContactImport'][0])
     {
@@ -771,7 +799,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ContactImportJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ContactImportJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createContactImportWithHttpInfo($create_contact_import_request, $idempotency_key = null, string $contentType = self::contentTypes['createContactImport'][0])
     {
@@ -807,6 +835,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -835,6 +869,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ContactImportJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1038,7 +1080,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateContactOptOut200Response
+     * @return \Zernio\V2\Model\CreateContactOptOut200Response|\Zernio\V2\Model\Error
      */
     public function createContactOptOut($add_imessage_group_participant_request, string $contentType = self::contentTypes['createContactOptOut'][0])
     {
@@ -1056,7 +1098,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateContactOptOut200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateContactOptOut200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createContactOptOutWithHttpInfo($add_imessage_group_participant_request, string $contentType = self::contentTypes['createContactOptOut'][0])
     {
@@ -1092,6 +1134,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1120,6 +1168,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateContactOptOut200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1309,7 +1365,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteEmailDraft200Response
+     * @return \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error
      */
     public function deleteContact($contact_id, string $contentType = self::contentTypes['deleteContact'][0])
     {
@@ -1327,7 +1383,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteEmailDraft200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteContactWithHttpInfo($contact_id, string $contentType = self::contentTypes['deleteContact'][0])
     {
@@ -1363,6 +1419,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1391,6 +1453,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteEmailDraft200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1582,7 +1652,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteContactOptOut200Response
+     * @return \Zernio\V2\Model\DeleteContactOptOut200Response|\Zernio\V2\Model\Error
      */
     public function deleteContactOptOut($account_id, $contact, string $contentType = self::contentTypes['deleteContactOptOut'][0])
     {
@@ -1601,7 +1671,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteContactOptOut200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteContactOptOut200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteContactOptOutWithHttpInfo($account_id, $contact, string $contentType = self::contentTypes['deleteContactOptOut'][0])
     {
@@ -1637,6 +1707,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1665,6 +1741,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteContactOptOut200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1882,7 +1966,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CustomFieldDeleteJob
+     * @return \Zernio\V2\Model\CustomFieldDeleteJob|\Zernio\V2\Model\Error
      */
     public function deleteCustomField($field_id, $idempotency_key = null, string $contentType = self::contentTypes['deleteCustomField'][0])
     {
@@ -1901,7 +1985,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CustomFieldDeleteJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CustomFieldDeleteJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteCustomFieldWithHttpInfo($field_id, $idempotency_key = null, string $contentType = self::contentTypes['deleteCustomField'][0])
     {
@@ -1937,6 +2021,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1965,6 +2055,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CustomFieldDeleteJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2169,7 +2267,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ContactWithChannels
+     * @return \Zernio\V2\Model\ContactWithChannels|\Zernio\V2\Model\Error
      */
     public function getContact($contact_id, string $contentType = self::contentTypes['getContact'][0])
     {
@@ -2187,7 +2285,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ContactWithChannels, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ContactWithChannels|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getContactWithHttpInfo($contact_id, string $contentType = self::contentTypes['getContact'][0])
     {
@@ -2223,6 +2321,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2251,6 +2355,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ContactWithChannels',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2441,7 +2553,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListContactChannels200Response
+     * @return \Zernio\V2\Model\ListContactChannels200Response|\Zernio\V2\Model\Error
      */
     public function listContactChannels($contact_id, string $contentType = self::contentTypes['listContactChannels'][0])
     {
@@ -2459,7 +2571,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListContactChannels200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListContactChannels200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listContactChannelsWithHttpInfo($contact_id, string $contentType = self::contentTypes['listContactChannels'][0])
     {
@@ -2495,6 +2607,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2523,6 +2641,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListContactChannels200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2713,7 +2839,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListContactFields200Response
+     * @return \Zernio\V2\Model\ListContactFields200Response|\Zernio\V2\Model\Error
      */
     public function listContactFields($profile_id = null, string $contentType = self::contentTypes['listContactFields'][0])
     {
@@ -2731,7 +2857,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListContactFields200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListContactFields200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listContactFieldsWithHttpInfo($profile_id = null, string $contentType = self::contentTypes['listContactFields'][0])
     {
@@ -2767,6 +2893,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2795,6 +2927,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListContactFields200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2981,7 +3121,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListContactOptOuts200Response
+     * @return \Zernio\V2\Model\ListContactOptOuts200Response|\Zernio\V2\Model\Error
      */
     public function listContactOptOuts($limit = 50, $cursor = null, string $contentType = self::contentTypes['listContactOptOuts'][0])
     {
@@ -3000,7 +3140,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListContactOptOuts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListContactOptOuts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listContactOptOutsWithHttpInfo($limit = 50, $cursor = null, string $contentType = self::contentTypes['listContactOptOuts'][0])
     {
@@ -3036,6 +3176,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3064,6 +3210,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListContactOptOuts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3271,7 +3425,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAdAccountDsaRecommendations200Response
+     * @return \Zernio\V2\Model\ListAdAccountDsaRecommendations200Response|\Zernio\V2\Model\Error
      */
     public function listContactTags($profile_id = null, string $contentType = self::contentTypes['listContactTags'][0])
     {
@@ -3289,7 +3443,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAdAccountDsaRecommendations200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAdAccountDsaRecommendations200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listContactTagsWithHttpInfo($profile_id = null, string $contentType = self::contentTypes['listContactTags'][0])
     {
@@ -3325,6 +3479,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3353,6 +3513,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAdAccountDsaRecommendations200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3545,7 +3713,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListContacts200Response
+     * @return \Zernio\V2\Model\ListContacts200Response|\Zernio\V2\Model\Error
      */
     public function listContacts($limit = 50, $cursor = null, $profile_id = null, $account_id = null, $search = null, $tags = null, $is_subscribed = null, $include = null, string $contentType = self::contentTypes['listContacts'][0])
     {
@@ -3570,7 +3738,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListContacts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListContacts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listContactsWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, $account_id = null, $search = null, $tags = null, $is_subscribed = null, $include = null, string $contentType = self::contentTypes['listContacts'][0])
     {
@@ -3606,6 +3774,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3634,6 +3808,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListContacts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3923,7 +4105,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Contact
+     * @return \Zernio\V2\Model\Contact|\Zernio\V2\Model\Error
      */
     public function updateContact($contact_id, $update_contact_request, string $contentType = self::contentTypes['updateContact'][0])
     {
@@ -3942,7 +4124,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Contact, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Contact|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateContactWithHttpInfo($contact_id, $update_contact_request, string $contentType = self::contentTypes['updateContact'][0])
     {
@@ -3978,6 +4160,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4006,6 +4194,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Contact',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4214,7 +4410,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ContactField
+     * @return \Zernio\V2\Model\ContactField|\Zernio\V2\Model\Error
      */
     public function updateContactField($field_id, $update_contact_field_request, string $contentType = self::contentTypes['updateContactField'][0])
     {
@@ -4233,7 +4429,7 @@ class ContactsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ContactField, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ContactField|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateContactFieldWithHttpInfo($field_id, $update_contact_field_request, string $contentType = self::contentTypes['updateContactField'][0])
     {
@@ -4269,6 +4465,12 @@ class ContactsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4297,6 +4499,14 @@ class ContactsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ContactField',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

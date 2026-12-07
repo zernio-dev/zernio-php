@@ -160,7 +160,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatedComment
+     * @return \Zernio\V2\Model\CreatedComment|\Zernio\V2\Model\Error
      */
     public function createComment($create_comment_request, $idempotency_key = null, string $contentType = self::contentTypes['createComment'][0])
     {
@@ -179,7 +179,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatedComment, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatedComment|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCommentWithHttpInfo($create_comment_request, $idempotency_key = null, string $contentType = self::contentTypes['createComment'][0])
     {
@@ -215,6 +215,12 @@ class CommentsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -243,6 +249,14 @@ class CommentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatedComment',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -448,7 +462,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SentPrivateReply
+     * @return \Zernio\V2\Model\SentPrivateReply|\Zernio\V2\Model\Error
      */
     public function createCommentPrivateReply($comment_id, $create_comment_private_reply_request, $idempotency_key = null, string $contentType = self::contentTypes['createCommentPrivateReply'][0])
     {
@@ -468,7 +482,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SentPrivateReply, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SentPrivateReply|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCommentPrivateReplyWithHttpInfo($comment_id, $create_comment_private_reply_request, $idempotency_key = null, string $contentType = self::contentTypes['createCommentPrivateReply'][0])
     {
@@ -504,6 +518,12 @@ class CommentsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -532,6 +552,14 @@ class CommentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SentPrivateReply',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -757,7 +785,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatedComment
+     * @return \Zernio\V2\Model\CreatedComment|\Zernio\V2\Model\Error
      */
     public function createCommentReply($comment_id, $create_comment_reply_request, $since = null, $until = null, $idempotency_key = null, string $contentType = self::contentTypes['createCommentReply'][0])
     {
@@ -779,7 +807,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatedComment, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatedComment|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCommentReplyWithHttpInfo($comment_id, $create_comment_reply_request, $since = null, $until = null, $idempotency_key = null, string $contentType = self::contentTypes['createCommentReply'][0])
     {
@@ -815,6 +843,12 @@ class CommentsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -843,6 +877,14 @@ class CommentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatedComment',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1098,7 +1140,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteComment200Response
+     * @return \Zernio\V2\Model\DeleteComment200Response|\Zernio\V2\Model\Error
      */
     public function deleteComment($comment_id, $since = null, $until = null, string $contentType = self::contentTypes['deleteComment'][0])
     {
@@ -1118,7 +1160,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteComment200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteComment200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteCommentWithHttpInfo($comment_id, $since = null, $until = null, string $contentType = self::contentTypes['deleteComment'][0])
     {
@@ -1154,6 +1196,12 @@ class CommentsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1182,6 +1230,14 @@ class CommentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteComment200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1406,7 +1462,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PostLike
+     * @return \Zernio\V2\Model\PostLike|\Zernio\V2\Model\Error
      */
     public function likePost($account_id, $post_id, $like_post_request, string $contentType = self::contentTypes['likePost'][0])
     {
@@ -1426,7 +1482,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PostLike, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PostLike|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function likePostWithHttpInfo($account_id, $post_id, $like_post_request, string $contentType = self::contentTypes['likePost'][0])
     {
@@ -1462,6 +1518,12 @@ class CommentsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1490,6 +1552,14 @@ class CommentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PostLike',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1728,7 +1798,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCommentedPosts200Response
+     * @return \Zernio\V2\Model\ListCommentedPosts200Response|\Zernio\V2\Model\Error
      */
     public function listCommentedPosts($limit = 50, $cursor = null, $profile_id = null, $account_id = null, $platform = null, $min_comments = null, $since = null, $sort = 'created-desc', string $contentType = self::contentTypes['listCommentedPosts'][0])
     {
@@ -1753,7 +1823,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCommentedPosts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCommentedPosts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCommentedPostsWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, $account_id = null, $platform = null, $min_comments = null, $since = null, $sort = 'created-desc', string $contentType = self::contentTypes['listCommentedPosts'][0])
     {
@@ -1789,6 +1859,12 @@ class CommentsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1817,6 +1893,14 @@ class CommentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCommentedPosts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2119,7 +2203,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPostComments200Response
+     * @return \Zernio\V2\Model\ListPostComments200Response|\Zernio\V2\Model\Error
      */
     public function listPostComments($limit = 50, $cursor = null, $account_id = null, $post_id = null, $ad_id = null, $placement = null, $since = null, $until = null, $parent_comment_id = null, string $contentType = self::contentTypes['listPostComments'][0])
     {
@@ -2145,7 +2229,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPostComments200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPostComments200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPostCommentsWithHttpInfo($limit = 50, $cursor = null, $account_id = null, $post_id = null, $ad_id = null, $placement = null, $since = null, $until = null, $parent_comment_id = null, string $contentType = self::contentTypes['listPostComments'][0])
     {
@@ -2181,6 +2265,12 @@ class CommentsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2209,6 +2299,14 @@ class CommentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPostComments200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2533,7 +2631,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PostLike
+     * @return \Zernio\V2\Model\PostLike|\Zernio\V2\Model\Error
      */
     public function unlikePost($account_id, $post_id, $like_uri = null, string $contentType = self::contentTypes['unlikePost'][0])
     {
@@ -2553,7 +2651,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PostLike, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PostLike|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function unlikePostWithHttpInfo($account_id, $post_id, $like_uri = null, string $contentType = self::contentTypes['unlikePost'][0])
     {
@@ -2589,6 +2687,12 @@ class CommentsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2617,6 +2721,14 @@ class CommentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PostLike',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2847,7 +2959,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ChangedComment
+     * @return \Zernio\V2\Model\ChangedComment|\Zernio\V2\Model\Error
      */
     public function updateComment($comment_id, $update_comment_request, $since = null, $until = null, string $contentType = self::contentTypes['updateComment'][0])
     {
@@ -2868,7 +2980,7 @@ class CommentsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ChangedComment, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ChangedComment|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateCommentWithHttpInfo($comment_id, $update_comment_request, $since = null, $until = null, string $contentType = self::contentTypes['updateComment'][0])
     {
@@ -2904,6 +3016,12 @@ class CommentsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2932,6 +3050,14 @@ class CommentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ChangedComment',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

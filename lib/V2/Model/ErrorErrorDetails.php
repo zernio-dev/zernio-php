@@ -3372,7 +3372,7 @@ class ErrorErrorDetails implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets guidance
      *
-     * @param array<string,mixed>|null $guidance With include=details: the listing the platform returned at the last discovery, such as minimumDailyBudget, selectable and unusableReason on Meta.
+     * @param array<string,mixed>|null $guidance The provider's fix (providerId, providerName, summary, steps, helpUrl, appPassword, preflight) when Zernio knows one; null otherwise.
      *
      * @return self
      */
@@ -3706,7 +3706,7 @@ class ErrorErrorDetails implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets pricing
      *
-     * @param array<string,mixed>|null $pricing With include=details: the listing the platform returned at the last discovery, such as minimumDailyBudget, selectable and unusableReason on Meta.
+     * @param array<string,mixed>|null $pricing The plan paid today against usage-based billing; null when it cannot be read.
      *
      * @return self
      */

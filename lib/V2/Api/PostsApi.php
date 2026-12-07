@@ -187,7 +187,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post
+     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error
      */
     public function createPost($create_post_request, $idempotency_key = null, string $contentType = self::contentTypes['createPost'][0])
     {
@@ -206,7 +206,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPostWithHttpInfo($create_post_request, $idempotency_key = null, string $contentType = self::contentTypes['createPost'][0])
     {
@@ -248,6 +248,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -284,6 +290,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Post',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -489,7 +503,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PostEditJob
+     * @return \Zernio\V2\Model\PostEditJob|\Zernio\V2\Model\Error
      */
     public function createPostEdit($post_id, $create_post_edit_request, $idempotency_key = null, string $contentType = self::contentTypes['createPostEdit'][0])
     {
@@ -509,7 +523,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PostEditJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PostEditJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPostEditWithHttpInfo($post_id, $create_post_edit_request, $idempotency_key = null, string $contentType = self::contentTypes['createPostEdit'][0])
     {
@@ -545,6 +559,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -573,6 +593,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PostEditJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -795,7 +823,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatePostJob202Response
+     * @return \Zernio\V2\Model\CreatePostJob202Response|\Zernio\V2\Model\Error
      */
     public function createPostJob($create_post_job_request, $idempotency_key = null, string $contentType = self::contentTypes['createPostJob'][0])
     {
@@ -814,7 +842,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatePostJob202Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatePostJob202Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPostJobWithHttpInfo($create_post_job_request, $idempotency_key = null, string $contentType = self::contentTypes['createPostJob'][0])
     {
@@ -850,6 +878,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -878,6 +912,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatePostJob202Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1082,7 +1124,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PostPin
+     * @return \Zernio\V2\Model\PostPin|\Zernio\V2\Model\Error
      */
     public function createPostPin($post_id, $create_post_pin_request, string $contentType = self::contentTypes['createPostPin'][0])
     {
@@ -1101,7 +1143,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PostPin, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PostPin|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPostPinWithHttpInfo($post_id, $create_post_pin_request, string $contentType = self::contentTypes['createPostPin'][0])
     {
@@ -1137,6 +1179,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1165,6 +1213,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PostPin',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1374,7 +1430,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PostUnpublishJob
+     * @return \Zernio\V2\Model\PostUnpublishJob|\Zernio\V2\Model\Error
      */
     public function createPostPlatformDeletion($post_id, $create_post_platform_deletion_request, $idempotency_key = null, string $contentType = self::contentTypes['createPostPlatformDeletion'][0])
     {
@@ -1394,7 +1450,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PostUnpublishJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PostUnpublishJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPostPlatformDeletionWithHttpInfo($post_id, $create_post_platform_deletion_request, $idempotency_key = null, string $contentType = self::contentTypes['createPostPlatformDeletion'][0])
     {
@@ -1430,6 +1486,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1458,6 +1520,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PostUnpublishJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1680,7 +1750,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PublishJob
+     * @return \Zernio\V2\Model\PublishJob|\Zernio\V2\Model\Error
      */
     public function createPostRetry($post_id, $create_post_retry_request, string $contentType = self::contentTypes['createPostRetry'][0])
     {
@@ -1699,7 +1769,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PublishJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PublishJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPostRetryWithHttpInfo($post_id, $create_post_retry_request, string $contentType = self::contentTypes['createPostRetry'][0])
     {
@@ -1735,6 +1805,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1763,6 +1839,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PublishJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1971,7 +2055,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post
+     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error
      */
     public function createPostReview($post_id, $create_post_review_request, string $contentType = self::contentTypes['createPostReview'][0])
     {
@@ -1990,7 +2074,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPostReviewWithHttpInfo($post_id, $create_post_review_request, string $contentType = self::contentTypes['createPostReview'][0])
     {
@@ -2032,6 +2116,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2068,6 +2158,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Post',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2278,7 +2376,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\YouTubeVideoEditJob
+     * @return \Zernio\V2\Model\YouTubeVideoEditJob|\Zernio\V2\Model\Error
      */
     public function createYouTubeVideoEdit($account_id, $video_id, $you_tube_video_edit, $idempotency_key = null, string $contentType = self::contentTypes['createYouTubeVideoEdit'][0])
     {
@@ -2299,7 +2397,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\YouTubeVideoEditJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\YouTubeVideoEditJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createYouTubeVideoEditWithHttpInfo($account_id, $video_id, $you_tube_video_edit, $idempotency_key = null, string $contentType = self::contentTypes['createYouTubeVideoEdit'][0])
     {
@@ -2335,6 +2433,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2363,6 +2467,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\YouTubeVideoEditJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2605,7 +2717,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function deletePost($post_id, string $contentType = self::contentTypes['deletePost'][0])
     {
@@ -2623,7 +2735,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deletePostWithHttpInfo($post_id, string $contentType = self::contentTypes['deletePost'][0])
     {
@@ -2659,6 +2771,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2687,6 +2805,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2879,7 +3005,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PostPin
+     * @return \Zernio\V2\Model\PostPin|\Zernio\V2\Model\Error
      */
     public function deletePostPin($post_id, $platform, $account_id = null, string $contentType = self::contentTypes['deletePostPin'][0])
     {
@@ -2899,7 +3025,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PostPin, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PostPin|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deletePostPinWithHttpInfo($post_id, $platform, $account_id = null, string $contentType = self::contentTypes['deletePostPin'][0])
     {
@@ -2935,6 +3061,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2963,6 +3095,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PostPin',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3185,7 +3325,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post
+     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error
      */
     public function deletePostRecycling($post_id, string $contentType = self::contentTypes['deletePostRecycling'][0])
     {
@@ -3203,7 +3343,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deletePostRecyclingWithHttpInfo($post_id, string $contentType = self::contentTypes['deletePostRecycling'][0])
     {
@@ -3245,6 +3385,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3281,6 +3427,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Post',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3472,7 +3626,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Post
+     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Error
      */
     public function getPost($post_id, $include = null, string $contentType = self::contentTypes['getPost'][0])
     {
@@ -3491,7 +3645,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Post, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPostWithHttpInfo($post_id, $include = null, string $contentType = self::contentTypes['getPost'][0])
     {
@@ -3527,6 +3681,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3555,6 +3715,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Post',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3767,7 +3935,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPosts200Response
+     * @return \Zernio\V2\Model\ListPosts200Response|\Zernio\V2\Model\Error
      */
     public function listPosts($limit = 50, $cursor = null, $status = null, $profile_id = null, $account_id = null, $from_date = null, $to_date = null, $external_id = null, $sort = 'scheduled-desc', $include = null, string $contentType = self::contentTypes['listPosts'][0])
     {
@@ -3794,7 +3962,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPosts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPosts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPostsWithHttpInfo($limit = 50, $cursor = null, $status = null, $profile_id = null, $account_id = null, $from_date = null, $to_date = null, $external_id = null, $sort = 'scheduled-desc', $include = null, string $contentType = self::contentTypes['listPosts'][0])
     {
@@ -3830,6 +3998,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3858,6 +4032,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPosts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4182,7 +4364,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post
+     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error
      */
     public function updatePost($post_id, $update_post_request, string $contentType = self::contentTypes['updatePost'][0])
     {
@@ -4201,7 +4383,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updatePostWithHttpInfo($post_id, $update_post_request, string $contentType = self::contentTypes['updatePost'][0])
     {
@@ -4243,6 +4425,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4279,6 +4467,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Post',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4487,7 +4683,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PostCommentSettings
+     * @return \Zernio\V2\Model\PostCommentSettings|\Zernio\V2\Model\Error
      */
     public function updatePostCommentSettings($post_id, $update_post_comment_settings_request, string $contentType = self::contentTypes['updatePostCommentSettings'][0])
     {
@@ -4506,7 +4702,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PostCommentSettings, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PostCommentSettings|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updatePostCommentSettingsWithHttpInfo($post_id, $update_post_comment_settings_request, string $contentType = self::contentTypes['updatePostCommentSettings'][0])
     {
@@ -4542,6 +4738,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4570,6 +4772,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PostCommentSettings',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4778,7 +4988,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post
+     * @return \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error
      */
     public function updatePostRecycling($post_id, $post_recycling_update, string $contentType = self::contentTypes['updatePostRecycling'][0])
     {
@@ -4797,7 +5007,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Post|\Zernio\V2\Model\Post|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updatePostRecyclingWithHttpInfo($post_id, $post_recycling_update, string $contentType = self::contentTypes['updatePostRecycling'][0])
     {
@@ -4839,6 +5049,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4875,6 +5091,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Post',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5082,7 +5306,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PostValidation
+     * @return \Zernio\V2\Model\PostValidation|\Zernio\V2\Model\Error
      */
     public function validatePost($validate_post_request, string $contentType = self::contentTypes['validatePost'][0])
     {
@@ -5100,7 +5324,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PostValidation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PostValidation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function validatePostWithHttpInfo($validate_post_request, string $contentType = self::contentTypes['validatePost'][0])
     {
@@ -5136,6 +5360,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5164,6 +5394,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PostValidation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5353,7 +5591,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PostJobValidation
+     * @return \Zernio\V2\Model\PostJobValidation|\Zernio\V2\Model\Error
      */
     public function validatePostJob($validate_post_job_request, string $contentType = self::contentTypes['validatePostJob'][0])
     {
@@ -5371,7 +5609,7 @@ class PostsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PostJobValidation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PostJobValidation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function validatePostJobWithHttpInfo($validate_post_job_request, string $contentType = self::contentTypes['validatePostJob'][0])
     {
@@ -5407,6 +5645,12 @@ class PostsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5435,6 +5679,14 @@ class PostsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PostJobValidation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

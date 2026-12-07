@@ -176,7 +176,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalDraft
+     * @return \Zernio\V2\Model\CreatorPortalDraft|\Zernio\V2\Model\Error
      */
     public function createCreatorPortalDraft($token, $create_creator_portal_draft_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorPortalDraft'][0])
     {
@@ -196,7 +196,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalDraft, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalDraft|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorPortalDraftWithHttpInfo($token, $create_creator_portal_draft_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorPortalDraft'][0])
     {
@@ -232,6 +232,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -260,6 +266,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalDraft',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -485,7 +499,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalDraftUpload
+     * @return \Zernio\V2\Model\CreatorPortalDraftUpload|\Zernio\V2\Model\Error
      */
     public function createCreatorPortalDraftUpload($token, $create_creator_portal_draft_upload_request, string $contentType = self::contentTypes['createCreatorPortalDraftUpload'][0])
     {
@@ -504,7 +518,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalDraftUpload, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalDraftUpload|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorPortalDraftUploadWithHttpInfo($token, $create_creator_portal_draft_upload_request, string $contentType = self::contentTypes['createCreatorPortalDraftUpload'][0])
     {
@@ -540,6 +554,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -568,6 +588,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalDraftUpload',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -779,7 +807,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalLinkRecovery
+     * @return \Zernio\V2\Model\CreatorPortalLinkRecovery|\Zernio\V2\Model\Error
      */
     public function createCreatorPortalLinkRecovery($create_creator_portal_link_recovery_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorPortalLinkRecovery'][0])
     {
@@ -798,7 +826,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalLinkRecovery, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalLinkRecovery|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorPortalLinkRecoveryWithHttpInfo($create_creator_portal_link_recovery_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorPortalLinkRecovery'][0])
     {
@@ -834,6 +862,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -862,6 +896,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalLinkRecovery',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1065,7 +1107,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalPayoutLogin
+     * @return \Zernio\V2\Model\CreatorPortalPayoutLogin|\Zernio\V2\Model\Error
      */
     public function createCreatorPortalPayoutLogin($token, string $contentType = self::contentTypes['createCreatorPortalPayoutLogin'][0])
     {
@@ -1083,7 +1125,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalPayoutLogin, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalPayoutLogin|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorPortalPayoutLoginWithHttpInfo($token, string $contentType = self::contentTypes['createCreatorPortalPayoutLogin'][0])
     {
@@ -1119,6 +1161,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1147,6 +1195,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalPayoutLogin',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1341,7 +1397,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalPayoutOnboarding
+     * @return \Zernio\V2\Model\CreatorPortalPayoutOnboarding|\Zernio\V2\Model\Error
      */
     public function createCreatorPortalPayoutOnboarding($token, $create_creator_portal_payout_onboarding_request, string $contentType = self::contentTypes['createCreatorPortalPayoutOnboarding'][0])
     {
@@ -1360,7 +1416,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalPayoutOnboarding, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalPayoutOnboarding|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorPortalPayoutOnboardingWithHttpInfo($token, $create_creator_portal_payout_onboarding_request, string $contentType = self::contentTypes['createCreatorPortalPayoutOnboarding'][0])
     {
@@ -1396,6 +1452,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1424,6 +1486,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalPayoutOnboarding',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1636,7 +1706,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalSample
+     * @return \Zernio\V2\Model\CreatorPortalSample|\Zernio\V2\Model\Error
      */
     public function createCreatorPortalSample($token, $create_creator_portal_sample_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorPortalSample'][0])
     {
@@ -1656,7 +1726,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalSample, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalSample|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorPortalSampleWithHttpInfo($token, $create_creator_portal_sample_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorPortalSample'][0])
     {
@@ -1692,6 +1762,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1720,6 +1796,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalSample',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1946,7 +2030,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalSubmission
+     * @return \Zernio\V2\Model\CreatorPortalSubmission|\Zernio\V2\Model\Error
      */
     public function createCreatorPortalSubmission($token, $create_creator_portal_submission_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorPortalSubmission'][0])
     {
@@ -1966,7 +2050,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalSubmission, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalSubmission|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorPortalSubmissionWithHttpInfo($token, $create_creator_portal_submission_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorPortalSubmission'][0])
     {
@@ -2002,6 +2086,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2030,6 +2120,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalSubmission',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2254,7 +2352,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortal
+     * @return \Zernio\V2\Model\CreatorPortal|\Zernio\V2\Model\Error
      */
     public function getCreatorPortal($token, string $contentType = self::contentTypes['getCreatorPortal'][0])
     {
@@ -2272,7 +2370,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortal, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortal|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCreatorPortalWithHttpInfo($token, string $contentType = self::contentTypes['getCreatorPortal'][0])
     {
@@ -2308,6 +2406,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2336,6 +2440,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortal',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2530,7 +2642,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \SplFileObject
+     * @return \SplFileObject|\Zernio\V2\Model\Error
      */
     public function getCreatorPortalPayoutStatement($token, $transfer_id, string $contentType = self::contentTypes['getCreatorPortalPayoutStatement'][0])
     {
@@ -2549,7 +2661,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \SplFileObject, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCreatorPortalPayoutStatementWithHttpInfo($token, $transfer_id, string $contentType = self::contentTypes['getCreatorPortalPayoutStatement'][0])
     {
@@ -2585,6 +2697,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2613,6 +2731,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\SplFileObject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2758,7 +2884,7 @@ class CreatorPortalApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/octet-stream', ],
+            ['application/octet-stream', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -2826,7 +2952,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalJoin
+     * @return \Zernio\V2\Model\CreatorPortalJoin|\Zernio\V2\Model\Error
      */
     public function joinCreatorCampaign($token, $join_creator_campaign_request, $idempotency_key = null, string $contentType = self::contentTypes['joinCreatorCampaign'][0])
     {
@@ -2846,7 +2972,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalJoin, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalJoin|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function joinCreatorCampaignWithHttpInfo($token, $join_creator_campaign_request, $idempotency_key = null, string $contentType = self::contentTypes['joinCreatorCampaign'][0])
     {
@@ -2882,6 +3008,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2910,6 +3042,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalJoin',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3137,7 +3277,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCreatorPortalPayouts200Response
+     * @return \Zernio\V2\Model\ListCreatorPortalPayouts200Response|\Zernio\V2\Model\Error
      */
     public function listCreatorPortalPayouts($token, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listCreatorPortalPayouts'][0])
     {
@@ -3158,7 +3298,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCreatorPortalPayouts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCreatorPortalPayouts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCreatorPortalPayoutsWithHttpInfo($token, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listCreatorPortalPayouts'][0])
     {
@@ -3194,6 +3334,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3222,6 +3368,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCreatorPortalPayouts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3464,7 +3618,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeletedResource
+     * @return \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error
      */
     public function removeCreatorPortalAccount($token, $account_id, string $contentType = self::contentTypes['removeCreatorPortalAccount'][0])
     {
@@ -3483,7 +3637,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeletedResource, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeletedResource|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeCreatorPortalAccountWithHttpInfo($token, $account_id, string $contentType = self::contentTypes['removeCreatorPortalAccount'][0])
     {
@@ -3519,6 +3673,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3547,6 +3707,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeletedResource',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3759,7 +3927,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalConnection
+     * @return \Zernio\V2\Model\CreatorPortalConnection|\Zernio\V2\Model\Error
      */
     public function startCreatorPortalConnection($token, $start_creator_portal_connection_request, string $contentType = self::contentTypes['startCreatorPortalConnection'][0])
     {
@@ -3778,7 +3946,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalConnection, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalConnection|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function startCreatorPortalConnectionWithHttpInfo($token, $start_creator_portal_connection_request, string $contentType = self::contentTypes['startCreatorPortalConnection'][0])
     {
@@ -3814,6 +3982,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3842,6 +4016,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalConnection',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4054,7 +4236,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorPortalSparkCode
+     * @return \Zernio\V2\Model\CreatorPortalSparkCode|\Zernio\V2\Model\Error
      */
     public function updateCreatorPortalSubmission($token, $submission_id, $update_creator_portal_submission_request, string $contentType = self::contentTypes['updateCreatorPortalSubmission'][0])
     {
@@ -4074,7 +4256,7 @@ class CreatorPortalApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorPortalSparkCode, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorPortalSparkCode|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateCreatorPortalSubmissionWithHttpInfo($token, $submission_id, $update_creator_portal_submission_request, string $contentType = self::contentTypes['updateCreatorPortalSubmission'][0])
     {
@@ -4110,6 +4292,12 @@ class CreatorPortalApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4138,6 +4326,14 @@ class CreatorPortalApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorPortalSparkCode',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

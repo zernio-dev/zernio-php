@@ -271,7 +271,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BlockAccountUser200Response
+     * @return \Zernio\V2\Model\BlockAccountUser200Response|\Zernio\V2\Model\Error
      */
     public function blockAccountUser($account_id, $block_account_user_request, string $contentType = self::contentTypes['blockAccountUser'][0])
     {
@@ -290,7 +290,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BlockAccountUser200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BlockAccountUser200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function blockAccountUserWithHttpInfo($account_id, $block_account_user_request, string $contentType = self::contentTypes['blockAccountUser'][0])
     {
@@ -326,6 +326,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -354,6 +360,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BlockAccountUser200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -563,7 +577,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountDestination
+     * @return \Zernio\V2\Model\AccountDestination|\Zernio\V2\Model\Error
      */
     public function createAccountDestination($account_id, $create_account_destination_request, $idempotency_key = null, string $contentType = self::contentTypes['createAccountDestination'][0])
     {
@@ -583,7 +597,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountDestination, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountDestination|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAccountDestinationWithHttpInfo($account_id, $create_account_destination_request, $idempotency_key = null, string $contentType = self::contentTypes['createAccountDestination'][0])
     {
@@ -619,6 +633,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -647,6 +667,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountDestination',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -869,7 +897,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DestinationLocationValidation
+     * @return \Zernio\V2\Model\DestinationLocationValidation|\Zernio\V2\Model\Error
      */
     public function createAccountDestinationValidation($account_id, $create_account_destination_validation_request, string $contentType = self::contentTypes['createAccountDestinationValidation'][0])
     {
@@ -888,7 +916,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DestinationLocationValidation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DestinationLocationValidation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAccountDestinationValidationWithHttpInfo($account_id, $create_account_destination_validation_request, string $contentType = self::contentTypes['createAccountDestinationValidation'][0])
     {
@@ -924,6 +952,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -952,6 +986,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DestinationLocationValidation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1159,7 +1201,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountHealthCheck
+     * @return \Zernio\V2\Model\AccountHealthCheck|\Zernio\V2\Model\Error
      */
     public function createAccountHealthCheck($account_id, string $contentType = self::contentTypes['createAccountHealthCheck'][0])
     {
@@ -1177,7 +1219,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountHealthCheck, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountHealthCheck|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAccountHealthCheckWithHttpInfo($account_id, string $contentType = self::contentTypes['createAccountHealthCheck'][0])
     {
@@ -1213,6 +1255,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1241,6 +1289,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountHealthCheck',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1433,7 +1489,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountProfileMoveJob
+     * @return \Zernio\V2\Model\AccountProfileMoveJob|\Zernio\V2\Model\Error
      */
     public function createAccountProfileMove($account_id, $create_account_profile_move_request, $idempotency_key = null, string $contentType = self::contentTypes['createAccountProfileMove'][0])
     {
@@ -1453,7 +1509,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountProfileMoveJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountProfileMoveJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createAccountProfileMoveWithHttpInfo($account_id, $create_account_profile_move_request, $idempotency_key = null, string $contentType = self::contentTypes['createAccountProfileMove'][0])
     {
@@ -1489,6 +1545,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1517,6 +1579,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountProfileMoveJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1739,7 +1809,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateBusinessPartner200Response
+     * @return \Zernio\V2\Model\CreateBusinessPartner200Response|\Zernio\V2\Model\Error
      */
     public function createBusinessPartner($account_id, $create_business_partner_request, string $contentType = self::contentTypes['createBusinessPartner'][0])
     {
@@ -1758,7 +1828,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateBusinessPartner200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateBusinessPartner200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessPartnerWithHttpInfo($account_id, $create_business_partner_request, string $contentType = self::contentTypes['createBusinessPartner'][0])
     {
@@ -1794,6 +1864,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1822,6 +1898,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateBusinessPartner200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2029,7 +2113,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WebhookSubscriptionRepair
+     * @return \Zernio\V2\Model\WebhookSubscriptionRepair|\Zernio\V2\Model\Error
      */
     public function createWebhookSubscriptionRepair($account_id, string $contentType = self::contentTypes['createWebhookSubscriptionRepair'][0])
     {
@@ -2047,7 +2131,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WebhookSubscriptionRepair, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WebhookSubscriptionRepair|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createWebhookSubscriptionRepairWithHttpInfo($account_id, string $contentType = self::contentTypes['createWebhookSubscriptionRepair'][0])
     {
@@ -2083,6 +2167,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2111,6 +2201,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WebhookSubscriptionRepair',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2303,7 +2401,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountDisconnectJob
+     * @return \Zernio\V2\Model\AccountDisconnectJob|\Zernio\V2\Model\Error
      */
     public function deleteAccount($account_id, $purge = null, $idempotency_key = null, string $contentType = self::contentTypes['deleteAccount'][0])
     {
@@ -2323,7 +2421,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountDisconnectJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountDisconnectJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteAccountWithHttpInfo($account_id, $purge = null, $idempotency_key = null, string $contentType = self::contentTypes['deleteAccount'][0])
     {
@@ -2359,6 +2457,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2387,6 +2491,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountDisconnectJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2655,6 +2767,14 @@ class AccountsApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -2783,7 +2903,7 @@ class AccountsApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );
@@ -2850,7 +2970,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Account
+     * @return \Zernio\V2\Model\Account|\Zernio\V2\Model\Error
      */
     public function getAccount($account_id, $include = null, string $contentType = self::contentTypes['getAccount'][0])
     {
@@ -2869,7 +2989,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Account, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Account|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAccountWithHttpInfo($account_id, $include = null, string $contentType = self::contentTypes['getAccount'][0])
     {
@@ -2905,6 +3025,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2933,6 +3059,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Account',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3137,7 +3271,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetAccountAdminConsentUrl200Response
+     * @return \Zernio\V2\Model\GetAccountAdminConsentUrl200Response|\Zernio\V2\Model\Error
      */
     public function getAccountAdminConsentUrl($account_id, $redirect_url = null, string $contentType = self::contentTypes['getAccountAdminConsentUrl'][0])
     {
@@ -3156,7 +3290,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetAccountAdminConsentUrl200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetAccountAdminConsentUrl200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAccountAdminConsentUrlWithHttpInfo($account_id, $redirect_url = null, string $contentType = self::contentTypes['getAccountAdminConsentUrl'][0])
     {
@@ -3192,6 +3326,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3220,6 +3360,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetAccountAdminConsentUrl200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3423,7 +3571,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountCapabilities
+     * @return \Zernio\V2\Model\AccountCapabilities|\Zernio\V2\Model\Error
      */
     public function getAccountCapabilities($account_id, string $contentType = self::contentTypes['getAccountCapabilities'][0])
     {
@@ -3441,7 +3589,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountCapabilities, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountCapabilities|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAccountCapabilitiesWithHttpInfo($account_id, string $contentType = self::contentTypes['getAccountCapabilities'][0])
     {
@@ -3477,6 +3625,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3505,6 +3659,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountCapabilities',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3695,7 +3857,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountHealth
+     * @return \Zernio\V2\Model\AccountHealth|\Zernio\V2\Model\Error
      */
     public function getAccountHealth($account_id, string $contentType = self::contentTypes['getAccountHealth'][0])
     {
@@ -3713,7 +3875,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountHealth, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountHealth|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAccountHealthWithHttpInfo($account_id, string $contentType = self::contentTypes['getAccountHealth'][0])
     {
@@ -3749,6 +3911,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3777,6 +3945,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountHealth',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3969,7 +4145,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetAccountMention200Response
+     * @return \Zernio\V2\Model\GetAccountMention200Response|\Zernio\V2\Model\Error
      */
     public function getAccountMention($account_id, $mention_id, $kind, string $contentType = self::contentTypes['getAccountMention'][0])
     {
@@ -3989,7 +4165,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetAccountMention200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetAccountMention200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAccountMentionWithHttpInfo($account_id, $mention_id, $kind, string $contentType = self::contentTypes['getAccountMention'][0])
     {
@@ -4025,6 +4201,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4053,6 +4235,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetAccountMention200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4285,7 +4475,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountRelationship
+     * @return \Zernio\V2\Model\AccountRelationship|\Zernio\V2\Model\Error
      */
     public function getAccountRelationship($account_id, $user_id, $refresh = null, string $contentType = self::contentTypes['getAccountRelationship'][0])
     {
@@ -4305,7 +4495,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountRelationship, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountRelationship|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAccountRelationshipWithHttpInfo($account_id, $user_id, $refresh = null, string $contentType = self::contentTypes['getAccountRelationship'][0])
     {
@@ -4341,6 +4531,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4369,6 +4565,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountRelationship',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4593,7 +4797,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountSettings
+     * @return \Zernio\V2\Model\AccountSettings|\Zernio\V2\Model\Error
      */
     public function getAccountSettings($account_id, string $contentType = self::contentTypes['getAccountSettings'][0])
     {
@@ -4611,7 +4815,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountSettings, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountSettings|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAccountSettingsWithHttpInfo($account_id, string $contentType = self::contentTypes['getAccountSettings'][0])
     {
@@ -4647,6 +4851,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4675,6 +4885,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountSettings',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4867,7 +5085,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\InstagramHashtagResearch
+     * @return \Zernio\V2\Model\InstagramHashtagResearch|\Zernio\V2\Model\Error
      */
     public function getHashtag($account_id, $hashtag, $limit = 24, string $contentType = self::contentTypes['getHashtag'][0])
     {
@@ -4887,7 +5105,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\InstagramHashtagResearch, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\InstagramHashtagResearch|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getHashtagWithHttpInfo($account_id, $hashtag, $limit = 24, string $contentType = self::contentTypes['getHashtag'][0])
     {
@@ -4923,6 +5141,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4951,6 +5175,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\InstagramHashtagResearch',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5184,7 +5416,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\HubSpotContactProperties
+     * @return \Zernio\V2\Model\HubSpotContactProperties|\Zernio\V2\Model\Error
      */
     public function getHubSpotContactProperties($account_id, string $contentType = self::contentTypes['getHubSpotContactProperties'][0])
     {
@@ -5202,7 +5434,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\HubSpotContactProperties, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\HubSpotContactProperties|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getHubSpotContactPropertiesWithHttpInfo($account_id, string $contentType = self::contentTypes['getHubSpotContactProperties'][0])
     {
@@ -5238,6 +5470,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5266,6 +5504,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\HubSpotContactProperties',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5456,7 +5702,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MessagingProfile
+     * @return \Zernio\V2\Model\MessagingProfile|\Zernio\V2\Model\Error
      */
     public function getMessagingProfile($account_id, string $contentType = self::contentTypes['getMessagingProfile'][0])
     {
@@ -5474,7 +5720,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MessagingProfile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MessagingProfile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getMessagingProfileWithHttpInfo($account_id, string $contentType = self::contentTypes['getMessagingProfile'][0])
     {
@@ -5510,6 +5756,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5538,6 +5790,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MessagingProfile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5728,7 +5988,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\FacebookPageInfo
+     * @return \Zernio\V2\Model\FacebookPageInfo|\Zernio\V2\Model\Error
      */
     public function getPageInfo($account_id, string $contentType = self::contentTypes['getPageInfo'][0])
     {
@@ -5746,7 +6006,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\FacebookPageInfo, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\FacebookPageInfo|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPageInfoWithHttpInfo($account_id, string $contentType = self::contentTypes['getPageInfo'][0])
     {
@@ -5782,6 +6042,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5810,6 +6076,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\FacebookPageInfo',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6004,7 +6278,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ProfileLookup
+     * @return \Zernio\V2\Model\ProfileLookup|\Zernio\V2\Model\Error
      */
     public function getProfileLookup($account_id, $username = null, $url = null, $display_name = null, $limit = 12, string $contentType = self::contentTypes['getProfileLookup'][0])
     {
@@ -6026,7 +6300,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ProfileLookup, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ProfileLookup|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getProfileLookupWithHttpInfo($account_id, $username = null, $url = null, $display_name = null, $limit = 12, string $contentType = self::contentTypes['getProfileLookup'][0])
     {
@@ -6062,6 +6336,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6090,6 +6370,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ProfileLookup',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6351,7 +6639,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PublishingLimits
+     * @return \Zernio\V2\Model\PublishingLimits|\Zernio\V2\Model\Error
      */
     public function getPublishingLimits($account_id, $media_type = null, string $contentType = self::contentTypes['getPublishingLimits'][0])
     {
@@ -6370,7 +6658,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PublishingLimits, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PublishingLimits|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPublishingLimitsWithHttpInfo($account_id, $media_type = null, string $contentType = self::contentTypes['getPublishingLimits'][0])
     {
@@ -6406,6 +6694,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6434,6 +6728,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PublishingLimits',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6638,7 +6940,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Sound
+     * @return \Zernio\V2\Model\Sound|\Zernio\V2\Model\Error
      */
     public function getSound($account_id, $sound_id, string $contentType = self::contentTypes['getSound'][0])
     {
@@ -6657,7 +6959,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Sound, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Sound|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getSoundWithHttpInfo($account_id, $sound_id, string $contentType = self::contentTypes['getSound'][0])
     {
@@ -6693,6 +6995,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6721,6 +7029,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Sound',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6932,7 +7248,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\WebhookSubscription
+     * @return \Zernio\V2\Model\WebhookSubscription|\Zernio\V2\Model\Error
      */
     public function getWebhookSubscription($account_id, string $contentType = self::contentTypes['getWebhookSubscription'][0])
     {
@@ -6950,7 +7266,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\WebhookSubscription, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\WebhookSubscription|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getWebhookSubscriptionWithHttpInfo($account_id, string $contentType = self::contentTypes['getWebhookSubscription'][0])
     {
@@ -6986,6 +7302,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7014,6 +7336,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\WebhookSubscription',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7208,7 +7538,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\VideoTranscript
+     * @return \Zernio\V2\Model\VideoTranscript|\Zernio\V2\Model\Error
      */
     public function getYouTubeVideoCaptions($account_id, $video_id, $language = null, $format = 'json', $refresh = null, string $contentType = self::contentTypes['getYouTubeVideoCaptions'][0])
     {
@@ -7230,7 +7560,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\VideoTranscript, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\VideoTranscript|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getYouTubeVideoCaptionsWithHttpInfo($account_id, $video_id, $language = null, $format = 'json', $refresh = null, string $contentType = self::contentTypes['getYouTubeVideoCaptions'][0])
     {
@@ -7266,6 +7596,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7294,6 +7630,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\VideoTranscript',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7552,7 +7896,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccountAlbums200Response
+     * @return \Zernio\V2\Model\ListAccountAlbums200Response|\Zernio\V2\Model\Error
      */
     public function listAccountAlbums($account_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listAccountAlbums'][0])
     {
@@ -7572,7 +7916,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccountAlbums200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccountAlbums200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountAlbumsWithHttpInfo($account_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listAccountAlbums'][0])
     {
@@ -7608,6 +7952,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7636,6 +7986,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccountAlbums200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7863,7 +8221,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccountBlockedUsers200Response
+     * @return \Zernio\V2\Model\ListAccountBlockedUsers200Response|\Zernio\V2\Model\Error
      */
     public function listAccountBlockedUsers($account_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listAccountBlockedUsers'][0])
     {
@@ -7883,7 +8241,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccountBlockedUsers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccountBlockedUsers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountBlockedUsersWithHttpInfo($account_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listAccountBlockedUsers'][0])
     {
@@ -7919,6 +8277,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7947,6 +8311,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccountBlockedUsers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8176,7 +8548,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccountDestinations200Response
+     * @return \Zernio\V2\Model\ListAccountDestinations200Response|\Zernio\V2\Model\Error
      */
     public function listAccountDestinations($account_id, $limit = 50, $cursor = null, $search = null, $refresh = null, string $contentType = self::contentTypes['listAccountDestinations'][0])
     {
@@ -8198,7 +8570,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccountDestinations200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccountDestinations200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountDestinationsWithHttpInfo($account_id, $limit = 50, $cursor = null, $search = null, $refresh = null, string $contentType = self::contentTypes['listAccountDestinations'][0])
     {
@@ -8234,6 +8606,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8262,6 +8640,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccountDestinations200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8524,7 +8910,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccountHealth200Response
+     * @return \Zernio\V2\Model\ListAccountHealth200Response|\Zernio\V2\Model\Error
      */
     public function listAccountHealth($limit = 50, $cursor = null, $profile_id = null, $platform = null, $status = null, $include = null, string $contentType = self::contentTypes['listAccountHealth'][0])
     {
@@ -8547,7 +8933,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccountHealth200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccountHealth200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountHealthWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, $platform = null, $status = null, $include = null, string $contentType = self::contentTypes['listAccountHealth'][0])
     {
@@ -8583,6 +8969,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8611,6 +9003,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccountHealth200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8879,7 +9279,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccountMentions200Response
+     * @return \Zernio\V2\Model\ListAccountMentions200Response|\Zernio\V2\Model\Error
      */
     public function listAccountMentions($account_id, $limit = 25, $cursor = null, $type = 'tagged', string $contentType = self::contentTypes['listAccountMentions'][0])
     {
@@ -8900,7 +9300,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccountMentions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccountMentions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountMentionsWithHttpInfo($account_id, $limit = 25, $cursor = null, $type = 'tagged', string $contentType = self::contentTypes['listAccountMentions'][0])
     {
@@ -8936,6 +9336,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8964,6 +9370,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccountMentions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9204,7 +9618,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccountPosts200Response
+     * @return \Zernio\V2\Model\ListAccountPosts200Response|\Zernio\V2\Model\Error
      */
     public function listAccountPosts($account_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listAccountPosts'][0])
     {
@@ -9224,7 +9638,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccountPosts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccountPosts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountPostsWithHttpInfo($account_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listAccountPosts'][0])
     {
@@ -9260,6 +9674,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9288,6 +9708,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccountPosts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9516,7 +9944,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccountStories200Response
+     * @return \Zernio\V2\Model\ListAccountStories200Response|\Zernio\V2\Model\Error
      */
     public function listAccountStories($account_id, $type = 'story', $include_expired = null, $limit = null, string $contentType = self::contentTypes['listAccountStories'][0])
     {
@@ -9537,7 +9965,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccountStories200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccountStories200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountStoriesWithHttpInfo($account_id, $type = 'story', $include_expired = null, $limit = null, string $contentType = self::contentTypes['listAccountStories'][0])
     {
@@ -9573,6 +10001,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9601,6 +10035,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccountStories200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9842,7 +10284,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListAccounts200Response
+     * @return \Zernio\V2\Model\ListAccounts200Response|\Zernio\V2\Model\Error
      */
     public function listAccounts($limit = 50, $cursor = null, $profile_id = null, $platform = null, $status = null, $include_over_limit = null, $include = null, string $contentType = self::contentTypes['listAccounts'][0])
     {
@@ -9866,7 +10308,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListAccounts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListAccounts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAccountsWithHttpInfo($limit = 50, $cursor = null, $profile_id = null, $platform = null, $status = null, $include_over_limit = null, $include = null, string $contentType = self::contentTypes['listAccounts'][0])
     {
@@ -9902,6 +10344,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9930,6 +10378,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListAccounts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10208,7 +10664,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBusinessPartners200Response
+     * @return \Zernio\V2\Model\ListBusinessPartners200Response|\Zernio\V2\Model\Error
      */
     public function listBusinessPartners($account_id, string $contentType = self::contentTypes['listBusinessPartners'][0])
     {
@@ -10226,7 +10682,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBusinessPartners200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBusinessPartners200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessPartnersWithHttpInfo($account_id, string $contentType = self::contentTypes['listBusinessPartners'][0])
     {
@@ -10262,6 +10718,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10290,6 +10752,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBusinessPartners200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10481,7 +10951,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPostCollaborators200Response
+     * @return \Zernio\V2\Model\ListPostCollaborators200Response|\Zernio\V2\Model\Error
      */
     public function listPostCollaborators($account_id, $post_id, string $contentType = self::contentTypes['listPostCollaborators'][0])
     {
@@ -10500,7 +10970,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPostCollaborators200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPostCollaborators200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPostCollaboratorsWithHttpInfo($account_id, $post_id, string $contentType = self::contentTypes['listPostCollaborators'][0])
     {
@@ -10536,6 +11006,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10564,6 +11040,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPostCollaborators200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10778,7 +11262,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPostReactions200Response
+     * @return \Zernio\V2\Model\ListPostReactions200Response|\Zernio\V2\Model\Error
      */
     public function listPostReactions($account_id, $post_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listPostReactions'][0])
     {
@@ -10799,7 +11283,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPostReactions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPostReactions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPostReactionsWithHttpInfo($account_id, $post_id, $limit = 25, $cursor = null, string $contentType = self::contentTypes['listPostReactions'][0])
     {
@@ -10835,6 +11319,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10863,6 +11353,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPostReactions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11111,7 +11609,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SlackWorkspaceMembers
+     * @return \Zernio\V2\Model\SlackWorkspaceMembers|\Zernio\V2\Model\Error
      */
     public function listSlackWorkspaceMembers($account_id, $search = null, $limit = 50, string $contentType = self::contentTypes['listSlackWorkspaceMembers'][0])
     {
@@ -11131,7 +11629,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SlackWorkspaceMembers, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SlackWorkspaceMembers|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listSlackWorkspaceMembersWithHttpInfo($account_id, $search = null, $limit = 50, string $contentType = self::contentTypes['listSlackWorkspaceMembers'][0])
     {
@@ -11167,6 +11665,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11195,6 +11699,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SlackWorkspaceMembers',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11426,7 +11938,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListSounds200Response
+     * @return \Zernio\V2\Model\ListSounds200Response|\Zernio\V2\Model\Error
      */
     public function listSounds($account_id, $type = 'music', $q = null, $country_code = null, string $contentType = self::contentTypes['listSounds'][0])
     {
@@ -11447,7 +11959,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListSounds200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListSounds200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listSoundsWithHttpInfo($account_id, $type = 'music', $q = null, $country_code = null, string $contentType = self::contentTypes['listSounds'][0])
     {
@@ -11483,6 +11995,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11511,6 +12029,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListSounds200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11750,7 +12276,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SearchPlaces200Response
+     * @return \Zernio\V2\Model\SearchPlaces200Response|\Zernio\V2\Model\Error
      */
     public function searchPlaces($account_id, $query, string $contentType = self::contentTypes['searchPlaces'][0])
     {
@@ -11769,7 +12295,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SearchPlaces200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SearchPlaces200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function searchPlacesWithHttpInfo($account_id, $query, string $contentType = self::contentTypes['searchPlaces'][0])
     {
@@ -11805,6 +12331,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11833,6 +12365,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SearchPlaces200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12049,7 +12589,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UnblockAccountUser200Response
+     * @return \Zernio\V2\Model\UnblockAccountUser200Response|\Zernio\V2\Model\Error
      */
     public function unblockAccountUser($account_id, $unblock_account_user_request, string $contentType = self::contentTypes['unblockAccountUser'][0])
     {
@@ -12068,7 +12608,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UnblockAccountUser200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UnblockAccountUser200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function unblockAccountUserWithHttpInfo($account_id, $unblock_account_user_request, string $contentType = self::contentTypes['unblockAccountUser'][0])
     {
@@ -12104,6 +12644,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12132,6 +12678,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UnblockAccountUser200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12340,7 +12894,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Account
+     * @return \Zernio\V2\Model\Account|\Zernio\V2\Model\Error
      */
     public function updateAccount($account_id, $update_account_request, string $contentType = self::contentTypes['updateAccount'][0])
     {
@@ -12359,7 +12913,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Account, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Account|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAccountWithHttpInfo($account_id, $update_account_request, string $contentType = self::contentTypes['updateAccount'][0])
     {
@@ -12395,6 +12949,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12423,6 +12983,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Account',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12631,7 +13199,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AccountSettings
+     * @return \Zernio\V2\Model\AccountSettings|\Zernio\V2\Model\Error
      */
     public function updateAccountSettings($account_id, $update_account_settings_request, string $contentType = self::contentTypes['updateAccountSettings'][0])
     {
@@ -12650,7 +13218,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AccountSettings, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AccountSettings|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAccountSettingsWithHttpInfo($account_id, $update_account_settings_request, string $contentType = self::contentTypes['updateAccountSettings'][0])
     {
@@ -12686,6 +13254,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12714,6 +13288,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AccountSettings',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12922,7 +13504,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UpdateAdIdentity200Response
+     * @return \Zernio\V2\Model\UpdateAdIdentity200Response|\Zernio\V2\Model\Error
      */
     public function updateAdIdentity($account_id, $update_ad_identity_request, string $contentType = self::contentTypes['updateAdIdentity'][0])
     {
@@ -12941,7 +13523,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UpdateAdIdentity200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UpdateAdIdentity200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAdIdentityWithHttpInfo($account_id, $update_ad_identity_request, string $contentType = self::contentTypes['updateAdIdentity'][0])
     {
@@ -12977,6 +13559,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13005,6 +13593,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UpdateAdIdentity200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13213,7 +13809,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DefaultDestination
+     * @return \Zernio\V2\Model\DefaultDestination|\Zernio\V2\Model\Error
      */
     public function updateDefaultAccountDestination($account_id, $update_default_account_destination_request, string $contentType = self::contentTypes['updateDefaultAccountDestination'][0])
     {
@@ -13232,7 +13828,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DefaultDestination, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DefaultDestination|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateDefaultAccountDestinationWithHttpInfo($account_id, $update_default_account_destination_request, string $contentType = self::contentTypes['updateDefaultAccountDestination'][0])
     {
@@ -13268,6 +13864,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13296,6 +13898,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DefaultDestination',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13504,7 +14114,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MessagingProfile
+     * @return \Zernio\V2\Model\MessagingProfile|\Zernio\V2\Model\Error
      */
     public function updateMessagingProfile($account_id, $update_messaging_profile_request, string $contentType = self::contentTypes['updateMessagingProfile'][0])
     {
@@ -13523,7 +14133,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MessagingProfile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MessagingProfile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateMessagingProfileWithHttpInfo($account_id, $update_messaging_profile_request, string $contentType = self::contentTypes['updateMessagingProfile'][0])
     {
@@ -13559,6 +14169,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13587,6 +14203,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MessagingProfile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13795,7 +14419,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\FacebookPageInfo
+     * @return \Zernio\V2\Model\FacebookPageInfo|\Zernio\V2\Model\Error
      */
     public function updatePageInfo($account_id, $update_page_info_request, string $contentType = self::contentTypes['updatePageInfo'][0])
     {
@@ -13814,7 +14438,7 @@ class AccountsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\FacebookPageInfo, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\FacebookPageInfo|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updatePageInfoWithHttpInfo($account_id, $update_page_info_request, string $contentType = self::contentTypes['updatePageInfo'][0])
     {
@@ -13850,6 +14474,12 @@ class AccountsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13878,6 +14508,14 @@ class AccountsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\FacebookPageInfo',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

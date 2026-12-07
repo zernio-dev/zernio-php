@@ -187,7 +187,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AddImessageGroupParticipant200Response
+     * @return \Zernio\V2\Model\AddImessageGroupParticipant200Response|\Zernio\V2\Model\Error
      */
     public function addImessageGroupParticipant($conversation_id, $add_imessage_group_participant_request, string $contentType = self::contentTypes['addImessageGroupParticipant'][0])
     {
@@ -206,7 +206,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AddImessageGroupParticipant200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AddImessageGroupParticipant200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addImessageGroupParticipantWithHttpInfo($conversation_id, $add_imessage_group_participant_request, string $contentType = self::contentTypes['addImessageGroupParticipant'][0])
     {
@@ -242,6 +242,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -270,6 +276,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AddImessageGroupParticipant200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -477,7 +491,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImessageSandboxContact
+     * @return \Zernio\V2\Model\ImessageSandboxContact|\Zernio\V2\Model\Error
      */
     public function addImessageSandboxContact($add_imessage_sandbox_contact_request, string $contentType = self::contentTypes['addImessageSandboxContact'][0])
     {
@@ -495,7 +509,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImessageSandboxContact, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImessageSandboxContact|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addImessageSandboxContactWithHttpInfo($add_imessage_sandbox_contact_request, string $contentType = self::contentTypes['addImessageSandboxContact'][0])
     {
@@ -531,6 +545,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -559,6 +579,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImessageSandboxContact',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -748,7 +776,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImessageSender
+     * @return \Zernio\V2\Model\ImessageSender|\Zernio\V2\Model\Error
      */
     public function cancelImessageSender($sender_id, string $contentType = self::contentTypes['cancelImessageSender'][0])
     {
@@ -766,7 +794,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImessageSender, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImessageSender|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function cancelImessageSenderWithHttpInfo($sender_id, string $contentType = self::contentTypes['cancelImessageSender'][0])
     {
@@ -802,6 +830,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -830,6 +864,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImessageSender',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1020,7 +1062,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateImessageGroup202Response
+     * @return \Zernio\V2\Model\CreateImessageGroup202Response|\Zernio\V2\Model\Error
      */
     public function createImessageGroup($create_imessage_group_request, string $contentType = self::contentTypes['createImessageGroup'][0])
     {
@@ -1038,7 +1080,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateImessageGroup202Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateImessageGroup202Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createImessageGroupWithHttpInfo($create_imessage_group_request, string $contentType = self::contentTypes['createImessageGroup'][0])
     {
@@ -1074,6 +1116,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1102,6 +1150,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateImessageGroup202Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1292,7 +1348,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImessageOptInLink
+     * @return \Zernio\V2\Model\ImessageOptInLink|\Zernio\V2\Model\Error
      */
     public function createImessageOptInLink($sender_id, $create_imessage_opt_in_link_request, string $contentType = self::contentTypes['createImessageOptInLink'][0])
     {
@@ -1311,7 +1367,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImessageOptInLink, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImessageOptInLink|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createImessageOptInLinkWithHttpInfo($sender_id, $create_imessage_opt_in_link_request, string $contentType = self::contentTypes['createImessageOptInLink'][0])
     {
@@ -1347,6 +1403,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1375,6 +1437,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImessageOptInLink',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1583,7 +1653,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetImessageGroup200Response
+     * @return \Zernio\V2\Model\GetImessageGroup200Response|\Zernio\V2\Model\Error
      */
     public function getImessageGroup($conversation_id, $account_id, string $contentType = self::contentTypes['getImessageGroup'][0])
     {
@@ -1602,7 +1672,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetImessageGroup200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetImessageGroup200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getImessageGroupWithHttpInfo($conversation_id, $account_id, string $contentType = self::contentTypes['getImessageGroup'][0])
     {
@@ -1638,6 +1708,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1666,6 +1742,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetImessageGroup200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1875,7 +1959,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImessageSenderDetail
+     * @return \Zernio\V2\Model\ImessageSenderDetail|\Zernio\V2\Model\Error
      */
     public function getImessageSender($sender_id, string $contentType = self::contentTypes['getImessageSender'][0])
     {
@@ -1893,7 +1977,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImessageSenderDetail, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImessageSenderDetail|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getImessageSenderWithHttpInfo($sender_id, string $contentType = self::contentTypes['getImessageSender'][0])
     {
@@ -1929,6 +2013,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1957,6 +2047,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImessageSenderDetail',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2151,7 +2249,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListImessageAudience200Response
+     * @return \Zernio\V2\Model\ListImessageAudience200Response|\Zernio\V2\Model\Error
      */
     public function listImessageAudience($limit = 50, $cursor = null, $account_id = null, $status = null, $search = null, string $contentType = self::contentTypes['listImessageAudience'][0])
     {
@@ -2173,7 +2271,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListImessageAudience200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListImessageAudience200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listImessageAudienceWithHttpInfo($limit = 50, $cursor = null, $account_id = null, $status = null, $search = null, string $contentType = self::contentTypes['listImessageAudience'][0])
     {
@@ -2209,6 +2307,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2237,6 +2341,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListImessageAudience200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2489,7 +2601,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListImessageAvailableNumbers200Response
+     * @return \Zernio\V2\Model\ListImessageAvailableNumbers200Response|\Zernio\V2\Model\Error
      */
     public function listImessageAvailableNumbers($region = null, string $contentType = self::contentTypes['listImessageAvailableNumbers'][0])
     {
@@ -2507,7 +2619,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListImessageAvailableNumbers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListImessageAvailableNumbers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listImessageAvailableNumbersWithHttpInfo($region = null, string $contentType = self::contentTypes['listImessageAvailableNumbers'][0])
     {
@@ -2543,6 +2655,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2571,6 +2689,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListImessageAvailableNumbers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2755,7 +2881,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListImessageSandboxContacts200Response
+     * @return \Zernio\V2\Model\ListImessageSandboxContacts200Response|\Zernio\V2\Model\Error
      */
     public function listImessageSandboxContacts(string $contentType = self::contentTypes['listImessageSandboxContacts'][0])
     {
@@ -2772,7 +2898,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListImessageSandboxContacts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListImessageSandboxContacts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listImessageSandboxContactsWithHttpInfo(string $contentType = self::contentTypes['listImessageSandboxContacts'][0])
     {
@@ -2808,6 +2934,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2836,6 +2968,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListImessageSandboxContacts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3008,7 +3148,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListImessageSenders200Response
+     * @return \Zernio\V2\Model\ListImessageSenders200Response|\Zernio\V2\Model\Error
      */
     public function listImessageSenders($include_canceled = null, string $contentType = self::contentTypes['listImessageSenders'][0])
     {
@@ -3026,7 +3166,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListImessageSenders200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListImessageSenders200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listImessageSendersWithHttpInfo($include_canceled = null, string $contentType = self::contentTypes['listImessageSenders'][0])
     {
@@ -3062,6 +3202,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3090,6 +3236,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListImessageSenders200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3276,7 +3430,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImessageSender
+     * @return \Zernio\V2\Model\ImessageSender|\Zernio\V2\Model\Error
      */
     public function orderImessageSender($order_imessage_sender_request, $idempotency_key = null, string $contentType = self::contentTypes['orderImessageSender'][0])
     {
@@ -3295,7 +3449,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImessageSender, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImessageSender|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function orderImessageSenderWithHttpInfo($order_imessage_sender_request, $idempotency_key = null, string $contentType = self::contentTypes['orderImessageSender'][0])
     {
@@ -3331,6 +3485,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3359,6 +3519,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImessageSender',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3563,7 +3731,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImessageSender
+     * @return \Zernio\V2\Model\ImessageSender|\Zernio\V2\Model\Error
      */
     public function registerImessageSender($register_imessage_sender_request, $idempotency_key = null, string $contentType = self::contentTypes['registerImessageSender'][0])
     {
@@ -3582,7 +3750,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImessageSender, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImessageSender|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function registerImessageSenderWithHttpInfo($register_imessage_sender_request, $idempotency_key = null, string $contentType = self::contentTypes['registerImessageSender'][0])
     {
@@ -3618,6 +3786,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3646,6 +3820,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImessageSender',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3851,7 +4033,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\AddImessageGroupParticipant200Response
+     * @return \Zernio\V2\Model\AddImessageGroupParticipant200Response|\Zernio\V2\Model\Error
      */
     public function removeImessageGroupParticipant($conversation_id, $contact, $account_id, string $contentType = self::contentTypes['removeImessageGroupParticipant'][0])
     {
@@ -3871,7 +4053,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\AddImessageGroupParticipant200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\AddImessageGroupParticipant200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeImessageGroupParticipantWithHttpInfo($conversation_id, $contact, $account_id, string $contentType = self::contentTypes['removeImessageGroupParticipant'][0])
     {
@@ -3907,6 +4089,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3935,6 +4123,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\AddImessageGroupParticipant200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4168,7 +4364,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error
      */
     public function removeImessageSandboxContact($contact_id, string $contentType = self::contentTypes['removeImessageSandboxContact'][0])
     {
@@ -4186,7 +4382,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeImessageSandboxContactWithHttpInfo($contact_id, string $contentType = self::contentTypes['removeImessageSandboxContact'][0])
     {
@@ -4222,6 +4418,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4250,6 +4452,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentFaq200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4440,7 +4650,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImessageNumberReservation
+     * @return \Zernio\V2\Model\ImessageNumberReservation|\Zernio\V2\Model\Error
      */
     public function reserveImessageAvailableNumber($number_id, string $contentType = self::contentTypes['reserveImessageAvailableNumber'][0])
     {
@@ -4458,7 +4668,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImessageNumberReservation, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImessageNumberReservation|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reserveImessageAvailableNumberWithHttpInfo($number_id, string $contentType = self::contentTypes['reserveImessageAvailableNumber'][0])
     {
@@ -4494,6 +4704,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4522,6 +4738,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImessageNumberReservation',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4719,7 +4943,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UpdateImessageGroup200Response
+     * @return \Zernio\V2\Model\UpdateImessageGroup200Response|\Zernio\V2\Model\Error
      */
     public function updateImessageGroup($conversation_id, $update_imessage_group_request, string $contentType = self::contentTypes['updateImessageGroup'][0])
     {
@@ -4738,7 +4962,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UpdateImessageGroup200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UpdateImessageGroup200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateImessageGroupWithHttpInfo($conversation_id, $update_imessage_group_request, string $contentType = self::contentTypes['updateImessageGroup'][0])
     {
@@ -4774,6 +4998,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4802,6 +5032,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UpdateImessageGroup200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5010,7 +5248,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ImessageSender
+     * @return \Zernio\V2\Model\ImessageSender|\Zernio\V2\Model\Error
      */
     public function updateImessageSender($sender_id, $update_imessage_sender_request, string $contentType = self::contentTypes['updateImessageSender'][0])
     {
@@ -5029,7 +5267,7 @@ class IMessageApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ImessageSender, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ImessageSender|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateImessageSenderWithHttpInfo($sender_id, $update_imessage_sender_request, string $contentType = self::contentTypes['updateImessageSender'][0])
     {
@@ -5065,6 +5303,12 @@ class IMessageApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5093,6 +5337,14 @@ class IMessageApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ImessageSender',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

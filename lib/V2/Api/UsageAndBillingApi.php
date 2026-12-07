@@ -146,7 +146,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Billing
+     * @return \Zernio\V2\Model\Billing|\Zernio\V2\Model\Error
      */
     public function getBilling(string $contentType = self::contentTypes['getBilling'][0])
     {
@@ -163,7 +163,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Billing, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Billing|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBillingWithHttpInfo(string $contentType = self::contentTypes['getBilling'][0])
     {
@@ -199,6 +199,12 @@ class UsageAndBillingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -227,6 +233,14 @@ class UsageAndBillingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Billing',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -404,7 +418,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CallUsage
+     * @return \Zernio\V2\Model\CallUsage|\Zernio\V2\Model\Error
      */
     public function getCallUsage($from_date, $to_date, $number = null, $profile_id = null, $channel = null, $group_by = null, string $contentType = self::contentTypes['getCallUsage'][0])
     {
@@ -427,7 +441,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CallUsage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CallUsage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCallUsageWithHttpInfo($from_date, $to_date, $number = null, $profile_id = null, $channel = null, $group_by = null, string $contentType = self::contentTypes['getCallUsage'][0])
     {
@@ -463,6 +477,12 @@ class UsageAndBillingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -491,6 +511,14 @@ class UsageAndBillingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CallUsage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -766,7 +794,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\MessageUsage
+     * @return \Zernio\V2\Model\MessageUsage|\Zernio\V2\Model\Error
      */
     public function getMessageUsage($from_date, $to_date, $number = null, $profile_id = null, $group_by = null, string $contentType = self::contentTypes['getMessageUsage'][0])
     {
@@ -788,7 +816,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\MessageUsage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\MessageUsage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getMessageUsageWithHttpInfo($from_date, $to_date, $number = null, $profile_id = null, $group_by = null, string $contentType = self::contentTypes['getMessageUsage'][0])
     {
@@ -824,6 +852,12 @@ class UsageAndBillingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -852,6 +886,14 @@ class UsageAndBillingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\MessageUsage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1109,7 +1151,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\Usage
+     * @return \Zernio\V2\Model\Usage|\Zernio\V2\Model\Error
      */
     public function getUsage(string $contentType = self::contentTypes['getUsage'][0])
     {
@@ -1126,7 +1168,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\Usage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\Usage|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getUsageWithHttpInfo(string $contentType = self::contentTypes['getUsage'][0])
     {
@@ -1162,6 +1204,12 @@ class UsageAndBillingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1190,6 +1238,14 @@ class UsageAndBillingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\Usage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1361,7 +1417,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\XPricing
+     * @return \Zernio\V2\Model\XPricing|\Zernio\V2\Model\Error
      */
     public function getXPricing(string $contentType = self::contentTypes['getXPricing'][0])
     {
@@ -1378,7 +1434,7 @@ class UsageAndBillingApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\XPricing, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\XPricing|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getXPricingWithHttpInfo(string $contentType = self::contentTypes['getXPricing'][0])
     {
@@ -1414,6 +1470,12 @@ class UsageAndBillingApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1442,6 +1504,14 @@ class UsageAndBillingApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\XPricing',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

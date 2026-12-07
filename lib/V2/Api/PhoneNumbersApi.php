@@ -255,7 +255,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CancelPhoneNumberPortIn200Response
+     * @return \Zernio\V2\Model\CancelPhoneNumberPortIn200Response|\Zernio\V2\Model\Error
      */
     public function cancelPhoneNumberPortIn($port_in_id, string $contentType = self::contentTypes['cancelPhoneNumberPortIn'][0])
     {
@@ -273,7 +273,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CancelPhoneNumberPortIn200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CancelPhoneNumberPortIn200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function cancelPhoneNumberPortInWithHttpInfo($port_in_id, string $contentType = self::contentTypes['cancelPhoneNumberPortIn'][0])
     {
@@ -309,6 +309,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -337,6 +343,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CancelPhoneNumberPortIn200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -527,7 +541,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CheckPhoneNumberKycAddress200Response
+     * @return \Zernio\V2\Model\CheckPhoneNumberKycAddress200Response|\Zernio\V2\Model\Error
      */
     public function checkPhoneNumberKycAddress($check_phone_number_kyc_address_request, string $contentType = self::contentTypes['checkPhoneNumberKycAddress'][0])
     {
@@ -545,7 +559,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CheckPhoneNumberKycAddress200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CheckPhoneNumberKycAddress200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function checkPhoneNumberKycAddressWithHttpInfo($check_phone_number_kyc_address_request, string $contentType = self::contentTypes['checkPhoneNumberKycAddress'][0])
     {
@@ -581,6 +595,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -609,6 +629,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CheckPhoneNumberKycAddress200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -798,7 +826,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CheckPhoneNumberPortability200Response
+     * @return \Zernio\V2\Model\CheckPhoneNumberPortability200Response|\Zernio\V2\Model\Error
      */
     public function checkPhoneNumberPortability($check_phone_number_portability_request, string $contentType = self::contentTypes['checkPhoneNumberPortability'][0])
     {
@@ -816,7 +844,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CheckPhoneNumberPortability200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CheckPhoneNumberPortability200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function checkPhoneNumberPortabilityWithHttpInfo($check_phone_number_portability_request, string $contentType = self::contentTypes['checkPhoneNumberPortability'][0])
     {
@@ -852,6 +880,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -880,6 +914,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CheckPhoneNumberPortability200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1069,7 +1111,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatePhoneNumberKycLink201Response
+     * @return \Zernio\V2\Model\CreatePhoneNumberKycLink201Response|\Zernio\V2\Model\Error
      */
     public function createPhoneNumberKycLink($create_phone_number_kyc_link_request, string $contentType = self::contentTypes['createPhoneNumberKycLink'][0])
     {
@@ -1087,7 +1129,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatePhoneNumberKycLink201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatePhoneNumberKycLink201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPhoneNumberKycLinkWithHttpInfo($create_phone_number_kyc_link_request, string $contentType = self::contentTypes['createPhoneNumberKycLink'][0])
     {
@@ -1123,6 +1165,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1151,6 +1199,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatePhoneNumberKycLink201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1340,7 +1396,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatePhoneNumberPortIn201Response
+     * @return \Zernio\V2\Model\CreatePhoneNumberPortIn201Response|\Zernio\V2\Model\Error
      */
     public function createPhoneNumberPortIn($create_phone_number_port_in_request, string $contentType = self::contentTypes['createPhoneNumberPortIn'][0])
     {
@@ -1358,7 +1414,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatePhoneNumberPortIn201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatePhoneNumberPortIn201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createPhoneNumberPortInWithHttpInfo($create_phone_number_port_in_request, string $contentType = self::contentTypes['createPhoneNumberPortIn'][0])
     {
@@ -1394,6 +1450,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1422,6 +1484,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatePhoneNumberPortIn201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1611,7 +1681,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateSipTrunk201Response
+     * @return \Zernio\V2\Model\CreateSipTrunk201Response|\Zernio\V2\Model\Error
      */
     public function createSipTrunk($create_sip_trunk_request, string $contentType = self::contentTypes['createSipTrunk'][0])
     {
@@ -1629,7 +1699,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateSipTrunk201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateSipTrunk201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createSipTrunkWithHttpInfo($create_sip_trunk_request, string $contentType = self::contentTypes['createSipTrunk'][0])
     {
@@ -1665,6 +1735,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1693,6 +1769,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateSipTrunk201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1882,7 +1966,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateStockWatch200Response
+     * @return \Zernio\V2\Model\CreateStockWatch200Response|\Zernio\V2\Model\Error
      */
     public function createStockWatch($create_stock_watch_request, string $contentType = self::contentTypes['createStockWatch'][0])
     {
@@ -1900,7 +1984,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateStockWatch200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateStockWatch200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createStockWatchWithHttpInfo($create_stock_watch_request, string $contentType = self::contentTypes['createStockWatch'][0])
     {
@@ -1936,6 +2020,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1964,6 +2054,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateStockWatch200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2153,7 +2251,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteSipTrunk200Response
+     * @return \Zernio\V2\Model\DeleteSipTrunk200Response|\Zernio\V2\Model\Error
      */
     public function deleteSipTrunk($sip_trunk_id, string $contentType = self::contentTypes['deleteSipTrunk'][0])
     {
@@ -2171,7 +2269,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteSipTrunk200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteSipTrunk200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteSipTrunkWithHttpInfo($sip_trunk_id, string $contentType = self::contentTypes['deleteSipTrunk'][0])
     {
@@ -2207,6 +2305,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2235,6 +2339,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteSipTrunk200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2425,7 +2537,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error
      */
     public function deleteStockWatch($stock_watch_id, string $contentType = self::contentTypes['deleteStockWatch'][0])
     {
@@ -2443,7 +2555,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteStockWatchWithHttpInfo($stock_watch_id, string $contentType = self::contentTypes['deleteStockWatch'][0])
     {
@@ -2479,6 +2591,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2507,6 +2625,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentFaq200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2697,7 +2823,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DisablePhoneNumberSms200Response
+     * @return \Zernio\V2\Model\DisablePhoneNumberSms200Response|\Zernio\V2\Model\Error
      */
     public function disablePhoneNumberSms($phone_number_id, string $contentType = self::contentTypes['disablePhoneNumberSms'][0])
     {
@@ -2715,7 +2841,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DisablePhoneNumberSms200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DisablePhoneNumberSms200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function disablePhoneNumberSmsWithHttpInfo($phone_number_id, string $contentType = self::contentTypes['disablePhoneNumberSms'][0])
     {
@@ -2751,6 +2877,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2779,6 +2911,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DisablePhoneNumberSms200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2969,7 +3109,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DisablePhoneNumberSms200Response
+     * @return \Zernio\V2\Model\DisablePhoneNumberSms200Response|\Zernio\V2\Model\Error
      */
     public function disablePhoneNumberVoice($phone_number_id, string $contentType = self::contentTypes['disablePhoneNumberVoice'][0])
     {
@@ -2987,7 +3127,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DisablePhoneNumberSms200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DisablePhoneNumberSms200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function disablePhoneNumberVoiceWithHttpInfo($phone_number_id, string $contentType = self::contentTypes['disablePhoneNumberVoice'][0])
     {
@@ -3023,6 +3163,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3051,6 +3197,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DisablePhoneNumberSms200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3241,7 +3395,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \SplFileObject
+     * @return \SplFileObject|\Zernio\V2\Model\Error
      */
     public function downloadPhoneNumberKycDocument($document_id, string $contentType = self::contentTypes['downloadPhoneNumberKycDocument'][0])
     {
@@ -3259,7 +3413,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \SplFileObject, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function downloadPhoneNumberKycDocumentWithHttpInfo($document_id, string $contentType = self::contentTypes['downloadPhoneNumberKycDocument'][0])
     {
@@ -3295,6 +3449,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3323,6 +3483,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\SplFileObject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3450,7 +3618,7 @@ class PhoneNumbersApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/octet-stream', ],
+            ['application/octet-stream', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -3516,7 +3684,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\EnablePhoneNumberSms200Response
+     * @return \Zernio\V2\Model\EnablePhoneNumberSms200Response|\Zernio\V2\Model\Error
      */
     public function enablePhoneNumberSms($phone_number_id, string $contentType = self::contentTypes['enablePhoneNumberSms'][0])
     {
@@ -3534,7 +3702,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\EnablePhoneNumberSms200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\EnablePhoneNumberSms200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function enablePhoneNumberSmsWithHttpInfo($phone_number_id, string $contentType = self::contentTypes['enablePhoneNumberSms'][0])
     {
@@ -3570,6 +3738,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3598,6 +3772,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\EnablePhoneNumberSms200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3789,7 +3971,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumberVoice200Response
+     * @return \Zernio\V2\Model\GetPhoneNumberVoice200Response|\Zernio\V2\Model\Error
      */
     public function enablePhoneNumberVoice($phone_number_id, $enable_phone_number_voice_request, string $contentType = self::contentTypes['enablePhoneNumberVoice'][0])
     {
@@ -3808,7 +3990,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumberVoice200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumberVoice200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function enablePhoneNumberVoiceWithHttpInfo($phone_number_id, $enable_phone_number_voice_request, string $contentType = self::contentTypes['enablePhoneNumberVoice'][0])
     {
@@ -3844,6 +4026,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3872,6 +4060,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumberVoice200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4079,7 +4275,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumber200Response
+     * @return \Zernio\V2\Model\GetPhoneNumber200Response|\Zernio\V2\Model\Error
      */
     public function getPhoneNumber($phone_number_id, string $contentType = self::contentTypes['getPhoneNumber'][0])
     {
@@ -4097,7 +4293,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumber200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumber200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPhoneNumberWithHttpInfo($phone_number_id, string $contentType = self::contentTypes['getPhoneNumber'][0])
     {
@@ -4133,6 +4329,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4161,6 +4363,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumber200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4353,7 +4563,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumberAvailability200Response
+     * @return \Zernio\V2\Model\GetPhoneNumberAvailability200Response|\Zernio\V2\Model\Error
      */
     public function getPhoneNumberAvailability($country, $number_type = null, $sms = null, string $contentType = self::contentTypes['getPhoneNumberAvailability'][0])
     {
@@ -4373,7 +4583,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumberAvailability200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumberAvailability200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPhoneNumberAvailabilityWithHttpInfo($country, $number_type = null, $sms = null, string $contentType = self::contentTypes['getPhoneNumberAvailability'][0])
     {
@@ -4409,6 +4619,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4437,6 +4653,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumberAvailability200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4663,7 +4887,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function getPhoneNumberClaim($claim_id, string $contentType = self::contentTypes['getPhoneNumberClaim'][0])
     {
@@ -4681,7 +4905,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPhoneNumberClaimWithHttpInfo($claim_id, string $contentType = self::contentTypes['getPhoneNumberClaim'][0])
     {
@@ -4717,6 +4941,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4745,6 +4975,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4943,7 +5181,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumberKycForm200Response
+     * @return \Zernio\V2\Model\GetPhoneNumberKycForm200Response|\Zernio\V2\Model\Error
      */
     public function getPhoneNumberKycForm($country, $number_type = null, $profile_id = null, string $contentType = self::contentTypes['getPhoneNumberKycForm'][0])
     {
@@ -4963,7 +5201,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumberKycForm200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumberKycForm200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPhoneNumberKycFormWithHttpInfo($country, $number_type = null, $profile_id = null, string $contentType = self::contentTypes['getPhoneNumberKycForm'][0])
     {
@@ -4999,6 +5237,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5027,6 +5271,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumberKycForm200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5250,7 +5502,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumberPortInClaim200Response
+     * @return \Zernio\V2\Model\GetPhoneNumberPortInClaim200Response|\Zernio\V2\Model\Error
      */
     public function getPhoneNumberPortInClaim($claim_id, string $contentType = self::contentTypes['getPhoneNumberPortInClaim'][0])
     {
@@ -5268,7 +5520,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumberPortInClaim200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumberPortInClaim200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPhoneNumberPortInClaimWithHttpInfo($claim_id, string $contentType = self::contentTypes['getPhoneNumberPortInClaim'][0])
     {
@@ -5304,6 +5556,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5332,6 +5590,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumberPortInClaim200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5529,7 +5795,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumberPortInCountryRequirements200Response
+     * @return \Zernio\V2\Model\GetPhoneNumberPortInCountryRequirements200Response|\Zernio\V2\Model\Error
      */
     public function getPhoneNumberPortInCountryRequirements($country, $number_type = 'local', string $contentType = self::contentTypes['getPhoneNumberPortInCountryRequirements'][0])
     {
@@ -5548,7 +5814,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumberPortInCountryRequirements200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumberPortInCountryRequirements200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPhoneNumberPortInCountryRequirementsWithHttpInfo($country, $number_type = 'local', string $contentType = self::contentTypes['getPhoneNumberPortInCountryRequirements'][0])
     {
@@ -5584,6 +5850,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5612,6 +5884,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumberPortInCountryRequirements200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5822,7 +6102,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumberPortInRequirements200Response
+     * @return \Zernio\V2\Model\GetPhoneNumberPortInRequirements200Response|\Zernio\V2\Model\Error
      */
     public function getPhoneNumberPortInRequirements($port_in_id, string $contentType = self::contentTypes['getPhoneNumberPortInRequirements'][0])
     {
@@ -5840,7 +6120,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumberPortInRequirements200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumberPortInRequirements200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPhoneNumberPortInRequirementsWithHttpInfo($port_in_id, string $contentType = self::contentTypes['getPhoneNumberPortInRequirements'][0])
     {
@@ -5876,6 +6156,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5904,6 +6190,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumberPortInRequirements200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6094,7 +6388,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumberRemediation200Response
+     * @return \Zernio\V2\Model\GetPhoneNumberRemediation200Response|\Zernio\V2\Model\Error
      */
     public function getPhoneNumberRemediation($phone_number_id, string $contentType = self::contentTypes['getPhoneNumberRemediation'][0])
     {
@@ -6112,7 +6406,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumberRemediation200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumberRemediation200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPhoneNumberRemediationWithHttpInfo($phone_number_id, string $contentType = self::contentTypes['getPhoneNumberRemediation'][0])
     {
@@ -6148,6 +6442,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6176,6 +6476,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumberRemediation200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6366,7 +6674,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumberVoice200Response
+     * @return \Zernio\V2\Model\GetPhoneNumberVoice200Response|\Zernio\V2\Model\Error
      */
     public function getPhoneNumberVoice($phone_number_id, string $contentType = self::contentTypes['getPhoneNumberVoice'][0])
     {
@@ -6384,7 +6692,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumberVoice200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumberVoice200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPhoneNumberVoiceWithHttpInfo($phone_number_id, string $contentType = self::contentTypes['getPhoneNumberVoice'][0])
     {
@@ -6420,6 +6728,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6448,6 +6762,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumberVoice200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6638,7 +6960,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetSipTrunk200Response
+     * @return \Zernio\V2\Model\GetSipTrunk200Response|\Zernio\V2\Model\Error
      */
     public function getSipTrunk($sip_trunk_id, string $contentType = self::contentTypes['getSipTrunk'][0])
     {
@@ -6656,7 +6978,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetSipTrunk200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetSipTrunk200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getSipTrunkWithHttpInfo($sip_trunk_id, string $contentType = self::contentTypes['getSipTrunk'][0])
     {
@@ -6692,6 +7014,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6720,6 +7048,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetSipTrunk200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6909,7 +7245,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPhoneNumberCountries200Response
+     * @return \Zernio\V2\Model\ListPhoneNumberCountries200Response|\Zernio\V2\Model\Error
      */
     public function listPhoneNumberCountries(string $contentType = self::contentTypes['listPhoneNumberCountries'][0])
     {
@@ -6926,7 +7262,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPhoneNumberCountries200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPhoneNumberCountries200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPhoneNumberCountriesWithHttpInfo(string $contentType = self::contentTypes['listPhoneNumberCountries'][0])
     {
@@ -6962,6 +7298,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6990,6 +7332,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPhoneNumberCountries200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7161,7 +7511,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPhoneNumberPortIns200Response
+     * @return \Zernio\V2\Model\ListPhoneNumberPortIns200Response|\Zernio\V2\Model\Error
      */
     public function listPhoneNumberPortIns(string $contentType = self::contentTypes['listPhoneNumberPortIns'][0])
     {
@@ -7178,7 +7528,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPhoneNumberPortIns200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPhoneNumberPortIns200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPhoneNumberPortInsWithHttpInfo(string $contentType = self::contentTypes['listPhoneNumberPortIns'][0])
     {
@@ -7214,6 +7564,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7242,6 +7598,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPhoneNumberPortIns200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7417,7 +7781,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListPhoneNumbers200Response
+     * @return \Zernio\V2\Model\ListPhoneNumbers200Response|\Zernio\V2\Model\Error
      */
     public function listPhoneNumbers($limit = 50, $cursor = null, $status = null, $profile_id = null, string $contentType = self::contentTypes['listPhoneNumbers'][0])
     {
@@ -7438,7 +7802,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListPhoneNumbers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListPhoneNumbers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listPhoneNumbersWithHttpInfo($limit = 50, $cursor = null, $status = null, $profile_id = null, string $contentType = self::contentTypes['listPhoneNumbers'][0])
     {
@@ -7474,6 +7838,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7502,6 +7872,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListPhoneNumbers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7734,7 +8112,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListSipTrunks200Response
+     * @return \Zernio\V2\Model\ListSipTrunks200Response|\Zernio\V2\Model\Error
      */
     public function listSipTrunks(string $contentType = self::contentTypes['listSipTrunks'][0])
     {
@@ -7751,7 +8129,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListSipTrunks200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListSipTrunks200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listSipTrunksWithHttpInfo(string $contentType = self::contentTypes['listSipTrunks'][0])
     {
@@ -7787,6 +8165,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7815,6 +8199,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListSipTrunks200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7986,7 +8378,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListStockWatches200Response
+     * @return \Zernio\V2\Model\ListStockWatches200Response|\Zernio\V2\Model\Error
      */
     public function listStockWatches(string $contentType = self::contentTypes['listStockWatches'][0])
     {
@@ -8003,7 +8395,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListStockWatches200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListStockWatches200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listStockWatchesWithHttpInfo(string $contentType = self::contentTypes['listStockWatches'][0])
     {
@@ -8039,6 +8431,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8067,6 +8465,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListStockWatches200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8240,7 +8646,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\PurchasePhoneNumber200Response
+     * @return \Zernio\V2\Model\PurchasePhoneNumber200Response|\Zernio\V2\Model\Error
      */
     public function purchasePhoneNumber($purchase_phone_number_request, $idempotency_key = null, string $contentType = self::contentTypes['purchasePhoneNumber'][0])
     {
@@ -8259,7 +8665,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\PurchasePhoneNumber200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\PurchasePhoneNumber200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function purchasePhoneNumberWithHttpInfo($purchase_phone_number_request, $idempotency_key = null, string $contentType = self::contentTypes['purchasePhoneNumber'][0])
     {
@@ -8295,6 +8701,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8323,6 +8735,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\PurchasePhoneNumber200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8526,7 +8946,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ReleasePhoneNumber200Response
+     * @return \Zernio\V2\Model\ReleasePhoneNumber200Response|\Zernio\V2\Model\Error
      */
     public function releasePhoneNumber($phone_number_id, string $contentType = self::contentTypes['releasePhoneNumber'][0])
     {
@@ -8544,7 +8964,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ReleasePhoneNumber200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ReleasePhoneNumber200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function releasePhoneNumberWithHttpInfo($phone_number_id, string $contentType = self::contentTypes['releasePhoneNumber'][0])
     {
@@ -8580,6 +9000,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8608,6 +9034,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ReleasePhoneNumber200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8799,7 +9233,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RequestPhoneNumberWhatsAppCode200Response
+     * @return \Zernio\V2\Model\RequestPhoneNumberWhatsAppCode200Response|\Zernio\V2\Model\Error
      */
     public function requestPhoneNumberWhatsAppCode($phone_number_id, $request_phone_number_whats_app_code_request, string $contentType = self::contentTypes['requestPhoneNumberWhatsAppCode'][0])
     {
@@ -8818,7 +9252,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RequestPhoneNumberWhatsAppCode200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RequestPhoneNumberWhatsAppCode200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function requestPhoneNumberWhatsAppCodeWithHttpInfo($phone_number_id, $request_phone_number_whats_app_code_request, string $contentType = self::contentTypes['requestPhoneNumberWhatsAppCode'][0])
     {
@@ -8854,6 +9288,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8882,6 +9322,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RequestPhoneNumberWhatsAppCode200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9090,7 +9538,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RespondToPhoneNumberRemediation200Response
+     * @return \Zernio\V2\Model\RespondToPhoneNumberRemediation200Response|\Zernio\V2\Model\Error
      */
     public function respondToPhoneNumberRemediation($phone_number_id, $respond_to_phone_number_remediation_request, string $contentType = self::contentTypes['respondToPhoneNumberRemediation'][0])
     {
@@ -9109,7 +9557,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RespondToPhoneNumberRemediation200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RespondToPhoneNumberRemediation200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function respondToPhoneNumberRemediationWithHttpInfo($phone_number_id, $respond_to_phone_number_remediation_request, string $contentType = self::contentTypes['respondToPhoneNumberRemediation'][0])
     {
@@ -9145,6 +9593,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9173,6 +9627,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RespondToPhoneNumberRemediation200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9381,7 +9843,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ReusePhoneNumberSmsRegistration200Response
+     * @return \Zernio\V2\Model\ReusePhoneNumberSmsRegistration200Response|\Zernio\V2\Model\Error
      */
     public function reusePhoneNumberSmsRegistration($phone_number_id, $reuse_phone_number_sms_registration_request, string $contentType = self::contentTypes['reusePhoneNumberSmsRegistration'][0])
     {
@@ -9400,7 +9862,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ReusePhoneNumberSmsRegistration200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ReusePhoneNumberSmsRegistration200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reusePhoneNumberSmsRegistrationWithHttpInfo($phone_number_id, $reuse_phone_number_sms_registration_request, string $contentType = self::contentTypes['reusePhoneNumberSmsRegistration'][0])
     {
@@ -9436,6 +9898,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9464,6 +9932,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ReusePhoneNumberSmsRegistration200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9671,7 +10147,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ReviewPhoneNumberKyc200Response
+     * @return \Zernio\V2\Model\ReviewPhoneNumberKyc200Response|\Zernio\V2\Model\Error
      */
     public function reviewPhoneNumberKyc($review_phone_number_kyc_request, string $contentType = self::contentTypes['reviewPhoneNumberKyc'][0])
     {
@@ -9689,7 +10165,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ReviewPhoneNumberKyc200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ReviewPhoneNumberKyc200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reviewPhoneNumberKycWithHttpInfo($review_phone_number_kyc_request, string $contentType = self::contentTypes['reviewPhoneNumberKyc'][0])
     {
@@ -9725,6 +10201,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9753,6 +10235,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ReviewPhoneNumberKyc200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9942,7 +10432,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\RotateSipTrunkCredentials200Response
+     * @return \Zernio\V2\Model\RotateSipTrunkCredentials200Response|\Zernio\V2\Model\Error
      */
     public function rotateSipTrunkCredentials($sip_trunk_id, string $contentType = self::contentTypes['rotateSipTrunkCredentials'][0])
     {
@@ -9960,7 +10450,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\RotateSipTrunkCredentials200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\RotateSipTrunkCredentials200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function rotateSipTrunkCredentialsWithHttpInfo($sip_trunk_id, string $contentType = self::contentTypes['rotateSipTrunkCredentials'][0])
     {
@@ -9996,6 +10486,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10024,6 +10520,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\RotateSipTrunkCredentials200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10220,7 +10724,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SearchPhoneNumbers200Response
+     * @return \Zernio\V2\Model\SearchPhoneNumbers200Response|\Zernio\V2\Model\Error
      */
     public function searchPhoneNumbers($country = null, $number_type = null, $area_code = null, $locality = null, $contains = null, $sms = null, $limit = 20, string $contentType = self::contentTypes['searchPhoneNumbers'][0])
     {
@@ -10244,7 +10748,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SearchPhoneNumbers200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SearchPhoneNumbers200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function searchPhoneNumbersWithHttpInfo($country = null, $number_type = null, $area_code = null, $locality = null, $contains = null, $sms = null, $limit = 20, string $contentType = self::contentTypes['searchPhoneNumbers'][0])
     {
@@ -10280,6 +10784,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10308,6 +10818,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SearchPhoneNumbers200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10593,7 +11111,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\SubmitPhoneNumberKyc200Response
+     * @return \Zernio\V2\Model\SubmitPhoneNumberKyc200Response|\Zernio\V2\Model\Error
      */
     public function submitPhoneNumberKyc($submit_phone_number_kyc_request, $idempotency_key = null, string $contentType = self::contentTypes['submitPhoneNumberKyc'][0])
     {
@@ -10612,7 +11130,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\SubmitPhoneNumberKyc200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\SubmitPhoneNumberKyc200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function submitPhoneNumberKycWithHttpInfo($submit_phone_number_kyc_request, $idempotency_key = null, string $contentType = self::contentTypes['submitPhoneNumberKyc'][0])
     {
@@ -10648,6 +11166,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10676,6 +11200,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\SubmitPhoneNumberKyc200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10880,7 +11412,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\GetPhoneNumber200Response
+     * @return \Zernio\V2\Model\GetPhoneNumber200Response|\Zernio\V2\Model\Error
      */
     public function updatePhoneNumber($phone_number_id, $update_phone_number_request, string $contentType = self::contentTypes['updatePhoneNumber'][0])
     {
@@ -10899,7 +11431,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\GetPhoneNumber200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\GetPhoneNumber200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updatePhoneNumberWithHttpInfo($phone_number_id, $update_phone_number_request, string $contentType = self::contentTypes['updatePhoneNumber'][0])
     {
@@ -10935,6 +11467,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10963,6 +11501,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\GetPhoneNumber200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11170,7 +11716,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UploadPhoneNumberKycDocument201Response
+     * @return \Zernio\V2\Model\UploadPhoneNumberKycDocument201Response|\Zernio\V2\Model\Error
      */
     public function uploadPhoneNumberKycDocument($upload_phone_number_kyc_document_request, string $contentType = self::contentTypes['uploadPhoneNumberKycDocument'][0])
     {
@@ -11188,7 +11734,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UploadPhoneNumberKycDocument201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UploadPhoneNumberKycDocument201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function uploadPhoneNumberKycDocumentWithHttpInfo($upload_phone_number_kyc_document_request, string $contentType = self::contentTypes['uploadPhoneNumberKycDocument'][0])
     {
@@ -11224,6 +11770,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11252,6 +11804,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UploadPhoneNumberKycDocument201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11441,7 +12001,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\UploadPhoneNumberPortInDocument201Response
+     * @return \Zernio\V2\Model\UploadPhoneNumberPortInDocument201Response|\Zernio\V2\Model\Error
      */
     public function uploadPhoneNumberPortInDocument($upload_phone_number_port_in_document_request, string $contentType = self::contentTypes['uploadPhoneNumberPortInDocument'][0])
     {
@@ -11459,7 +12019,7 @@ class PhoneNumbersApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\UploadPhoneNumberPortInDocument201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\UploadPhoneNumberPortInDocument201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function uploadPhoneNumberPortInDocumentWithHttpInfo($upload_phone_number_port_in_document_request, string $contentType = self::contentTypes['uploadPhoneNumberPortInDocument'][0])
     {
@@ -11495,6 +12055,12 @@ class PhoneNumbersApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11523,6 +12089,14 @@ class PhoneNumbersApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\UploadPhoneNumberPortInDocument201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

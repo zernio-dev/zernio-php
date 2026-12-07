@@ -246,7 +246,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaign
+     * @return \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error
      */
     public function activateCreatorCampaign($campaign_id, string $contentType = self::contentTypes['activateCreatorCampaign'][0])
     {
@@ -264,7 +264,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaign, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function activateCreatorCampaignWithHttpInfo($campaign_id, string $contentType = self::contentTypes['activateCreatorCampaign'][0])
     {
@@ -300,6 +300,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -328,6 +334,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaign',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -519,7 +533,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignDraft
+     * @return \Zernio\V2\Model\CreatorCampaignDraft|\Zernio\V2\Model\Error
      */
     public function approveCreatorCampaignDraft($campaign_id, $draft_id, string $contentType = self::contentTypes['approveCreatorCampaignDraft'][0])
     {
@@ -538,7 +552,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignDraft, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignDraft|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function approveCreatorCampaignDraftWithHttpInfo($campaign_id, $draft_id, string $contentType = self::contentTypes['approveCreatorCampaignDraft'][0])
     {
@@ -574,6 +588,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -602,6 +622,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignDraft',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -811,7 +839,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignParticipant
+     * @return \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error
      */
     public function approveCreatorCampaignParticipant($campaign_id, $participant_id, string $contentType = self::contentTypes['approveCreatorCampaignParticipant'][0])
     {
@@ -830,7 +858,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function approveCreatorCampaignParticipantWithHttpInfo($campaign_id, $participant_id, string $contentType = self::contentTypes['approveCreatorCampaignParticipant'][0])
     {
@@ -866,6 +894,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -894,6 +928,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignParticipant',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1103,7 +1145,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignSample
+     * @return \Zernio\V2\Model\CreatorCampaignSample|\Zernio\V2\Model\Error
      */
     public function approveCreatorCampaignSample($campaign_id, $sample_id, string $contentType = self::contentTypes['approveCreatorCampaignSample'][0])
     {
@@ -1122,7 +1164,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignSample, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignSample|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function approveCreatorCampaignSampleWithHttpInfo($campaign_id, $sample_id, string $contentType = self::contentTypes['approveCreatorCampaignSample'][0])
     {
@@ -1158,6 +1200,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1186,6 +1234,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignSample',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1396,7 +1452,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignSubmission
+     * @return \Zernio\V2\Model\CreatorCampaignSubmission|\Zernio\V2\Model\Error
      */
     public function approveCreatorCampaignSubmission($campaign_id, $submission_id, $idempotency_key = null, string $contentType = self::contentTypes['approveCreatorCampaignSubmission'][0])
     {
@@ -1416,7 +1472,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignSubmission, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignSubmission|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function approveCreatorCampaignSubmissionWithHttpInfo($campaign_id, $submission_id, $idempotency_key = null, string $contentType = self::contentTypes['approveCreatorCampaignSubmission'][0])
     {
@@ -1452,6 +1508,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1480,6 +1542,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignSubmission',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1703,7 +1773,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaign
+     * @return \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error
      */
     public function closeCreatorCampaign($campaign_id, $idempotency_key = null, string $contentType = self::contentTypes['closeCreatorCampaign'][0])
     {
@@ -1722,7 +1792,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaign, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function closeCreatorCampaignWithHttpInfo($campaign_id, $idempotency_key = null, string $contentType = self::contentTypes['closeCreatorCampaign'][0])
     {
@@ -1758,6 +1828,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1786,6 +1862,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaign',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1991,7 +2075,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaign
+     * @return \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error
      */
     public function createCreatorCampaign($create_creator_campaign_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorCampaign'][0])
     {
@@ -2010,7 +2094,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaign, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorCampaignWithHttpInfo($create_creator_campaign_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorCampaign'][0])
     {
@@ -2046,6 +2130,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2074,6 +2164,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaign',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2279,7 +2377,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignAdjustment
+     * @return \Zernio\V2\Model\CreatorCampaignAdjustment|\Zernio\V2\Model\Error
      */
     public function createCreatorCampaignAdjustment($campaign_id, $create_creator_campaign_adjustment_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorCampaignAdjustment'][0])
     {
@@ -2299,7 +2397,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignAdjustment, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignAdjustment|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorCampaignAdjustmentWithHttpInfo($campaign_id, $create_creator_campaign_adjustment_request, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorCampaignAdjustment'][0])
     {
@@ -2335,6 +2433,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2363,6 +2467,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignAdjustment',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2585,7 +2697,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignInviteLink
+     * @return \Zernio\V2\Model\CreatorCampaignInviteLink|\Zernio\V2\Model\Error
      */
     public function createCreatorCampaignInviteLink($campaign_id, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorCampaignInviteLink'][0])
     {
@@ -2604,7 +2716,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignInviteLink, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignInviteLink|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCreatorCampaignInviteLinkWithHttpInfo($campaign_id, $idempotency_key = null, string $contentType = self::contentTypes['createCreatorCampaignInviteLink'][0])
     {
@@ -2640,6 +2752,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2668,6 +2786,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignInviteLink',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2874,7 +3000,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignSample
+     * @return \Zernio\V2\Model\CreatorCampaignSample|\Zernio\V2\Model\Error
      */
     public function declineCreatorCampaignSample($campaign_id, $sample_id, $decline_creator_campaign_sample_request, string $contentType = self::contentTypes['declineCreatorCampaignSample'][0])
     {
@@ -2894,7 +3020,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignSample, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignSample|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function declineCreatorCampaignSampleWithHttpInfo($campaign_id, $sample_id, $decline_creator_campaign_sample_request, string $contentType = self::contentTypes['declineCreatorCampaignSample'][0])
     {
@@ -2930,6 +3056,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2958,6 +3090,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignSample',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3184,7 +3324,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignParticipant
+     * @return \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error
      */
     public function denyCreatorCampaignParticipant($campaign_id, $participant_id, string $contentType = self::contentTypes['denyCreatorCampaignParticipant'][0])
     {
@@ -3203,7 +3343,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function denyCreatorCampaignParticipantWithHttpInfo($campaign_id, $participant_id, string $contentType = self::contentTypes['denyCreatorCampaignParticipant'][0])
     {
@@ -3239,6 +3379,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3267,6 +3413,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignParticipant',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3476,7 +3630,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaign
+     * @return \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error
      */
     public function getCreatorCampaign($campaign_id, $include = null, string $contentType = self::contentTypes['getCreatorCampaign'][0])
     {
@@ -3495,7 +3649,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaign, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCreatorCampaignWithHttpInfo($campaign_id, $include = null, string $contentType = self::contentTypes['getCreatorCampaign'][0])
     {
@@ -3531,6 +3685,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3559,6 +3719,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaign',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3763,7 +3931,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignDraft
+     * @return \Zernio\V2\Model\CreatorCampaignDraft|\Zernio\V2\Model\Error
      */
     public function getCreatorCampaignDraft($campaign_id, $draft_id, string $contentType = self::contentTypes['getCreatorCampaignDraft'][0])
     {
@@ -3782,7 +3950,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignDraft, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignDraft|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCreatorCampaignDraftWithHttpInfo($campaign_id, $draft_id, string $contentType = self::contentTypes['getCreatorCampaignDraft'][0])
     {
@@ -3818,6 +3986,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3846,6 +4020,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignDraft',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4055,7 +4237,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignParticipant
+     * @return \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error
      */
     public function getCreatorCampaignParticipant($campaign_id, $participant_id, string $contentType = self::contentTypes['getCreatorCampaignParticipant'][0])
     {
@@ -4074,7 +4256,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCreatorCampaignParticipantWithHttpInfo($campaign_id, $participant_id, string $contentType = self::contentTypes['getCreatorCampaignParticipant'][0])
     {
@@ -4110,6 +4292,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4138,6 +4326,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignParticipant',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4347,7 +4543,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignSubmission
+     * @return \Zernio\V2\Model\CreatorCampaignSubmission|\Zernio\V2\Model\Error
      */
     public function getCreatorCampaignSubmission($campaign_id, $submission_id, string $contentType = self::contentTypes['getCreatorCampaignSubmission'][0])
     {
@@ -4366,7 +4562,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignSubmission, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignSubmission|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getCreatorCampaignSubmissionWithHttpInfo($campaign_id, $submission_id, string $contentType = self::contentTypes['getCreatorCampaignSubmission'][0])
     {
@@ -4402,6 +4598,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4430,6 +4632,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignSubmission',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4640,7 +4850,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignInvitedParticipant
+     * @return \Zernio\V2\Model\CreatorCampaignInvitedParticipant|\Zernio\V2\Model\Error
      */
     public function inviteCreatorCampaignParticipant($campaign_id, $invite_creator_campaign_participant_request, $idempotency_key = null, string $contentType = self::contentTypes['inviteCreatorCampaignParticipant'][0])
     {
@@ -4660,7 +4870,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignInvitedParticipant, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignInvitedParticipant|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function inviteCreatorCampaignParticipantWithHttpInfo($campaign_id, $invite_creator_campaign_participant_request, $idempotency_key = null, string $contentType = self::contentTypes['inviteCreatorCampaignParticipant'][0])
     {
@@ -4696,6 +4906,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4724,6 +4940,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignInvitedParticipant',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4947,7 +5171,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorAdsLaunchJob
+     * @return \Zernio\V2\Model\CreatorAdsLaunchJob|\Zernio\V2\Model\Error
      */
     public function launchCreatorCampaignAds($campaign_id, $launch_creator_campaign_ads_request, $idempotency_key = null, string $contentType = self::contentTypes['launchCreatorCampaignAds'][0])
     {
@@ -4967,7 +5191,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorAdsLaunchJob, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorAdsLaunchJob|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function launchCreatorCampaignAdsWithHttpInfo($campaign_id, $launch_creator_campaign_ads_request, $idempotency_key = null, string $contentType = self::contentTypes['launchCreatorCampaignAds'][0])
     {
@@ -5003,6 +5227,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5031,6 +5261,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorAdsLaunchJob',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5257,7 +5495,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCreatorCampaignDrafts200Response
+     * @return \Zernio\V2\Model\ListCreatorCampaignDrafts200Response|\Zernio\V2\Model\Error
      */
     public function listCreatorCampaignDrafts($campaign_id, $limit = 50, $cursor = null, $participant_id = null, $status = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignDrafts'][0])
     {
@@ -5280,7 +5518,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCreatorCampaignDrafts200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCreatorCampaignDrafts200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCreatorCampaignDraftsWithHttpInfo($campaign_id, $limit = 50, $cursor = null, $participant_id = null, $status = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignDrafts'][0])
     {
@@ -5316,6 +5554,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5344,6 +5588,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCreatorCampaignDrafts200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5613,7 +5865,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCreatorCampaignOrders200Response
+     * @return \Zernio\V2\Model\ListCreatorCampaignOrders200Response|\Zernio\V2\Model\Error
      */
     public function listCreatorCampaignOrders($campaign_id, $limit = 50, $cursor = null, $participant_id = null, $status = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignOrders'][0])
     {
@@ -5636,7 +5888,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCreatorCampaignOrders200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCreatorCampaignOrders200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCreatorCampaignOrdersWithHttpInfo($campaign_id, $limit = 50, $cursor = null, $participant_id = null, $status = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignOrders'][0])
     {
@@ -5672,6 +5924,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5700,6 +5958,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCreatorCampaignOrders200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5968,7 +6234,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCreatorCampaignParticipants200Response
+     * @return \Zernio\V2\Model\ListCreatorCampaignParticipants200Response|\Zernio\V2\Model\Error
      */
     public function listCreatorCampaignParticipants($campaign_id, $limit = 50, $cursor = null, $status = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignParticipants'][0])
     {
@@ -5990,7 +6256,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCreatorCampaignParticipants200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCreatorCampaignParticipants200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCreatorCampaignParticipantsWithHttpInfo($campaign_id, $limit = 50, $cursor = null, $status = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignParticipants'][0])
     {
@@ -6026,6 +6292,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6054,6 +6326,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCreatorCampaignParticipants200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6308,7 +6588,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCreatorCampaignReferralCodes200Response
+     * @return \Zernio\V2\Model\ListCreatorCampaignReferralCodes200Response|\Zernio\V2\Model\Error
      */
     public function listCreatorCampaignReferralCodes($campaign_id, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignReferralCodes'][0])
     {
@@ -6329,7 +6609,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCreatorCampaignReferralCodes200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCreatorCampaignReferralCodes200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCreatorCampaignReferralCodesWithHttpInfo($campaign_id, $limit = 50, $cursor = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignReferralCodes'][0])
     {
@@ -6365,6 +6645,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6393,6 +6679,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCreatorCampaignReferralCodes200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6636,7 +6930,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCreatorCampaignSamples200Response
+     * @return \Zernio\V2\Model\ListCreatorCampaignSamples200Response|\Zernio\V2\Model\Error
      */
     public function listCreatorCampaignSamples($campaign_id, $limit = 50, $cursor = null, $participant_id = null, $status = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignSamples'][0])
     {
@@ -6659,7 +6953,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCreatorCampaignSamples200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCreatorCampaignSamples200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCreatorCampaignSamplesWithHttpInfo($campaign_id, $limit = 50, $cursor = null, $participant_id = null, $status = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaignSamples'][0])
     {
@@ -6695,6 +6989,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6723,6 +7023,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCreatorCampaignSamples200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6998,7 +7306,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCreatorCampaignSubmissions200Response
+     * @return \Zernio\V2\Model\ListCreatorCampaignSubmissions200Response|\Zernio\V2\Model\Error
      */
     public function listCreatorCampaignSubmissions($campaign_id, $limit = 50, $cursor = null, $participant_id = null, $status = null, $flag = null, $platform = null, $min_score = null, $max_score = null, $search = null, $sort = 'submitted-desc', $include = null, string $contentType = self::contentTypes['listCreatorCampaignSubmissions'][0])
     {
@@ -7027,7 +7335,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCreatorCampaignSubmissions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCreatorCampaignSubmissions200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCreatorCampaignSubmissionsWithHttpInfo($campaign_id, $limit = 50, $cursor = null, $participant_id = null, $status = null, $flag = null, $platform = null, $min_score = null, $max_score = null, $search = null, $sort = 'submitted-desc', $include = null, string $contentType = self::contentTypes['listCreatorCampaignSubmissions'][0])
     {
@@ -7063,6 +7371,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7091,6 +7405,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCreatorCampaignSubmissions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7456,7 +7778,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListCreatorCampaigns200Response
+     * @return \Zernio\V2\Model\ListCreatorCampaigns200Response|\Zernio\V2\Model\Error
      */
     public function listCreatorCampaigns($limit = 50, $cursor = null, $status = null, $profile_id = null, $search = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaigns'][0])
     {
@@ -7479,7 +7801,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListCreatorCampaigns200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListCreatorCampaigns200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCreatorCampaignsWithHttpInfo($limit = 50, $cursor = null, $status = null, $profile_id = null, $search = null, $include = null, string $contentType = self::contentTypes['listCreatorCampaigns'][0])
     {
@@ -7515,6 +7837,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7543,6 +7871,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListCreatorCampaigns200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7810,7 +8146,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignParticipantMove
+     * @return \Zernio\V2\Model\CreatorCampaignParticipantMove|\Zernio\V2\Model\Error
      */
     public function moveCreatorCampaignParticipant($campaign_id, $participant_id, $move_creator_campaign_participant_request, string $contentType = self::contentTypes['moveCreatorCampaignParticipant'][0])
     {
@@ -7830,7 +8166,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignParticipantMove, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignParticipantMove|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function moveCreatorCampaignParticipantWithHttpInfo($campaign_id, $participant_id, $move_creator_campaign_participant_request, string $contentType = self::contentTypes['moveCreatorCampaignParticipant'][0])
     {
@@ -7866,6 +8202,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7894,6 +8236,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignParticipantMove',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8119,7 +8469,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaign
+     * @return \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error
      */
     public function pauseCreatorCampaign($campaign_id, string $contentType = self::contentTypes['pauseCreatorCampaign'][0])
     {
@@ -8137,7 +8487,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaign, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function pauseCreatorCampaignWithHttpInfo($campaign_id, string $contentType = self::contentTypes['pauseCreatorCampaign'][0])
     {
@@ -8173,6 +8523,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8201,6 +8557,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaign',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8393,7 +8757,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaign
+     * @return \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error
      */
     public function raiseCreatorCampaignBudget($campaign_id, $raise_creator_campaign_budget_request, $idempotency_key = null, string $contentType = self::contentTypes['raiseCreatorCampaignBudget'][0])
     {
@@ -8413,7 +8777,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaign, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function raiseCreatorCampaignBudgetWithHttpInfo($campaign_id, $raise_creator_campaign_budget_request, $idempotency_key = null, string $contentType = self::contentTypes['raiseCreatorCampaignBudget'][0])
     {
@@ -8449,6 +8813,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8477,6 +8847,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaign',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8699,7 +9077,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignParticipant
+     * @return \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error
      */
     public function reinstateCreatorCampaignParticipant($campaign_id, $participant_id, string $contentType = self::contentTypes['reinstateCreatorCampaignParticipant'][0])
     {
@@ -8718,7 +9096,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reinstateCreatorCampaignParticipantWithHttpInfo($campaign_id, $participant_id, string $contentType = self::contentTypes['reinstateCreatorCampaignParticipant'][0])
     {
@@ -8754,6 +9132,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8782,6 +9166,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignParticipant',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8992,7 +9384,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignDraft
+     * @return \Zernio\V2\Model\CreatorCampaignDraft|\Zernio\V2\Model\Error
      */
     public function rejectCreatorCampaignDraft($campaign_id, $draft_id, $reject_creator_campaign_draft_request, string $contentType = self::contentTypes['rejectCreatorCampaignDraft'][0])
     {
@@ -9012,7 +9404,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignDraft, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignDraft|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function rejectCreatorCampaignDraftWithHttpInfo($campaign_id, $draft_id, $reject_creator_campaign_draft_request, string $contentType = self::contentTypes['rejectCreatorCampaignDraft'][0])
     {
@@ -9048,6 +9440,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9076,6 +9474,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignDraft',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9304,7 +9710,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignSubmission
+     * @return \Zernio\V2\Model\CreatorCampaignSubmission|\Zernio\V2\Model\Error
      */
     public function rejectCreatorCampaignSubmission($campaign_id, $submission_id, $reject_creator_campaign_submission_request, $idempotency_key = null, string $contentType = self::contentTypes['rejectCreatorCampaignSubmission'][0])
     {
@@ -9325,7 +9731,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignSubmission, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignSubmission|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function rejectCreatorCampaignSubmissionWithHttpInfo($campaign_id, $submission_id, $reject_creator_campaign_submission_request, $idempotency_key = null, string $contentType = self::contentTypes['rejectCreatorCampaignSubmission'][0])
     {
@@ -9361,6 +9767,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9389,6 +9801,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignSubmission',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9629,7 +10049,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignParticipant
+     * @return \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error
      */
     public function removeCreatorCampaignParticipant($campaign_id, $participant_id, string $contentType = self::contentTypes['removeCreatorCampaignParticipant'][0])
     {
@@ -9648,7 +10068,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function removeCreatorCampaignParticipantWithHttpInfo($campaign_id, $participant_id, string $contentType = self::contentTypes['removeCreatorCampaignParticipant'][0])
     {
@@ -9684,6 +10104,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9712,6 +10138,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignParticipant',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9922,7 +10356,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignSubmission
+     * @return \Zernio\V2\Model\CreatorCampaignSubmission|\Zernio\V2\Model\Error
      */
     public function reopenCreatorCampaignSubmission($campaign_id, $submission_id, $idempotency_key = null, string $contentType = self::contentTypes['reopenCreatorCampaignSubmission'][0])
     {
@@ -9942,7 +10376,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignSubmission, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignSubmission|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reopenCreatorCampaignSubmissionWithHttpInfo($campaign_id, $submission_id, $idempotency_key = null, string $contentType = self::contentTypes['reopenCreatorCampaignSubmission'][0])
     {
@@ -9978,6 +10412,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10006,6 +10446,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignSubmission',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10230,7 +10678,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignDraft
+     * @return \Zernio\V2\Model\CreatorCampaignDraft|\Zernio\V2\Model\Error
      */
     public function requestCreatorCampaignDraftRevision($campaign_id, $draft_id, $request_creator_campaign_draft_revision_request, string $contentType = self::contentTypes['requestCreatorCampaignDraftRevision'][0])
     {
@@ -10250,7 +10698,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignDraft, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignDraft|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function requestCreatorCampaignDraftRevisionWithHttpInfo($campaign_id, $draft_id, $request_creator_campaign_draft_revision_request, string $contentType = self::contentTypes['requestCreatorCampaignDraftRevision'][0])
     {
@@ -10286,6 +10734,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10314,6 +10768,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignDraft',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10541,7 +11003,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignParticipant
+     * @return \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error
      */
     public function resendCreatorCampaignInvite($campaign_id, $participant_id, $idempotency_key = null, string $contentType = self::contentTypes['resendCreatorCampaignInvite'][0])
     {
@@ -10561,7 +11023,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function resendCreatorCampaignInviteWithHttpInfo($campaign_id, $participant_id, $idempotency_key = null, string $contentType = self::contentTypes['resendCreatorCampaignInvite'][0])
     {
@@ -10597,6 +11059,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10625,6 +11093,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignParticipant',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10850,7 +11326,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignSettlement
+     * @return \Zernio\V2\Model\CreatorCampaignSettlement|\Zernio\V2\Model\Error
      */
     public function settleCreatorCampaignParticipant($campaign_id, $participant_id, $settle_creator_campaign_participant_request, $idempotency_key = null, string $contentType = self::contentTypes['settleCreatorCampaignParticipant'][0])
     {
@@ -10871,7 +11347,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignSettlement, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignSettlement|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function settleCreatorCampaignParticipantWithHttpInfo($campaign_id, $participant_id, $settle_creator_campaign_participant_request, $idempotency_key = null, string $contentType = self::contentTypes['settleCreatorCampaignParticipant'][0])
     {
@@ -10907,6 +11383,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10935,6 +11417,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignSettlement',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11176,7 +11666,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignSample
+     * @return \Zernio\V2\Model\CreatorCampaignSample|\Zernio\V2\Model\Error
      */
     public function shipCreatorCampaignSample($campaign_id, $sample_id, $ship_creator_campaign_sample_request, string $contentType = self::contentTypes['shipCreatorCampaignSample'][0])
     {
@@ -11196,7 +11686,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignSample, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignSample|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function shipCreatorCampaignSampleWithHttpInfo($campaign_id, $sample_id, $ship_creator_campaign_sample_request, string $contentType = self::contentTypes['shipCreatorCampaignSample'][0])
     {
@@ -11232,6 +11722,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11260,6 +11756,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignSample',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11486,7 +11990,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaignParticipant
+     * @return \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error
      */
     public function suspendCreatorCampaignParticipant($campaign_id, $participant_id, string $contentType = self::contentTypes['suspendCreatorCampaignParticipant'][0])
     {
@@ -11505,7 +12009,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaignParticipant|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function suspendCreatorCampaignParticipantWithHttpInfo($campaign_id, $participant_id, string $contentType = self::contentTypes['suspendCreatorCampaignParticipant'][0])
     {
@@ -11541,6 +12045,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11569,6 +12079,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaignParticipant',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11778,7 +12296,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreatorCampaign
+     * @return \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error
      */
     public function updateCreatorCampaign($campaign_id, $update_creator_campaign_request, string $contentType = self::contentTypes['updateCreatorCampaign'][0])
     {
@@ -11797,7 +12315,7 @@ class CreatorsApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreatorCampaign, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreatorCampaign|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateCreatorCampaignWithHttpInfo($campaign_id, $update_creator_campaign_request, string $contentType = self::contentTypes['updateCreatorCampaign'][0])
     {
@@ -11833,6 +12351,12 @@ class CreatorsApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11861,6 +12385,14 @@ class CreatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreatorCampaign',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

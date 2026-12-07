@@ -308,7 +308,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentAllowlistEntry
+     * @return \Zernio\V2\Model\BusinessAgentAllowlistEntry|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentAllowlistEntry($account_id, $create_business_agent_allowlist_entry_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentAllowlistEntry'][0])
     {
@@ -328,7 +328,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentAllowlistEntry, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentAllowlistEntry|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentAllowlistEntryWithHttpInfo($account_id, $create_business_agent_allowlist_entry_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentAllowlistEntry'][0])
     {
@@ -364,6 +364,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -392,6 +398,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentAllowlistEntry',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -615,7 +629,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnector
+     * @return \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentConnector($account_id, $create_business_agent_connector_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentConnector'][0])
     {
@@ -635,7 +649,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnector, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentConnectorWithHttpInfo($account_id, $create_business_agent_connector_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentConnector'][0])
     {
@@ -671,6 +685,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -699,6 +719,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnector',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -922,7 +950,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnector
+     * @return \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentConnectorCredentials($account_id, $connector_id, $create_business_agent_connector_credentials_request, string $contentType = self::contentTypes['createBusinessAgentConnectorCredentials'][0])
     {
@@ -942,7 +970,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnector, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentConnectorCredentialsWithHttpInfo($account_id, $connector_id, $create_business_agent_connector_credentials_request, string $contentType = self::contentTypes['createBusinessAgentConnectorCredentials'][0])
     {
@@ -978,6 +1006,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1006,6 +1040,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnector',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1237,7 +1279,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnectorTool
+     * @return \Zernio\V2\Model\BusinessAgentConnectorTool|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentConnectorTool($account_id, $connector_id, $create_business_agent_connector_tool_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentConnectorTool'][0])
     {
@@ -1258,7 +1300,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnectorTool, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnectorTool|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentConnectorToolWithHttpInfo($account_id, $connector_id, $create_business_agent_connector_tool_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentConnectorTool'][0])
     {
@@ -1294,6 +1336,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1322,6 +1370,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnectorTool',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1565,7 +1621,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnector
+     * @return \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentConnectorToolRefresh($account_id, $connector_id, string $contentType = self::contentTypes['createBusinessAgentConnectorToolRefresh'][0])
     {
@@ -1584,7 +1640,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnector, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentConnectorToolRefreshWithHttpInfo($account_id, $connector_id, string $contentType = self::contentTypes['createBusinessAgentConnectorToolRefresh'][0])
     {
@@ -1620,6 +1676,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1648,6 +1710,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnector',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1862,7 +1932,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnectorToolRun
+     * @return \Zernio\V2\Model\BusinessAgentConnectorToolRun|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentConnectorToolRun($account_id, $connector_id, $item_id, $create_business_agent_connector_tool_run_request, string $contentType = self::contentTypes['createBusinessAgentConnectorToolRun'][0])
     {
@@ -1883,7 +1953,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnectorToolRun, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnectorToolRun|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentConnectorToolRunWithHttpInfo($account_id, $connector_id, $item_id, $create_business_agent_connector_tool_run_request, string $contentType = self::contentTypes['createBusinessAgentConnectorToolRun'][0])
     {
@@ -1919,6 +1989,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1947,6 +2023,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnectorToolRun',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2198,7 +2282,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentEvalRunStarted
+     * @return \Zernio\V2\Model\BusinessAgentEvalRunStarted|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentEvalRun($account_id, $create_business_agent_eval_run_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentEvalRun'][0])
     {
@@ -2218,7 +2302,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentEvalRunStarted, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentEvalRunStarted|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentEvalRunWithHttpInfo($account_id, $create_business_agent_eval_run_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentEvalRun'][0])
     {
@@ -2254,6 +2338,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2282,6 +2372,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentEvalRunStarted',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2505,7 +2603,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentEventAccepted
+     * @return \Zernio\V2\Model\BusinessAgentEventAccepted|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentEvent($account_id, $create_business_agent_event_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentEvent'][0])
     {
@@ -2525,7 +2623,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentEventAccepted, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentEventAccepted|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentEventWithHttpInfo($account_id, $create_business_agent_event_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentEvent'][0])
     {
@@ -2561,6 +2659,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2589,6 +2693,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentEventAccepted',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2812,7 +2924,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentFaq
+     * @return \Zernio\V2\Model\BusinessAgentFaq|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentFaq($account_id, $create_business_agent_faq_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentFaq'][0])
     {
@@ -2832,7 +2944,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentFaq, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentFaq|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentFaqWithHttpInfo($account_id, $create_business_agent_faq_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentFaq'][0])
     {
@@ -2868,6 +2980,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -2896,6 +3014,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentFaq',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3119,7 +3245,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentFile
+     * @return \Zernio\V2\Model\BusinessAgentFile|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentFile($account_id, $create_business_agent_file_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentFile'][0])
     {
@@ -3139,7 +3265,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentFile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentFile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentFileWithHttpInfo($account_id, $create_business_agent_file_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentFile'][0])
     {
@@ -3175,6 +3301,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3203,6 +3335,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentFile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3425,7 +3565,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\CreateBusinessAgentOnboarding201Response
+     * @return \Zernio\V2\Model\CreateBusinessAgentOnboarding201Response|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentOnboarding($account_id, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentOnboarding'][0])
     {
@@ -3444,7 +3584,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\CreateBusinessAgentOnboarding201Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\CreateBusinessAgentOnboarding201Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentOnboardingWithHttpInfo($account_id, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentOnboarding'][0])
     {
@@ -3480,6 +3620,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3508,6 +3654,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\CreateBusinessAgentOnboarding201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3714,7 +3868,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentSkill
+     * @return \Zernio\V2\Model\BusinessAgentSkill|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentSkill($account_id, $create_business_agent_skill_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentSkill'][0])
     {
@@ -3734,7 +3888,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentSkill, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentSkill|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentSkillWithHttpInfo($account_id, $create_business_agent_skill_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentSkill'][0])
     {
@@ -3770,6 +3924,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -3798,6 +3958,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentSkill',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4020,7 +4188,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentTestMessage($account_id, $create_business_agent_test_message_request, string $contentType = self::contentTypes['createBusinessAgentTestMessage'][0])
     {
@@ -4039,7 +4207,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentTestMessageWithHttpInfo($account_id, $create_business_agent_test_message_request, string $contentType = self::contentTypes['createBusinessAgentTestMessage'][0])
     {
@@ -4075,6 +4243,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4103,6 +4277,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4312,7 +4494,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentUiSkill
+     * @return \Zernio\V2\Model\BusinessAgentUiSkill|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentUiSkill($account_id, $create_business_agent_ui_skill_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentUiSkill'][0])
     {
@@ -4332,7 +4514,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentUiSkill, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentUiSkill|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentUiSkillWithHttpInfo($account_id, $create_business_agent_ui_skill_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentUiSkill'][0])
     {
@@ -4368,6 +4550,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4396,6 +4584,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentUiSkill',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4619,7 +4815,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentWebsite
+     * @return \Zernio\V2\Model\BusinessAgentWebsite|\Zernio\V2\Model\Error
      */
     public function createBusinessAgentWebsite($account_id, $create_business_agent_website_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentWebsite'][0])
     {
@@ -4639,7 +4835,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentWebsite, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentWebsite|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createBusinessAgentWebsiteWithHttpInfo($account_id, $create_business_agent_website_request, $idempotency_key = null, string $contentType = self::contentTypes['createBusinessAgentWebsite'][0])
     {
@@ -4675,6 +4871,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -4703,6 +4905,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentWebsite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4925,7 +5135,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteBusinessAgentAllowlistEntry($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentAllowlistEntry'][0])
     {
@@ -4944,7 +5154,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBusinessAgentAllowlistEntryWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentAllowlistEntry'][0])
     {
@@ -4980,6 +5190,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5008,6 +5224,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5219,7 +5443,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentBusinessInformation200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentBusinessInformation200Response|\Zernio\V2\Model\Error
      */
     public function deleteBusinessAgentBusinessInformation($account_id, string $contentType = self::contentTypes['deleteBusinessAgentBusinessInformation'][0])
     {
@@ -5237,7 +5461,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentBusinessInformation200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentBusinessInformation200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBusinessAgentBusinessInformationWithHttpInfo($account_id, string $contentType = self::contentTypes['deleteBusinessAgentBusinessInformation'][0])
     {
@@ -5273,6 +5497,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5301,6 +5531,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentBusinessInformation200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5492,7 +5730,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteBusinessAgentConnector($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentConnector'][0])
     {
@@ -5511,7 +5749,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBusinessAgentConnectorWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentConnector'][0])
     {
@@ -5547,6 +5785,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5575,6 +5819,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5788,7 +6040,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteBusinessAgentConnectorTool($account_id, $connector_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentConnectorTool'][0])
     {
@@ -5808,7 +6060,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBusinessAgentConnectorToolWithHttpInfo($account_id, $connector_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentConnectorTool'][0])
     {
@@ -5844,6 +6096,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5872,6 +6130,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6105,7 +6371,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error
      */
     public function deleteBusinessAgentFaq($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentFaq'][0])
     {
@@ -6124,7 +6390,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentFaq200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBusinessAgentFaqWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentFaq'][0])
     {
@@ -6160,6 +6426,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6188,6 +6460,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentFaq200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6400,7 +6680,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteBusinessAgentFile($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentFile'][0])
     {
@@ -6419,7 +6699,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBusinessAgentFileWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentFile'][0])
     {
@@ -6455,6 +6735,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6483,6 +6769,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6695,7 +6989,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteBusinessAgentSkill($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentSkill'][0])
     {
@@ -6714,7 +7008,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBusinessAgentSkillWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentSkill'][0])
     {
@@ -6750,6 +7044,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6778,6 +7078,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6990,7 +7298,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteBusinessAgentUiSkill($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentUiSkill'][0])
     {
@@ -7009,7 +7317,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBusinessAgentUiSkillWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentUiSkill'][0])
     {
@@ -7045,6 +7353,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7073,6 +7387,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7285,7 +7607,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response
+     * @return \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error
      */
     public function deleteBusinessAgentWebsite($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentWebsite'][0])
     {
@@ -7304,7 +7626,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\DeleteBusinessAgentWebsite200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteBusinessAgentWebsiteWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['deleteBusinessAgentWebsite'][0])
     {
@@ -7340,6 +7662,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7368,6 +7696,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\DeleteBusinessAgentWebsite200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7579,7 +7915,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentStatus
+     * @return \Zernio\V2\Model\BusinessAgentStatus|\Zernio\V2\Model\Error
      */
     public function getBusinessAgent($account_id, string $contentType = self::contentTypes['getBusinessAgent'][0])
     {
@@ -7597,7 +7933,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentStatus, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentStatus|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentWithHttpInfo($account_id, string $contentType = self::contentTypes['getBusinessAgent'][0])
     {
@@ -7633,6 +7969,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7661,6 +8003,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentStatus',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7851,7 +8201,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentBudgets
+     * @return \Zernio\V2\Model\BusinessAgentBudgets|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentBudget($account_id, string $contentType = self::contentTypes['getBusinessAgentBudget'][0])
     {
@@ -7869,7 +8219,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentBudgets, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentBudgets|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentBudgetWithHttpInfo($account_id, string $contentType = self::contentTypes['getBusinessAgentBudget'][0])
     {
@@ -7905,6 +8255,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -7933,6 +8289,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentBudgets',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8123,7 +8487,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentBusinessInformation($account_id, string $contentType = self::contentTypes['getBusinessAgentBusinessInformation'][0])
     {
@@ -8141,7 +8505,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentBusinessInformationWithHttpInfo($account_id, string $contentType = self::contentTypes['getBusinessAgentBusinessInformation'][0])
     {
@@ -8177,6 +8541,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8205,6 +8575,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8396,7 +8774,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnector
+     * @return \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentConnector($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentConnector'][0])
     {
@@ -8415,7 +8793,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnector, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentConnectorWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentConnector'][0])
     {
@@ -8451,6 +8829,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8479,6 +8863,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnector',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8698,7 +9090,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnectorLogs
+     * @return \Zernio\V2\Model\BusinessAgentConnectorLogs|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentConnectorLogs($account_id, $connector_id, $start_time = null, $end_time = null, $limit = null, $tool_id = null, $include_stats = null, $summary_only = null, $top_n = null, string $contentType = self::contentTypes['getBusinessAgentConnectorLogs'][0])
     {
@@ -8724,7 +9116,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnectorLogs, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnectorLogs|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentConnectorLogsWithHttpInfo($account_id, $connector_id, $start_time = null, $end_time = null, $limit = null, $tool_id = null, $include_stats = null, $summary_only = null, $top_n = null, string $contentType = self::contentTypes['getBusinessAgentConnectorLogs'][0])
     {
@@ -8760,6 +9152,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -8788,6 +9186,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnectorLogs',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9119,7 +9525,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnectorTool
+     * @return \Zernio\V2\Model\BusinessAgentConnectorTool|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentConnectorTool($account_id, $connector_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentConnectorTool'][0])
     {
@@ -9139,7 +9545,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnectorTool, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnectorTool|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentConnectorToolWithHttpInfo($account_id, $connector_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentConnectorTool'][0])
     {
@@ -9175,6 +9581,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9203,6 +9615,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnectorTool',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9436,7 +9856,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentEvalRun($account_id, $job_id, string $contentType = self::contentTypes['getBusinessAgentEvalRun'][0])
     {
@@ -9455,7 +9875,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentEvalRunWithHttpInfo($account_id, $job_id, string $contentType = self::contentTypes['getBusinessAgentEvalRun'][0])
     {
@@ -9491,6 +9911,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9519,6 +9945,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9731,7 +10165,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentEvent($account_id, $event_id, string $contentType = self::contentTypes['getBusinessAgentEvent'][0])
     {
@@ -9750,7 +10184,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentEventWithHttpInfo($account_id, $event_id, string $contentType = self::contentTypes['getBusinessAgentEvent'][0])
     {
@@ -9786,6 +10220,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -9814,6 +10254,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10026,7 +10474,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentFaq
+     * @return \Zernio\V2\Model\BusinessAgentFaq|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentFaq($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentFaq'][0])
     {
@@ -10045,7 +10493,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentFaq, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentFaq|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentFaqWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentFaq'][0])
     {
@@ -10081,6 +10529,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10109,6 +10563,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentFaq',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10321,7 +10783,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentFile
+     * @return \Zernio\V2\Model\BusinessAgentFile|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentFile($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentFile'][0])
     {
@@ -10340,7 +10802,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentFile, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentFile|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentFileWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentFile'][0])
     {
@@ -10376,6 +10838,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10404,6 +10872,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentFile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10616,7 +11092,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentSettingsList
+     * @return \Zernio\V2\Model\BusinessAgentSettingsList|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentSettings($account_id, $agent_id = null, string $contentType = self::contentTypes['getBusinessAgentSettings'][0])
     {
@@ -10635,7 +11111,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentSettingsList, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentSettingsList|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentSettingsWithHttpInfo($account_id, $agent_id = null, string $contentType = self::contentTypes['getBusinessAgentSettings'][0])
     {
@@ -10671,6 +11147,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10699,6 +11181,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentSettingsList',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10909,7 +11399,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentSkill
+     * @return \Zernio\V2\Model\BusinessAgentSkill|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentSkill($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentSkill'][0])
     {
@@ -10928,7 +11418,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentSkill, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentSkill|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentSkillWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentSkill'][0])
     {
@@ -10964,6 +11454,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -10992,6 +11488,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentSkill',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11204,7 +11708,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentUiSkill
+     * @return \Zernio\V2\Model\BusinessAgentUiSkill|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentUiSkill($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentUiSkill'][0])
     {
@@ -11223,7 +11727,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentUiSkill, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentUiSkill|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentUiSkillWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentUiSkill'][0])
     {
@@ -11259,6 +11763,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11287,6 +11797,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentUiSkill',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11499,7 +12017,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentWebsite
+     * @return \Zernio\V2\Model\BusinessAgentWebsite|\Zernio\V2\Model\Error
      */
     public function getBusinessAgentWebsite($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentWebsite'][0])
     {
@@ -11518,7 +12036,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentWebsite, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentWebsite|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBusinessAgentWebsiteWithHttpInfo($account_id, $item_id, string $contentType = self::contentTypes['getBusinessAgentWebsite'][0])
     {
@@ -11554,6 +12072,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11582,6 +12106,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentWebsite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11793,7 +12325,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBusinessAgentAllowlist200Response
+     * @return \Zernio\V2\Model\ListBusinessAgentAllowlist200Response|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentAllowlist($account_id, string $contentType = self::contentTypes['listBusinessAgentAllowlist'][0])
     {
@@ -11811,7 +12343,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBusinessAgentAllowlist200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBusinessAgentAllowlist200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentAllowlistWithHttpInfo($account_id, string $contentType = self::contentTypes['listBusinessAgentAllowlist'][0])
     {
@@ -11847,6 +12379,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -11875,6 +12413,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBusinessAgentAllowlist200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12066,7 +12612,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBusinessAgentConnectorTools200Response
+     * @return \Zernio\V2\Model\ListBusinessAgentConnectorTools200Response|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentConnectorTools($account_id, $connector_id, string $contentType = self::contentTypes['listBusinessAgentConnectorTools'][0])
     {
@@ -12085,7 +12631,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBusinessAgentConnectorTools200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBusinessAgentConnectorTools200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentConnectorToolsWithHttpInfo($account_id, $connector_id, string $contentType = self::contentTypes['listBusinessAgentConnectorTools'][0])
     {
@@ -12121,6 +12667,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12149,6 +12701,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBusinessAgentConnectorTools200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12360,7 +12920,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBusinessAgentConnectors200Response
+     * @return \Zernio\V2\Model\ListBusinessAgentConnectors200Response|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentConnectors($account_id, string $contentType = self::contentTypes['listBusinessAgentConnectors'][0])
     {
@@ -12378,7 +12938,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBusinessAgentConnectors200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBusinessAgentConnectors200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentConnectorsWithHttpInfo($account_id, string $contentType = self::contentTypes['listBusinessAgentConnectors'][0])
     {
@@ -12414,6 +12974,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12442,6 +13008,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBusinessAgentConnectors200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12632,7 +13206,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentEvalCases
+     * @return \Zernio\V2\Model\BusinessAgentEvalCases|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentEvalCases($account_id, string $contentType = self::contentTypes['listBusinessAgentEvalCases'][0])
     {
@@ -12650,7 +13224,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentEvalCases, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentEvalCases|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentEvalCasesWithHttpInfo($account_id, string $contentType = self::contentTypes['listBusinessAgentEvalCases'][0])
     {
@@ -12686,6 +13260,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12714,6 +13294,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentEvalCases',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12905,7 +13493,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentEvalSummaries
+     * @return \Zernio\V2\Model\BusinessAgentEvalSummaries|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentEvalSummaries($account_id, $ids, string $contentType = self::contentTypes['listBusinessAgentEvalSummaries'][0])
     {
@@ -12924,7 +13512,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentEvalSummaries, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentEvalSummaries|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentEvalSummariesWithHttpInfo($account_id, $ids, string $contentType = self::contentTypes['listBusinessAgentEvalSummaries'][0])
     {
@@ -12960,6 +13548,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -12988,6 +13582,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentEvalSummaries',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13198,7 +13800,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentEvaluations
+     * @return \Zernio\V2\Model\BusinessAgentEvaluations|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentEvaluations($account_id, $ids, string $contentType = self::contentTypes['listBusinessAgentEvaluations'][0])
     {
@@ -13217,7 +13819,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentEvaluations, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentEvaluations|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentEvaluationsWithHttpInfo($account_id, $ids, string $contentType = self::contentTypes['listBusinessAgentEvaluations'][0])
     {
@@ -13253,6 +13855,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13281,6 +13889,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentEvaluations',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13490,7 +14106,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBusinessAgentFaqs200Response
+     * @return \Zernio\V2\Model\ListBusinessAgentFaqs200Response|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentFaqs($account_id, string $contentType = self::contentTypes['listBusinessAgentFaqs'][0])
     {
@@ -13508,7 +14124,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBusinessAgentFaqs200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBusinessAgentFaqs200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentFaqsWithHttpInfo($account_id, string $contentType = self::contentTypes['listBusinessAgentFaqs'][0])
     {
@@ -13544,6 +14160,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13572,6 +14194,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBusinessAgentFaqs200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13762,7 +14392,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBusinessAgentFiles200Response
+     * @return \Zernio\V2\Model\ListBusinessAgentFiles200Response|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentFiles($account_id, string $contentType = self::contentTypes['listBusinessAgentFiles'][0])
     {
@@ -13780,7 +14410,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBusinessAgentFiles200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBusinessAgentFiles200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentFilesWithHttpInfo($account_id, string $contentType = self::contentTypes['listBusinessAgentFiles'][0])
     {
@@ -13816,6 +14446,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -13844,6 +14480,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBusinessAgentFiles200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14034,7 +14678,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBusinessAgentSkills200Response
+     * @return \Zernio\V2\Model\ListBusinessAgentSkills200Response|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentSkills($account_id, string $contentType = self::contentTypes['listBusinessAgentSkills'][0])
     {
@@ -14052,7 +14696,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBusinessAgentSkills200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBusinessAgentSkills200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentSkillsWithHttpInfo($account_id, string $contentType = self::contentTypes['listBusinessAgentSkills'][0])
     {
@@ -14088,6 +14732,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14116,6 +14766,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBusinessAgentSkills200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14308,7 +14966,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBusinessAgentUiSkills200Response
+     * @return \Zernio\V2\Model\ListBusinessAgentUiSkills200Response|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentUiSkills($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listBusinessAgentUiSkills'][0])
     {
@@ -14328,7 +14986,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBusinessAgentUiSkills200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBusinessAgentUiSkills200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentUiSkillsWithHttpInfo($account_id, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listBusinessAgentUiSkills'][0])
     {
@@ -14364,6 +15022,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14392,6 +15056,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBusinessAgentUiSkills200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14617,7 +15289,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\ListBusinessAgentWebsites200Response
+     * @return \Zernio\V2\Model\ListBusinessAgentWebsites200Response|\Zernio\V2\Model\Error
      */
     public function listBusinessAgentWebsites($account_id, string $contentType = self::contentTypes['listBusinessAgentWebsites'][0])
     {
@@ -14635,7 +15307,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\ListBusinessAgentWebsites200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\ListBusinessAgentWebsites200Response|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBusinessAgentWebsitesWithHttpInfo($account_id, string $contentType = self::contentTypes['listBusinessAgentWebsites'][0])
     {
@@ -14671,6 +15343,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14699,6 +15377,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\ListBusinessAgentWebsites200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14890,7 +15576,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentBudgets
+     * @return \Zernio\V2\Model\BusinessAgentBudgets|\Zernio\V2\Model\Error
      */
     public function updateBusinessAgentBudget($account_id, $update_business_agent_budget_request, string $contentType = self::contentTypes['updateBusinessAgentBudget'][0])
     {
@@ -14909,7 +15595,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentBudgets, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentBudgets|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBusinessAgentBudgetWithHttpInfo($account_id, $update_business_agent_budget_request, string $contentType = self::contentTypes['updateBusinessAgentBudget'][0])
     {
@@ -14945,6 +15631,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -14973,6 +15665,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentBudgets',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15181,7 +15881,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return array<string,mixed>|\Zernio\V2\Model\Error
      */
     public function updateBusinessAgentBusinessInformation($account_id, $update_business_agent_business_information_request, string $contentType = self::contentTypes['updateBusinessAgentBusinessInformation'][0])
     {
@@ -15200,7 +15900,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBusinessAgentBusinessInformationWithHttpInfo($account_id, $update_business_agent_business_information_request, string $contentType = self::contentTypes['updateBusinessAgentBusinessInformation'][0])
     {
@@ -15236,6 +15936,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15264,6 +15970,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15473,7 +16187,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnector
+     * @return \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error
      */
     public function updateBusinessAgentConnector($account_id, $item_id, $update_business_agent_connector_request, string $contentType = self::contentTypes['updateBusinessAgentConnector'][0])
     {
@@ -15493,7 +16207,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnector, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnector|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBusinessAgentConnectorWithHttpInfo($account_id, $item_id, $update_business_agent_connector_request, string $contentType = self::contentTypes['updateBusinessAgentConnector'][0])
     {
@@ -15529,6 +16243,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15557,6 +16277,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnector',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15788,7 +16516,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentConnectorTool
+     * @return \Zernio\V2\Model\BusinessAgentConnectorTool|\Zernio\V2\Model\Error
      */
     public function updateBusinessAgentConnectorTool($account_id, $connector_id, $item_id, $update_business_agent_connector_tool_request, string $contentType = self::contentTypes['updateBusinessAgentConnectorTool'][0])
     {
@@ -15809,7 +16537,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentConnectorTool, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentConnectorTool|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBusinessAgentConnectorToolWithHttpInfo($account_id, $connector_id, $item_id, $update_business_agent_connector_tool_request, string $contentType = self::contentTypes['updateBusinessAgentConnectorTool'][0])
     {
@@ -15845,6 +16573,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -15873,6 +16607,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentConnectorTool',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16124,7 +16866,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentFaq
+     * @return \Zernio\V2\Model\BusinessAgentFaq|\Zernio\V2\Model\Error
      */
     public function updateBusinessAgentFaq($account_id, $item_id, $update_business_agent_faq_request, string $contentType = self::contentTypes['updateBusinessAgentFaq'][0])
     {
@@ -16144,7 +16886,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentFaq, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentFaq|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBusinessAgentFaqWithHttpInfo($account_id, $item_id, $update_business_agent_faq_request, string $contentType = self::contentTypes['updateBusinessAgentFaq'][0])
     {
@@ -16180,6 +16922,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16208,6 +16956,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentFaq',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16438,7 +17194,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentSettings
+     * @return \Zernio\V2\Model\BusinessAgentSettings|\Zernio\V2\Model\Error
      */
     public function updateBusinessAgentSettings($account_id, $update_business_agent_settings_request, $agent_id = null, string $contentType = self::contentTypes['updateBusinessAgentSettings'][0])
     {
@@ -16458,7 +17214,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentSettings, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentSettings|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBusinessAgentSettingsWithHttpInfo($account_id, $update_business_agent_settings_request, $agent_id = null, string $contentType = self::contentTypes['updateBusinessAgentSettings'][0])
     {
@@ -16494,6 +17250,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16522,6 +17284,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentSettings',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16750,7 +17520,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentSkill
+     * @return \Zernio\V2\Model\BusinessAgentSkill|\Zernio\V2\Model\Error
      */
     public function updateBusinessAgentSkill($account_id, $item_id, $update_business_agent_skill_request, string $contentType = self::contentTypes['updateBusinessAgentSkill'][0])
     {
@@ -16770,7 +17540,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentSkill, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentSkill|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBusinessAgentSkillWithHttpInfo($account_id, $item_id, $update_business_agent_skill_request, string $contentType = self::contentTypes['updateBusinessAgentSkill'][0])
     {
@@ -16806,6 +17576,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -16834,6 +17610,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentSkill',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17064,7 +17848,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentUiSkill
+     * @return \Zernio\V2\Model\BusinessAgentUiSkill|\Zernio\V2\Model\Error
      */
     public function updateBusinessAgentUiSkill($account_id, $item_id, $update_business_agent_ui_skill_request, string $contentType = self::contentTypes['updateBusinessAgentUiSkill'][0])
     {
@@ -17084,7 +17868,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentUiSkill, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentUiSkill|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBusinessAgentUiSkillWithHttpInfo($account_id, $item_id, $update_business_agent_ui_skill_request, string $contentType = self::contentTypes['updateBusinessAgentUiSkill'][0])
     {
@@ -17120,6 +17904,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -17148,6 +17938,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentUiSkill',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17378,7 +18176,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Zernio\V2\Model\BusinessAgentWebsite
+     * @return \Zernio\V2\Model\BusinessAgentWebsite|\Zernio\V2\Model\Error
      */
     public function updateBusinessAgentWebsite($account_id, $item_id, $update_business_agent_website_request, string $contentType = self::contentTypes['updateBusinessAgentWebsite'][0])
     {
@@ -17398,7 +18196,7 @@ class BusinessAgentApi
      *
      * @throws \Zernio\V2\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Zernio\V2\Model\BusinessAgentWebsite, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Zernio\V2\Model\BusinessAgentWebsite|\Zernio\V2\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateBusinessAgentWebsiteWithHttpInfo($account_id, $item_id, $update_business_agent_website_request, string $contentType = self::contentTypes['updateBusinessAgentWebsite'][0])
     {
@@ -17434,6 +18232,12 @@ class BusinessAgentApi
                         $request,
                         $response,
                     );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\Zernio\V2\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -17462,6 +18266,14 @@ class BusinessAgentApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Zernio\V2\Model\BusinessAgentWebsite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Zernio\V2\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
