@@ -1785,6 +1785,7 @@ docs/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.md
 docs/Model/GetAdSpendStatement200Response.md
 docs/Model/GetAdSpendStatement200ResponseAccountsInner.md
 docs/Model/GetAdSpendStatement200ResponseAccountsInnerDaysInner.md
+docs/Model/GetAdSpendStatement200ResponseBusinessesInner.md
 docs/Model/GetAdTrackingTags200Response.md
 docs/Model/GetAdTree202Response.md
 docs/Model/GetAdVideoStatus200Response.md
@@ -3448,6 +3449,7 @@ docs/Model/RequestSmsSenderIdLimitIncreaseRequest.md
 docs/Model/RequestWhatsAppVerificationCode200Response.md
 docs/Model/RequestWhatsAppVerificationCodeRequest.md
 docs/Model/ResendBrandedCallingAuthorizerCode200Response.md
+docs/Model/ResendManagedAdsVerificationRequest.md
 docs/Model/ResendSmsRegistrationOtp200Response.md
 docs/Model/ReserveImessageAvailableNumber200Response.md
 docs/Model/ReserveRfPrediction201Response.md
@@ -6452,6 +6454,7 @@ lib/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.php
 lib/Model/GetAdSpendStatement200Response.php
 lib/Model/GetAdSpendStatement200ResponseAccountsInner.php
 lib/Model/GetAdSpendStatement200ResponseAccountsInnerDaysInner.php
+lib/Model/GetAdSpendStatement200ResponseBusinessesInner.php
 lib/Model/GetAdTrackingTags200Response.php
 lib/Model/GetAdTree202Response.php
 lib/Model/GetAdVideoStatus200Response.php
@@ -8116,6 +8119,7 @@ lib/Model/RequestSmsSenderIdLimitIncreaseRequest.php
 lib/Model/RequestWhatsAppVerificationCode200Response.php
 lib/Model/RequestWhatsAppVerificationCodeRequest.php
 lib/Model/ResendBrandedCallingAuthorizerCode200Response.php
+lib/Model/ResendManagedAdsVerificationRequest.php
 lib/Model/ResendSmsRegistrationOtp200Response.php
 lib/Model/ReserveImessageAvailableNumber200Response.php
 lib/Model/ReserveRfPrediction201Response.php
@@ -9335,3 +9339,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/GetAdSpendStatement200ResponseBusinessesInnerTest.php
+test/Model/ResendManagedAdsVerificationRequestTest.php

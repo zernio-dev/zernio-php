@@ -33,5 +33,6 @@ Name | Type | Description | Notes
 **decision_reason** | **string** | Why the application was rejected. Null otherwise. |
 **decided_at** | **\DateTime** |  |
 **created_at** | **\DateTime** |  |
+**profile_id** | **string** | The profile the business is linked to, if any. Set when the business applies (&#x60;profileId&#x60;). | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

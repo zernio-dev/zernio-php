@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **managed_ad_account_id** | **string** |  |
+**enrollment_id** | **string** | The business the account was opened for: Google verifies that business. | [optional]
 **name** | **string** |  |
 **platform_ad_account_id** | **string** | The Google Ads customer id. |
 **display** | **string** | &#x60;handled&#x60;: Zernio completes the verification, nothing for you to do. &#x60;documents_needed&#x60;: upload what &#x60;needs&#x60; lists. &#x60;verify_with_google&#x60;: verify at Google, at &#x60;link&#x60;, which Zernio shared (usually for an individual applicant). |

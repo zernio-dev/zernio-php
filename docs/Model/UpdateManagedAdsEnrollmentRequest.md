@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**enrollment_id** | **string** | Which business, when several wait (the &#x60;id&#x60; from &#x60;GET /v1/ads/managed/enrollment&#x60;, &#x60;enrollments&#x60;). Optional with one. | [optional]
 **registered_address** | **string** |  | [optional]
 **registration_document_key** | **string** | The &#x60;documentKey&#x60; of an uploaded company registration document. | [optional]
 **representative_id_document_key** | **string** | The &#x60;documentKey&#x60; of an uploaded photo ID (passport, ID card or driving licence) of the authorized representative. | [optional]
