@@ -36,10 +36,6 @@ composer require zernio-dev/zernio-php
 Use the `Zernio\` namespace. The legacy `Late\` namespace is auto-aliased on load for backwards compatibility.
 
 
-
-
-
-
 ## v2
 
 The package also ships a client for the Zernio API v2 (`https://api.zernio.com/v2`) under the `Zernio\V2` namespace. It uses the same API key as v1, and the v1 classes above are unchanged.
