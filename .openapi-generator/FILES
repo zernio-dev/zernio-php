@@ -3203,6 +3203,7 @@ docs/Model/OwnedPhoneNumber.md
 docs/Model/OwnedPhoneNumberFeatures.md
 docs/Model/OwnedPhoneNumberProfileId.md
 docs/Model/OwnedPhoneNumberProfileIdOneOf.md
+docs/Model/OwnedPhoneNumberSmsInboundWhileOff.md
 docs/Model/Pagination.md
 docs/Model/PauseWorkflow200Response.md
 docs/Model/PayoutBatch.md
@@ -7873,6 +7874,7 @@ lib/Model/OwnedPhoneNumber.php
 lib/Model/OwnedPhoneNumberFeatures.php
 lib/Model/OwnedPhoneNumberProfileId.php
 lib/Model/OwnedPhoneNumberProfileIdOneOf.php
+lib/Model/OwnedPhoneNumberSmsInboundWhileOff.php
 lib/Model/Pagination.php
 lib/Model/PauseWorkflow200Response.php
 lib/Model/PayoutBatch.php
@@ -9339,3 +9341,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/OwnedPhoneNumberSmsInboundWhileOffTest.php

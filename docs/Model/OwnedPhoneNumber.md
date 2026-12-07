@@ -51,6 +51,7 @@ Name | Type | Description | Notes
 **sms_registration_pending** | **bool** | True while a 10DLC registration covering this number is in review. | [optional]
 **sms_send_approved** | **bool** | True when outbound SMS is unlocked: an approved 10DLC covers the number, or the number is outside the US. | [optional]
 **sms_brand_name** | **string** | Brand of the 10DLC registration covering the number. | [optional]
+**sms_inbound_while_off** | [**\Zernio\Model\OwnedPhoneNumberSmsInboundWhileOff**](OwnedPhoneNumberSmsInboundWhileOff.md) |  | [optional]
 **features** | [**\Zernio\Model\OwnedPhoneNumberFeatures**](OwnedPhoneNumberFeatures.md) |  | [optional]
 **calling_enabled** | **bool** | Whether WhatsApp Business Calling is enabled on this number (manage via /v1/whatsapp/phone-numbers/{id}/calling). | [optional]
 **forward_to** | **string** | WhatsApp calling forward destination. | [optional]
