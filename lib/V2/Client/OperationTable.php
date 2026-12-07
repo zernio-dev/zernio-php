@@ -990,6 +990,7 @@ final class OperationTable
         ['operationId' => 'getTrackingEvent', 'method' => 'GET', 'path' => '/tracking/events/{eventId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateTrackingEvent', 'method' => 'PATCH', 'path' => '/tracking/events/{eventId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteTrackingEvent', 'method' => 'DELETE', 'path' => '/tracking/events/{eventId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'createTrackingAgenticOrder', 'method' => 'POST', 'path' => '/tracking/agentic-orders', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'listForwardingRules', 'method' => 'GET', 'path' => '/tracking/forwarding-rules', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createForwardingRule', 'method' => 'POST', 'path' => '/tracking/forwarding-rules', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getForwardingRule', 'method' => 'GET', 'path' => '/tracking/forwarding-rules/{ruleId}', 'idempotencyRequired' => false, 'cursor' => null],
