@@ -80,7 +80,7 @@ final class RequestDefaultsTest extends TestCase
         $mocked->client->api(AccountsApi::class)->listAccounts();
         $this->assertMatchesRegularExpression('#^zernio-php/[^ ]+ \(v2\)$#', $mocked->sentHeader(0, 'User-Agent'));
         $this->assertSame('Bearer sk_test', $mocked->sentHeader(0, 'Authorization'));
-        $this->assertSame('https://api.zernio.com/v2/accounts', (string) $mocked->sent[0]['request']->getUri());
+        $this->assertSame('https://api.zernio.com/v2/accounts?limit=50', (string) $mocked->sent[0]['request']->getUri());
     }
 
     public function testDefaultTimeoutIsSixtySeconds(): void

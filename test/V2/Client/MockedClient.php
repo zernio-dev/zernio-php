@@ -17,10 +17,10 @@ final class MockedClient
     {
         $this->mock = new MockHandler($responses);
         $inner = new HandlerStack($this->mock);
-        $inner->push(Middleware::history($this->sent));
         if ($innerMiddleware !== null) {
             $inner->push($innerMiddleware);
         }
+        $inner->push(Middleware::history($this->sent));
         $this->client = new ZernioV2Client(['apiKey' => 'sk_test', 'handler' => $inner]);
     }
 
