@@ -321,7 +321,7 @@ docs/Model/AmazonSponsoredDisplayAdData.md
 docs/Model/AmazonSponsoredDisplayAdDataAllOfExpression.md
 docs/Model/AmazonSponsoredDisplayAdDataAllOfTargets.md
 docs/Model/AmazonSponsoredDisplayAdDataAllOfValue.md
-docs/Model/AmazonSponsoredDisplayAdDataAllOfValueOneOfInner.md
+docs/Model/AmazonSponsoredDisplayAdDataAllOfValueAnyOfInner.md
 docs/Model/AmazonSponsoredDisplayCampaignData.md
 docs/Model/AmazonSponsoredProductsAdData.md
 docs/Model/AmazonSponsoredProductsAdDataAllOfAutoTargeting.md
@@ -4988,7 +4988,7 @@ lib/Model/AmazonSponsoredDisplayAdData.php
 lib/Model/AmazonSponsoredDisplayAdDataAllOfExpression.php
 lib/Model/AmazonSponsoredDisplayAdDataAllOfTargets.php
 lib/Model/AmazonSponsoredDisplayAdDataAllOfValue.php
-lib/Model/AmazonSponsoredDisplayAdDataAllOfValueOneOfInner.php
+lib/Model/AmazonSponsoredDisplayAdDataAllOfValueAnyOfInner.php
 lib/Model/AmazonSponsoredDisplayCampaignData.php
 lib/Model/AmazonSponsoredProductsAdData.php
 lib/Model/AmazonSponsoredProductsAdDataAllOfAutoTargeting.php
@@ -9335,4 +9335,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/UploadedOrDerivedAudienceRetentionDaysTest.php
+test/Model/AmazonSponsoredDisplayAdDataAllOfValueAnyOfInnerTest.php
