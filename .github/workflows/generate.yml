@@ -140,6 +140,39 @@ jobs:
       - name: Run tests
         run: ./vendor/bin/phpunit
 
+      - name: Add v2 section to README
+        run: python3 scripts/insert-readme-v2.py
+
+      - name: Fetch v2 SDK spec
+        id: v2spec
+        env:
+          V2_SPEC_URL: ${{ github.event.client_payload.sdkV2Url || 'https://zernio.com/openapi-v2.sdk.json' }}
+        run: |
+          if curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/openapi-v2.sdk.json" "$V2_SPEC_URL" \
+            && jq -e '.openapi and .paths' "$RUNNER_TEMP/openapi-v2.sdk.json" > /dev/null; then
+            cp "$RUNNER_TEMP/openapi-v2.sdk.json" openapi-v2.sdk.json
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not fetch the v2 SDK spec from $V2_SPEC_URL; keeping the committed v2 client."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download openapi-generator 7.23.0 for v2
+        if: steps.v2spec.outputs.available == 'true'
+        run: |
+          curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors --retry-max-time 600 --max-time 180 \
+            -o "$RUNNER_TEMP/openapi-generator-cli-7.23.0.jar" \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar"
+
+      - name: Generate SDK v2
+        if: steps.v2spec.outputs.available == 'true'
+        env:
+          OPENAPI_GENERATOR_JAR: ${{ runner.temp }}/openapi-generator-cli-7.23.0.jar
+        run: scripts/generate-v2.sh
+
+      - name: Run v2 tests
+        run: ./vendor/bin/phpunit -c phpunit.v2.xml
+
       - name: Check for changes
         id: changes
         run: |
@@ -161,7 +194,10 @@ jobs:
           # release (Packagist was stuck from 2026-05-27 to 2026-07-17).
           LATEST_TAG=$(git tag -l 'v*' | sort -V | tail -n1)
           LATEST_TAG=${LATEST_TAG:-v0.0.0}
-          NEW_VERSION=$(echo $LATEST_TAG | awk -F. '{printf "v%d.%d.%d", $1, $2, $3+1}' | sed 's/vv/v/')
+          NEXT_PATCH=$(echo $LATEST_TAG | awk -F. '{printf "v%d.%d.%d", $1, $2, $3+1}' | sed 's/vv/v/')
+          COMMITTED="v$(git show HEAD:composer.json | jq -r '.version // "0.0.0"')"
+          NEW_VERSION=$(printf '%s\n%s\n' "$NEXT_PATCH" "$COMMITTED" | sort -V | tail -n1)
+          if git rev-parse -q --verify "refs/tags/$NEW_VERSION" > /dev/null; then NEW_VERSION=$NEXT_PATCH; fi
           COMPOSER_VERSION=$(echo $NEW_VERSION | sed 's/v//')
           echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
           echo "composer_version=$COMPOSER_VERSION" >> $GITHUB_OUTPUT
