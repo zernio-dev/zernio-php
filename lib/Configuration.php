@@ -143,6 +143,7 @@ class Configuration
      */
     public function __construct()
     {
+        $this->userAgent = \Zernio\UserAgent::get();
         $this->tempFolderPath = sys_get_temp_dir();
     }
 

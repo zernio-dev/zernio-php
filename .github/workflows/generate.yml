@@ -72,6 +72,9 @@ jobs:
             --git-user-id=zernio-dev \
             --git-repo-id=zernio-php
 
+      - name: Set v1 User-Agent to zernio-php/<version>
+        run: python3 scripts/patch-v1-user-agent.py
+
       - name: Add Late namespace backwards-compat shim
         run: |
           # Register a lazy spl_autoloader that aliases any referenced
