@@ -924,6 +924,7 @@ final class OperationTable
         ['operationId' => 'deleteWebhook', 'method' => 'DELETE', 'path' => '/webhooks/{webhookId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getWebhookCredentials', 'method' => 'GET', 'path' => '/webhooks/{webhookId}/credentials', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createWebhookTest', 'method' => 'POST', 'path' => '/webhooks/{webhookId}/tests', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listTeamWebhookDeliveries', 'method' => 'GET', 'path' => '/webhook-deliveries', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listWebhookDeliveries', 'method' => 'GET', 'path' => '/webhooks/{webhookId}/deliveries', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createWebhookRedelivery', 'method' => 'POST', 'path' => '/webhooks/{webhookId}/deliveries/{deliveryId}/redeliveries', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'listLogs', 'method' => 'GET', 'path' => '/logs', 'idempotencyRequired' => false, 'cursor' => 'query'],
