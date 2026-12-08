@@ -3938,6 +3938,8 @@ docs/Model/UpdateAdAccount200ResponseUrlTracking.md
 docs/Model/UpdateAdAccountManagerLinkRequest.md
 docs/Model/UpdateAdAccountRequest.md
 docs/Model/UpdateAdAudienceRequest.md
+docs/Model/UpdateAdAudienceRequestCombinedListRulesInner.md
+docs/Model/UpdateAdAudienceRequestUrlContains.md
 docs/Model/UpdateAdCampaign200Response.md
 docs/Model/UpdateAdCampaignRequest.md
 docs/Model/UpdateAdCampaignRequestBudget.md
@@ -8613,6 +8615,8 @@ lib/Model/UpdateAdAccount200ResponseUrlTracking.php
 lib/Model/UpdateAdAccountManagerLinkRequest.php
 lib/Model/UpdateAdAccountRequest.php
 lib/Model/UpdateAdAudienceRequest.php
+lib/Model/UpdateAdAudienceRequestCombinedListRulesInner.php
+lib/Model/UpdateAdAudienceRequestUrlContains.php
 lib/Model/UpdateAdCampaign200Response.php
 lib/Model/UpdateAdCampaignRequest.php
 lib/Model/UpdateAdCampaignRequestBudget.php
@@ -9349,3 +9353,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/UpdateAdAudienceRequestCombinedListRulesInnerTest.php
+test/Model/UpdateAdAudienceRequestUrlContainsTest.php
