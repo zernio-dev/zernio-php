@@ -11,5 +11,6 @@ Name | Type | Description | Notes
 **location_targeting_type** | [**\Zernio\Model\GoogleLocationTargetingType**](GoogleLocationTargetingType.md) |  | [optional]
 **audience_include** | **string[]** | Google Ads user list ids the campaign includes. Replaces the included set; [] or null clears it. | [optional]
 **audience_exclude** | **string[]** | Google Ads user list ids the campaign excludes. Replaces the excluded set; [] or null clears it. | [optional]
+**audience_mode** | **string** | How every included list on the campaign acts: observation (bid only) or targeting (restricts the campaign to its lists). Left out with included lists: the campaign keeps its mode, or gets observation when it has none. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

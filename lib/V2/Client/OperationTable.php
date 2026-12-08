@@ -394,6 +394,8 @@ final class OperationTable
         ['operationId' => 'getCampaign', 'method' => 'GET', 'path' => '/campaigns/{campaignId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateCampaign', 'method' => 'PATCH', 'path' => '/campaigns/{campaignId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteCampaign', 'method' => 'DELETE', 'path' => '/campaigns/{campaignId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getCampaignTargeting', 'method' => 'GET', 'path' => '/campaigns/{campaignId}/targeting', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'updateCampaignTargeting', 'method' => 'PATCH', 'path' => '/campaigns/{campaignId}/targeting', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getAdSet', 'method' => 'GET', 'path' => '/ad-sets/{adSetId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateAdSet', 'method' => 'PATCH', 'path' => '/ad-sets/{adSetId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteAdSet', 'method' => 'DELETE', 'path' => '/ad-sets/{adSetId}', 'idempotencyRequired' => false, 'cursor' => null],

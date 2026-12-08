@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **updated** | **string[]** | Which targeting fields were applied. | [optional]
 **audience_include** | **string[]** | User list ids the campaign includes, read back from Google after the edit. | [optional]
 **audience_exclude** | **string[]** | User list ids the campaign excludes, read back from Google after the edit. | [optional]
+**audience_mode** | **string** | The audience mode read back from Google after the edit. | [optional]
 **location_targeting_type** | **string** | The value read back from Google after the edit. | [optional]
 **devices** | [**\Zernio\Model\UpdateCampaignTargeting200ResponseDevicesInner[]**](UpdateCampaignTargeting200ResponseDevicesInner.md) |  | [optional]
 **locations** | [**\Zernio\Model\UpdateCampaignTargeting200ResponseLocationsInner[]**](UpdateCampaignTargeting200ResponseLocationsInner.md) |  | [optional]
