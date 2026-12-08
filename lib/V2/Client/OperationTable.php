@@ -929,6 +929,7 @@ final class OperationTable
         ['operationId' => 'createWebhookRedelivery', 'method' => 'POST', 'path' => '/webhooks/{webhookId}/deliveries/{deliveryId}/redeliveries', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'listLogs', 'method' => 'GET', 'path' => '/logs', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listPostLogs', 'method' => 'GET', 'path' => '/posts/{postId}/logs', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'getLogTimeseries', 'method' => 'GET', 'path' => '/metrics/logs/timeseries', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'verifyAuth', 'method' => 'GET', 'path' => '/auth/verify', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listTeamMembers', 'method' => 'GET', 'path' => '/team/members', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'removeTeamMember', 'method' => 'DELETE', 'path' => '/team/members/{userId}', 'idempotencyRequired' => true, 'cursor' => null],
