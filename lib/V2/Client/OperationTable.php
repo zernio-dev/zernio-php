@@ -95,6 +95,8 @@ final class OperationTable
         ['operationId' => 'createExternalPostsSync', 'method' => 'POST', 'path' => '/accounts/{accountId}/external-posts/syncs', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createYouTubeVideoEdit', 'method' => 'POST', 'path' => '/accounts/{accountId}/youtube-videos/{videoId}/edits', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getYouTubeVideoCaptions', 'method' => 'GET', 'path' => '/accounts/{accountId}/youtube-videos/{videoId}/captions', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'parkAccounts', 'method' => 'POST', 'path' => '/accounts/park', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'unparkAccounts', 'method' => 'POST', 'path' => '/accounts/unpark', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createAccountProfileMove', 'method' => 'POST', 'path' => '/accounts/{accountId}/profile-moves', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getAccountRelationship', 'method' => 'GET', 'path' => '/accounts/{accountId}/relationships/{userId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getAccountAdminConsentUrl', 'method' => 'GET', 'path' => '/accounts/{accountId}/admin-consent-url', 'idempotencyRequired' => false, 'cursor' => null],
