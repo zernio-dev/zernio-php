@@ -922,6 +922,7 @@ final class OperationTable
         ['operationId' => 'getWebhook', 'method' => 'GET', 'path' => '/webhooks/{webhookId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateWebhook', 'method' => 'PATCH', 'path' => '/webhooks/{webhookId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteWebhook', 'method' => 'DELETE', 'path' => '/webhooks/{webhookId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getWebhookCredentials', 'method' => 'GET', 'path' => '/webhooks/{webhookId}/credentials', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createWebhookTest', 'method' => 'POST', 'path' => '/webhooks/{webhookId}/tests', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listWebhookDeliveries', 'method' => 'GET', 'path' => '/webhooks/{webhookId}/deliveries', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createWebhookRedelivery', 'method' => 'POST', 'path' => '/webhooks/{webhookId}/deliveries/{deliveryId}/redeliveries', 'idempotencyRequired' => true, 'cursor' => null],
