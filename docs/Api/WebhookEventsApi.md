@@ -8887,7 +8887,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_review_new = {"id":"00000000-0000-4000-8000-000000000000","event":"review.new","timestamp":"2026-01-15T10:00:00Z","review":{"id":"AbFvOqSample123","platform":"googlebusiness","rating":5,"text":"Great service, would come back!","reviewer":{"id":null,"name":"Sample Reviewer","profileImage":null},"createdAt":"2026-01-15T10:00:00.000Z","hasReply":false,"reviewUrl":"https://www.google.com/maps/search/?api=1&query=Sample%20Business"},"account":{"id":"507f1f77bcf86cd799439011","accountId":"507f1f77bcf86cd799439011","platform":"googlebusiness","username":"Sample Brand"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadReviewNew
+$webhook_payload_review_new = {"id":"00000000-0000-4000-8000-000000000000","event":"review.new","timestamp":"2026-01-15T10:00:00Z","review":{"id":"AbFvOqSample123","platform":"googlebusiness","rating":5,"text":"Great service, would come back!","reviewer":{"id":null,"name":"Sample Reviewer","profileImage":null},"createdAt":"2026-01-15T10:00:00.000Z","hasReply":false,"reviewUrl":"https://www.google.com/maps/search/?api=1&query=Sample%20Business","photos":[{"url":"https://lh3.googleusercontent.com/p/sample-review-photo"}]},"account":{"id":"507f1f77bcf86cd799439011","accountId":"507f1f77bcf86cd799439011","platform":"googlebusiness","username":"Sample Brand"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadReviewNew
 
 try {
     $apiInstance->onReviewNew($webhook_payload_review_new);
@@ -8946,7 +8946,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_review_restored = {"id":"00000000-0000-4000-8000-000000000000","event":"review.restored","timestamp":"2026-01-15T10:00:00Z","review":{"id":"AbFvOqSample123","platform":"googlebusiness","rating":5,"text":"Great service, would come back!","reviewer":{"id":null,"name":"Sample Reviewer","profileImage":null},"createdAt":"2026-01-15T10:00:00.000Z","hasReply":false,"reviewUrl":"https://www.google.com/maps/search/?api=1&query=Sample%20Business"},"account":{"id":"507f1f77bcf86cd799439011","accountId":"507f1f77bcf86cd799439011","platform":"googlebusiness","username":"Sample Brand"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadReviewRestored
+$webhook_payload_review_restored = {"id":"00000000-0000-4000-8000-000000000000","event":"review.restored","timestamp":"2026-01-15T10:00:00Z","review":{"id":"AbFvOqSample123","platform":"googlebusiness","rating":5,"text":"Great service, would come back!","reviewer":{"id":null,"name":"Sample Reviewer","profileImage":null},"createdAt":"2026-01-15T10:00:00.000Z","hasReply":false,"reviewUrl":"https://www.google.com/maps/search/?api=1&query=Sample%20Business","photos":[{"url":"https://lh3.googleusercontent.com/p/sample-review-photo"}]},"account":{"id":"507f1f77bcf86cd799439011","accountId":"507f1f77bcf86cd799439011","platform":"googlebusiness","username":"Sample Brand"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadReviewRestored
 
 try {
     $apiInstance->onReviewRestored($webhook_payload_review_restored);
@@ -9005,7 +9005,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_review_updated = {"id":"00000000-0000-4000-8000-000000000000","event":"review.updated","timestamp":"2026-01-15T10:00:00Z","review":{"id":"AbFvOqSample123","platform":"googlebusiness","rating":4,"text":"Great service, would come back!","reviewer":{"id":null,"name":"Sample Reviewer","profileImage":null},"createdAt":"2026-01-15T10:00:00.000Z","hasReply":true,"reply":{"text":"Thanks for visiting!","createdAt":"2026-01-15T10:00:00.000Z"},"reviewUrl":"https://www.google.com/maps/search/?api=1&query=Sample%20Business"},"account":{"id":"507f1f77bcf86cd799439011","accountId":"507f1f77bcf86cd799439011","platform":"googlebusiness","username":"Sample Brand"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadReviewUpdated
+$webhook_payload_review_updated = {"id":"00000000-0000-4000-8000-000000000000","event":"review.updated","timestamp":"2026-01-15T10:00:00Z","review":{"id":"AbFvOqSample123","platform":"googlebusiness","rating":4,"text":"Great service, would come back!","reviewer":{"id":null,"name":"Sample Reviewer","profileImage":null},"createdAt":"2026-01-15T10:00:00.000Z","hasReply":true,"reply":{"text":"Thanks for visiting!","createdAt":"2026-01-15T10:00:00.000Z"},"reviewUrl":"https://www.google.com/maps/search/?api=1&query=Sample%20Business","photos":[{"url":"https://lh3.googleusercontent.com/p/sample-review-photo"}]},"account":{"id":"507f1f77bcf86cd799439011","accountId":"507f1f77bcf86cd799439011","platform":"googlebusiness","username":"Sample Brand"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadReviewUpdated
 
 try {
     $apiInstance->onReviewUpdated($webhook_payload_review_updated);
