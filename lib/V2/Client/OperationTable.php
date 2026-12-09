@@ -948,6 +948,8 @@ final class OperationTable
         ['operationId' => 'getMessageUsage', 'method' => 'GET', 'path' => '/usage/messages', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getBilling', 'method' => 'GET', 'path' => '/billing', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getXPricing', 'method' => 'GET', 'path' => '/billing/x-pricing', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listBillingInvoices', 'method' => 'GET', 'path' => '/billing/invoices', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'getBillingInvoiceReceipt', 'method' => 'GET', 'path' => '/billing/invoices/{invoiceId}/receipt', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createFeedback', 'method' => 'POST', 'path' => '/feedback', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listConnectedApps', 'method' => 'GET', 'path' => '/connected-apps', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteConnectedApp', 'method' => 'DELETE', 'path' => '/connected-apps/{clientId}', 'idempotencyRequired' => false, 'cursor' => null],
