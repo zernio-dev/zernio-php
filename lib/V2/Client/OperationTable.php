@@ -333,6 +333,7 @@ final class OperationTable
         ['operationId' => 'createAdAccountKeywords', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/keywords', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'generateKeywordIdeas', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/keyword-ideas', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'readKeywordHistoricalMetrics', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/keyword-historical-metrics', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listAdAccountSearchTerms', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/search-terms', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'updateKeyword', 'method' => 'PATCH', 'path' => '/keywords/{keywordId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteKeyword', 'method' => 'DELETE', 'path' => '/keywords/{keywordId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAdAccountExtensionAssets', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/extension-assets', 'idempotencyRequired' => false, 'cursor' => 'query'],
