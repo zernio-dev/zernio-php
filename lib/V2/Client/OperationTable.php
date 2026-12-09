@@ -532,6 +532,7 @@ final class OperationTable
         ['operationId' => 'updateAdAccountAutomationControls', 'method' => 'PATCH', 'path' => '/automations/controls/ad-accounts/{adAccountId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAutomationAlerts', 'method' => 'GET', 'path' => '/automations/alerts', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getAutomationCatalog', 'method' => 'GET', 'path' => '/automations/catalog', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'exportCollectedContacts', 'method' => 'GET', 'path' => '/automations/collected-contacts/export', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'previewAutomationDraft', 'method' => 'POST', 'path' => '/automations/previews', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'backtestAutomationDraft', 'method' => 'POST', 'path' => '/automations/backtests', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAutomations', 'method' => 'GET', 'path' => '/automations', 'idempotencyRequired' => false, 'cursor' => 'query'],
