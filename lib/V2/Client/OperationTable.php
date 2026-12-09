@@ -539,6 +539,7 @@ final class OperationTable
         ['operationId' => 'deleteBlog', 'method' => 'DELETE', 'path' => '/blogs/{blogId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listBlogArticles', 'method' => 'GET', 'path' => '/blogs/{blogId}/articles', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createBlogArticle', 'method' => 'POST', 'path' => '/blogs/{blogId}/articles', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'listBlogDrafts', 'method' => 'GET', 'path' => '/blogs/{blogId}/drafts', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getBlogArticle', 'method' => 'GET', 'path' => '/blogs/{blogId}/articles/{articleId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateBlogArticle', 'method' => 'PATCH', 'path' => '/blogs/{blogId}/articles/{articleId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteBlogArticle', 'method' => 'DELETE', 'path' => '/blogs/{blogId}/articles/{articleId}', 'idempotencyRequired' => false, 'cursor' => null],
