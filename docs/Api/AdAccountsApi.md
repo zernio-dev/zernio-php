@@ -1668,8 +1668,8 @@ $apiInstance = new Zernio\Api\AdAccountsApi(
 );
 $ad_id = 'ad_id_example'; // string | Internal Zernio ad ID or indexed platform ad ID.
 $comment_id = 'comment_id_example'; // string | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
-$since = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start date of the comment lookup window. Defaults to 30 days before until.
-$until = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End date of the comment lookup window. Defaults to today in UTC.
+$since = 'since_example'; // string | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+$until = 'until_example'; // string | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
 
 try {
     $result = $apiInstance->deleteAdComment($ad_id, $comment_id, $since, $until);
@@ -1685,8 +1685,8 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **ad_id** | **string**| Internal Zernio ad ID or indexed platform ad ID. | |
 | **comment_id** | **string**| TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | |
-| **since** | **\DateTime**| Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **until** | **\DateTime**| End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **string**| Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **until** | **string**| End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
@@ -2450,8 +2450,8 @@ $apiInstance = new Zernio\Api\AdAccountsApi(
 $ad_id = 'ad_id_example'; // string | Internal Zernio ad ID or indexed platform ad/post ID.
 $placement = 'placement_example'; // string | Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement.
 $limit = 25; // int
-$since = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days.
-$until = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | TikTok-only end date. Defaults to today in UTC.
+$since = 'since_example'; // string | TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it.
+$until = 'until_example'; // string | TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it.
 $cursor = 'cursor_example'; // string | Pagination cursor from a previous response.
 
 try {
@@ -2469,8 +2469,8 @@ try {
 | **ad_id** | **string**| Internal Zernio ad ID or indexed platform ad/post ID. | |
 | **placement** | **string**| Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement. | [optional] |
 | **limit** | **int**|  | [optional] [default to 25] |
-| **since** | **\DateTime**| TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days. | [optional] |
-| **until** | **\DateTime**| TikTok-only end date. Defaults to today in UTC. | [optional] |
+| **since** | **string**| TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it. | [optional] |
+| **until** | **string**| TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it. | [optional] |
 | **cursor** | **string**| Pagination cursor from a previous response. | [optional] |
 
 ### Return type
@@ -3274,8 +3274,8 @@ $apiInstance = new Zernio\Api\AdAccountsApi(
 $ad_id = 'ad_id_example'; // string | Internal Zernio ad ID or indexed platform ad ID.
 $comment_id = 'comment_id_example'; // string | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
 $hide_ad_comment_request = {"hidden":true}; // \Zernio\Model\HideAdCommentRequest
-$since = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start date of the comment lookup window. Defaults to 30 days before until.
-$until = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End date of the comment lookup window. Defaults to today in UTC.
+$since = 'since_example'; // string | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+$until = 'until_example'; // string | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
 
 try {
     $result = $apiInstance->hideAdComment($ad_id, $comment_id, $hide_ad_comment_request, $since, $until);
@@ -3292,8 +3292,8 @@ try {
 | **ad_id** | **string**| Internal Zernio ad ID or indexed platform ad ID. | |
 | **comment_id** | **string**| TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | |
 | **hide_ad_comment_request** | [**\Zernio\Model\HideAdCommentRequest**](../Model/HideAdCommentRequest.md)|  | |
-| **since** | **\DateTime**| Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **until** | **\DateTime**| End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **string**| Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **until** | **string**| End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
@@ -5716,8 +5716,8 @@ $apiInstance = new Zernio\Api\AdAccountsApi(
 $ad_id = 'ad_id_example'; // string | Internal Zernio ad ID or indexed platform ad ID.
 $comment_id = 'comment_id_example'; // string | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
 $reply_to_ad_comment_request = {"text":"Thanks for your question!"}; // \Zernio\Model\ReplyToAdCommentRequest
-$since = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start date of the comment lookup window. Defaults to 30 days before until.
-$until = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End date of the comment lookup window. Defaults to today in UTC.
+$since = 'since_example'; // string | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+$until = 'until_example'; // string | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
 
 try {
     $result = $apiInstance->replyToAdComment($ad_id, $comment_id, $reply_to_ad_comment_request, $since, $until);
@@ -5734,8 +5734,8 @@ try {
 | **ad_id** | **string**| Internal Zernio ad ID or indexed platform ad ID. | |
 | **comment_id** | **string**| TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | |
 | **reply_to_ad_comment_request** | [**\Zernio\Model\ReplyToAdCommentRequest**](../Model/ReplyToAdCommentRequest.md)|  | |
-| **since** | **\DateTime**| Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **until** | **\DateTime**| End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **string**| Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **until** | **string**| End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
