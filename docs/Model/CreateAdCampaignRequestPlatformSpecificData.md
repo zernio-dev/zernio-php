@@ -21,5 +21,6 @@ Name | Type | Description | Notes
 **assets** | [**\Zernio\Model\AppLovinAdsPlatformDataAssetsInner[]**](AppLovinAdsPlatformDataAssetsInner.md) | The creative set media: URLs Zernio uploads to AppLovin, or ids of assets already there. Needs a HOSTED_HTML asset, or an IMG_INTER_P image plus a VID_LONG_P or VID_SHORT_P video. | [optional]
 **languages** | **string[]** | Creative set languages as AppLovin names them. All languages by default. | [optional]
 **brand_info** | [**\Zernio\Model\AppLovinAdsPlatformDataBrandInfo**](AppLovinAdsPlatformDataBrandInfo.md) |  | [optional]
+**app_id** | **string** | The App Store id of the app: the digits after &#x60;id&#x60; in its App Store URL. |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

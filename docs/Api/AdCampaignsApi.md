@@ -88,7 +88,7 @@ addAdKeywords($add_ad_keywords_request, $idempotency_key): \Zernio\Model\AddAdKe
 
 Add Search ad-group keywords
 
-Adds keywords, or negative keywords, to a Google Search ad group without replacing the ones already there.  Adds one or more keyword criteria to an existing Google Search ad group, without touching the keywords already there (unlike the whole-set diff on `PUT /v1/ads/{adId}`, `keywords`/`negativeKeywords` in `platformSpecificData`, which replaces the set). Set `negative: true` to add ad-group-level negatives instead of positive keywords.  ### Amazon  On an Amazon Ads connection the keywords go to a Sponsored Products or Sponsored Brands ad group (a Sponsored Display ad group returns 422). Positives bid the ad group default. Negatives match exact or phrase: a negative sent without `matchType` is exact, and a broad negative returns 422.
+Adds keywords, or negative keywords, to a Google Search, Amazon Ads or Apple Ads ad group without replacing the ones already there.  Adds one or more keyword criteria to an existing Google Search ad group, without touching the keywords already there (unlike the whole-set diff on `PUT /v1/ads/{adId}`, `keywords`/`negativeKeywords` in `platformSpecificData`, which replaces the set). Set `negative: true` to add ad-group-level negatives instead of positive keywords.  ### Amazon  On an Amazon Ads connection the keywords go to a Sponsored Products or Sponsored Brands ad group (a Sponsored Display ad group returns 422). Positives bid the ad group default. Negatives match exact or phrase: a negative sent without `matchType` is exact, and a broad negative returns 422.  ### Apple Ads  On an Apple Ads connection the keywords go to the ad group in `adSetId` and bid its max CPT. Keywords and negatives match `exact` or `broad`: Apple has no phrase match.
 
 ### Example
 
@@ -2548,7 +2548,7 @@ listAdKeywords($page, $limit, $account_id, $ad_account_id, $profile_id, $campaig
 
 List Search keywords
 
-Lists the keywords and negative keywords in your Google Search ad groups.  Returns the Google Search keyword criteria (positive and negative) synced from connected Google Ads accounts, one row per ad-group keyword.  Campaign-level negative keywords are not included; only ad-group-level criteria are.  ### Freshness  Keywords are refreshed about once a day per Google Ads customer (the keyword sweep rides the ads discovery pass on a slower slot). So keywords added on Google can take up to a day to appear.  - A customer synced for the first time is populated on the next discovery pass rather than waiting for its daily slot. - Connecting an account or triggering a manual sync refreshes it immediately.  ### Amazon  Amazon Sponsored Products and Sponsored Brands keywords and ad group negatives are listed too (`platform: amazon`), refreshed about every six hours with their trailing 30-day metrics from the targeting reports. `resourceName` is `{adGroupId}~{keywordId}` there. Campaign-level negatives are under `GET /v1/ads/campaigns/{campaignId}/negative-keywords`.
+Lists the keywords and negative keywords in your Google Search, Amazon Ads and Apple Ads ad groups.  Returns the Google Search keyword criteria (positive and negative) synced from connected Google Ads accounts, one row per ad-group keyword.  On Google, campaign-level negative keywords are not included; only ad-group-level criteria are.  ### Freshness  Keywords are refreshed about once a day per Google Ads customer (the keyword sweep rides the ads discovery pass on a slower slot). So keywords added on Google can take up to a day to appear.  - A customer synced for the first time is populated on the next discovery pass rather than waiting for its daily slot. - Connecting an account or triggering a manual sync refreshes it immediately.  ### Amazon  Amazon Sponsored Products and Sponsored Brands keywords and ad group negatives are listed too (`platform: amazon`), refreshed about every six hours with their trailing 30-day metrics from the targeting reports. `resourceName` is `{adGroupId}~{keywordId}` there. Campaign-level negatives are under `GET /v1/ads/campaigns/{campaignId}/negative-keywords`.  ### Apple Ads  Apple Ads keywords, ad group negatives and campaign negatives are listed too (`platform: apple`; a campaign negative has an empty `adSetId`), with their trailing 30-day metrics from Apple's keyword report: `clicks` are taps and `conversions` installs. `cpcBid` is the keyword's own max CPT, or null when it bids its ad group's.
 
 ### Example
 
@@ -2570,7 +2570,7 @@ $apiInstance = new Zernio\Api\AdCampaignsApi(
 $page = 1; // int | Page number (1-based)
 $limit = 50; // int
 $account_id = 'account_id_example'; // string | Account ID
-$ad_account_id = 'ad_account_id_example'; // string | Platform ad account ID (Google customer ID). Mirrors the same filter on /v1/ads.
+$ad_account_id = 'ad_account_id_example'; // string | Platform ad account ID (Google customer ID, Amazon profile ID or Apple Ads ad account ID). Mirrors the same filter on /v1/ads.
 $profile_id = 'profile_id_example'; // string | Profile ID
 $campaign_id = 'campaign_id_example'; // string | Platform campaign ID
 $ad_set_id = 'ad_set_id_example'; // string | Platform ad group ID (Google ad group)
@@ -2594,7 +2594,7 @@ try {
 | **page** | **int**| Page number (1-based) | [optional] [default to 1] |
 | **limit** | **int**|  | [optional] [default to 50] |
 | **account_id** | **string**| Account ID | [optional] |
-| **ad_account_id** | **string**| Platform ad account ID (Google customer ID). Mirrors the same filter on /v1/ads. | [optional] |
+| **ad_account_id** | **string**| Platform ad account ID (Google customer ID, Amazon profile ID or Apple Ads ad account ID). Mirrors the same filter on /v1/ads. | [optional] |
 | **profile_id** | **string**| Profile ID | [optional] |
 | **campaign_id** | **string**| Platform campaign ID | [optional] |
 | **ad_set_id** | **string**| Platform ad group ID (Google ad group) | [optional] |
@@ -3526,7 +3526,7 @@ removeAdKeyword($keyword_id, $stage, $idempotency_key): \Zernio\Model\RemoveAdKe
 
 Remove a Search keyword
 
-Removes a single keyword or negative keyword from a Google Search ad group.  Removes one keyword criterion (positive or negative) from its ad group (M.140).  ### Amazon  On Amazon the keyword is archived, which is Amazon's delete: it stays in reports and can never be enabled again.
+Removes a single keyword or negative keyword from a Google Search, Amazon Ads or Apple Ads ad group.  Removes one keyword criterion (positive or negative) from its ad group (M.140).  ### Amazon  On Amazon the keyword is archived, which is Amazon's delete: it stays in reports and can never be enabled again.  ### Apple Ads  On Apple Ads the keyword, or an ad group or campaign negative, is deleted.
 
 ### Example
 
@@ -4174,7 +4174,7 @@ updateAdKeyword($keyword_id, $update_ad_keyword_request, $idempotency_key): \Zer
 
 Update a Search keyword
 
-Pauses, re-enables or sets the bid of a single Google Search keyword. Send `status`, `cpcBid` or both.  Changes `ad_group_criterion.status` (M.140) and `ad_group_criterion.cpc_bid_micros` for one keyword criterion.  `cpcBid` is in the ad account currency and takes effect only under Manual CPC bidding. A keyword with no bid of its own reads back `cpcBid: null` and uses its ad group bid.  Negative keywords have no status or bid on Google and cannot be paused, enabled or given a bid.  ### Amazon  Amazon keywords take `status` and `cpcBid`. Amazon negative keywords take `status` only (a `cpcBid` on one returns 422), and a Sponsored Brands negative cannot be paused (422).
+Pauses, re-enables or sets the bid of a single Google Search, Amazon Ads or Apple Ads keyword. Send `status`, `cpcBid` or both.  Changes `ad_group_criterion.status` (M.140) and `ad_group_criterion.cpc_bid_micros` for one keyword criterion.  `cpcBid` is in the ad account currency and takes effect only under Manual CPC bidding. A keyword with no bid of its own reads back `cpcBid: null` and uses its ad group bid.  Negative keywords have no status or bid on Google and cannot be paused, enabled or given a bid.  ### Amazon  Amazon keywords take `status` and `cpcBid`. Amazon negative keywords take `status` only (a `cpcBid` on one returns 422), and a Sponsored Brands negative cannot be paused (422).  ### Apple Ads  Apple keywords take `status` and `cpcBid`, their own max CPT in the ad account currency. Apple negative keywords take `status` only (a `cpcBid` on one returns 422).
 
 ### Example
 

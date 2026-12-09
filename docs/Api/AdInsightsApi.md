@@ -11,7 +11,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**generateKeywordIdeas()**](AdInsightsApi.md#generateKeywordIdeas) | **POST** /v1/ads/keywords/ideas | Generate keyword ideas |
 | [**getAdAnalytics()**](AdInsightsApi.md#getAdAnalytics) | **GET** /v1/ads/{adId}/analytics | Get ad analytics |
 | [**getAdInsightsReport()**](AdInsightsApi.md#getAdInsightsReport) | **GET** /v1/ads/insights/reports/{reportRunId} | Poll an async insights report run |
-| [**getAdsSearchTerms()**](AdInsightsApi.md#getAdsSearchTerms) | **GET** /v1/ads/search-terms | Google Ads search terms report |
+| [**getAdsSearchTerms()**](AdInsightsApi.md#getAdsSearchTerms) | **GET** /v1/ads/search-terms | Search terms report |
 | [**getCampaignAnalytics()**](AdInsightsApi.md#getCampaignAnalytics) | **GET** /v1/ads/campaigns/{campaignId}/analytics | Get campaign analytics |
 | [**getTikTokSmartPlusMaterialReport()**](AdInsightsApi.md#getTikTokSmartPlusMaterialReport) | **GET** /v1/ads/tiktok-smart-plus-materials | Per-creative performance inside TikTok Smart+ ads |
 | [**listLocalServicesLeadConversations()**](AdInsightsApi.md#listLocalServicesLeadConversations) | **GET** /v1/ads/local-services/leads/{leadId}/conversations | List lead conversations |
@@ -337,9 +337,9 @@ try {
 getAdsSearchTerms($account_id, $ad_account_id, $customer_id, $from_date, $to_date, $campaign_id, $ad_set_id, $ad_group_id, $page_token): \Zernio\Model\GetAdsSearchTerms200Response
 ```
 
-Google Ads search terms report
+Search terms report
 
-Shows the actual Google searches that triggered your ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  - Reads Google's `search_term_view`, cached for the quota window. - Defaults to the last 30 days. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries `cachedAt` and `stale`, set when a quota-exhausted call falls back to the last-good copy instead of a live read.
+Shows the actual searches that triggered your Google Ads or Apple Ads ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  Both networks default to the last 30 days.  ### Google Ads  - Reads Google's `search_term_view`, cached for the quota window. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries `cachedAt` and `stale`, set when a quota-exhausted call falls back to the last-good copy instead of a live read.  ### Apple Ads  On an Apple Ads connection the rows are App Store searches from Apple's search term report, read live per campaign and returned in one page: `cachedAt` is null, `stale` false and `paging.nextPageToken` null. `adAccountId` is required.  - `status` is `ADDED` when the keyword that matched the search is the term itself, otherwise `NONE`. - `matchSource` is `TARGETED` (a keyword) or `AUTO` (Search Match). - `clicks` are taps and `conversions` installs. - Apple groups searches too rare to show into a row with no `searchTerm`.
 
 ### Example
 
@@ -358,13 +358,13 @@ $apiInstance = new Zernio\Api\AdInsightsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$account_id = 'account_id_example'; // string | Google ads SocialAccount id.
-$ad_account_id = 'ad_account_id_example'; // string | Platform ad account ID (Google customer ID, digits only). Defaults to the account's connected customer.
+$account_id = 'account_id_example'; // string | Google Ads or Apple Ads SocialAccount id.
+$ad_account_id = 'ad_account_id_example'; // string | Platform ad account ID: the Google customer ID (digits only), which defaults to the account's connected customer, or the Apple Ads ad account ID, required on Apple Ads.
 $customer_id = 'customer_id_example'; // string | Alias of adAccountId, kept for existing callers
 $from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Defaults to 30 days ago.
 $to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Defaults to today.
-$campaign_id = 'campaign_id_example'; // string | Numeric Google campaign id filter.
-$ad_set_id = 'ad_set_id_example'; // string | Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets.
+$campaign_id = 'campaign_id_example'; // string | Numeric campaign id filter.
+$ad_set_id = 'ad_set_id_example'; // string | Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets.
 $ad_group_id = 'ad_group_id_example'; // string | Alias of adSetId, kept for existing callers.
 $page_token = 'page_token_example'; // string | Cursor from paging.nextPageToken of the previous page.
 
@@ -380,13 +380,13 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **account_id** | **string**| Google ads SocialAccount id. | |
-| **ad_account_id** | **string**| Platform ad account ID (Google customer ID, digits only). Defaults to the account&#39;s connected customer. | [optional] |
+| **account_id** | **string**| Google Ads or Apple Ads SocialAccount id. | |
+| **ad_account_id** | **string**| Platform ad account ID: the Google customer ID (digits only), which defaults to the account&#39;s connected customer, or the Apple Ads ad account ID, required on Apple Ads. | [optional] |
 | **customer_id** | **string**| Alias of adAccountId, kept for existing callers | [optional] |
 | **from_date** | **\DateTime**| Defaults to 30 days ago. | [optional] |
 | **to_date** | **\DateTime**| Defaults to today. | [optional] |
-| **campaign_id** | **string**| Numeric Google campaign id filter. | [optional] |
-| **ad_set_id** | **string**| Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. | [optional] |
+| **campaign_id** | **string**| Numeric campaign id filter. | [optional] |
+| **ad_set_id** | **string**| Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. | [optional] |
 | **ad_group_id** | **string**| Alias of adSetId, kept for existing callers. | [optional] |
 | **page_token** | **string**| Cursor from paging.nextPageToken of the previous page. | [optional] |
 

@@ -47,5 +47,9 @@ Name | Type | Description | Notes
 **languages** | **string[]** | Creative set languages as AppLovin names them. All languages by default. | [optional]
 **brand_info** | [**\Zernio\Model\AppLovinAdsPlatformDataBrandInfo**](AppLovinAdsPlatformDataBrandInfo.md) |  | [optional]
 **placements** | **string[]** | The apps the new ad group delivers on (TikTok &#x60;placement_type: PLACEMENT_TYPE_NORMAL&#x60; with these &#x60;placements&#x60;). Omit it for automatic placements, the default.  - &#x60;PLACEMENT_TIKTOK&#x60;: TikTok. - &#x60;PLACEMENT_PANGLE&#x60;: TikTok Ad Network (formerly Pangle). Leave it out to keep ads off third-party apps. - &#x60;PLACEMENT_GLOBAL_APP_BUNDLE&#x60;: News Feed App Series (CapCut, Fizzo).  Rules:  - A 400 with &#x60;smartPlus: true&#x60; (Smart+ picks its own placements) and with &#x60;adSetId&#x60; (change an existing ad group with PUT /v1/ads/ad-sets/{adSetId}). - &#x60;targeting.behaviors&#x60; works only with TikTok as the sole placement, so it takes only &#x60;[\&quot;PLACEMENT_TIKTOK\&quot;]&#x60; (400 otherwise). Without this field, behaviors still pin the ad group to TikTok. - TikTok may refuse a placement for an objective (Product Sales runs on TikTok only); its error is returned as is. | [optional]
+**app_id** | **string** | The App Store id of the app: the digits after &#x60;id&#x60; in its App Store URL. Required for a new campaign. | [optional]
+**default_bid** | **float** | The ad group&#39;s max cost per tap (CPT), in the ad account currency. |
+**search_match** | **bool** | Lets Apple match the ad group to searches from the app&#39;s metadata. Off when omitted. | [optional]
+**devices** | **string[]** | The devices the ad group shows on. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

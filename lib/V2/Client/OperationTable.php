@@ -401,6 +401,7 @@ final class OperationTable
         ['operationId' => 'getAdSet', 'method' => 'GET', 'path' => '/ad-sets/{adSetId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateAdSet', 'method' => 'PATCH', 'path' => '/ad-sets/{adSetId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteAdSet', 'method' => 'DELETE', 'path' => '/ad-sets/{adSetId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getAdSetTargeting', 'method' => 'GET', 'path' => '/ad-sets/{adSetId}/targeting', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'validateAdSetUpdate', 'method' => 'POST', 'path' => '/ad-sets/{adSetId}/validations', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getAdSetAudiences', 'method' => 'GET', 'path' => '/ad-sets/{adSetId}/audiences', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateAdSetAudiences', 'method' => 'PATCH', 'path' => '/ad-sets/{adSetId}/audiences', 'idempotencyRequired' => false, 'cursor' => null],
