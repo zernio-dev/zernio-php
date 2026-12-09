@@ -3860,6 +3860,7 @@ docs/Model/TrackingLinkStats.md
 docs/Model/TrackingLinkStatsDestinationsInner.md
 docs/Model/TrackingLinkStatsRevenueInner.md
 docs/Model/TrackingSite.md
+docs/Model/TrackingSiteAdAccountsInner.md
 docs/Model/TrackingSiteChecksInner.md
 docs/Model/TrackingSiteConsentMode.md
 docs/Model/TrackingSiteCustomEventsInner.md
@@ -8540,6 +8541,7 @@ lib/Model/TrackingLinkStats.php
 lib/Model/TrackingLinkStatsDestinationsInner.php
 lib/Model/TrackingLinkStatsRevenueInner.php
 lib/Model/TrackingSite.php
+lib/Model/TrackingSiteAdAccountsInner.php
 lib/Model/TrackingSiteChecksInner.php
 lib/Model/TrackingSiteConsentMode.php
 lib/Model/TrackingSiteCustomEventsInner.php
@@ -9359,3 +9361,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/TrackingSiteAdAccountsInnerTest.php

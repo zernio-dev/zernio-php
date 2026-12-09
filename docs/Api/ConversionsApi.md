@@ -936,7 +936,7 @@ createTrackingSite($idempotency_key, $create_tracking_site_request): \Zernio\Mod
 
 Turn on server-side tracking for a website
 
-Creates a tracking site. With `storeAccountId`, Zernio installs its tag on the connected Shopify, WordPress (WooCommerce), Wix or Webflow store. With only `url`, paste the returned `install.snippet` into the site. Adding a `url` the profile already tracks returns that site and its snippet instead of creating a second one.  The ad accounts you picked for each connection get a forwarding rule, so website conversions reach them at once. `checks` shows each step; `setup.status` turns `ready` when all have passed.
+Creates a tracking site. With `storeAccountId`, Zernio installs its tag on the connected Shopify, WordPress (WooCommerce), Wix or Webflow store. With only `url`, paste the returned `install.snippet` into the site. Adding a `url` the profile already tracks returns that site and its snippet instead of creating a second one.  Without `adAccounts`, the ad accounts you picked for each connection get a forwarding rule, so website conversions reach them at once. With `adAccounts`, the site sends its conversions to those ad accounts only:  - Each one is checked before the site is created, so a refused one creates nothing. - The site's `destinationsMode` is `manual`, so no other ad account is linked to it. - A destination the profile already sends to keeps its rule and filters, and the new site joins it. - Adding a `url` the profile already tracks links the ad accounts to that site.  `checks` shows each step; `setup.status` turns `ready` when all have passed.
 
 ### Example
 
@@ -956,7 +956,7 @@ $apiInstance = new Zernio\Api\ConversionsApi(
     $config
 );
 $idempotency_key = 'idempotency_key_example'; // string | A unique key per site you create, such as a UUID. A retry with the same key and body returns the same site.
-$create_tracking_site_request = new \Zernio\Model\CreateTrackingSiteRequest(); // \Zernio\Model\CreateTrackingSiteRequest
+$create_tracking_site_request = {"profileId":"64f0c2a1b2c3d4e5f6a7b8c9","url":"https://brand.com","adAccounts":[{"accountId":"64f0c2a1b2c3d4e5f6a7b8d0","adAccountId":"act_1234567890","destinationId":"1122334455667788"}]}; // \Zernio\Model\CreateTrackingSiteRequest
 
 try {
     $result = $apiInstance->createTrackingSite($idempotency_key, $create_tracking_site_request);
@@ -4041,7 +4041,7 @@ $apiInstance = new Zernio\Api\ConversionsApi(
     $config
 );
 $site_id = 'site_id_example'; // string
-$send_tracking_site_install_email_request = {"to":"dev@brand.com"}; // \Zernio\Model\SendTrackingSiteInstallEmailRequest
+$send_tracking_site_install_email_request = {"to":"dev@brand.com","platform":"webflow"}; // \Zernio\Model\SendTrackingSiteInstallEmailRequest
 
 try {
     $result = $apiInstance->sendTrackingSiteInstallEmail($site_id, $send_tracking_site_install_email_request);
