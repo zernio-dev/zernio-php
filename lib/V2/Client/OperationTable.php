@@ -424,6 +424,7 @@ final class OperationTable
         ['operationId' => 'getCampaignMetrics', 'method' => 'GET', 'path' => '/metrics/campaigns', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getAdSetMetrics', 'method' => 'GET', 'path' => '/metrics/ad-sets', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getAdAccountMetrics', 'method' => 'GET', 'path' => '/metrics/ad-accounts', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listConversionGoalDays', 'method' => 'GET', 'path' => '/metrics/ad-accounts/conversion-goals', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'queryMetaAds', 'method' => 'POST', 'path' => '/metrics/platform-queries/meta-ads', 'idempotencyRequired' => false, 'cursor' => 'body'],
         ['operationId' => 'queryGoogleAds', 'method' => 'POST', 'path' => '/metrics/platform-queries/google-ads', 'idempotencyRequired' => false, 'cursor' => 'body'],
         ['operationId' => 'queryTikTokAds', 'method' => 'POST', 'path' => '/metrics/platform-queries/tiktok-ads', 'idempotencyRequired' => false, 'cursor' => 'body'],
