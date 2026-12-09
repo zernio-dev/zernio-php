@@ -328,6 +328,8 @@ final class OperationTable
         ['operationId' => 'getAdAccount', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateAdAccount', 'method' => 'PATCH', 'path' => '/ad-accounts/{adAccountId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createAdAccountFinanceRefresh', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/finance-refreshes', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getAdAccountHealth', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/health', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'createAdAccountHealthCheck', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/health-checks', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAdAccountTikTokIdentities', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/tiktok-identities', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountKeywords', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/keywords', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createAdAccountKeywords', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/keywords', 'idempotencyRequired' => true, 'cursor' => null],
