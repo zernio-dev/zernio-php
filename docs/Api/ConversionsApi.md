@@ -3384,7 +3384,7 @@ try {
 ## `listTrackingSites()`
 
 ```php
-listTrackingSites($profile_id, $limit, $cursor): \Zernio\Model\ListTrackingSites200Response
+listTrackingSites($profile_id, $tracking_status, $limit, $cursor): \Zernio\Model\ListTrackingSites200Response
 ```
 
 List tracking sites
@@ -3409,11 +3409,12 @@ $apiInstance = new Zernio\Api\ConversionsApi(
     $config
 );
 $profile_id = 'profile_id_example'; // string
+$tracking_status = 'tracking_status_example'; // string | Only the sites with this `trackingStatus`, for example `no_ad_account_linked` or `choose_ad_account` to find the sites that need action. A site Zernio has not evaluated yet matches none but `tag_not_installed`.
 $limit = 50; // int
 $cursor = 'cursor_example'; // string | `pagination.nextCursor` from the previous page.
 
 try {
-    $result = $apiInstance->listTrackingSites($profile_id, $limit, $cursor);
+    $result = $apiInstance->listTrackingSites($profile_id, $tracking_status, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ConversionsApi->listTrackingSites: ', $e->getMessage(), PHP_EOL;
@@ -3425,6 +3426,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **profile_id** | **string**|  | [optional] |
+| **tracking_status** | **string**| Only the sites with this &#x60;trackingStatus&#x60;, for example &#x60;no_ad_account_linked&#x60; or &#x60;choose_ad_account&#x60; to find the sites that need action. A site Zernio has not evaluated yet matches none but &#x60;tag_not_installed&#x60;. | [optional] |
 | **limit** | **int**|  | [optional] [default to 50] |
 | **cursor** | **string**| &#x60;pagination.nextCursor&#x60; from the previous page. | [optional] |
 

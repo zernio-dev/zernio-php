@@ -26,6 +26,8 @@ Name | Type | Description | Notes
 **consent_mode_bridge** | **bool** | The tag writes the answer on the site&#39;s consent banner into Google Consent Mode v2: denied by default in the EEA, UK and Switzerland, then updated. On for sites created from November 2026. | [optional]
 **checks** | [**\Zernio\Model\TrackingSiteChecksInner[]**](TrackingSiteChecksInner.md) | One per setup step: &#x60;script&#x60; for the install, then one per ad account the site sends to, keyed by its platform and ids. | [optional]
 **setup** | [**\Zernio\Model\TrackingSiteSetup**](TrackingSiteSetup.md) |  | [optional]
+**tracking_status** | **string** | Whether the site&#39;s conversions reach an ad account. The first that applies:  - &#x60;tag_not_installed&#x60;: the tag has not been seen on the site yet (its &#x60;script&#x60; check has not passed). - &#x60;ready&#x60;: the tag was seen, and a forwarding rule sends the site&#39;s website events to an ad account on its profile. - &#x60;choose_ad_account&#x60;: one ad network has several ad accounts on the profile and none is linked: choose the one that gets the conversions. - &#x60;no_ad_account_linked&#x60;: the tag was seen, but no forwarding rule sends the site&#39;s events to an ad account.  Null for a live site Zernio has not evaluated yet (every site is evaluated at least hourly). &#x60;tracking_site.status_changed&#x60; fires when it changes. | [optional]
+**tracking_status_detail** | **string** | &#x60;trackingStatus&#x60; in a sentence, with what to do next. | [optional]
 **created_at** | **\DateTime** |  | [optional]
 **updated_at** | **\DateTime** |  | [optional]
 

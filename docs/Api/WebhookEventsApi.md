@@ -163,6 +163,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**onSupportRunCompleted()**](WebhookEventsApi.md#onSupportRunCompleted) | **POST** /support.run.completed | Support Assistant finished event |
 | [**onSupportRunFailed()**](WebhookEventsApi.md#onSupportRunFailed) | **POST** /support.run.failed | Support Assistant failed event |
 | [**onTrackingSiteReady()**](WebhookEventsApi.md#onTrackingSiteReady) | **POST** /tracking_site.ready | Tracking site ready event |
+| [**onTrackingSiteStatusChanged()**](WebhookEventsApi.md#onTrackingSiteStatusChanged) | **POST** /tracking_site.status_changed | Tracking site status changed event |
 | [**onVerificationApproved()**](WebhookEventsApi.md#onVerificationApproved) | **POST** /verification.approved | Verification approved event |
 | [**onVerificationFailed()**](WebhookEventsApi.md#onVerificationFailed) | **POST** /verification.failed | Verification failed event |
 | [**onWebhookTest()**](WebhookEventsApi.md#onWebhookTest) | **POST** /webhook.test | Webhook test event |
@@ -9432,6 +9433,65 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **webhook_payload_tracking_site** | [**\Zernio\Model\WebhookPayloadTrackingSite**](../Model/WebhookPayloadTrackingSite.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onTrackingSiteStatusChanged()`
+
+```php
+onTrackingSiteStatusChanged($webhook_payload_tracking_site_status_changed)
+```
+
+Tracking site status changed event
+
+A tracked website's `trackingStatus` changed. `trackingSite` carries the new one, `previousTrackingStatus` the one before.  ### When it fires  Zernio evaluates a site's status:  - when its tag is seen or checked, - when a forwarding rule of its profile is created or deleted (an ad account linked or unlinked), - when an ad account is connected or picked on its profile, - and every hour, for every site.  Only a change fires. A site evaluated for the first time (a new site, or one created before the status existed) fires nothing: read `trackingStatus` from the site itself.  `trackingSite` is the site as `GET /v1/tracking-sites/{siteId}` returns it, without `proxy.secret`.  ### Deduplication  Each change is delivered once, by the evaluation that stored it. Deduplicate on the event `id`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_tracking_site_status_changed = {"id":"00000000-0000-4000-8000-000000000000","event":"tracking_site.status_changed","timestamp":"2026-01-15T10:00:00Z","trackingSite":{"id":"6720f1c2a9b3c4d5e6f70812","profileId":"507f1f77bcf86cd799439012","name":"shop.example.com","status":"active","domains":["shop.example.com"],"install":{"method":"snippet","storeAccountId":null,"tagManagerContainer":null},"checks":[{"key":"script","status":"passed","detail":null,"checkedAt":"2026-01-15T10:00:00.000Z"}],"setup":{"status":"ready"},"trackingStatus":"ready","trackingStatusDetail":"The tag is live and its conversions reach at least one ad account.","createdAt":"2026-01-15T10:00:00.000Z","updatedAt":"2026-01-15T10:00:00.000Z"},"previousTrackingStatus":"no_ad_account_linked","profileId":"507f1f77bcf86cd799439012","profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadTrackingSiteStatusChanged
+
+try {
+    $apiInstance->onTrackingSiteStatusChanged($webhook_payload_tracking_site_status_changed);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onTrackingSiteStatusChanged: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_tracking_site_status_changed** | [**\Zernio\Model\WebhookPayloadTrackingSiteStatusChanged**](../Model/WebhookPayloadTrackingSiteStatusChanged.md)|  | |
 
 ### Return type
 
