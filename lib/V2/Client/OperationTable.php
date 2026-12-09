@@ -306,6 +306,7 @@ final class OperationTable
         ['operationId' => 'setAdAccountMonthlyCap', 'method' => 'PATCH', 'path' => '/ad-accounts/{adAccountId}/monthly-cap', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'listAdAccountHighDemandPeriods', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/high-demand-periods', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createAdAccountHighDemandPeriod', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/high-demand-periods', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'listAdAccountActivity', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/activity', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountValueRuleSets', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/value-rule-sets', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getAdAccountValueRuleSet', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/value-rule-sets/{valueRuleSetId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAdAccountStudies', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/studies', 'idempotencyRequired' => false, 'cursor' => 'query'],
