@@ -9377,8 +9377,3 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/WebhookBlogArticleTest.php
-test/Model/WebhookPayloadBlogArticleFailedFailureTest.php
-test/Model/WebhookPayloadBlogArticleFailedTest.php
-test/Model/WebhookPayloadBlogArticlePublishedAccountTest.php
-test/Model/WebhookPayloadBlogArticlePublishedTest.php
