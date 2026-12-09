@@ -938,6 +938,8 @@ final class OperationTable
         ['operationId' => 'listTeamMembers', 'method' => 'GET', 'path' => '/team/members', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'removeTeamMember', 'method' => 'DELETE', 'path' => '/team/members/{userId}', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createTeamInvitations', 'method' => 'POST', 'path' => '/team/invitations', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'resendTeamInvitation', 'method' => 'POST', 'path' => '/team/invitations/{invitationId}/resend', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'listTeamAuditLog', 'method' => 'GET', 'path' => '/team/audit-log', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listApiKeys', 'method' => 'GET', 'path' => '/api-keys', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createApiKey', 'method' => 'POST', 'path' => '/api-keys', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteApiKey', 'method' => 'DELETE', 'path' => '/api-keys/{keyId}', 'idempotencyRequired' => false, 'cursor' => null],
