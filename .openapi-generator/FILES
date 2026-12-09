@@ -2781,6 +2781,8 @@ docs/Model/ListContacts200ResponseContactsInner.md
 docs/Model/ListContacts200ResponseFilters.md
 docs/Model/ListConversionActions200Response.md
 docs/Model/ListConversionAuditMonitors200Response.md
+docs/Model/ListConversionDestinations200Response.md
+docs/Model/ListConversionDestinations200ResponseDestinationsInner.md
 docs/Model/ListCreatorCampaigns200Response.md
 docs/Model/ListCrmDeals200Response.md
 docs/Model/ListCrmOwners200Response.md
@@ -4317,6 +4319,7 @@ docs/Model/WebhookAdsAccount.md
 docs/Model/WebhookAdsSyncAccount.md
 docs/Model/WebhookAdsSyncAdAccount.md
 docs/Model/WebhookAutomationRef.md
+docs/Model/WebhookBlogArticle.md
 docs/Model/WebhookEmailTrackedMessage.md
 docs/Model/WebhookLog.md
 docs/Model/WebhookPayloadAccountAdsInitialSyncCompleted.md
@@ -4397,6 +4400,10 @@ docs/Model/WebhookPayloadBillingPublishingBlocked.md
 docs/Model/WebhookPayloadBillingPublishingBlockedBilling.md
 docs/Model/WebhookPayloadBillingPublishingUnblocked.md
 docs/Model/WebhookPayloadBillingPublishingUnblockedBilling.md
+docs/Model/WebhookPayloadBlogArticleFailed.md
+docs/Model/WebhookPayloadBlogArticleFailedFailure.md
+docs/Model/WebhookPayloadBlogArticlePublished.md
+docs/Model/WebhookPayloadBlogArticlePublishedAccount.md
 docs/Model/WebhookPayloadCalendarEvent.md
 docs/Model/WebhookPayloadCalendarEventAccount.md
 docs/Model/WebhookPayloadCalendarEventCalendarEvent.md
@@ -7462,6 +7469,8 @@ lib/Model/ListContacts200ResponseContactsInner.php
 lib/Model/ListContacts200ResponseFilters.php
 lib/Model/ListConversionActions200Response.php
 lib/Model/ListConversionAuditMonitors200Response.php
+lib/Model/ListConversionDestinations200Response.php
+lib/Model/ListConversionDestinations200ResponseDestinationsInner.php
 lib/Model/ListCreatorCampaigns200Response.php
 lib/Model/ListCrmDeals200Response.php
 lib/Model/ListCrmOwners200Response.php
@@ -8999,6 +9008,7 @@ lib/Model/WebhookAdsAccount.php
 lib/Model/WebhookAdsSyncAccount.php
 lib/Model/WebhookAdsSyncAdAccount.php
 lib/Model/WebhookAutomationRef.php
+lib/Model/WebhookBlogArticle.php
 lib/Model/WebhookEmailTrackedMessage.php
 lib/Model/WebhookLog.php
 lib/Model/WebhookPayloadAccountAdsInitialSyncCompleted.php
@@ -9079,6 +9089,10 @@ lib/Model/WebhookPayloadBillingPublishingBlocked.php
 lib/Model/WebhookPayloadBillingPublishingBlockedBilling.php
 lib/Model/WebhookPayloadBillingPublishingUnblocked.php
 lib/Model/WebhookPayloadBillingPublishingUnblockedBilling.php
+lib/Model/WebhookPayloadBlogArticleFailed.php
+lib/Model/WebhookPayloadBlogArticleFailedFailure.php
+lib/Model/WebhookPayloadBlogArticlePublished.php
+lib/Model/WebhookPayloadBlogArticlePublishedAccount.php
 lib/Model/WebhookPayloadCalendarEvent.php
 lib/Model/WebhookPayloadCalendarEventAccount.php
 lib/Model/WebhookPayloadCalendarEventCalendarEvent.php
@@ -9363,3 +9377,8 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/WebhookBlogArticleTest.php
+test/Model/WebhookPayloadBlogArticleFailedFailureTest.php
+test/Model/WebhookPayloadBlogArticleFailedTest.php
+test/Model/WebhookPayloadBlogArticlePublishedAccountTest.php
+test/Model/WebhookPayloadBlogArticlePublishedTest.php

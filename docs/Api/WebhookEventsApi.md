@@ -41,6 +41,8 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**onBalanceLow()**](WebhookEventsApi.md#onBalanceLow) | **POST** /balance.low | Balance low event |
 | [**onBillingPublishingBlocked()**](WebhookEventsApi.md#onBillingPublishingBlocked) | **POST** /billing.publishing_blocked | Publishing paused for a failed payment |
 | [**onBillingPublishingUnblocked()**](WebhookEventsApi.md#onBillingPublishingUnblocked) | **POST** /billing.publishing_unblocked | Publishing resumed after payment |
+| [**onBlogArticleFailed()**](WebhookEventsApi.md#onBlogArticleFailed) | **POST** /blog.article.failed | Blog article failed event |
+| [**onBlogArticlePublished()**](WebhookEventsApi.md#onBlogArticlePublished) | **POST** /blog.article.published | Blog article published event |
 | [**onBrandedCallingIdentityActionRequired()**](WebhookEventsApi.md#onBrandedCallingIdentityActionRequired) | **POST** /branded_calling.identity.action_required | Caller identity action required event |
 | [**onBrandedCallingIdentityStatusUpdated()**](WebhookEventsApi.md#onBrandedCallingIdentityStatusUpdated) | **POST** /branded_calling.identity.status_updated | Caller identity status updated event |
 | [**onBrandedCallingNumberStatusUpdated()**](WebhookEventsApi.md#onBrandedCallingNumberStatusUpdated) | **POST** /branded_calling.number.status_updated | Branded number status updated event |
@@ -2235,6 +2237,124 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **webhook_payload_billing_publishing_unblocked** | [**\Zernio\Model\WebhookPayloadBillingPublishingUnblocked**](../Model/WebhookPayloadBillingPublishingUnblocked.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onBlogArticleFailed()`
+
+```php
+onBlogArticleFailed($webhook_payload_blog_article_failed)
+```
+
+Blog article failed event
+
+A blog article scheduled through the API did not go live. `failure.reason` says why: still not published an hour after its publish time (`not_published`), gone from the platform (`not_found`), the platform answering errors for that hour (`platform_error`), or the account disconnected (`account_unavailable`).  ### When it fires  `not_found` fires as soon as Zernio finds the article missing; the other reasons an hour after the publish time, the margin a WordPress site needs when its WP-Cron runs only on visits. Fires once per publish time: if the platform publishes the article later, no `blog.article.published` follows.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event `id`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_blog_article_failed = {"id":"00000000-0000-4000-8000-000000000000","event":"blog.article.failed","timestamp":"2026-01-15T10:00:00Z","article":{"id":"4821","blogId":"507f1f77bcf86cd799439011.1","platform":"wordpress","title":"Five ways to plan your launch week","handle":"plan-your-launch-week","publishDate":"2026-01-15T10:00:00.000Z","url":null,"publishedAt":null},"account":{"id":"507f1f77bcf86cd799439011","platform":"wordpress","username":"blog.example.com"},"profileId":"507f1f77bcf86cd799439012","failure":{"reason":"not_published","message":"The article was due at 2026-01-15T10:00:00.000Z and the platform still has not published it."},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadBlogArticleFailed
+
+try {
+    $apiInstance->onBlogArticleFailed($webhook_payload_blog_article_failed);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onBlogArticleFailed: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_blog_article_failed** | [**\Zernio\Model\WebhookPayloadBlogArticleFailed**](../Model/WebhookPayloadBlogArticleFailed.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onBlogArticlePublished()`
+
+```php
+onBlogArticlePublished($webhook_payload_blog_article_published)
+```
+
+Blog article published event
+
+A blog article scheduled through the API (a future `publishDate`, or Shopify's future `publishedAt`) went live on the platform. `article.url` is its live address.  ### When it fires  From its publish time, Zernio reads the article on the platform every few minutes until it is live, then fires this event once.  - Only articles written through Zernio are followed. - An article published at once (`isPublished: true`, or a past `publishDate`) fires nothing: the create or update answer already confirms it. - An article rescheduled on the platform is followed to its new time; one taken back to draft fires nothing.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event `id`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_blog_article_published = {"id":"00000000-0000-4000-8000-000000000000","event":"blog.article.published","timestamp":"2026-01-15T10:00:00Z","article":{"id":"4821","blogId":"507f1f77bcf86cd799439011.1","platform":"wordpress","title":"Five ways to plan your launch week","handle":"plan-your-launch-week","publishDate":"2026-01-15T10:00:00.000Z","url":"https://blog.example.com/plan-your-launch-week","publishedAt":"2026-01-15T10:00:00.000Z"},"account":{"id":"507f1f77bcf86cd799439011","platform":"wordpress","username":"blog.example.com"},"profileId":"507f1f77bcf86cd799439012","profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadBlogArticlePublished
+
+try {
+    $apiInstance->onBlogArticlePublished($webhook_payload_blog_article_published);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onBlogArticlePublished: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_blog_article_published** | [**\Zernio\Model\WebhookPayloadBlogArticlePublished**](../Model/WebhookPayloadBlogArticlePublished.md)|  | |
 
 ### Return type
 

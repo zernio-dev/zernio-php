@@ -589,7 +589,7 @@ $apiInstance = new Zernio\Api\AnalyticsApi(
     $config
 );
 $account_id = 'account_id_example'; // string | Zernio account ID of the Campaign Manager 360 connection.
-$floodlight_configuration_id = 'floodlight_configuration_id_example'; // string | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+$floodlight_configuration_id = 'floodlight_configuration_id_example'; // string | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations, or, for any advertiser including one with no Floodlight activities, its `floodlightConfigurationId` in `meta.advertisers` of GET /v2/tracking/destinations.
 $from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
 $to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
 
@@ -606,7 +606,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**| Zernio account ID of the Campaign Manager 360 connection. | |
-| **floodlight_configuration_id** | **string**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. | |
+| **floodlight_configuration_id** | **string**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations, or, for any advertiser including one with no Floodlight activities, its &#x60;floodlightConfigurationId&#x60; in &#x60;meta.advertisers&#x60; of GET /v2/tracking/destinations. | |
 | **from_date** | **\DateTime**| First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **to_date** | **\DateTime**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
