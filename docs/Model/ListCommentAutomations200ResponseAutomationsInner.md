@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **trigger** | **string** |  | [optional]
 **account_id** | **string** |  | [optional]
 **platform_post_id** | **string** |  | [optional]
+**target_type** | **string** | ad: platformPostId is the Meta ad id the automation answers every post of. | [optional]
 **post_title** | **string** |  | [optional]
 **post_id** | **string** |  | [optional]
 **keywords** | **string[]** |  | [optional]
