@@ -1003,6 +1003,7 @@ final class OperationTable
         ['operationId' => 'verifyAuth', 'method' => 'GET', 'path' => '/auth/verify', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listTeamMembers', 'method' => 'GET', 'path' => '/team/members', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'removeTeamMember', 'method' => 'DELETE', 'path' => '/team/members/{userId}', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'changeTeamMemberRole', 'method' => 'PATCH', 'path' => '/team/members/{userId}/role', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createTeamInvitations', 'method' => 'POST', 'path' => '/team/invitations', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'resendTeamInvitation', 'method' => 'POST', 'path' => '/team/invitations/{invitationId}/resend', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'listTeamAuditLog', 'method' => 'GET', 'path' => '/team/audit-log', 'idempotencyRequired' => false, 'cursor' => 'query'],
