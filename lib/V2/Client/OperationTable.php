@@ -943,6 +943,7 @@ final class OperationTable
         ['operationId' => 'listTeamAuditLog', 'method' => 'GET', 'path' => '/team/audit-log', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listApiKeys', 'method' => 'GET', 'path' => '/api-keys', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createApiKey', 'method' => 'POST', 'path' => '/api-keys', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getApiKey', 'method' => 'GET', 'path' => '/api-keys/{keyId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteApiKey', 'method' => 'DELETE', 'path' => '/api-keys/{keyId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getUsage', 'method' => 'GET', 'path' => '/usage', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getCallUsage', 'method' => 'GET', 'path' => '/usage/calls', 'idempotencyRequired' => false, 'cursor' => null],
