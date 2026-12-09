@@ -590,7 +590,7 @@ $apiInstance = new Zernio\Api\AnalyticsApi(
 );
 $account_id = 'account_id_example'; // string | Zernio account ID of the Campaign Manager 360 connection.
 $floodlight_configuration_id = 'floodlight_configuration_id_example'; // string | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
-$from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+$from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
 $to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
 
 try {
@@ -607,7 +607,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**| Zernio account ID of the Campaign Manager 360 connection. | |
 | **floodlight_configuration_id** | **string**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. | |
-| **from_date** | **\DateTime**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **from_date** | **\DateTime**| First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **to_date** | **\DateTime**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
 ### Return type
@@ -656,7 +656,7 @@ $apiInstance = new Zernio\Api\AnalyticsApi(
 );
 $account_id = 'account_id_example'; // string | Zernio account ID of the Campaign Manager 360 connection.
 $advertiser_id = 'advertiser_id_example'; // string | CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
-$from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+$from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
 $to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
 
 try {
@@ -673,7 +673,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**| Zernio account ID of the Campaign Manager 360 connection. | |
 | **advertiser_id** | **string**| CM360 advertiser ID, as listed in &#x60;adAccountId&#x60; by GET /v1/ads/conversions/destinations. | |
-| **from_date** | **\DateTime**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **from_date** | **\DateTime**| First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **to_date** | **\DateTime**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
 ### Return type
