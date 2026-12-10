@@ -6,7 +6,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getAdsAddonAccess()**](UsageApi.md#getAdsAddonAccess) | **GET** /v1/user/ads-access | Check Ads add-on access |
+| [**getAdsAddonAccess()**](UsageApi.md#getAdsAddonAccess) | **GET** /v1/user/ads-access | Check ads access |
 | [**getAnalyticsAddonAccess()**](UsageApi.md#getAnalyticsAddonAccess) | **GET** /v1/user/analytics-access | Check Analytics add-on access |
 | [**getBilling()**](UsageApi.md#getBilling) | **GET** /v1/billing | Account billing snapshot (plan, cycle, balance, caps, status) |
 | [**getBillingDetails()**](UsageApi.md#getBillingDetails) | **GET** /v1/billing/details | Get billing details |
@@ -26,9 +26,9 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 getAdsAddonAccess(): \Zernio\Model\GetAdsAddonAccess200Response
 ```
 
-Check Ads add-on access
+Check ads access
 
-Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and what the ads add-on would cost on their plan.  A teammate inherits access from the team or workspace that pays (`inheritedFromRootUser`).
+Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and, on a legacy plan without ads, what ads would cost on that plan.  A teammate inherits access from the team or workspace that pays (`inheritedFromRootUser`).
 
 ### Example
 
