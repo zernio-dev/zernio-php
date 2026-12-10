@@ -294,6 +294,7 @@ final class OperationTable
         ['operationId' => 'listAccountInstagramPosts', 'method' => 'GET', 'path' => '/accounts/{accountId}/instagram-posts', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountInstagramIdentities', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/instagram-identities', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAccountCatalogs', 'method' => 'GET', 'path' => '/accounts/{accountId}/catalogs', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'createCatalog', 'method' => 'POST', 'path' => '/accounts/{accountId}/catalogs', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getCatalog', 'method' => 'GET', 'path' => '/catalogs/{catalogId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteCatalog', 'method' => 'DELETE', 'path' => '/catalogs/{catalogId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listCatalogProducts', 'method' => 'GET', 'path' => '/catalogs/{catalogId}/products', 'idempotencyRequired' => false, 'cursor' => 'query'],
