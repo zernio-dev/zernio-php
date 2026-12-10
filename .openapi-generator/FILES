@@ -4589,6 +4589,8 @@ docs/Model/WebhookPayloadTrackingSite.md
 docs/Model/WebhookPayloadTrackingSiteStatusChanged.md
 docs/Model/WebhookPayloadWhatsAppAccountAlertReceived.md
 docs/Model/WebhookPayloadWhatsAppAccountAlertReceivedAlert.md
+docs/Model/WebhookPayloadWhatsAppAccountHealthUpdated.md
+docs/Model/WebhookPayloadWhatsAppAccountHealthUpdatedHealth.md
 docs/Model/WebhookPayloadWhatsAppAccountNameStatusUpdated.md
 docs/Model/WebhookPayloadWhatsAppAccountNameStatusUpdatedName.md
 docs/Model/WebhookPayloadWhatsAppAccountQualityUpdated.md
@@ -9278,6 +9280,8 @@ lib/Model/WebhookPayloadTrackingSite.php
 lib/Model/WebhookPayloadTrackingSiteStatusChanged.php
 lib/Model/WebhookPayloadWhatsAppAccountAlertReceived.php
 lib/Model/WebhookPayloadWhatsAppAccountAlertReceivedAlert.php
+lib/Model/WebhookPayloadWhatsAppAccountHealthUpdated.php
+lib/Model/WebhookPayloadWhatsAppAccountHealthUpdatedHealth.php
 lib/Model/WebhookPayloadWhatsAppAccountNameStatusUpdated.php
 lib/Model/WebhookPayloadWhatsAppAccountNameStatusUpdatedName.php
 lib/Model/WebhookPayloadWhatsAppAccountQualityUpdated.php
@@ -9377,3 +9381,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/WebhookPayloadWhatsAppAccountHealthUpdatedHealthTest.php
+test/Model/WebhookPayloadWhatsAppAccountHealthUpdatedTest.php

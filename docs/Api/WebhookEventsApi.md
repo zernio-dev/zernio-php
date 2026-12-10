@@ -170,6 +170,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**onVerificationFailed()**](WebhookEventsApi.md#onVerificationFailed) | **POST** /verification.failed | Verification failed event |
 | [**onWebhookTest()**](WebhookEventsApi.md#onWebhookTest) | **POST** /webhook.test | Webhook test event |
 | [**onWhatsAppAccountAlertReceived()**](WebhookEventsApi.md#onWhatsAppAccountAlertReceived) | **POST** /whatsapp.account.alert_received | WhatsApp account alert received |
+| [**onWhatsAppAccountHealthUpdated()**](WebhookEventsApi.md#onWhatsAppAccountHealthUpdated) | **POST** /whatsapp.account.health_updated | WhatsApp number health changed |
 | [**onWhatsAppAccountNameStatusUpdated()**](WebhookEventsApi.md#onWhatsAppAccountNameStatusUpdated) | **POST** /whatsapp.account.name_status_updated | WhatsApp display-name review outcome event |
 | [**onWhatsAppAccountQualityUpdated()**](WebhookEventsApi.md#onWhatsAppAccountQualityUpdated) | **POST** /whatsapp.account.quality_updated | WhatsApp quality rating or messaging limit changed |
 | [**onWhatsAppAccountStatusUpdated()**](WebhookEventsApi.md#onWhatsAppAccountStatusUpdated) | **POST** /whatsapp.account.status_updated | WhatsApp Business Account restricted or reinstated |
@@ -9848,6 +9849,65 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **webhook_payload_whats_app_account_alert_received** | [**\Zernio\Model\WebhookPayloadWhatsAppAccountAlertReceived**](../Model/WebhookPayloadWhatsAppAccountAlertReceived.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onWhatsAppAccountHealthUpdated()`
+
+```php
+onWhatsAppAccountHealthUpdated($webhook_payload_whats_app_account_health_updated)
+```
+
+WhatsApp number health changed
+
+A connected number's health changed: Meta started or stopped blocking new conversations from it, the reasons for the block changed, its phone status on Meta changed, or incoming messages stopped or started reaching Zernio.  ### When it fires  Meta sends no webhook for these changes, so Zernio reads them from the number. Every number is read about every 16 hours, and a live read of the number's info through the API reads it at once.  The event fires only after the new value is stored, and only when it differs from the value Zernio held. A failed read never fires it.  ### Payload notes  `health.changed` lists which parts changed. Each part carries its current and previous value. `health.sendBlockReasons` and `health.sendBlockSolution` are Meta's words.  ### Delivery  Delivery is at-least-once; dedupe on the event `id`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_whats_app_account_health_updated = {"id":"00000000-0000-4000-8000-000000000000","event":"whatsapp.account.health_updated","timestamp":"2026-01-15T10:00:00Z","account":{"accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","platform":"whatsapp","username":"+15555550100","displayName":"Sample Brand"},"health":{"source":"status_check","changed":["send_block"],"sendBlocked":true,"previousSendBlocked":false,"sendBlockReasons":["There is an error with the payment method."],"sendBlockSolution":"Add a valid payment method to the WhatsApp Business Account in Meta Business Settings.","phoneStatus":"CONNECTED","previousPhoneStatus":"CONNECTED","inboundReachesZernio":true,"previousInboundReachesZernio":true,"displayPhoneNumber":"+15555550100"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadWhatsAppAccountHealthUpdated
+
+try {
+    $apiInstance->onWhatsAppAccountHealthUpdated($webhook_payload_whats_app_account_health_updated);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onWhatsAppAccountHealthUpdated: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_whats_app_account_health_updated** | [**\Zernio\Model\WebhookPayloadWhatsAppAccountHealthUpdated**](../Model/WebhookPayloadWhatsAppAccountHealthUpdated.md)|  | |
 
 ### Return type
 
