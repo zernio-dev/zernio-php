@@ -44,6 +44,7 @@ final class OperationTable
         ['operationId' => 'listEmailThreads', 'method' => 'GET', 'path' => '/email/threads', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'downloadEmailAttachment', 'method' => 'GET', 'path' => '/email/messages/{messageId}/attachments/{attachmentId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listEmailFolders', 'method' => 'GET', 'path' => '/email/folders', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getEmailTracking', 'method' => 'GET', 'path' => '/email/tracking/{trackingId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'searchAddressBookPeople', 'method' => 'GET', 'path' => '/address-book/people', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAddressBookGroups', 'method' => 'GET', 'path' => '/address-book/groups', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getConnectionSettings', 'method' => 'GET', 'path' => '/connections/settings', 'idempotencyRequired' => false, 'cursor' => null],
