@@ -601,6 +601,8 @@ final class OperationTable
         ['operationId' => 'getBlogArticle', 'method' => 'GET', 'path' => '/blogs/{blogId}/articles/{articleId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateBlogArticle', 'method' => 'PATCH', 'path' => '/blogs/{blogId}/articles/{articleId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteBlogArticle', 'method' => 'DELETE', 'path' => '/blogs/{blogId}/articles/{articleId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listBlogDeliveries', 'method' => 'GET', 'path' => '/blogs/{blogId}/deliveries', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'createBlogTestDelivery', 'method' => 'POST', 'path' => '/blogs/{blogId}/test', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listOperations', 'method' => 'GET', 'path' => '/operations', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listDiscordMembers', 'method' => 'GET', 'path' => '/channels/discord/{accountId}/members', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'searchDiscordMembers', 'method' => 'GET', 'path' => '/channels/discord/{accountId}/members/search', 'idempotencyRequired' => false, 'cursor' => null],
