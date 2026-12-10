@@ -977,6 +977,7 @@ final class OperationTable
         ['operationId' => 'rejectCreatorCampaignDraft', 'method' => 'POST', 'path' => '/creator-campaigns/{campaignId}/drafts/{draftId}/reject', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'requestCreatorCampaignDraftRevision', 'method' => 'POST', 'path' => '/creator-campaigns/{campaignId}/drafts/{draftId}/request-revision', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listCreatorCampaignSamples', 'method' => 'GET', 'path' => '/creator-campaigns/{campaignId}/samples', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'getCreatorCampaignSample', 'method' => 'GET', 'path' => '/creator-campaigns/{campaignId}/samples/{sampleId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'approveCreatorCampaignSample', 'method' => 'POST', 'path' => '/creator-campaigns/{campaignId}/samples/{sampleId}/approve', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'declineCreatorCampaignSample', 'method' => 'POST', 'path' => '/creator-campaigns/{campaignId}/samples/{sampleId}/decline', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'shipCreatorCampaignSample', 'method' => 'POST', 'path' => '/creator-campaigns/{campaignId}/samples/{sampleId}/ship', 'idempotencyRequired' => false, 'cursor' => null],
