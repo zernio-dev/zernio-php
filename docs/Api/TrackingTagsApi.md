@@ -566,7 +566,7 @@ $apiInstance = new Zernio\Api\TrackingTagsApi(
 $account_id = 'account_id_example'; // string
 $tag_id = 'tag_id_example'; // string | Tag id (`TrackingTag.id`).
 $ad_account_id = 'ad_account_id_example'; // string | Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere.
-$aggregation = 'event'; // string | Meta only (400 on other platforms): aggregation dimension. Defaults to `event`.
+$aggregation = 'aggregation_example'; // string | Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses `event`.
 $start_time = 56; // int | Unix seconds lower bound.
 $end_time = 56; // int | Unix seconds upper bound.
 
@@ -585,7 +585,7 @@ try {
 | **account_id** | **string**|  | |
 | **tag_id** | **string**| Tag id (&#x60;TrackingTag.id&#x60;). | |
 | **ad_account_id** | **string**| Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere. | [optional] |
-| **aggregation** | **string**| Meta only (400 on other platforms): aggregation dimension. Defaults to &#x60;event&#x60;. | [optional] [default to &#39;event&#39;] |
+| **aggregation** | **string**| Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses &#x60;event&#x60;. | [optional] |
 | **start_time** | **int**| Unix seconds lower bound. | [optional] |
 | **end_time** | **int**| Unix seconds upper bound. | [optional] |
 
