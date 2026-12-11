@@ -1084,6 +1084,7 @@ final class OperationTable
         ['operationId' => 'getUsage', 'method' => 'GET', 'path' => '/usage', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getCallUsage', 'method' => 'GET', 'path' => '/usage/calls', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getMessageUsage', 'method' => 'GET', 'path' => '/usage/messages', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getUsageSpend', 'method' => 'GET', 'path' => '/usage/spend', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getBilling', 'method' => 'GET', 'path' => '/billing', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listPaymentMethods', 'method' => 'GET', 'path' => '/billing/payment-methods', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updatePaymentMethod', 'method' => 'PATCH', 'path' => '/billing/payment-methods/{paymentMethodId}', 'idempotencyRequired' => true, 'cursor' => null],
