@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **trigger** | **string** |  | [optional]
 **account_id** | **string** |  | [optional]
 **platform_post_id** | **string** |  | [optional]
+**target_type** | **string** | ad: platformPostId is the Meta ad id the automation answers every post of. | [optional]
 **keywords** | **string[]** |  | [optional]
 **match_mode** | **string** | How a keyword is compared with the comment. &#39;contains&#39; (default) matches anywhere, even inside another word (keyword &#39;app&#39; fires on &#39;happy&#39;). &#39;word&#39; matches the keyword only as a standalone word. &#39;exact&#39; requires the whole comment to be exactly the keyword. | [optional]
 **exclude_keywords** | **string[]** | Comments containing one of these never trigger the automation, even when a trigger keyword also matches. Compared using the same matchMode. | [optional]
