@@ -518,6 +518,7 @@ final class OperationTable
         ['operationId' => 'getAd', 'method' => 'GET', 'path' => '/ads/{adId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateAd', 'method' => 'PATCH', 'path' => '/ads/{adId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteAd', 'method' => 'DELETE', 'path' => '/ads/{adId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getAdLiveStatus', 'method' => 'GET', 'path' => '/ads/{adId}/live-status', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'validateAdUpdate', 'method' => 'POST', 'path' => '/ads/{adId}/validations', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createAdReviewCheck', 'method' => 'POST', 'path' => '/ads/{adId}/review-checks', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAdAccountAlerts', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/alerts', 'idempotencyRequired' => false, 'cursor' => null],
