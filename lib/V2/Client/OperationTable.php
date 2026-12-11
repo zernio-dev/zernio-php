@@ -1066,6 +1066,8 @@ final class OperationTable
         ['operationId' => 'listPostLogs', 'method' => 'GET', 'path' => '/posts/{postId}/logs', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getLogTimeseries', 'method' => 'GET', 'path' => '/metrics/logs/timeseries', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getLogBreakdown', 'method' => 'GET', 'path' => '/metrics/logs/breakdown', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'createLogExport', 'method' => 'POST', 'path' => '/log-exports', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'getLogExportLink', 'method' => 'GET', 'path' => '/log-exports/{jobId}/link', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'verifyAuth', 'method' => 'GET', 'path' => '/auth/verify', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listTeamMembers', 'method' => 'GET', 'path' => '/team/members', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'removeTeamMember', 'method' => 'DELETE', 'path' => '/team/members/{userId}', 'idempotencyRequired' => true, 'cursor' => null],
