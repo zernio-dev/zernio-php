@@ -1583,7 +1583,7 @@ $apiInstance = new Zernio\Api\ConnectApi(
     new GuzzleHttp\Client(),
     $config
 );
-$connect_paddle_credentials_request = {"apiKey":"pdl_live_apikey_01gtgztp8f4kek3yd4g1wrksa3_q6TGTJyvoIz7LDtXT65bX7_AYV","profileId":"6507a1b2c3d4e5f6a7b8c9d0"}; // \Zernio\Model\ConnectPaddleCredentialsRequest
+$connect_paddle_credentials_request = {"apiKey":"pdl_live_apikey_0000000example000000000000_EXAMPLEKEYDONOTUSE0000_XXX","profileId":"6507a1b2c3d4e5f6a7b8c9d0"}; // \Zernio\Model\ConnectPaddleCredentialsRequest
 
 try {
     $result = $apiInstance->connectPaddleCredentials($connect_paddle_credentials_request);
