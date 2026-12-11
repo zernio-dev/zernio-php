@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **date** | **string** | The day, with granularity&#x3D;day. | [optional]
 **post_id** | **string** | The Zernio post, null for a post published outside Zernio. |
-**external_post_id** | **string** | The synced post, null while a published post waits for its first sync. |
+**external_post_id** | **string** | The synced post, null when a published post has no synced copy. |
 **account_id** | **string** |  |
 **profile_id** | **string** |  |
 **platform** | **string** |  |
