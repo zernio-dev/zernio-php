@@ -1731,7 +1731,7 @@ $apiInstance = new Zernio\Api\AnalyticsApi(
 $account_id = 'account_id_example'; // string | The ID of the LinkedIn personal account
 $aggregation = 'TOTAL'; // string | TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY.
 $from_date = 2024-01-01; // \DateTime | Start date (YYYY-MM-DD). If omitted, returns lifetime analytics.
-$to_date = 2024-01-31; // \DateTime | End date (YYYY-MM-DD, exclusive). Defaults to today if omitted.
+$to_date = 2024-01-31; // \DateTime | End date (YYYY-MM-DD, inclusive). Defaults to today if omitted.
 $start_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Alias of fromDate, kept for existing callers
 $end_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Alias of toDate, kept for existing callers
 $metrics = IMPRESSION,REACTION,COMMENT,POST_SAVE,POST_SEND; // string | Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all.
@@ -1751,7 +1751,7 @@ try {
 | **account_id** | **string**| The ID of the LinkedIn personal account | |
 | **aggregation** | **string**| TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY. | [optional] [default to &#39;TOTAL&#39;] |
 | **from_date** | **\DateTime**| Start date (YYYY-MM-DD). If omitted, returns lifetime analytics. | [optional] |
-| **to_date** | **\DateTime**| End date (YYYY-MM-DD, exclusive). Defaults to today if omitted. | [optional] |
+| **to_date** | **\DateTime**| End date (YYYY-MM-DD, inclusive). Defaults to today if omitted. | [optional] |
 | **start_date** | **\DateTime**| Alias of fromDate, kept for existing callers | [optional] |
 | **end_date** | **\DateTime**| Alias of toDate, kept for existing callers | [optional] |
 | **metrics** | **string**| Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all. | [optional] |
