@@ -1123,6 +1123,7 @@ final class OperationTable
         ['operationId' => 'getPost', 'method' => 'GET', 'path' => '/posts/{postId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updatePost', 'method' => 'PATCH', 'path' => '/posts/{postId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deletePost', 'method' => 'DELETE', 'path' => '/posts/{postId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'hidePost', 'method' => 'POST', 'path' => '/posts/{postId}/hide', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createPostEdit', 'method' => 'POST', 'path' => '/posts/{postId}/edits', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createPostPin', 'method' => 'POST', 'path' => '/posts/{postId}/pin', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deletePostPin', 'method' => 'DELETE', 'path' => '/posts/{postId}/pin', 'idempotencyRequired' => false, 'cursor' => null],
