@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **enabled** | **bool** |  | [optional]
 **phone_number** | **string** |  | [optional]
 **pstn_forward_to** | **string** |  | [optional]
+**sip_auth_username** | **string** | SIP digest auth username for a sip: forward destination, or null if not set. | [optional]
+**sip_auth_password_configured** | **bool** | True when a SIP digest password is stored. The password itself is never returned. | [optional]
 **ring_in_browser** | **bool** |  | [optional]
 **recording_enabled** | **bool** |  | [optional]
 **transcription_enabled** | **bool** |  | [optional]

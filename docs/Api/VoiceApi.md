@@ -576,7 +576,7 @@ enableVoiceOnNumber($id, $enable_voice_on_number_request): \Zernio\Model\EnableV
 
 Enable phone calling on a number
 
-Turns on regular phone (PSTN) calling for one of your numbers and configures how inbound calls are handled.  Inbound calls route to `forwardTo`: your own AI voice agent (Vapi/Retell), a phone, or a SIP endpoint. A number can also be voice-enabled with no forward (outbound-only).  Optional extras: voicemail, business-hours windows, an IVR menu, a caller blocklist, recording, and transcription.  ### Updating settings  Idempotent, and doubles as the settings update: only fields present in the body are written.  - Omitting `forwardTo` preserves the current destination. - Sending an empty string clears it.
+Turns on regular phone (PSTN) calling for one of your numbers and configures how inbound calls are handled.  Inbound calls route to `forwardTo`: your own AI voice agent (Vapi/Retell), a phone, or a SIP endpoint. A number can also be voice-enabled with no forward (outbound-only).  Optional extras: voicemail, business-hours windows, an IVR menu, a caller blocklist, recording, and transcription.  ### Updating settings  Idempotent, and doubles as the settings update: only fields present in the body are written.  - Omitting `forwardTo` preserves the current destination. - Sending an empty string clears it. - For `sip:` forwards that require digest authentication, pass `sipAuthUsername` and `sipAuthPassword` as separate fields (never inline in `forwardTo`). `sipAuthPassword` is stored encrypted and never returned; `sipAuthPasswordConfigured` indicates whether one is set. Omitting either preserves it; `null` or `\"\"` clears it.
 
 ### Example
 
