@@ -60,7 +60,7 @@ activateCreatorCampaign($campaign_id): \Zernio\Model\CreateCreatorCampaign201Res
 
 Activate creator campaign
 
-Moves a `draft` or `paused` campaign to `active`, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On `per_post` and `retainer` campaigns the budget must cover at least one payout (`perApprovedPostCents` or `amountCents`), otherwise 409.
+Moves a `draft` or `paused` campaign to `active`, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On `per_post` and `retainer` campaigns the budget must cover at least one payout (`perApprovedPostCents`, or the first `viewBonuses` tier when `perApprovedPostCents` is `0`, or `amountCents`), otherwise 409.
 
 ### Example
 
@@ -312,7 +312,7 @@ approveCampaignSubmission($campaign_id, $submission_id, $idempotency_key): \Zern
 
 Approve campaign submission
 
-Approves a `tracking` or `pending_review` submission of an active campaign and fires `campaign_submission.approved`.  The Zernio dashboard offers Approve only on `pending_review` (a post that needs a decision) and waits for `tracking` posts to get there. The API accepts `tracking` so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign's `holdDays`. - Later earnings post straight to owed. - A per-post campaign pays `perApprovedPostCents` here.  ### Errors  - 409: the submission is in any other state. - 409 (`invalid_resource_state`, \"This post is already approved in another campaign of yours.\"): the same post was approved in another of your campaigns, so one post never earns twice.
+Approves a `tracking` or `pending_review` submission of an active campaign and fires `campaign_submission.approved`.  The Zernio dashboard offers Approve only on `pending_review` (a post that needs a decision) and waits for `tracking` posts to get there. The API accepts `tracking` so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign's `holdDays`. - Later earnings post straight to owed. - A per-post campaign pays `perApprovedPostCents` here when above zero.  ### Errors  - 409: the submission is in any other state. - 409 (`invalid_resource_state`, \"This post is already approved in another campaign of yours.\"): the same post was approved in another of your campaigns, so one post never earns twice.
 
 ### Example
 
@@ -688,7 +688,7 @@ createCreatorCampaign($create_creator_campaign_request, $idempotency_key): \Zern
 
 Create creator campaign
 
-Creates a campaign in `draft`. Creators are paid for verified performance of the posts they submit: Zernio tracks each post through a tracking window, scores its authenticity and records every earning in a ledger. Activate the campaign to start accepting submissions.  On `per_post` and `retainer` economics a budget above zero must cover at least one payout (`perApprovedPostCents` or `amountCents`), otherwise 400 `invalid_field_value`.  Creator campaigns run on usage-based billing; a workspace not on it gets 403 `feature_not_available`. `profileId` must be a profile this key can reach, otherwise 404.
+Creates a campaign in `draft`. Creators are paid for verified performance of the posts they submit: Zernio tracks each post through a tracking window, scores its authenticity and records every earning in a ledger. Activate the campaign to start accepting submissions.  On `per_post` and `retainer` economics a budget above zero must cover at least one payout (`perApprovedPostCents`, or the first `viewBonuses` tier when `perApprovedPostCents` is `0`, or `amountCents`), otherwise 400 `invalid_field_value`.  Creator campaigns run on usage-based billing; a workspace not on it gets 403 `feature_not_available`. `profileId` must be a profile this key can reach, otherwise 404.
 
 ### Example
 
