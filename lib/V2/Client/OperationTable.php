@@ -473,7 +473,7 @@ final class OperationTable
         ['operationId' => 'addAudienceUsers', 'method' => 'POST', 'path' => '/audiences/{audienceId}/users', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'removeAudienceUsers', 'method' => 'DELETE', 'path' => '/audiences/{audienceId}/users', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAdChanges', 'method' => 'GET', 'path' => '/ads/changes', 'idempotencyRequired' => false, 'cursor' => 'query'],
-        ['operationId' => 'createAdChangeConfirmations', 'method' => 'POST', 'path' => '/ads/changes/confirmations', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'createAdChangeConfirmations', 'method' => 'POST', 'path' => '/ads/changes/confirmations', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getAdChange', 'method' => 'GET', 'path' => '/ads/changes/{changeId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateAdChange', 'method' => 'PATCH', 'path' => '/ads/changes/{changeId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteAdChange', 'method' => 'DELETE', 'path' => '/ads/changes/{changeId}', 'idempotencyRequired' => false, 'cursor' => null],
