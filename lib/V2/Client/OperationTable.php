@@ -1145,6 +1145,7 @@ final class OperationTable
         ['operationId' => 'createPostPin', 'method' => 'POST', 'path' => '/posts/{postId}/pin', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deletePostPin', 'method' => 'DELETE', 'path' => '/posts/{postId}/pin', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updatePostCommentSettings', 'method' => 'PATCH', 'path' => '/posts/{postId}/comment-settings', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getPostPoll', 'method' => 'GET', 'path' => '/posts/{postId}/poll', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createPostReview', 'method' => 'POST', 'path' => '/posts/{postId}/reviews', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createPostRetry', 'method' => 'POST', 'path' => '/posts/{postId}/retries', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createPostPlatformDeletion', 'method' => 'POST', 'path' => '/posts/{postId}/platform-deletions', 'idempotencyRequired' => true, 'cursor' => null],

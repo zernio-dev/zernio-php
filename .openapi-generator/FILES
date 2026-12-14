@@ -2531,6 +2531,7 @@ docs/Model/InstagramMentionedMedia.md
 docs/Model/InstagramPlatformData.md
 docs/Model/InstagramPlatformDataAudioConfiguration.md
 docs/Model/InstagramPlatformDataDroppedCollaboratorsInner.md
+docs/Model/InstagramPlatformDataPoll.md
 docs/Model/InstagramPlatformDataTrialParams.md
 docs/Model/InstagramPlatformDataUserTagsInner.md
 docs/Model/InstagramTaggedMedia.md
@@ -7221,6 +7222,7 @@ lib/Model/InstagramMentionedMedia.php
 lib/Model/InstagramPlatformData.php
 lib/Model/InstagramPlatformDataAudioConfiguration.php
 lib/Model/InstagramPlatformDataDroppedCollaboratorsInner.php
+lib/Model/InstagramPlatformDataPoll.php
 lib/Model/InstagramPlatformDataTrialParams.php
 lib/Model/InstagramPlatformDataUserTagsInner.php
 lib/Model/InstagramTaggedMedia.php
@@ -9381,3 +9383,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/InstagramPlatformDataPollTest.php
