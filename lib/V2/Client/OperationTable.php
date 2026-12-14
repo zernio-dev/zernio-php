@@ -1133,7 +1133,6 @@ final class OperationTable
         ['operationId' => 'deleteWorkspace', 'method' => 'DELETE', 'path' => '/workspaces/{workspaceId}', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getWorkspaceInboxSync', 'method' => 'GET', 'path' => '/workspaces/{workspaceId}/inbox-sync', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateWorkspaceInboxSync', 'method' => 'PATCH', 'path' => '/workspaces/{workspaceId}/inbox-sync', 'idempotencyRequired' => false, 'cursor' => null],
-        ['operationId' => 'createWorkspaceApiKey', 'method' => 'POST', 'path' => '/workspaces/{workspaceId}/api-keys', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listPosts', 'method' => 'GET', 'path' => '/posts', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createPost', 'method' => 'POST', 'path' => '/posts', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'validatePost', 'method' => 'POST', 'path' => '/posts/validations', 'idempotencyRequired' => false, 'cursor' => null],
