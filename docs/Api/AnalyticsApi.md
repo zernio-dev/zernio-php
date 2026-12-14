@@ -2909,7 +2909,7 @@ listExternalPosts($account_id, $limit, $page): \Zernio\Model\ListExternalPosts20
 
 List an account's synced posts
 
-Lists the posts Zernio synced from one connected account, newest first, with each post's platform ids. Deleted posts are left out. About the last 12 months are kept per account.  Use `platformPostId` wherever an endpoint asks for the platform's post id, such as `platformPostId` on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.  A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand.
+Lists the posts Zernio synced from one connected account, newest first, with each post's platform ids. Deleted posts are left out. About the last 12 months are kept per account.  Returned `_id` values are external-post record IDs (accepted by `GET /v1/analytics?postId=`, not by `GET /v1/posts/{postId}`, which returns `404` `post_not_found`). Use `POST /v1/posts/sync-external` to confirm or import a single post by `postId` or `url`.  Use `platformPostId` wherever an endpoint asks for the platform's post id, such as `platformPostId` on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.  A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand.
 
 ### Example
 
