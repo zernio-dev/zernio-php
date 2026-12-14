@@ -531,6 +531,7 @@ final class OperationTable
         ['operationId' => 'getInsightsMetrics', 'method' => 'GET', 'path' => '/metrics/insights', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getInboxMetrics', 'method' => 'GET', 'path' => '/metrics/inbox', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'queryGoogleAnalytics', 'method' => 'POST', 'path' => '/metrics/platform-queries/google-analytics', 'idempotencyRequired' => false, 'cursor' => 'body'],
+        ['operationId' => 'querySearchConsole', 'method' => 'POST', 'path' => '/metrics/platform-queries/google-search-console', 'idempotencyRequired' => false, 'cursor' => 'body'],
         ['operationId' => 'getGoogleAnalyticsMetadata', 'method' => 'GET', 'path' => '/metrics/platform-queries/google-analytics/metadata', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listSearchConsoleSitemaps', 'method' => 'GET', 'path' => '/metrics/platform-queries/google-search-console/sitemaps', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createSearchConsoleUrlInspection', 'method' => 'POST', 'path' => '/metrics/platform-queries/google-search-console/url-inspections', 'idempotencyRequired' => false, 'cursor' => null],

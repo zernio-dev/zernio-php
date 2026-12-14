@@ -153,6 +153,8 @@ docs/Model/AdFunnelCounts.md
 docs/Model/AdIssues.md
 docs/Model/AdIssuesIssuesInfoInner.md
 docs/Model/AdKeyword.md
+docs/Model/AdKeywordListItem.md
+docs/Model/AdKeywordListItemAllOfMetrics.md
 docs/Model/AdKeywordMetrics.md
 docs/Model/AdKeywordQuality.md
 docs/Model/AdLead.md
@@ -4844,6 +4846,8 @@ lib/Model/AdFunnelCounts.php
 lib/Model/AdIssues.php
 lib/Model/AdIssuesIssuesInfoInner.php
 lib/Model/AdKeyword.php
+lib/Model/AdKeywordListItem.php
+lib/Model/AdKeywordListItemAllOfMetrics.php
 lib/Model/AdKeywordMetrics.php
 lib/Model/AdKeywordQuality.php
 lib/Model/AdLead.php
@@ -9383,3 +9387,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/AdKeywordListItemAllOfMetricsTest.php
+test/Model/AdKeywordListItemTest.php

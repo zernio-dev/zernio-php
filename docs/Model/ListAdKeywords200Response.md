@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**keywords** | [**\Zernio\Model\AdKeyword[]**](AdKeyword.md) |  | [optional]
+**keywords** | [**\Zernio\Model\AdKeywordListItem[]**](AdKeywordListItem.md) |  | [optional]
 **pagination** | [**\Zernio\Model\Pagination**](Pagination.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
