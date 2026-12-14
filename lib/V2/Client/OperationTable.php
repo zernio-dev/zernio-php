@@ -302,6 +302,7 @@ final class OperationTable
         ['operationId' => 'getAdAccountIosFourteenCampaignLimits', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/ios-fourteen-campaign-limits', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createAdAccountPreview', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/previews', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAccountInstagramPosts', 'method' => 'GET', 'path' => '/accounts/{accountId}/instagram-posts', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'getAdAccountPartnershipContent', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/partnership-ads/content', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createPartnershipAdCode', 'method' => 'POST', 'path' => '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'deletePartnershipAdCode', 'method' => 'DELETE', 'path' => '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listPostBoostAccess', 'method' => 'GET', 'path' => '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access', 'idempotencyRequired' => false, 'cursor' => null],
