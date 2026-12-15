@@ -380,6 +380,7 @@ docs/Model/AppLovinAdsPlatformDataTracking.md
 docs/Model/AppealSmsRegistration200Response.md
 docs/Model/AppealSmsRegistrationRequest.md
 docs/Model/AppleAdsCampaignPlatformData.md
+docs/Model/AppleAdsInvoiceDetail.md
 docs/Model/AppleAdsPlatformData.md
 docs/Model/ApplyGoogleRecommendations200Response.md
 docs/Model/ApplyGoogleRecommendationsRequest.md
@@ -5073,6 +5074,7 @@ lib/Model/AppLovinAdsPlatformDataTracking.php
 lib/Model/AppealSmsRegistration200Response.php
 lib/Model/AppealSmsRegistrationRequest.php
 lib/Model/AppleAdsCampaignPlatformData.php
+lib/Model/AppleAdsInvoiceDetail.php
 lib/Model/AppleAdsPlatformData.php
 lib/Model/ApplyGoogleRecommendations200Response.php
 lib/Model/ApplyGoogleRecommendationsRequest.php
@@ -9387,3 +9389,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/AppleAdsInvoiceDetailTest.php
