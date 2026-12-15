@@ -423,6 +423,8 @@ final class OperationTable
         ['operationId' => 'getAdAccountBilling', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/billing', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createAdAccountBillingSetup', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/billing-setups', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'validateAdAccountAd', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/ads/validations', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'createAdAccountCreativeTest', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/creative-tests', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'getAdAccountCreativeTest', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/creative-tests/{testId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createAdAccountBoost', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/boosts', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'validateAdAccountBoost', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/boosts/validations', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createAdAccountMessagingAd', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/messaging-ads', 'idempotencyRequired' => true, 'cursor' => null],
