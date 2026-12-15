@@ -1047,6 +1047,7 @@ final class OperationTable
         ['operationId' => 'cancelBalanceTopUp', 'method' => 'POST', 'path' => '/balance/top-ups/{topupId}/cancel', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getBalanceTopUpInvoice', 'method' => 'GET', 'path' => '/balance/top-ups/{topupId}/invoice', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getBalanceTopUpReceipt', 'method' => 'GET', 'path' => '/balance/top-ups/{topupId}/receipt', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'downloadBalanceTopUpReceipt', 'method' => 'GET', 'path' => '/balance/top-ups/{topupId}/receipt/pdf', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getBalanceAutoRecharge', 'method' => 'GET', 'path' => '/balance/auto-recharge', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateBalanceAutoRecharge', 'method' => 'PATCH', 'path' => '/balance/auto-recharge', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createCreatorPortalLinkRecovery', 'method' => 'POST', 'path' => '/creator-portal/link-recoveries', 'idempotencyRequired' => true, 'cursor' => null],
