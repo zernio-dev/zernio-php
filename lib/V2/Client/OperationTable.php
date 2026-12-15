@@ -1096,6 +1096,8 @@ final class OperationTable
         ['operationId' => 'listTeamJoinRequests', 'method' => 'GET', 'path' => '/team/join-requests', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'approveTeamJoinRequest', 'method' => 'POST', 'path' => '/team/join-requests/{requestId}/approve', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'declineTeamJoinRequest', 'method' => 'POST', 'path' => '/team/join-requests/{requestId}/decline', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'getContentRetention', 'method' => 'GET', 'path' => '/content-retention', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'updateContentRetention', 'method' => 'PATCH', 'path' => '/content-retention', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listApiKeys', 'method' => 'GET', 'path' => '/api-keys', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createApiKey', 'method' => 'POST', 'path' => '/api-keys', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getApiKey', 'method' => 'GET', 'path' => '/api-keys/{keyId}', 'idempotencyRequired' => false, 'cursor' => null],
