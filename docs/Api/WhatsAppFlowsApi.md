@@ -236,7 +236,7 @@ $apiInstance = new Zernio\Api\WhatsAppFlowsApi(
 );
 $flow_id = 'flow_id_example'; // string | Flow ID
 $account_id = 'account_id_example'; // string | WhatsApp account ID
-$fields = 'fields_example'; // string | Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri)
+$fields = 'fields_example'; // string | Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400.
 
 try {
     $result = $apiInstance->getWhatsAppFlow($flow_id, $account_id, $fields);
@@ -252,7 +252,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **flow_id** | **string**| Flow ID | |
 | **account_id** | **string**| WhatsApp account ID | |
-| **fields** | **string**| Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri) | [optional] |
+| **fields** | **string**| Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400. | [optional] |
 
 ### Return type
 
