@@ -76,6 +76,7 @@ final class OperationTable
         ['operationId' => 'getWhatsAppSdkConfig', 'method' => 'GET', 'path' => '/connections/whatsapp/sdk-config', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getWeChatIpAllowlist', 'method' => 'GET', 'path' => '/connections/wechat/ip-allowlist', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getConnection', 'method' => 'GET', 'path' => '/connections/{connectionId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listConnectionOptions', 'method' => 'GET', 'path' => '/connections/{connectionId}/options', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'completeConnection', 'method' => 'POST', 'path' => '/connections/{connectionId}/complete', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createConnectionCode', 'method' => 'POST', 'path' => '/connections/{connectionId}/code', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAccounts', 'method' => 'GET', 'path' => '/accounts', 'idempotencyRequired' => false, 'cursor' => 'query'],
