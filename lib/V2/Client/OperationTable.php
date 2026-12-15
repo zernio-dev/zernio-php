@@ -822,6 +822,7 @@ final class OperationTable
         ['operationId' => 'listMentions', 'method' => 'GET', 'path' => '/mentions', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'syncMentions', 'method' => 'POST', 'path' => '/mentions/syncs', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createMentionReply', 'method' => 'POST', 'path' => '/mentions/{mentionId}/replies', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'createMediaMentionReply', 'method' => 'POST', 'path' => '/mentions/replies', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'listReviews', 'method' => 'GET', 'path' => '/reviews', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getReview', 'method' => 'GET', 'path' => '/reviews/{reviewId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createReviewReply', 'method' => 'POST', 'path' => '/reviews/{reviewId}/replies', 'idempotencyRequired' => false, 'cursor' => null],
