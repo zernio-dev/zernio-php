@@ -132,6 +132,7 @@ final class OperationTable
         ['operationId' => 'getPublishingLimits', 'method' => 'GET', 'path' => '/accounts/{accountId}/publishing-limits', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getAccountDailyPostUsage', 'method' => 'GET', 'path' => '/accounts/{accountId}/daily-post-usage', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getProfileLookup', 'method' => 'GET', 'path' => '/accounts/{accountId}/profile-lookups', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'getOrganizationLookup', 'method' => 'GET', 'path' => '/accounts/{accountId}/organization-lookups', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listSounds', 'method' => 'GET', 'path' => '/accounts/{accountId}/sounds', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getSound', 'method' => 'GET', 'path' => '/accounts/{accountId}/sounds/{soundId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'searchPlaces', 'method' => 'GET', 'path' => '/accounts/{accountId}/places', 'idempotencyRequired' => false, 'cursor' => null],
