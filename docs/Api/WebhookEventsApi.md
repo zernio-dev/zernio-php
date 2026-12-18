@@ -81,7 +81,9 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**onCampaignSubmissionReceived()**](WebhookEventsApi.md#onCampaignSubmissionReceived) | **POST** /campaign_submission.received | Campaign submission received event |
 | [**onCampaignSubmissionRejected()**](WebhookEventsApi.md#onCampaignSubmissionRejected) | **POST** /campaign_submission.rejected | Campaign submission rejected event |
 | [**onCampaignUpdated()**](WebhookEventsApi.md#onCampaignUpdated) | **POST** /campaign.updated | Campaign updated event |
+| [**onCommentDeleted()**](WebhookEventsApi.md#onCommentDeleted) | **POST** /comment.deleted | Comment deleted event |
 | [**onCommentReceived()**](WebhookEventsApi.md#onCommentReceived) | **POST** /comment.received | Comment received event |
+| [**onCommentUpdated()**](WebhookEventsApi.md#onCommentUpdated) | **POST** /comment.updated | Comment updated event |
 | [**onCommerceOrderCreated()**](WebhookEventsApi.md#onCommerceOrderCreated) | **POST** /commerce.order.created | Commerce order created event |
 | [**onCommerceOrderRefunded()**](WebhookEventsApi.md#onCommerceOrderRefunded) | **POST** /commerce.order.refunded | Commerce order refunded event |
 | [**onCommerceOrderUpdated()**](WebhookEventsApi.md#onCommerceOrderUpdated) | **POST** /commerce.order.updated | Commerce order updated event |
@@ -4616,6 +4618,65 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `onCommentDeleted()`
+
+```php
+onCommentDeleted($webhook_payload_comment_deleted)
+```
+
+Comment deleted event
+
+A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. `comment` identifies the comment and its post; it carries no text or author.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_comment_deleted = {"id":"00000000-0000-4000-8000-000000000000","event":"comment.deleted","timestamp":"2026-01-15T10:00:00Z","comment":{"id":"17800000000000001","postId":"507f1f77bcf86cd799439013","platformPostId":"17900000000000001","platform":"facebook"},"post":{"id":"507f1f77bcf86cd799439013","platformPostId":"17900000000000001","content":"Our spring collection is live!","imageUrl":null,"permalink":"https://www.instagram.com/p/SAMPLE123/"},"account":{"id":"507f1f77bcf86cd799439011","accountId":"507f1f77bcf86cd799439011","platform":"facebook","username":"sample_brand"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadCommentDeleted
+
+try {
+    $apiInstance->onCommentDeleted($webhook_payload_comment_deleted);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onCommentDeleted: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_comment_deleted** | [**\Zernio\Model\WebhookPayloadCommentDeleted**](../Model/WebhookPayloadCommentDeleted.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `onCommentReceived()`
 
 ```php
@@ -4657,6 +4718,65 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **webhook_payload_comment** | [**\Zernio\Model\WebhookPayloadComment**](../Model/WebhookPayloadComment.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onCommentUpdated()`
+
+```php
+onCommentUpdated($webhook_payload_comment_updated)
+```
+
+Comment updated event
+
+A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Instagram, YouTube, Threads and LinkedIn send no such signal.  ### Payload notes  `comment` has the shape of a `comment.received` comment, as the comment is after the change, plus `change` (`edited`, `hidden` or `unhidden`) and `isHidden`. After an edit `comment.text` is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_comment_updated = {"id":"00000000-0000-4000-8000-000000000000","event":"comment.updated","timestamp":"2026-01-15T10:00:00Z","comment":{"id":"17800000000000001","postId":"507f1f77bcf86cd799439013","platformPostId":"17900000000000001","platform":"facebook","text":"Love this! Edited.","author":{"id":"17841400000000001","username":"sample_customer","isOwnAccount":false},"createdAt":"2026-01-15T10:00:00.000Z","isReply":false,"parentCommentId":null,"change":"edited","isHidden":false},"post":{"id":"507f1f77bcf86cd799439013","platformPostId":"17900000000000001","content":"Our spring collection is live!","imageUrl":null,"permalink":"https://www.instagram.com/p/SAMPLE123/"},"account":{"id":"507f1f77bcf86cd799439011","accountId":"507f1f77bcf86cd799439011","platform":"facebook","username":"sample_brand"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadCommentUpdated
+
+try {
+    $apiInstance->onCommentUpdated($webhook_payload_comment_updated);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onCommentUpdated: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_comment_updated** | [**\Zernio\Model\WebhookPayloadCommentUpdated**](../Model/WebhookPayloadCommentUpdated.md)|  | |
 
 ### Return type
 

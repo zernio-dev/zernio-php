@@ -4458,7 +4458,12 @@ docs/Model/WebhookPayloadCommentComment.md
 docs/Model/WebhookPayloadCommentCommentAd.md
 docs/Model/WebhookPayloadCommentCommentAuthor.md
 docs/Model/WebhookPayloadCommentCommentAuthorInstagramProfile.md
+docs/Model/WebhookPayloadCommentDeleted.md
+docs/Model/WebhookPayloadCommentDeletedComment.md
 docs/Model/WebhookPayloadCommentPost.md
+docs/Model/WebhookPayloadCommentUpdated.md
+docs/Model/WebhookPayloadCommentUpdatedComment.md
+docs/Model/WebhookPayloadCommentUpdatedCommentAuthor.md
 docs/Model/WebhookPayloadCommerceOrder.md
 docs/Model/WebhookPayloadCommerceOrderResource.md
 docs/Model/WebhookPayloadCommerceProduct.md
@@ -9153,7 +9158,12 @@ lib/Model/WebhookPayloadCommentComment.php
 lib/Model/WebhookPayloadCommentCommentAd.php
 lib/Model/WebhookPayloadCommentCommentAuthor.php
 lib/Model/WebhookPayloadCommentCommentAuthorInstagramProfile.php
+lib/Model/WebhookPayloadCommentDeleted.php
+lib/Model/WebhookPayloadCommentDeletedComment.php
 lib/Model/WebhookPayloadCommentPost.php
+lib/Model/WebhookPayloadCommentUpdated.php
+lib/Model/WebhookPayloadCommentUpdatedComment.php
+lib/Model/WebhookPayloadCommentUpdatedCommentAuthor.php
 lib/Model/WebhookPayloadCommerceOrder.php
 lib/Model/WebhookPayloadCommerceOrderResource.php
 lib/Model/WebhookPayloadCommerceProduct.php
@@ -9389,3 +9399,8 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/WebhookPayloadCommentDeletedCommentTest.php
+test/Model/WebhookPayloadCommentDeletedTest.php
+test/Model/WebhookPayloadCommentUpdatedCommentAuthorTest.php
+test/Model/WebhookPayloadCommentUpdatedCommentTest.php
+test/Model/WebhookPayloadCommentUpdatedTest.php
