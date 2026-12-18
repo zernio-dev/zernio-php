@@ -313,6 +313,7 @@ final class OperationTable
         ['operationId' => 'listPartnershipContent', 'method' => 'GET', 'path' => '/accounts/{accountId}/partnership-content', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createPartnershipAdCode', 'method' => 'POST', 'path' => '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'deletePartnershipAdCode', 'method' => 'DELETE', 'path' => '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'createTikTokSparkCode', 'method' => 'POST', 'path' => '/accounts/{accountId}/tiktok-posts/{platformPostId}/spark-code', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'listPostBoostAccess', 'method' => 'GET', 'path' => '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'allowPostBoost', 'method' => 'PATCH', 'path' => '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access/{brandUsername}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'removePostBoostAccess', 'method' => 'DELETE', 'path' => '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access/{brandUsername}', 'idempotencyRequired' => false, 'cursor' => null],
