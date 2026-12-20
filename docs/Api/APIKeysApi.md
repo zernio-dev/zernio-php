@@ -75,12 +75,12 @@ try {
 ## `deleteApiKey()`
 
 ```php
-deleteApiKey($key_id): \Zernio\Model\DeleteAccountGroup200Response
+deleteApiKey($key_id, $revoke_only): \Zernio\Model\DeleteApiKey200Response
 ```
 
 Delete key
 
-Permanently revokes and deletes an API key. The team owner can revoke any team member's key; a non-owner member can only revoke their own.
+Permanently deletes an API key (active or already revoked). Deleting an active key revokes it immediately before removing it. Pass `revokeOnly=true` to revoke an active key while keeping its revocation record.  The team owner can delete any team member's key; a non-owner member can only delete their own. Keys outside the caller's team return 404.
 
 ### Example
 
@@ -100,9 +100,10 @@ $apiInstance = new Zernio\Api\APIKeysApi(
     $config
 );
 $key_id = 'key_id_example'; // string
+$revoke_only = false; // bool | When true, revokes an active key and keeps its revocation record instead of deleting the key permanently.
 
 try {
-    $result = $apiInstance->deleteApiKey($key_id);
+    $result = $apiInstance->deleteApiKey($key_id, $revoke_only);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling APIKeysApi->deleteApiKey: ', $e->getMessage(), PHP_EOL;
@@ -114,10 +115,11 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **key_id** | **string**|  | |
+| **revoke_only** | **bool**| When true, revokes an active key and keeps its revocation record instead of deleting the key permanently. | [optional] [default to false] |
 
 ### Return type
 
-[**\Zernio\Model\DeleteAccountGroup200Response**](../Model/DeleteAccountGroup200Response.md)
+[**\Zernio\Model\DeleteApiKey200Response**](../Model/DeleteApiKey200Response.md)
 
 ### Authorization
 
@@ -135,12 +137,12 @@ try {
 ## `listApiKeys()`
 
 ```php
-listApiKeys(): \Zernio\Model\ListApiKeys200Response
+listApiKeys($status, $include_revoked): \Zernio\Model\ListApiKeys200Response
 ```
 
 List keys
 
-Returns API keys with a preview only, not the full key value. For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field.
+Returns API keys with a preview only, not the full key value. By default revoked keys are omitted; pass `includeRevoked=true`, `status=revoked`, or `status=all` to include them.  For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field.
 
 ### Example
 
@@ -159,9 +161,11 @@ $apiInstance = new Zernio\Api\APIKeysApi(
     new GuzzleHttp\Client(),
     $config
 );
+$status = 'status_example'; // string | Filter keys by status. When omitted, returns all non-revoked keys unless includeRevoked is true. Takes precedence over includeRevoked.
+$include_revoked = false; // bool | When true, includes revoked keys alongside active keys. Ignored when status is set.
 
 try {
-    $result = $apiInstance->listApiKeys();
+    $result = $apiInstance->listApiKeys($status, $include_revoked);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling APIKeysApi->listApiKeys: ', $e->getMessage(), PHP_EOL;
@@ -170,7 +174,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **status** | **string**| Filter keys by status. When omitted, returns all non-revoked keys unless includeRevoked is true. Takes precedence over includeRevoked. | [optional] |
+| **include_revoked** | **bool**| When true, includes revoked keys alongside active keys. Ignored when status is set. | [optional] [default to false] |
 
 ### Return type
 

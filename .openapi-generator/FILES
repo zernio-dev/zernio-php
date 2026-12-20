@@ -372,6 +372,7 @@ docs/Model/ApiKeyCreatedBy.md
 docs/Model/ApiKeyProfileIdsInner.md
 docs/Model/ApiKeyRateLimitError.md
 docs/Model/ApiKeyRateLimitErrorDetails.md
+docs/Model/ApiKeyRevokedBy.md
 docs/Model/AppLovinAdsPlatformData.md
 docs/Model/AppLovinAdsPlatformDataAssetsInner.md
 docs/Model/AppLovinAdsPlatformDataAssetsInnerOneOf.md
@@ -1481,6 +1482,7 @@ docs/Model/DeleteAdNegativeKeywordList200Response.md
 docs/Model/DeleteAdSet200Response.md
 docs/Model/DeleteAdVideo200Response.md
 docs/Model/DeleteAiProviderKey200Response.md
+docs/Model/DeleteApiKey200Response.md
 docs/Model/DeleteAutomationTemplate200Response.md
 docs/Model/DeleteBrandedCallingEnterprise200Response.md
 docs/Model/DeleteCommerceCatalogSync200Response.md
@@ -5071,6 +5073,7 @@ lib/Model/ApiKeyCreatedBy.php
 lib/Model/ApiKeyProfileIdsInner.php
 lib/Model/ApiKeyRateLimitError.php
 lib/Model/ApiKeyRateLimitErrorDetails.php
+lib/Model/ApiKeyRevokedBy.php
 lib/Model/AppLovinAdsPlatformData.php
 lib/Model/AppLovinAdsPlatformDataAssetsInner.php
 lib/Model/AppLovinAdsPlatformDataAssetsInnerOneOf.php
@@ -6180,6 +6183,7 @@ lib/Model/DeleteAdNegativeKeywordList200Response.php
 lib/Model/DeleteAdSet200Response.php
 lib/Model/DeleteAdVideo200Response.php
 lib/Model/DeleteAiProviderKey200Response.php
+lib/Model/DeleteApiKey200Response.php
 lib/Model/DeleteAutomationTemplate200Response.php
 lib/Model/DeleteBrandedCallingEnterprise200Response.php
 lib/Model/DeleteCommerceCatalogSync200Response.php
@@ -9399,3 +9403,5 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ApiKeyRevokedByTest.php
+test/Model/DeleteApiKey200ResponseTest.php
