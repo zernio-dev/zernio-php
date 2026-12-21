@@ -4626,7 +4626,7 @@ onCommentDeleted($webhook_payload_comment_deleted)
 
 Comment deleted event
 
-A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. `comment` identifies the comment and its post; it carries no text or author.
+A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. Instagram and YouTube send it only when the delete is made through Zernio; a delete made in the Instagram or YouTube app is not detected. `comment` identifies the comment and its post; it carries no text or author.
 
 ### Example
 
@@ -4744,7 +4744,7 @@ onCommentUpdated($webhook_payload_comment_updated)
 
 Comment updated event
 
-A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Instagram, YouTube, Threads and LinkedIn send no such signal.  ### Payload notes  `comment` has the shape of a `comment.received` comment, as the comment is after the change, plus `change` (`edited`, `hidden` or `unhidden`) and `isHidden`. After an edit `comment.text` is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event.
+A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Threads and LinkedIn send no such signal.  Instagram and YouTube send hides and unhides only when they are made through Zernio (API, dashboard, comment automations); changes made in the Instagram or YouTube app are not detected. A YouTube moderation of `rejected` or `heldForReview` reads as hidden, and `published` as unhidden.  ### Payload notes  `comment` has the shape of a `comment.received` comment, as the comment is after the change, plus `change` (`edited`, `hidden` or `unhidden`) and `isHidden`. After an edit `comment.text` is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event.
 
 ### Example
 
