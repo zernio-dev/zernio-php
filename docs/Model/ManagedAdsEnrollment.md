@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 **applying_for** | **string** | &#x60;own&#x60;: the applicant&#39;s own business; &#x60;client&#x60;: an agency or freelancer applying for a client&#39;s business. Null on applications made before it was asked. | [optional]
 **client_note** | **string** | With &#x60;applyingFor: client&#x60;: how the applicant works with that client. | [optional]
 **info_request** | [**\Zernio\Model\ManagedAdsEnrollmentInfoRequest**](ManagedAdsEnrollmentInfoRequest.md) |  | [optional]
-**fee_bps** | **int** | The Zernio fee on media spend the applicant accepted, in basis points (500 &#x3D; 5%). |
+**fee_bps** | **int** | The Zernio fee on media spend the applicant accepted, in basis points. Current managed ad spend has no platform fee. |
 **fee_accepted_at** | **\DateTime** |  |
 **decision_reason** | **string** | Why the application was rejected. Null otherwise. |
 **decided_at** | **\DateTime** |  |
