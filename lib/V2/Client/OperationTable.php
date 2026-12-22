@@ -360,6 +360,7 @@ final class OperationTable
         ['operationId' => 'createManagedAdReviewRecheck', 'method' => 'POST', 'path' => '/ads/managed-reviews/{adId}/rechecks', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createManagedAdReviewDispute', 'method' => 'POST', 'path' => '/ads/managed-reviews/{adId}/disputes', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createManagedAdAccountPageCheck', 'method' => 'POST', 'path' => '/ads/managed-accounts/{managedAdAccountId}/page/checks', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'refreshManagedAdAccountPageInstagram', 'method' => 'POST', 'path' => '/ads/managed-accounts/{managedAdAccountId}/page/instagram-refreshes', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createManagedAdAccountPagePortfolio', 'method' => 'POST', 'path' => '/ads/managed-accounts/{managedAdAccountId}/page/portfolios', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createManagedAdAccountMerchantCenterCheck', 'method' => 'POST', 'path' => '/ads/managed-accounts/{managedAdAccountId}/merchant-center/checks', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createManagedAdAccountConversionLink', 'method' => 'POST', 'path' => '/ads/managed-accounts/{managedAdAccountId}/conversion-links', 'idempotencyRequired' => false, 'cursor' => null],

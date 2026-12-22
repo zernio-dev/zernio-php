@@ -36,6 +36,7 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**onAutomationAlertOpened()**](WebhookEventsApi.md#onAutomationAlertOpened) | **POST** /automation.alert.opened | Automation alert opened event |
 | [**onAutomationAlertResolved()**](WebhookEventsApi.md#onAutomationAlertResolved) | **POST** /automation.alert.resolved | Automation alert resolved event |
 | [**onAutomationCheckCompleted()**](WebhookEventsApi.md#onAutomationCheckCompleted) | **POST** /automation.check.completed | Automation check completed event |
+| [**onBalanceAutoRechargeFailed()**](WebhookEventsApi.md#onBalanceAutoRechargeFailed) | **POST** /balance.auto_recharge.failed | Auto top-up failed event |
 | [**onBalanceCharged()**](WebhookEventsApi.md#onBalanceCharged) | **POST** /balance.charged | Balance charged event |
 | [**onBalanceEmpty()**](WebhookEventsApi.md#onBalanceEmpty) | **POST** /balance.empty | Balance empty event |
 | [**onBalanceLow()**](WebhookEventsApi.md#onBalanceLow) | **POST** /balance.low | Balance low event |
@@ -1945,6 +1946,65 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **webhook_payload_automation_check_completed** | [**\Zernio\Model\WebhookPayloadAutomationCheckCompleted**](../Model/WebhookPayloadAutomationCheckCompleted.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onBalanceAutoRechargeFailed()`
+
+```php
+onBalanceAutoRechargeFailed($webhook_payload_balance_auto_recharge_failed)
+```
+
+Auto top-up failed event
+
+Balance billing only. An automatic top-up card charge failed.  ### When it fires  Once per failed auto top-up attempt. For soft declines (insufficient funds, velocity limits, `do_not_honor`, generic declines, transient issuer errors), Zernio retries with backoff (1 hour, 6 hours, 24 hours) and sends this event with `autoRecharge.disabled: false` and `autoRecharge.nextRetryAt` set.  When retries are exhausted, or on a hard decline, 3D Secure challenge, or missing card, it fires with `autoRecharge.disabled: true` and `autoRecharge.nextRetryAt: null`.  ### Who receives it  The billing owner's endpoints, like `balance.low`. Restricted keys need the `money` resource group.  ### How to act  Update the saved payment method or add funds at `fundingUrl` before auto top-up disables or the balance runs out.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_balance_auto_recharge_failed = {"id":"00000000-0000-4000-8000-000000000000","event":"balance.auto_recharge.failed","timestamp":"2026-01-15T10:00:00Z","autoRecharge":{"attempt":1,"failureKind":"declined","declineCode":"do_not_honor","reason":"Your card was declined.","retryCount":1,"nextRetryAt":"2026-01-15T10:00:00.000Z","disabled":false},"balance":{"spendableCents":350},"fundingUrl":"https://zernio.com/dashboard/billing?funding=1"}; // \Zernio\Model\WebhookPayloadBalanceAutoRechargeFailed
+
+try {
+    $apiInstance->onBalanceAutoRechargeFailed($webhook_payload_balance_auto_recharge_failed);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onBalanceAutoRechargeFailed: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_balance_auto_recharge_failed** | [**\Zernio\Model\WebhookPayloadBalanceAutoRechargeFailed**](../Model/WebhookPayloadBalanceAutoRechargeFailed.md)|  | |
 
 ### Return type
 

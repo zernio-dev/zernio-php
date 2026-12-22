@@ -4394,6 +4394,9 @@ docs/Model/WebhookPayloadAutomationAlert.md
 docs/Model/WebhookPayloadAutomationAlertAlert.md
 docs/Model/WebhookPayloadAutomationCheckCompleted.md
 docs/Model/WebhookPayloadAutomationCheckCompletedCheck.md
+docs/Model/WebhookPayloadBalanceAutoRechargeFailed.md
+docs/Model/WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.md
+docs/Model/WebhookPayloadBalanceAutoRechargeFailedBalance.md
 docs/Model/WebhookPayloadBalanceCharged.md
 docs/Model/WebhookPayloadBalanceChargedBalance.md
 docs/Model/WebhookPayloadBalanceChargedTopup.md
@@ -9096,6 +9099,9 @@ lib/Model/WebhookPayloadAutomationAlert.php
 lib/Model/WebhookPayloadAutomationAlertAlert.php
 lib/Model/WebhookPayloadAutomationCheckCompleted.php
 lib/Model/WebhookPayloadAutomationCheckCompletedCheck.php
+lib/Model/WebhookPayloadBalanceAutoRechargeFailed.php
+lib/Model/WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.php
+lib/Model/WebhookPayloadBalanceAutoRechargeFailedBalance.php
 lib/Model/WebhookPayloadBalanceCharged.php
 lib/Model/WebhookPayloadBalanceChargedBalance.php
 lib/Model/WebhookPayloadBalanceChargedTopup.php
@@ -9403,3 +9409,6 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/WebhookPayloadBalanceAutoRechargeFailedAutoRechargeTest.php
+test/Model/WebhookPayloadBalanceAutoRechargeFailedBalanceTest.php
+test/Model/WebhookPayloadBalanceAutoRechargeFailedTest.php
