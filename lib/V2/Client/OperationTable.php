@@ -469,6 +469,7 @@ final class OperationTable
         ['operationId' => 'getAdSetMetrics', 'method' => 'GET', 'path' => '/metrics/ad-sets', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getAdAccountMetrics', 'method' => 'GET', 'path' => '/metrics/ad-accounts', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listConversionGoalDays', 'method' => 'GET', 'path' => '/metrics/ad-accounts/conversion-goals', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'listLandingPages', 'method' => 'GET', 'path' => '/metrics/ad-accounts/landing-pages', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listConversionActionDays', 'method' => 'GET', 'path' => '/metrics/ad-accounts/conversion-actions', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'queryMetaAds', 'method' => 'POST', 'path' => '/metrics/platform-queries/meta-ads', 'idempotencyRequired' => false, 'cursor' => 'body'],
         ['operationId' => 'queryGoogleAds', 'method' => 'POST', 'path' => '/metrics/platform-queries/google-ads', 'idempotencyRequired' => false, 'cursor' => 'body'],
