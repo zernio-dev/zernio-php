@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **business_name** | **string** |  |
 **corporate_website** | **string** |  |
 **phone_numbers** | **string[]** |  |
-**use_case** | **string** |  |
+**use_case** | **string** | Toll-free use case category, such as 2FA, Order Notifications, Appointments, General Marketing or Mixed. Any other value answers 400 with the full list. |
 **use_case_summary** | **string** |  |
 **production_message_content** | **string** |  |
 **opt_in_workflow** | **string** | How recipients opt in to your messages. |
