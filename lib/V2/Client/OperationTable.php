@@ -199,6 +199,7 @@ final class OperationTable
         ['operationId' => 'updatePageImages', 'method' => 'PATCH', 'path' => '/accounts/{accountId}/page-images', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listCollaborationInvites', 'method' => 'GET', 'path' => '/accounts/{accountId}/collaboration-invites', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createCollaborationInviteResponse', 'method' => 'POST', 'path' => '/accounts/{accountId}/collaboration-invites/{mediaId}/responses', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listCollaborativeMedia', 'method' => 'GET', 'path' => '/accounts/{accountId}/collaborative-media', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createLocationSearch', 'method' => 'POST', 'path' => '/accounts/{accountId}/location-searches', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listBusinessPartners', 'method' => 'GET', 'path' => '/accounts/{accountId}/business-partners', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createBusinessPartner', 'method' => 'POST', 'path' => '/accounts/{accountId}/business-partners', 'idempotencyRequired' => false, 'cursor' => null],
