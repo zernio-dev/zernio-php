@@ -6573,7 +6573,7 @@ onManagedAdsAccountPaused($webhook_payload_managed_ads)
 
 Ad account paused event
 
-An ad account by Zernio stopped delivering. `pauseReason` says why:  - `balance`: the ads balance reached the run line - `cap`: the monthly spend cap - `guard`: another Zernio spend limit - `policy`: Zernio paused it over a policy review - `customer`: the business paused it - `suspended`: the network disabled it  `pauseReasons` lists every reason that applied.  ### When it fires  When the account moves to a paused status. A pause that is already in place fires nothing. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the moment it paused. Deduplicate on it.
+An ad account by Zernio stopped delivering. `pauseReason` says why:  - `balance`: the ads balance reached the run line - `cap`: the account reached its own monthly spend cap - `instant_ramp`: a newly approved account reached its daily spend ramp limit for today - `fleet_limit`: Zernio's monthly platform spend limit was reached - `guard`: another Zernio spend guard stop, such as spend Zernio could not charge - `policy`: Zernio paused it over a policy review - `customer`: the business paused it - `suspended`: the network disabled it  `pauseReasons` lists every reason that applied.  ### When it fires  When the account moves to a paused status. A pause that is already in place fires nothing. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the moment it paused. Deduplicate on it.
 
 ### Example
 
