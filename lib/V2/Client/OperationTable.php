@@ -1026,6 +1026,7 @@ final class OperationTable
         ['operationId' => 'listCreatorCampaignParticipants', 'method' => 'GET', 'path' => '/creator-campaigns/{campaignId}/participants', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'inviteCreatorCampaignParticipant', 'method' => 'POST', 'path' => '/creator-campaigns/{campaignId}/participants', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getCreatorCampaignParticipant', 'method' => 'GET', 'path' => '/creator-campaigns/{campaignId}/participants/{participantId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'updateCreatorCampaignParticipant', 'method' => 'PATCH', 'path' => '/creator-campaigns/{campaignId}/participants/{participantId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'approveCreatorCampaignParticipant', 'method' => 'POST', 'path' => '/creator-campaigns/{campaignId}/participants/{participantId}/approve', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'denyCreatorCampaignParticipant', 'method' => 'POST', 'path' => '/creator-campaigns/{campaignId}/participants/{participantId}/deny', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'suspendCreatorCampaignParticipant', 'method' => 'POST', 'path' => '/creator-campaigns/{campaignId}/participants/{participantId}/suspend', 'idempotencyRequired' => false, 'cursor' => null],
