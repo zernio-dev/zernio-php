@@ -1084,6 +1084,8 @@ final class OperationTable
         ['operationId' => 'getCreatorPortal', 'method' => 'GET', 'path' => '/creator-portal/{token}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'joinCreatorCampaign', 'method' => 'POST', 'path' => '/creator-portal/{token}/joins', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'startCreatorPortalConnection', 'method' => 'POST', 'path' => '/creator-portal/{token}/connections', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getCreatorPortalConnection', 'method' => 'GET', 'path' => '/creator-portal/{token}/connections/{connectionId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'completeCreatorPortalConnection', 'method' => 'POST', 'path' => '/creator-portal/{token}/connections/{connectionId}/complete', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'removeCreatorPortalAccount', 'method' => 'DELETE', 'path' => '/creator-portal/{token}/accounts/{accountId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createCreatorPortalSubmission', 'method' => 'POST', 'path' => '/creator-portal/{token}/submissions', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'updateCreatorPortalSubmission', 'method' => 'PATCH', 'path' => '/creator-portal/{token}/submissions/{submissionId}', 'idempotencyRequired' => false, 'cursor' => null],
