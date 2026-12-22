@@ -406,6 +406,7 @@ final class OperationTable
         ['operationId' => 'listAdAccountAppleImpressionShare', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/apple-impression-share', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountAppleSearchTermPopularity', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/apple-search-term-popularity', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountAppleLowVolumeSearchTerms', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/apple-low-volume-search-terms', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'listAdAccountAppleProductPages', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/apple-product-pages', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountLocalServicesLeads', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/local-services-leads', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountLocalServicesLeadConversations', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/local-services-leads/{leadId}/conversations', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateKeyword', 'method' => 'PATCH', 'path' => '/keywords/{keywordId}', 'idempotencyRequired' => false, 'cursor' => null],
