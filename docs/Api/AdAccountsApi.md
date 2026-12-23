@@ -5140,7 +5140,7 @@ recheckManagedAdReview($ad_id): \Zernio\Model\RecheckManagedAdReview200Response
 
 Ask for a recheck of a paused ad
 
-\"Ask for a recheck\" on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (`passed: true`) does not switch the ad on here: Zernio decides it on its next run (about 10 minutes) and the ad stays paused until then.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: the ad is not paused by Zernio, or it already passed its recheck. - 429 `rate_limited`: once every 15 minutes per ad, and once a day after Zernio kept it paused.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
+\"Ask for a recheck\" on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (`passed: true`) does not switch the ad on in the response; Zernio starts reviewing it immediately and the ad stays paused until that decision completes.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: the ad is not paused by Zernio, or it already passed its recheck. - 429 `rate_limited`: once every 15 minutes per ad, and once a day after Zernio kept it paused.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
 
 ### Example
 
