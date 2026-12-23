@@ -1238,6 +1238,7 @@ docs/Model/CreateManagedAdsDocumentUpload201Response.md
 docs/Model/CreateManagedAdsDocumentUploadRequest.md
 docs/Model/CreateManagedAdsEnrollment201Response.md
 docs/Model/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
+docs/Model/CreateManagedAdsEnrollment201ResponseWarningsInner.md
 docs/Model/CreateManagedAdsEnrollment202Response.md
 docs/Model/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
 docs/Model/CreateManagedAdsEnrollmentRequest.md
@@ -5946,6 +5947,7 @@ lib/Model/CreateManagedAdsDocumentUpload201Response.php
 lib/Model/CreateManagedAdsDocumentUploadRequest.php
 lib/Model/CreateManagedAdsEnrollment201Response.php
 lib/Model/CreateManagedAdsEnrollment201ResponseBillingSwitch.php
+lib/Model/CreateManagedAdsEnrollment201ResponseWarningsInner.php
 lib/Model/CreateManagedAdsEnrollment202Response.php
 lib/Model/CreateManagedAdsEnrollment202ResponseBillingSwitch.php
 lib/Model/CreateManagedAdsEnrollmentRequest.php
@@ -9417,4 +9419,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/WebhookPayloadManagedAdsDailyBudgetLimitTest.php
+test/Model/CreateManagedAdsEnrollment201ResponseWarningsInnerTest.php
