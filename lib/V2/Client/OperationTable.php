@@ -264,6 +264,7 @@ final class OperationTable
         ['operationId' => 'askManagedAdsOwners', 'method' => 'POST', 'path' => '/ads/managed-owner-requests', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'openManagedAdAccount', 'method' => 'POST', 'path' => '/ads/managed-ad-accounts', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'listManagedAdAccounts', 'method' => 'GET', 'path' => '/ads/managed-ad-accounts', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'createManagedAdsOnboarding', 'method' => 'POST', 'path' => '/ads/managed-onboardings', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getManagedAdAccount', 'method' => 'GET', 'path' => '/ads/managed-ad-accounts/{managedAdAccountId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getManagedAdBudget', 'method' => 'GET', 'path' => '/ads/managed-budget', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getManagedAdSpendStatement', 'method' => 'GET', 'path' => '/ads/managed-spend-statement', 'idempotencyRequired' => false, 'cursor' => null],
