@@ -847,7 +847,7 @@ closeManagedAdAccount($account_id): \Zernio\Model\SetManagedAdAccountMonthlyCap2
 
 Close an ad account by Zernio
 
-Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (`state: settling`, `settlesAt`), then the account closes (`state: closed`) and leaves your profile. Works on a running, paused or suspended account.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
+Closes an ad account by Zernio and stops ads immediately. Late network spend is charged during about 72 hours of settling; then the account closes and leaves your profile. An account that never spent and never held a campaign closes right away. Works on running, paused or suspended accounts.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session.
 
 ### Example
 

@@ -354,6 +354,7 @@ final class OperationTable
         ['operationId' => 'getManagedAdsCapabilities', 'method' => 'GET', 'path' => '/ads/managed-capabilities', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getManagedAdAccountPage', 'method' => 'GET', 'path' => '/ads/managed-accounts/{managedAdAccountId}/page', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'startManagedAdAccountPageShare', 'method' => 'POST', 'path' => '/ads/managed-accounts/{managedAdAccountId}/page', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'cancelManagedAdAccountPageShare', 'method' => 'DELETE', 'path' => '/ads/managed-accounts/{managedAdAccountId}/page', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getManagedAdAccountMerchantCenter', 'method' => 'GET', 'path' => '/ads/managed-accounts/{managedAdAccountId}/merchant-center', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'startManagedAdAccountMerchantCenter', 'method' => 'POST', 'path' => '/ads/managed-accounts/{managedAdAccountId}/merchant-center', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getAdAccountAppAuthorization', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/app-authorizations/{appId}', 'idempotencyRequired' => false, 'cursor' => null],
