@@ -9,5 +9,6 @@ Name | Type | Description | Notes
 **registration_document_key** | **string** | The &#x60;documentKey&#x60; of an uploaded company registration document. | [optional]
 **representative_id_document_key** | **string** | The &#x60;documentKey&#x60; of an uploaded photo ID (passport, ID card or driving licence) of the authorized representative. | [optional]
 **sector_licence_document_key** | **string** | The &#x60;documentKey&#x60; of an uploaded sector licence or network certification for regulated verticals (pharma, online gambling, financial products, political ads). Await Zernio staff approval before launching ads. | [optional]
+**replace_on_suspension** | **bool** | Whether a Meta or Google account closed for inactivity should be replaced automatically. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

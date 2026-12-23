@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **currency** | **string** | Account billing currency (&#x60;USD&#x60;, &#x60;EUR&#x60;, or &#x60;GBP&#x60;). |
 **platform_ad_account_id** | **string** |  |
 **status** | [**\Zernio\Model\ManagedAdAccountStatus**](ManagedAdAccountStatus.md) |  |
+**replacement_status** | **string** | Progress of an automatic replacement for this account, when one was started. | [optional]
 **pause** | [**\Zernio\Model\GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md) |  |
 **monthly_cap_cents** | **int** | Your own monthly cap on the account, in USD cents. Null when none. |
 **spend_month_cents** | **int** | The account&#39;s media spend charged this calendar month (UTC), in USD cents. |
