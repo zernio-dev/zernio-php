@@ -354,6 +354,7 @@ final class OperationTable
         ['operationId' => 'deleteAdAccountVideo', 'method' => 'DELETE', 'path' => '/ad-accounts/{adAccountId}/videos/{videoId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getAdMedia', 'method' => 'GET', 'path' => '/ads/{adId}/media', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listManagedAdReviews', 'method' => 'GET', 'path' => '/ads/managed-reviews', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'getManagedAdChange', 'method' => 'GET', 'path' => '/ads/managed-changes/{changeId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getManagedAdsCapabilities', 'method' => 'GET', 'path' => '/ads/managed-capabilities', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getManagedAdAccountPage', 'method' => 'GET', 'path' => '/ads/managed-accounts/{managedAdAccountId}/page', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'startManagedAdAccountPageShare', 'method' => 'POST', 'path' => '/ads/managed-accounts/{managedAdAccountId}/page', 'idempotencyRequired' => true, 'cursor' => null],
