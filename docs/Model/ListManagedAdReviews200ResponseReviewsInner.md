@@ -13,8 +13,10 @@ Name | Type | Description | Notes
 **name** | **string** | The ad&#39;s name. |
 **platform** | **string** |  |
 **managed_ad_account_id** | **string** |  |
+**can_edit** | **bool** | Whether customer edits to reviewed fields are allowed on this ad. | [optional]
 **created_at** | **\DateTime** |  |
 **decided_at** | **\DateTime** |  |
+**disputed_at** | **\DateTime** | When the customer asked a person to review a rejection. Null otherwise. | [optional]
 **requested_status** | **string** | What the create asked for: &#x60;active&#x60; switches the ad on when the Zernio check passes; &#x60;paused&#x60; (\&quot;Create as paused\&quot;) leaves it off. Null on older reviews. | [optional]
 **pending_change** | [**\Zernio\Model\ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange**](ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md) |  |
 
