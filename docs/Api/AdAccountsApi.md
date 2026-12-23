@@ -4625,7 +4625,7 @@ try {
 ## `listManagedAdReviews()`
 
 ```php
-listManagedAdReviews($account_id, $enrollment_id, $status, $limit, $cursor): \Zernio\Model\ListManagedAdReviews200Response
+listManagedAdReviews($ad_id, $account_id, $enrollment_id, $status, $limit, $cursor): \Zernio\Model\ListManagedAdReviews200Response
 ```
 
 List the Zernio check of ads
@@ -4649,6 +4649,7 @@ $apiInstance = new Zernio\Api\AdAccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$ad_id = 'ad_id_example'; // string | Only the review for this ad (adId).
 $account_id = 'account_id_example'; // string | Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
 $enrollment_id = 'enrollment_id_example'; // string | Only reviews for accounts belonging to this business (enrollmentId).
 $status = 'status_example'; // string | Only reviews with this status.
@@ -4656,7 +4657,7 @@ $limit = 50; // int
 $cursor = 'cursor_example'; // string | Opaque cursor from the previous response's pagination.nextCursor.
 
 try {
-    $result = $apiInstance->listManagedAdReviews($account_id, $enrollment_id, $status, $limit, $cursor);
+    $result = $apiInstance->listManagedAdReviews($ad_id, $account_id, $enrollment_id, $status, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdAccountsApi->listManagedAdReviews: ', $e->getMessage(), PHP_EOL;
@@ -4667,6 +4668,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
+| **ad_id** | **string**| Only the review for this ad (adId). | [optional] |
 | **account_id** | **string**| Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
 | **enrollment_id** | **string**| Only reviews for accounts belonging to this business (enrollmentId). | [optional] |
 | **status** | **string**| Only reviews with this status. | [optional] |
