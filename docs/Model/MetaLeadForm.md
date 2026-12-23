@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **leads_count** | **int** |  | [optional]
 **organic_leads_count** | **int** |  | [optional]
 **expired_leads_count** | **int** | Leads Meta has aged out of the retention window. | [optional]
+**privacy_policy** | [**\Zernio\Model\MetaLeadFormPrivacyPolicy**](MetaLeadFormPrivacyPolicy.md) |  | [optional]
+**custom_disclaimer** | **object** | Only when &#x60;fields&#x60; asks for it by this name. The default answer has it inside &#x60;legal_content&#x60;. | [optional]
 **privacy_policy_url** | **string** |  | [optional]
 **follow_up_action_url** | **string** |  | [optional]
 **follow_up_action_text** | **string** |  | [optional]
