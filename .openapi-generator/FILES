@@ -2125,6 +2125,7 @@ docs/Model/GetManagedAdsCapabilities200ResponseCapabilitiesReservedBuying.md
 docs/Model/GetManagedAdsCapabilities200ResponseCapabilitiesUnavailableCountriesInner.md
 docs/Model/GetManagedAdsEnrollment200Response.md
 docs/Model/GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.md
+docs/Model/GetManagedAdsEnrollment200ResponsePagination.md
 docs/Model/GetManagedAdsEnrollment200ResponsePrefill.md
 docs/Model/GetManagedAppAuthorization200Response.md
 docs/Model/GetManagedAppAuthorization200ResponseAuthorization.md
@@ -6829,6 +6830,7 @@ lib/Model/GetManagedAdsCapabilities200ResponseCapabilitiesReservedBuying.php
 lib/Model/GetManagedAdsCapabilities200ResponseCapabilitiesUnavailableCountriesInner.php
 lib/Model/GetManagedAdsEnrollment200Response.php
 lib/Model/GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.php
+lib/Model/GetManagedAdsEnrollment200ResponsePagination.php
 lib/Model/GetManagedAdsEnrollment200ResponsePrefill.php
 lib/Model/GetManagedAppAuthorization200Response.php
 lib/Model/GetManagedAppAuthorization200ResponseAuthorization.php
@@ -9409,3 +9411,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/GetManagedAdsEnrollment200ResponsePaginationTest.php

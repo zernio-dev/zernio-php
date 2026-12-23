@@ -28,5 +28,6 @@ Name | Type | Description | Notes
 **live_daily_budget_cents** | **int** | Google: the sum of the daily budgets that can deliver now on your accounts by Zernio, in cents before the fee, as they run on Google. The runway counts at least this plus the fee a day. 0 when none are known (Meta, or not synced yet). | [optional]
 **enrollment** | [**\Zernio\Model\GetAdBudget200ResponseAdBudgetEnrollment**](GetAdBudget200ResponseAdBudgetEnrollment.md) |  |
 **accounts** | [**\Zernio\Model\GetAdBudget200ResponseAdBudgetAccountsInner[]**](GetAdBudget200ResponseAdBudgetAccountsInner.md) |  |
+**pagination** | [**\Zernio\Model\GetManagedAdsEnrollment200ResponsePagination**](GetManagedAdsEnrollment200ResponsePagination.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

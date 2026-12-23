@@ -2366,7 +2366,7 @@ try {
 ## `getAdBudget()`
 
 ```php
-getAdBudget(): \Zernio\Model\GetAdBudget200Response
+getAdBudget($enrollment_id, $account_id, $profile_id, $status, $limit, $cursor): \Zernio\Model\GetAdBudget200Response
 ```
 
 Get the ad budget of ad accounts by Zernio
@@ -2390,9 +2390,15 @@ $apiInstance = new Zernio\Api\AdAccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$enrollment_id = 'enrollment_id_example'; // string | Only accounts belonging to this business (enrollmentId).
+$account_id = 'account_id_example'; // string | Only this account (matches managedAdAccountId or the connected ads accountId).
+$profile_id = 'profile_id_example'; // string | Only accounts in this profile.
+$status = new \Zernio\Model\\Zernio\Model\ManagedAdAccountStatus(); // \Zernio\Model\ManagedAdAccountStatus | Only accounts with this lifecycle status.
+$limit = 50; // int
+$cursor = 'cursor_example'; // string | Opaque cursor from the previous response's pagination.nextCursor.
 
 try {
-    $result = $apiInstance->getAdBudget();
+    $result = $apiInstance->getAdBudget($enrollment_id, $account_id, $profile_id, $status, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdAccountsApi->getAdBudget: ', $e->getMessage(), PHP_EOL;
@@ -2401,7 +2407,14 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **enrollment_id** | **string**| Only accounts belonging to this business (enrollmentId). | [optional] |
+| **account_id** | **string**| Only this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **profile_id** | **string**| Only accounts in this profile. | [optional] |
+| **status** | [**\Zernio\Model\ManagedAdAccountStatus**](../Model/.md)| Only accounts with this lifecycle status. | [optional] |
+| **limit** | **int**|  | [optional] [default to 50] |
+| **cursor** | **string**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -2561,7 +2574,7 @@ try {
 ## `getAdSpendStatement()`
 
 ```php
-getAdSpendStatement($from, $to, $currency): \Zernio\Model\GetAdSpendStatement200Response
+getAdSpendStatement($from, $to, $currency, $enrollment_id, $account_id, $limit, $cursor): \Zernio\Model\GetAdSpendStatement200Response
 ```
 
 Get the ad spend statement
@@ -2588,9 +2601,13 @@ $apiInstance = new Zernio\Api\AdAccountsApi(
 $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start, included (ISO 8601).
 $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End, excluded (ISO 8601). After `from`.
 $currency = 'usd'; // string
+$enrollment_id = 'enrollment_id_example'; // string | Only charges for accounts belonging to this business (enrollmentId).
+$account_id = 'account_id_example'; // string | Only charges for this account (matches managedAdAccountId or the connected ads accountId).
+$limit = 50; // int
+$cursor = 'cursor_example'; // string | Opaque cursor from the previous response's pagination.nextCursor.
 
 try {
-    $result = $apiInstance->getAdSpendStatement($from, $to, $currency);
+    $result = $apiInstance->getAdSpendStatement($from, $to, $currency, $enrollment_id, $account_id, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdAccountsApi->getAdSpendStatement: ', $e->getMessage(), PHP_EOL;
@@ -2604,6 +2621,10 @@ try {
 | **from** | **\DateTime**| Start, included (ISO 8601). | |
 | **to** | **\DateTime**| End, excluded (ISO 8601). After &#x60;from&#x60;. | |
 | **currency** | **string**|  | [optional] [default to &#39;usd&#39;] |
+| **enrollment_id** | **string**| Only charges for accounts belonging to this business (enrollmentId). | [optional] |
+| **account_id** | **string**| Only charges for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **limit** | **int**|  | [optional] [default to 50] |
+| **cursor** | **string**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -3004,7 +3025,7 @@ This endpoint does not need any parameter.
 ## `getManagedAdsEnrollment()`
 
 ```php
-getManagedAdsEnrollment(): \Zernio\Model\GetManagedAdsEnrollment200Response
+getManagedAdsEnrollment($enrollment_id, $account_id, $profile_id, $status, $limit, $cursor): \Zernio\Model\GetManagedAdsEnrollment200Response
 ```
 
 Get the application for ad accounts by Zernio
@@ -3028,9 +3049,15 @@ $apiInstance = new Zernio\Api\AdAccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$enrollment_id = 'enrollment_id_example'; // string | Only this business (enrollmentId).
+$account_id = 'account_id_example'; // string | Only the business owning this account (matches managedAdAccountId or the connected ads accountId).
+$profile_id = 'profile_id_example'; // string | Only businesses linked to this profile.
+$status = 'status_example'; // string | Only businesses with this application status.
+$limit = 50; // int
+$cursor = 'cursor_example'; // string | Opaque cursor from the previous response's pagination.nextCursor.
 
 try {
-    $result = $apiInstance->getManagedAdsEnrollment();
+    $result = $apiInstance->getManagedAdsEnrollment($enrollment_id, $account_id, $profile_id, $status, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdAccountsApi->getManagedAdsEnrollment: ', $e->getMessage(), PHP_EOL;
@@ -3039,7 +3066,14 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **enrollment_id** | **string**| Only this business (enrollmentId). | [optional] |
+| **account_id** | **string**| Only the business owning this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **profile_id** | **string**| Only businesses linked to this profile. | [optional] |
+| **status** | **string**| Only businesses with this application status. | [optional] |
+| **limit** | **int**|  | [optional] [default to 50] |
+| **cursor** | **string**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -4591,7 +4625,7 @@ try {
 ## `listManagedAdReviews()`
 
 ```php
-listManagedAdReviews($limit): \Zernio\Model\ListManagedAdReviews200Response
+listManagedAdReviews($account_id, $enrollment_id, $status, $limit, $cursor): \Zernio\Model\ListManagedAdReviews200Response
 ```
 
 List the Zernio check of ads
@@ -4615,10 +4649,14 @@ $apiInstance = new Zernio\Api\AdAccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$account_id = 'account_id_example'; // string | Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
+$enrollment_id = 'enrollment_id_example'; // string | Only reviews for accounts belonging to this business (enrollmentId).
+$status = 'status_example'; // string | Only reviews with this status.
 $limit = 50; // int
+$cursor = 'cursor_example'; // string | Opaque cursor from the previous response's pagination.nextCursor.
 
 try {
-    $result = $apiInstance->listManagedAdReviews($limit);
+    $result = $apiInstance->listManagedAdReviews($account_id, $enrollment_id, $status, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdAccountsApi->listManagedAdReviews: ', $e->getMessage(), PHP_EOL;
@@ -4629,7 +4667,11 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
+| **account_id** | **string**| Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **enrollment_id** | **string**| Only reviews for accounts belonging to this business (enrollmentId). | [optional] |
+| **status** | **string**| Only reviews with this status. | [optional] |
 | **limit** | **int**|  | [optional] [default to 50] |
+| **cursor** | **string**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 

@@ -15,5 +15,6 @@ Name | Type | Description | Notes
 **owed_currency** | **string** | Only with &#x60;currency: usd&#x60;. | [optional]
 **owed_cents** | **int** | Only with &#x60;currency: usd&#x60;: what the balance is below zero now. | [optional]
 **owed_explanation** | **string** | Only with &#x60;currency: usd&#x60;: the sentence to show while something is owed. | [optional]
+**pagination** | [**\Zernio\Model\GetManagedAdsEnrollment200ResponsePagination**](GetManagedAdsEnrollment200ResponsePagination.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
