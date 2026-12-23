@@ -431,6 +431,8 @@ final class OperationTable
         ['operationId' => 'deleteAdAccountLabel', 'method' => 'DELETE', 'path' => '/ad-accounts/{adAccountId}/labels/{labelId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createAdAccountLabelAssignments', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/labels/{labelId}/assignments', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteAdAccountLabelAssignments', 'method' => 'DELETE', 'path' => '/ad-accounts/{adAccountId}/labels/{labelId}/assignments', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listAdAccountExclusions', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/exclusions', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'updateAdAccountExclusions', 'method' => 'PATCH', 'path' => '/ad-accounts/{adAccountId}/exclusions', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listAdAccountSeasonalityAdjustments', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/seasonality-adjustments', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createAdAccountSeasonalityAdjustment', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/seasonality-adjustments', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getAdAccountSeasonalityAdjustment', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/seasonality-adjustments/{adjustmentId}', 'idempotencyRequired' => false, 'cursor' => null],
