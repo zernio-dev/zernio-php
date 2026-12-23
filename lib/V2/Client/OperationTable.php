@@ -566,6 +566,7 @@ final class OperationTable
         ['operationId' => 'getAccountMetrics', 'method' => 'GET', 'path' => '/metrics/accounts', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getInsightsMetrics', 'method' => 'GET', 'path' => '/metrics/insights', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getInboxMetrics', 'method' => 'GET', 'path' => '/metrics/inbox', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'getAppMetrics', 'method' => 'GET', 'path' => '/metrics/apps', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'queryGoogleAnalytics', 'method' => 'POST', 'path' => '/metrics/platform-queries/google-analytics', 'idempotencyRequired' => false, 'cursor' => 'body'],
         ['operationId' => 'querySearchConsole', 'method' => 'POST', 'path' => '/metrics/platform-queries/google-search-console', 'idempotencyRequired' => false, 'cursor' => 'body'],
         ['operationId' => 'getGoogleAnalyticsMetadata', 'method' => 'GET', 'path' => '/metrics/platform-queries/google-analytics/metadata', 'idempotencyRequired' => false, 'cursor' => null],
