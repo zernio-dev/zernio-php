@@ -1186,6 +1186,8 @@ final class OperationTable
         ['operationId' => 'updateWorkspaceInboxSync', 'method' => 'PATCH', 'path' => '/workspaces/{workspaceId}/inbox-sync', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getWorkspaceAdChangeApproval', 'method' => 'GET', 'path' => '/workspaces/{workspaceId}/ad-change-approval', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateWorkspaceAdChangeApproval', 'method' => 'PATCH', 'path' => '/workspaces/{workspaceId}/ad-change-approval', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getWorkspaceManagedAdsWhiteLabel', 'method' => 'GET', 'path' => '/workspaces/{workspaceId}/managed-ads-white-label', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'updateWorkspaceManagedAdsWhiteLabel', 'method' => 'PATCH', 'path' => '/workspaces/{workspaceId}/managed-ads-white-label', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getWorkspaceNotificationSettings', 'method' => 'GET', 'path' => '/workspaces/{workspaceId}/notification-settings', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateWorkspaceNotificationSettings', 'method' => 'PATCH', 'path' => '/workspaces/{workspaceId}/notification-settings', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listPosts', 'method' => 'GET', 'path' => '/posts', 'idempotencyRequired' => false, 'cursor' => 'query'],
