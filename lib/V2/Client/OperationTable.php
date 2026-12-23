@@ -754,6 +754,7 @@ final class OperationTable
         ['operationId' => 'listSipTrunks', 'method' => 'GET', 'path' => '/phone-numbers/sip-trunks', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createSipTrunk', 'method' => 'POST', 'path' => '/phone-numbers/sip-trunks', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getSipTrunk', 'method' => 'GET', 'path' => '/phone-numbers/sip-trunks/{sipTrunkId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'updateSipTrunk', 'method' => 'PATCH', 'path' => '/phone-numbers/sip-trunks/{sipTrunkId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteSipTrunk', 'method' => 'DELETE', 'path' => '/phone-numbers/sip-trunks/{sipTrunkId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listSipTrunkCarrierCalls', 'method' => 'GET', 'path' => '/phone-numbers/sip-trunks/{sipTrunkId}/carrier-calls', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'rotateSipTrunkCredentials', 'method' => 'POST', 'path' => '/phone-numbers/sip-trunks/{sipTrunkId}/credentials', 'idempotencyRequired' => false, 'cursor' => null],
