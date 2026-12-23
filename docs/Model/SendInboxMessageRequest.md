@@ -29,5 +29,6 @@ Name | Type | Description | Notes
 **reply_to** | **string** | Platform message ID to quote-reply to.  - WhatsApp: the wamid. - Telegram: the Telegram message ID (message.platformMessageId on webhooks, and &#x60;id&#x60; on each entry of the list-messages endpoint). - Slack: threads the reply (thread_ts) instead of quoting. - Facebook Messenger: the mid of the message to quote (message.platformMessageId), sent as Meta&#39;s reply_to. It can be a message the Page or the person sent. - Instagram: no send-side quote replies. The message is sent without a quote and the successful response includes a warnings entry with code ignored_field and param replyTo. - Other platforms without send-side reply support ignore this field. | [optional]
 **location** | [**\Zernio\Model\SendInboxMessageRequestLocation**](SendInboxMessageRequestLocation.md) |  | [optional]
 **contacts** | [**\Zernio\Model\SendInboxMessageRequestContactsInner[]**](SendInboxMessageRequestContactsInner.md) | WhatsApp-only. Send one or more contact cards. | [optional]
+**commerce** | [**\Zernio\Model\CommerceMessageRef**](CommerceMessageRef.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

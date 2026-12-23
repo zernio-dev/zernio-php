@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **verified_name** | **string** |  | [optional]
 **name_status** | **string** | APPROVED, AVAILABLE_WITHOUT_REVIEW, PENDING_REVIEW, DECLINED, EXPIRED, NONE | [optional]
 **quality_rating** | **string** | GREEN, YELLOW, RED, UNKNOWN | [optional]
-**messaging_limit_tier** | **string** | e.g. TIER_250, TIER_1K, TIER_UNLIMITED | [optional]
+**messaging_limit_tier** | **string** | TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K | [optional]
 **throughput** | [**\Zernio\Model\GetWhatsAppNumberInfo200ResponsePhoneThroughput**](GetWhatsAppNumberInfo200ResponsePhoneThroughput.md) |  | [optional]
 **status** | **string** | e.g. CONNECTED | [optional]
 **is_official_business_account** | **bool** |  | [optional]

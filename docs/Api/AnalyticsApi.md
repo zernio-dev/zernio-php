@@ -213,7 +213,7 @@ getAnalyticsDashboard($from_date, $to_date, $profile_id, $platform, $compare, $t
 
 Get an analytics dashboard
 
-Everything an analytics dashboard needs in one call: window totals, follower growth, a per-day series, top posts, recent posts and, optionally, the same figures for the previous period.  All dates are UTC days.  ### Daily and total metrics  Daily and total metrics use received attribution: each day holds the engagement that arrived that day, on any post. So `totals` is always the sum of `daily`.  ### Post lists  `topPosts` and `recentPosts` list posts published in the window with their lifetime metrics. A post cross-posted to several platforms appears once per platform.
+Everything an analytics dashboard needs in one call: window totals, follower growth, a per-day series, top posts, recent posts and, optionally, the same figures for the previous period.  All dates are UTC days.  ### Daily and total metrics  Daily and total metrics use received attribution: each day holds the engagement that arrived that day, on any post, and a post's first reading counts on its publish day. So `totals` is always the sum of `daily`.  Days computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish day.  ### Post lists  `topPosts` and `recentPosts` list posts published in the window with their lifetime metrics. A post cross-posted to several platforms appears once per platform.
 
 ### Example
 
@@ -837,7 +837,7 @@ getDailyMetrics($platform, $profile_id, $account_id, $from_date, $to_date, $sour
 
 Get daily aggregated metrics
 
-Returns daily aggregated analytics metrics and a per-platform breakdown. Each day includes post count, platform distribution, and summed metrics (impressions, reach, likes, comments, shares, saves, clicks, views). Defaults to the last 180 days.  `totals` sums the whole range for the applied filters (pass `accountId` for one account). With attribution \"publish\" they are the lifetime metrics of posts published in the range, with \"received\" the engagement that arrived in the range.  The newer way to read this is `GET /v1/metrics/accounts` with `granularity=day`, grouped by `account`, `platform` or `none`.
+Returns daily aggregated analytics metrics and a per-platform breakdown. Each day includes post count, platform distribution, and summed metrics (impressions, reach, likes, comments, shares, saves, clicks, views). Defaults to the last 180 days.  `totals` sums the whole range for the applied filters (pass `accountId` for one account). With attribution \"publish\" they are the lifetime metrics of posts published in the range, with \"received\" the engagement that arrived in the range.  With \"received\", a post's first reading is the exception: it counts in `totals` only when the range holds the post's publish date.  The newer way to read this is `GET /v1/metrics/accounts` with `granularity=day`, grouped by `account`, `platform` or `none`.
 
 ### Example
 
@@ -862,7 +862,7 @@ $account_id = 'account_id_example'; // string | Filter by account ID
 $from_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Inclusive start date (ISO 8601). Defaults to 180 days ago.
 $to_date = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Inclusive end date (ISO 8601). Defaults to now.
 $source = 'all'; // string | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms.
-$attribution = 'publish'; // string | How each post's engagement is attributed to a day.  - \"publish\" (default): sums each post's lifetime total on its publish date. - \"received\": buckets the per-day increase in engagement by the day it actually arrived (engagement-over-time), so engagement on older posts appears on the day it was gained rather than the post's publish date.
+$attribution = 'publish'; // string | How each post's engagement is attributed to a day.  - \"publish\" (default): sums each post's lifetime total on its publish date. - \"received\": buckets the per-day increase in engagement by the day it actually arrived (engagement-over-time), so engagement on older posts appears on the day it was gained rather than the post's publish date.  With \"received\", a post's first reading is the exception: everything it had gained by then counts on its publish date, along with the post in `postCount`. Days before tracking started therefore show only that credit, for the posts published on them.  Days computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish date.
 
 try {
     $result = $apiInstance->getDailyMetrics($platform, $profile_id, $account_id, $from_date, $to_date, $source, $attribution);
@@ -882,7 +882,7 @@ try {
 | **from_date** | **\DateTime**| Inclusive start date (ISO 8601). Defaults to 180 days ago. | [optional] |
 | **to_date** | **\DateTime**| Inclusive end date (ISO 8601). Defaults to now. | [optional] |
 | **source** | **string**| Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional] [default to &#39;all&#39;] |
-| **attribution** | **string**| How each post&#39;s engagement is attributed to a day.  - \&quot;publish\&quot; (default): sums each post&#39;s lifetime total on its publish date. - \&quot;received\&quot;: buckets the per-day increase in engagement by the day it actually arrived (engagement-over-time), so engagement on older posts appears on the day it was gained rather than the post&#39;s publish date. | [optional] [default to &#39;publish&#39;] |
+| **attribution** | **string**| How each post&#39;s engagement is attributed to a day.  - \&quot;publish\&quot; (default): sums each post&#39;s lifetime total on its publish date. - \&quot;received\&quot;: buckets the per-day increase in engagement by the day it actually arrived (engagement-over-time), so engagement on older posts appears on the day it was gained rather than the post&#39;s publish date.  With \&quot;received\&quot;, a post&#39;s first reading is the exception: everything it had gained by then counts on its publish date, along with the post in &#x60;postCount&#x60;. Days before tracking started therefore show only that credit, for the posts published on them.  Days computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish date. | [optional] [default to &#39;publish&#39;] |
 
 ### Return type
 

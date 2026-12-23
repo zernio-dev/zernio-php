@@ -809,6 +809,7 @@ docs/Model/CommentAutomationLog.md
 docs/Model/CommentAutomationLogPlatformError.md
 docs/Model/CommentAutomationQuickReply.md
 docs/Model/CommentAutomationRepeatPolicy.md
+docs/Model/CommentAutomationSendCheckoutAction.md
 docs/Model/CommentAutomationStats.md
 docs/Model/CommentAutomationTemplate.md
 docs/Model/CommentAutomationTemplateElement.md
@@ -836,6 +837,10 @@ docs/Model/CommerceMarket.md
 docs/Model/CommerceMenu.md
 docs/Model/CommerceMenuItem.md
 docs/Model/CommerceMenuItemInput.md
+docs/Model/CommerceMessageRef.md
+docs/Model/CommerceMessageRefOneOf.md
+docs/Model/CommerceMessageRefOneOf1.md
+docs/Model/CommerceMessageRefOneOf2.md
 docs/Model/CommerceMetafield.md
 docs/Model/CommerceMetaobject.md
 docs/Model/CommerceMetaobjectDefinition.md
@@ -5518,6 +5523,7 @@ lib/Model/CommentAutomationLog.php
 lib/Model/CommentAutomationLogPlatformError.php
 lib/Model/CommentAutomationQuickReply.php
 lib/Model/CommentAutomationRepeatPolicy.php
+lib/Model/CommentAutomationSendCheckoutAction.php
 lib/Model/CommentAutomationStats.php
 lib/Model/CommentAutomationTemplate.php
 lib/Model/CommentAutomationTemplateElement.php
@@ -5545,6 +5551,10 @@ lib/Model/CommerceMarket.php
 lib/Model/CommerceMenu.php
 lib/Model/CommerceMenuItem.php
 lib/Model/CommerceMenuItemInput.php
+lib/Model/CommerceMessageRef.php
+lib/Model/CommerceMessageRefOneOf.php
+lib/Model/CommerceMessageRefOneOf1.php
+lib/Model/CommerceMessageRefOneOf2.php
 lib/Model/CommerceMetafield.php
 lib/Model/CommerceMetaobject.php
 lib/Model/CommerceMetaobjectDefinition.php
@@ -9419,3 +9429,8 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/CommentAutomationSendCheckoutActionTest.php
+test/Model/CommerceMessageRefOneOf1Test.php
+test/Model/CommerceMessageRefOneOf2Test.php
+test/Model/CommerceMessageRefOneOfTest.php
+test/Model/CommerceMessageRefTest.php
