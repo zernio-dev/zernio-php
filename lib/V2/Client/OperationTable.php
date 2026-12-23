@@ -257,6 +257,7 @@ final class OperationTable
         ['operationId' => 'createManagedBusiness', 'method' => 'POST', 'path' => '/ads/managed-businesses', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getManagedBusiness', 'method' => 'GET', 'path' => '/ads/managed-businesses/{enrollmentId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateManagedBusiness', 'method' => 'PATCH', 'path' => '/ads/managed-businesses/{enrollmentId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'withdrawManagedBusiness', 'method' => 'DELETE', 'path' => '/ads/managed-businesses/{enrollmentId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'confirmManagedBusinessEmail', 'method' => 'POST', 'path' => '/ads/managed-businesses/{enrollmentId}/verify-email', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'resendManagedBusinessEmailCode', 'method' => 'POST', 'path' => '/ads/managed-businesses/{enrollmentId}/resend-verification', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'changeManagedBusinessContactEmail', 'method' => 'POST', 'path' => '/ads/managed-businesses/{enrollmentId}/contact-email', 'idempotencyRequired' => false, 'cursor' => null],
