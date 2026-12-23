@@ -762,6 +762,7 @@ docs/Model/ChangeCommerceProductStateRequest.md
 docs/Model/ChangeCommerceProductTags200Response.md
 docs/Model/ChangeCommerceProductTags200ResponseFailedInner.md
 docs/Model/ChangeCommerceProductTagsRequest.md
+docs/Model/ChangeManagedAdsContactEmail200Response.md
 docs/Model/ChangeManagedAdsContactEmailRequest.md
 docs/Model/ChannelPicker.md
 docs/Model/ChannelPickerChannelsInner.md
@@ -3465,7 +3466,7 @@ docs/Model/RequestSmsSenderIdLimitIncreaseRequest.md
 docs/Model/RequestWhatsAppVerificationCode200Response.md
 docs/Model/RequestWhatsAppVerificationCodeRequest.md
 docs/Model/ResendBrandedCallingAuthorizerCode200Response.md
-docs/Model/ResendManagedAdsVerificationRequest.md
+docs/Model/ResendManagedAdsVerification200Response.md
 docs/Model/ResendSmsRegistrationOtp200Response.md
 docs/Model/ReserveImessageAvailableNumber200Response.md
 docs/Model/ReserveRfPrediction201Response.md
@@ -4311,7 +4312,7 @@ docs/Model/ValueRuleSet.md
 docs/Model/Verification.md
 docs/Model/VerifyCredential200Response.md
 docs/Model/VerifyGohighlevelFunnelTrackingRequest.md
-docs/Model/VerifyManagedAdsContactEmailRequest.md
+docs/Model/VerifyManagedAdsContactEmail200Response.md
 docs/Model/VerifyOrgConnectionRequest.md
 docs/Model/VerifySmsRegistrationOtp200Response.md
 docs/Model/VerifySmsRegistrationOtpRequest.md
@@ -5467,6 +5468,7 @@ lib/Model/ChangeCommerceProductStateRequest.php
 lib/Model/ChangeCommerceProductTags200Response.php
 lib/Model/ChangeCommerceProductTags200ResponseFailedInner.php
 lib/Model/ChangeCommerceProductTagsRequest.php
+lib/Model/ChangeManagedAdsContactEmail200Response.php
 lib/Model/ChangeManagedAdsContactEmailRequest.php
 lib/Model/ChannelPicker.php
 lib/Model/ChannelPickerChannelsInner.php
@@ -8171,7 +8173,7 @@ lib/Model/RequestSmsSenderIdLimitIncreaseRequest.php
 lib/Model/RequestWhatsAppVerificationCode200Response.php
 lib/Model/RequestWhatsAppVerificationCodeRequest.php
 lib/Model/ResendBrandedCallingAuthorizerCode200Response.php
-lib/Model/ResendManagedAdsVerificationRequest.php
+lib/Model/ResendManagedAdsVerification200Response.php
 lib/Model/ResendSmsRegistrationOtp200Response.php
 lib/Model/ReserveImessageAvailableNumber200Response.php
 lib/Model/ReserveRfPrediction201Response.php
@@ -9017,7 +9019,7 @@ lib/Model/ValueRuleSet.php
 lib/Model/Verification.php
 lib/Model/VerifyCredential200Response.php
 lib/Model/VerifyGohighlevelFunnelTrackingRequest.php
-lib/Model/VerifyManagedAdsContactEmailRequest.php
+lib/Model/VerifyManagedAdsContactEmail200Response.php
 lib/Model/VerifyOrgConnectionRequest.php
 lib/Model/VerifySmsRegistrationOtp200Response.php
 lib/Model/VerifySmsRegistrationOtpRequest.php
@@ -9411,3 +9413,6 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ChangeManagedAdsContactEmail200ResponseTest.php
+test/Model/ResendManagedAdsVerification200ResponseTest.php
+test/Model/VerifyManagedAdsContactEmail200ResponseTest.php

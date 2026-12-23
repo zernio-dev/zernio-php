@@ -244,7 +244,7 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**assignAdAccountUser**](docs/Api/AdAccountsApi.md#assignadaccountuser) | **POST** /v1/ads/accounts/users | Assign a user to an ad account
 *AdAccountsApi* | [**assignPageUser**](docs/Api/AdAccountsApi.md#assignpageuser) | **POST** /v1/ads/page-users | Assign a user to a Page
 *AdAccountsApi* | [**attachAdLabel**](docs/Api/AdAccountsApi.md#attachadlabel) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label
-*AdAccountsApi* | [**changeManagedAdsContactEmail**](docs/Api/AdAccountsApi.md#changemanagedadscontactemail) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email
+*AdAccountsApi* | [**changeManagedAdsContactEmail**](docs/Api/AdAccountsApi.md#changemanagedadscontactemail) | **POST** /v1/ads/managed/enrollment/contact-email | Deprecated; update a pending application&#39;s contact email without sending a code
 *AdAccountsApi* | [**checkManagedAdAccountPage**](docs/Api/AdAccountsApi.md#checkmanagedadaccountpage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now
 *AdAccountsApi* | [**checkManagedMerchantCenter**](docs/Api/AdAccountsApi.md#checkmanagedmerchantcenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now
 *AdAccountsApi* | [**closeManagedAdAccount**](docs/Api/AdAccountsApi.md#closemanagedadaccount) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio
@@ -324,7 +324,7 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**removePageUser**](docs/Api/AdAccountsApi.md#removepageuser) | **DELETE** /v1/ads/page-users | Remove a user from a Page
 *AdAccountsApi* | [**replaceAdNegativeKeywordListKeywords**](docs/Api/AdAccountsApi.md#replaceadnegativekeywordlistkeywords) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords
 *AdAccountsApi* | [**replyToAdComment**](docs/Api/AdAccountsApi.md#replytoadcomment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment
-*AdAccountsApi* | [**resendManagedAdsVerification**](docs/Api/AdAccountsApi.md#resendmanagedadsverification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code
+*AdAccountsApi* | [**resendManagedAdsVerification**](docs/Api/AdAccountsApi.md#resendmanagedadsverification) | **POST** /v1/ads/managed/enrollment/resend-verification | Deprecated no-op; email verification codes are no longer sent
 *AdAccountsApi* | [**resumeManagedAdAccount**](docs/Api/AdAccountsApi.md#resumemanagedadaccount) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio
 *AdAccountsApi* | [**revokeAdAccountUserInvitation**](docs/Api/AdAccountsApi.md#revokeadaccountuserinvitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation
 *AdAccountsApi* | [**setManagedAdAccountMonthlyCap**](docs/Api/AdAccountsApi.md#setmanagedadaccountmonthlycap) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio
@@ -341,7 +341,7 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**updateAdNegativeKeywordList**](docs/Api/AdAccountsApi.md#updateadnegativekeywordlist) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list
 *AdAccountsApi* | [**updateManagedAdsEnrollment**](docs/Api/AdAccountsApi.md#updatemanagedadsenrollment) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application
 *AdAccountsApi* | [**updateValueRuleSet**](docs/Api/AdAccountsApi.md#updatevalueruleset) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set
-*AdAccountsApi* | [**verifyManagedAdsContactEmail**](docs/Api/AdAccountsApi.md#verifymanagedadscontactemail) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email
+*AdAccountsApi* | [**verifyManagedAdsContactEmail**](docs/Api/AdAccountsApi.md#verifymanagedadscontactemail) | **POST** /v1/ads/managed/enrollment/verify-email | Deprecated no-op; email verification codes are no longer required
 *AdAccountsApi* | [**withdrawAdAccountUserInvitationApproval**](docs/Api/AdAccountsApi.md#withdrawadaccountuserinvitationapproval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval
 *AdAudiencesApi* | [**addUsersToAdAudience**](docs/Api/AdAudiencesApi.md#adduserstoadaudience) | **POST** /v1/ads/audiences/{audienceId}/users | Add users to audience
 *AdAudiencesApi* | [**createAdAudience**](docs/Api/AdAudiencesApi.md#createadaudience) | **POST** /v1/ads/audiences | Create custom audience
@@ -2354,6 +2354,7 @@ Class | Method | HTTP request | Description
 - [ChangeCommerceProductTags200Response](docs/Model/ChangeCommerceProductTags200Response.md)
 - [ChangeCommerceProductTags200ResponseFailedInner](docs/Model/ChangeCommerceProductTags200ResponseFailedInner.md)
 - [ChangeCommerceProductTagsRequest](docs/Model/ChangeCommerceProductTagsRequest.md)
+- [ChangeManagedAdsContactEmail200Response](docs/Model/ChangeManagedAdsContactEmail200Response.md)
 - [ChangeManagedAdsContactEmailRequest](docs/Model/ChangeManagedAdsContactEmailRequest.md)
 - [ChannelPicker](docs/Model/ChannelPicker.md)
 - [ChannelPickerChannelsInner](docs/Model/ChannelPickerChannelsInner.md)
@@ -5057,7 +5058,7 @@ Class | Method | HTTP request | Description
 - [RequestWhatsAppVerificationCode200Response](docs/Model/RequestWhatsAppVerificationCode200Response.md)
 - [RequestWhatsAppVerificationCodeRequest](docs/Model/RequestWhatsAppVerificationCodeRequest.md)
 - [ResendBrandedCallingAuthorizerCode200Response](docs/Model/ResendBrandedCallingAuthorizerCode200Response.md)
-- [ResendManagedAdsVerificationRequest](docs/Model/ResendManagedAdsVerificationRequest.md)
+- [ResendManagedAdsVerification200Response](docs/Model/ResendManagedAdsVerification200Response.md)
 - [ResendSmsRegistrationOtp200Response](docs/Model/ResendSmsRegistrationOtp200Response.md)
 - [ReserveImessageAvailableNumber200Response](docs/Model/ReserveImessageAvailableNumber200Response.md)
 - [ReserveRfPrediction201Response](docs/Model/ReserveRfPrediction201Response.md)
@@ -5903,7 +5904,7 @@ Class | Method | HTTP request | Description
 - [Verification](docs/Model/Verification.md)
 - [VerifyCredential200Response](docs/Model/VerifyCredential200Response.md)
 - [VerifyGohighlevelFunnelTrackingRequest](docs/Model/VerifyGohighlevelFunnelTrackingRequest.md)
-- [VerifyManagedAdsContactEmailRequest](docs/Model/VerifyManagedAdsContactEmailRequest.md)
+- [VerifyManagedAdsContactEmail200Response](docs/Model/VerifyManagedAdsContactEmail200Response.md)
 - [VerifyOrgConnectionRequest](docs/Model/VerifyOrgConnectionRequest.md)
 - [VerifySmsRegistrationOtp200Response](docs/Model/VerifySmsRegistrationOtp200Response.md)
 - [VerifySmsRegistrationOtpRequest](docs/Model/VerifySmsRegistrationOtpRequest.md)
@@ -6358,6 +6359,6 @@ support@zernio.com
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.20261223.33222`
+- API version: `1.20261223.34442`
     - Generator version: `7.19.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`
