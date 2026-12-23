@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  | [optional]
 **phone_number** | **string** |  | [optional]
+**label** | **string** | Optional label set by the user to organize numbers (up to 64 characters). Absent when unset. | [optional]
 **status** | **string** |  | [optional]
 **country** | **string** |  | [optional]
 **meta_preverified_id** | **string** |  | [optional]

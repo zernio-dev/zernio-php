@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **_id** | **string** |  | [optional]
 **phone_number** | **string** |  | [optional]
+**label** | **string** | Optional label set by the user to organize numbers (up to 64 characters). Absent when unset. | [optional]
 **requested_phone_number** | **string** | The specific number you asked for at purchase (&#x60;phoneNumber&#x60; in the purchase body). Absent when you did not pick one. When it differs from &#x60;phoneNumber&#x60;, WhatsApp refused the picked number (it was likely registered on WhatsApp before), so a different number was issued. | [optional]
 **purchase_intent_id** | **string** | The purchaseIntentId the number was bought or KYC-submitted with. Absent when none was sent. | [optional]
 **country** | **string** |  | [optional]
