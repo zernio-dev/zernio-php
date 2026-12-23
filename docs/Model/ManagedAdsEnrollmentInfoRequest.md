@@ -9,5 +9,6 @@ Name | Type | Description | Notes
 **requested_at** | **\DateTime** |  |
 **answer** | **string** | Your answer, once sent. |
 **answered_at** | **\DateTime** |  |
+**document_count** | **int** | Number of files attached to your answer (omitted when none). | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
