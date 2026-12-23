@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **currency** | **string** |  |
 **from** | **\DateTime** |  |
 **to** | **\DateTime** |  |
-**fee_bps** | **int** | The Zernio fee on media spend, in basis points. |
+**fee_bps** | **int** | The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee. |
 **spend_cents** | **int** | Media spend charged in the period. |
 **fee_cents** | **int** | Zernio fee charged in the period. |
 **accounts** | [**\Zernio\Model\GetAdSpendStatement200ResponseAccountsInner[]**](GetAdSpendStatement200ResponseAccountsInner.md) |  |

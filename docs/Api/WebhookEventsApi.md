@@ -6928,7 +6928,7 @@ onManagedAdsApplicationNeedsInfo($webhook_payload_managed_ads_workspace)
 
 Application needs info event
 
-An application waits on the business: `application.needs` lists what. `confirm_contact_email`: type the 6-digit code Zernio emailed to the contact address. `answer_review_question`: the review asks one more detail (`reason` is the question); answer it with `POST /v1/ads/managed/enrollment/info-answer`.  ### When it fires  When the application is submitted or its contact email changed and the code was sent. A new code (a changed email) fires again. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application and the code it waits on. Deduplicate on it.
+An application waits on the business: `application.needs` lists what (`answer_review_question`: answer `reason` with `POST /v1/ads/managed/enrollment/info-answer`). Email verification codes are retired: `confirm_contact_email` is a legacy value no longer emitted, and verify/resend endpoints are deprecated no-ops that never send a code.  ### When it fires  When Zernio's review asks the business for more information. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application and the request it waits on. Deduplicate on it.
 
 ### Example
 
@@ -6947,7 +6947,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.needs_info","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reason":"Confirm the contact email: type the 6-digit code Zernio emailed to it. The application is checked once it is confirmed.","application":{"status":"awaiting_email_verification","legalName":"Acme Coffee Ltd","needs":["confirm_contact_email"],"decidedAt":null}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
+$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.needs_info","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reason":"Please confirm how your brand name relates to the legal entity on file.","application":{"status":"pending","legalName":"Acme Coffee Ltd","needs":["answer_review_question"],"decidedAt":null}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
 
 try {
     $apiInstance->onManagedAdsApplicationNeedsInfo($webhook_payload_managed_ads_workspace);
