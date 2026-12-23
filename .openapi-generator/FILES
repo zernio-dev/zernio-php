@@ -1243,6 +1243,7 @@ docs/Model/CreateManagedAdsDocumentUpload201Response.md
 docs/Model/CreateManagedAdsDocumentUploadRequest.md
 docs/Model/CreateManagedAdsEnrollment201Response.md
 docs/Model/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
+docs/Model/CreateManagedAdsEnrollment201ResponseNextAction.md
 docs/Model/CreateManagedAdsEnrollment201ResponseWarningsInner.md
 docs/Model/CreateManagedAdsEnrollment202Response.md
 docs/Model/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
@@ -5957,6 +5958,7 @@ lib/Model/CreateManagedAdsDocumentUpload201Response.php
 lib/Model/CreateManagedAdsDocumentUploadRequest.php
 lib/Model/CreateManagedAdsEnrollment201Response.php
 lib/Model/CreateManagedAdsEnrollment201ResponseBillingSwitch.php
+lib/Model/CreateManagedAdsEnrollment201ResponseNextAction.php
 lib/Model/CreateManagedAdsEnrollment201ResponseWarningsInner.php
 lib/Model/CreateManagedAdsEnrollment202Response.php
 lib/Model/CreateManagedAdsEnrollment202ResponseBillingSwitch.php
@@ -9429,8 +9431,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/CommentAutomationSendCheckoutActionTest.php
-test/Model/CommerceMessageRefOneOf1Test.php
-test/Model/CommerceMessageRefOneOf2Test.php
-test/Model/CommerceMessageRefOneOfTest.php
-test/Model/CommerceMessageRefTest.php
+test/Model/CreateManagedAdsEnrollment201ResponseNextActionTest.php
