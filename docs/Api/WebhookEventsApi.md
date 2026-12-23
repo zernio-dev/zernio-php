@@ -114,10 +114,15 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**onFilePicked()**](WebhookEventsApi.md#onFilePicked) | **POST** /file.picked | Files picked |
 | [**onFileUpdated()**](WebhookEventsApi.md#onFileUpdated) | **POST** /file.updated | File updated |
 | [**onLeadReceived()**](WebhookEventsApi.md#onLeadReceived) | **POST** /lead.received | Lead received event |
+| [**onManagedAdsAccountBudgetDownsized()**](WebhookEventsApi.md#onManagedAdsAccountBudgetDownsized) | **POST** /managed_ads.account.budget_downsized | Ad account Google daily budget downsized event |
+| [**onManagedAdsAccountClosed()**](WebhookEventsApi.md#onManagedAdsAccountClosed) | **POST** /managed_ads.account.closed | Ad account closed event |
+| [**onManagedAdsAccountFailed()**](WebhookEventsApi.md#onManagedAdsAccountFailed) | **POST** /managed_ads.account.failed | Ad account failed event |
 | [**onManagedAdsAccountOpened()**](WebhookEventsApi.md#onManagedAdsAccountOpened) | **POST** /managed_ads.account.opened | Ad account opened event |
 | [**onManagedAdsAccountPaused()**](WebhookEventsApi.md#onManagedAdsAccountPaused) | **POST** /managed_ads.account.paused | Ad account paused event |
 | [**onManagedAdsAccountReady()**](WebhookEventsApi.md#onManagedAdsAccountReady) | **POST** /managed_ads.account.ready | Ad account ready event |
 | [**onManagedAdsAccountResumed()**](WebhookEventsApi.md#onManagedAdsAccountResumed) | **POST** /managed_ads.account.resumed | Ad account resumed event |
+| [**onManagedAdsAccountSettling()**](WebhookEventsApi.md#onManagedAdsAccountSettling) | **POST** /managed_ads.account.settling | Ad account settling event |
+| [**onManagedAdsAccountUnusedWarned()**](WebhookEventsApi.md#onManagedAdsAccountUnusedWarned) | **POST** /managed_ads.account.unused_warned | Ad account unused warning event |
 | [**onManagedAdsAdReview()**](WebhookEventsApi.md#onManagedAdsAdReview) | **POST** /managed_ads.ad.review | Ad review event |
 | [**onManagedAdsApplicationApproved()**](WebhookEventsApi.md#onManagedAdsApplicationApproved) | **POST** /managed_ads.application.approved | Application approved event |
 | [**onManagedAdsApplicationNeedsInfo()**](WebhookEventsApi.md#onManagedAdsApplicationNeedsInfo) | **POST** /managed_ads.application.needs_info | Application needs info event |
@@ -125,6 +130,8 @@ All URIs are relative to https://zernio.com/api, except if the operation defines
 | [**onManagedAdsApplicationSubmitted()**](WebhookEventsApi.md#onManagedAdsApplicationSubmitted) | **POST** /managed_ads.application.submitted | Application submitted event |
 | [**onManagedAdsBalanceLow()**](WebhookEventsApi.md#onManagedAdsBalanceLow) | **POST** /managed_ads.balance.low | Ads balance low event |
 | [**onManagedAdsVerificationActionNeeded()**](WebhookEventsApi.md#onManagedAdsVerificationActionNeeded) | **POST** /managed_ads.verification.action_needed | Verification action needed event |
+| [**onManagedAdsVerificationFailed()**](WebhookEventsApi.md#onManagedAdsVerificationFailed) | **POST** /managed_ads.verification.failed | Verification failed event |
+| [**onManagedAdsVerificationInReview()**](WebhookEventsApi.md#onManagedAdsVerificationInReview) | **POST** /managed_ads.verification.in_review | Verification in review event |
 | [**onManagedAdsVerificationVerified()**](WebhookEventsApi.md#onManagedAdsVerificationVerified) | **POST** /managed_ads.verification.verified | Verification verified event |
 | [**onMentionReceived()**](WebhookEventsApi.md#onMentionReceived) | **POST** /mention.received | Mention received event |
 | [**onMessageDeleted()**](WebhookEventsApi.md#onMessageDeleted) | **POST** /message.deleted | Message deleted event |
@@ -6566,6 +6573,183 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `onManagedAdsAccountBudgetDownsized()`
+
+```php
+onManagedAdsAccountBudgetDownsized($webhook_payload_managed_ads)
+```
+
+Ad account Google daily budget downsized event
+
+Zernio lowered one or more live Google campaign daily budgets on the ad account so combined exposure fits the workspace ads balance. `dailyBudgetLimit.appliedCents` is the combined daily amount now active on Google against `dailyBudgetLimit.requestedCents`.  ### When it fires  When spend sync lowers a Google campaign budget on the account below its requested daily amount.  ### Deduplication  The event `id` follows the ad account and downsize episode (stable across retries within an episode; a new episode after budgets return to the requested amounts gets a fresh `id`). Deduplicate on it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.budget_downsized","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"account_budget_downsized","reason":"Google daily campaign budgets were lowered to fit the current ads balance. Add funds to restore your requested daily budgets.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"dailyBudgetLimit":{"appliedCents":2500,"requestedCents":5000},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+
+try {
+    $apiInstance->onManagedAdsAccountBudgetDownsized($webhook_payload_managed_ads);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onManagedAdsAccountBudgetDownsized: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_managed_ads** | [**\Zernio\Model\WebhookPayloadManagedAds**](../Model/WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onManagedAdsAccountClosed()`
+
+```php
+onManagedAdsAccountClosed($webhook_payload_managed_ads)
+```
+
+Ad account closed event
+
+An ad account by Zernio closed (`status: closed`). For accounts that opened at the network, `settled` is `true` and `finalSpendCents` and `finalFeeCents` carry the final settled totals in US cents. For unopened requests closed directly, `settled` is `false` and totals are `0`.  ### When it fires  Once per ad account when it transitions to `closed`.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.closed","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"account_closed","reason":"This ad account is closed and final spend has been settled. Anything you did not spend stays in your balance.","account":{"name":"Acme Coffee Ltd","status":"closed","currency":"USD"},"closeReason":"customer","settled":true,"finalSpendCents":14500,"finalFeeCents":0,"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+
+try {
+    $apiInstance->onManagedAdsAccountClosed($webhook_payload_managed_ads);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onManagedAdsAccountClosed: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_managed_ads** | [**\Zernio\Model\WebhookPayloadManagedAds**](../Model/WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onManagedAdsAccountFailed()`
+
+```php
+onManagedAdsAccountFailed($webhook_payload_managed_ads)
+```
+
+Ad account failed event
+
+An ad account by Zernio could not be created at the network (`status: failed`). `failureReason` carries the customer-safe reason code (`provisioning_failed`).  ### When it fires  Once per ad account, when provisioning marks the account failed.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.failed","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":null,"accountId":null,"profileId":"507f1f77bcf86cd799439012","reasonCode":"account_provisioning_failed","reason":"Zernio could not open this Google ad account. Zernio is looking into it and will email you if anything is needed.","account":{"name":"Acme Coffee Ltd","status":"failed","currency":"USD"},"failureReason":"provisioning_failed","profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+
+try {
+    $apiInstance->onManagedAdsAccountFailed($webhook_payload_managed_ads);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onManagedAdsAccountFailed: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_managed_ads** | [**\Zernio\Model\WebhookPayloadManagedAds**](../Model/WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `onManagedAdsAccountOpened()`
 
 ```php
@@ -6593,7 +6777,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.opened","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reason":"Google created the ad account. It can run ads once its billing is set up.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.opened","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"account_opened_awaiting_billing","reason":"Google created the ad account. It can run ads once its billing is set up.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
 
 try {
     $apiInstance->onManagedAdsAccountOpened($webhook_payload_managed_ads);
@@ -6652,7 +6836,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.paused","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reason":"Ads are paused: the balance is under what the next hours of spend need. Add funds and they switch back on.","account":{"name":"Acme Coffee Ltd","status":"paused_budget","currency":"USD"},"pauseReason":"balance","pauseReasons":["balance"],"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.paused","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"paused_balance","reason":"Ads are paused: the balance is under what the next hours of spend need. Add funds and they switch back on.","account":{"name":"Acme Coffee Ltd","status":"paused_budget","currency":"USD"},"pauseReason":"balance","pauseReasons":["balance"],"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
 
 try {
     $apiInstance->onManagedAdsAccountPaused($webhook_payload_managed_ads);
@@ -6711,7 +6895,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.ready","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reason":"The ad account is ready: billing is set up and nothing waits on verification. Ads can run.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.ready","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"account_ready","reason":"The ad account is ready: billing is set up and nothing waits on verification. Ads can run.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
 
 try {
     $apiInstance->onManagedAdsAccountReady($webhook_payload_managed_ads);
@@ -6770,12 +6954,130 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.resumed","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reason":"Ads are running again: the balance covers them.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"resumedFrom":"balance","profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.resumed","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"resumed_balance","reason":"Ads are running again: the balance covers them.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"resumedFrom":"balance","profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
 
 try {
     $apiInstance->onManagedAdsAccountResumed($webhook_payload_managed_ads);
 } catch (Exception $e) {
     echo 'Exception when calling WebhookEventsApi->onManagedAdsAccountResumed: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_managed_ads** | [**\Zernio\Model\WebhookPayloadManagedAds**](../Model/WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onManagedAdsAccountSettling()`
+
+```php
+onManagedAdsAccountSettling($webhook_payload_managed_ads)
+```
+
+Ad account settling event
+
+An ad account by Zernio began closing (`status: settling`). Running campaigns are paused while late-reported spend settles before final close.  ### When it fires  Once per ad account when it enters `settling` (customer close or unused close).  ### Deduplication  The event `id` follows the ad account. Deduplicate on it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.settling","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"account_settling","reason":"Ads are stopping and the ad account is settling before it closes.","account":{"name":"Acme Coffee Ltd","status":"settling","currency":"USD"},"closeReason":"customer","settlingSince":"2026-01-15T10:00:00.000Z","profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+
+try {
+    $apiInstance->onManagedAdsAccountSettling($webhook_payload_managed_ads);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onManagedAdsAccountSettling: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_managed_ads** | [**\Zernio\Model\WebhookPayloadManagedAds**](../Model/WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onManagedAdsAccountUnusedWarned()`
+
+```php
+onManagedAdsAccountUnusedWarned($webhook_payload_managed_ads)
+```
+
+Ad account unused warning event
+
+An ad account by Zernio has had no campaigns and no spend for 60 days and is scheduled to close on `closesUnusedAt` (7 days later) unless a campaign launches or `POST /v1/ads/accounts/{accountId}/keep` is called.  ### When it fires  Once when the 60-day idle warning is recorded on the account.  ### Deduplication  The event `id` follows the ad account and warning timestamp. Deduplicate on it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.unused_warned","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"account_unused_warned","reason":"This ad account has had no campaigns and no spend, so Zernio closes it on 2026-02-14. Launch a campaign or keep it to stop this.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"closesUnusedAt":"2026-02-14T10:00:00.000Z","profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+
+try {
+    $apiInstance->onManagedAdsAccountUnusedWarned($webhook_payload_managed_ads);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onManagedAdsAccountUnusedWarned: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -6829,7 +7131,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.ad.review","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reason":"The ad was rejected: Misleading claims (https://support.google.com/adspolicy/answer/6020955): \"guaranteed results\" promises an outcome the product cannot ensure.","ad":{"id":"507f1f77bcf86cd799439026","platformAdId":"712345678901","name":"Winter blend launch"},"review":{"status":"rejected","reason":"Misleading claims (https://support.google.com/adspolicy/answer/6020955): \"guaranteed results\" promises an outcome the product cannot ensure.","revision":1},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.ad.review","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"ad_review_rejected","reason":"The ad was rejected: Misleading claims (https://support.google.com/adspolicy/answer/6020955): \"guaranteed results\" promises an outcome the product cannot ensure.","ad":{"id":"507f1f77bcf86cd799439026","platformAdId":"712345678901","name":"Winter blend launch"},"review":{"status":"rejected","reason":"Misleading claims (https://support.google.com/adspolicy/answer/6020955): \"guaranteed results\" promises an outcome the product cannot ensure.","revision":1},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
 
 try {
     $apiInstance->onManagedAdsAdReview($webhook_payload_managed_ads);
@@ -6888,7 +7190,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.approved","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reason":"Acme Coffee Ltd is approved for ad accounts by Zernio. Requested ad accounts open now.","application":{"status":"approved","legalName":"Acme Coffee Ltd","needs":null,"decidedAt":"2026-01-15T10:00:00.000Z"}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
+$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.approved","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reasonCode":"application_approved","reason":"Acme Coffee Ltd is approved for ad accounts by Zernio. Requested ad accounts open now.","application":{"status":"approved","legalName":"Acme Coffee Ltd","needs":null,"decidedAt":"2026-01-15T10:00:00.000Z"}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
 
 try {
     $apiInstance->onManagedAdsApplicationApproved($webhook_payload_managed_ads_workspace);
@@ -6947,7 +7249,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.needs_info","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reason":"Please confirm how your brand name relates to the legal entity on file.","application":{"status":"pending","legalName":"Acme Coffee Ltd","needs":["answer_review_question"],"decidedAt":null}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
+$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.needs_info","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reasonCode":"review_question_pending","reason":"The review needs one more detail: Please confirm how your brand name relates to the legal entity on file. The application is decided once it is answered.","application":{"status":"pending","legalName":"Acme Coffee Ltd","needs":["answer_review_question"],"decidedAt":null}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
 
 try {
     $apiInstance->onManagedAdsApplicationNeedsInfo($webhook_payload_managed_ads_workspace);
@@ -7006,7 +7308,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.rejected","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reason":"The website does not show the business named in the application.","application":{"status":"rejected","legalName":"Acme Coffee Ltd","needs":null,"decidedAt":"2026-01-15T10:00:00.000Z"}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
+$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.rejected","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reasonCode":"application_rejected","reason":"The website does not show the business named in the application.","application":{"status":"rejected","legalName":"Acme Coffee Ltd","needs":null,"decidedAt":"2026-01-15T10:00:00.000Z"}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
 
 try {
     $apiInstance->onManagedAdsApplicationRejected($webhook_payload_managed_ads_workspace);
@@ -7065,7 +7367,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.submitted","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reason":"Acme Coffee Ltd applied for ad accounts by Zernio. Zernio is checking the application.","application":{"status":"pending","legalName":"Acme Coffee Ltd","needs":null,"decidedAt":null}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
+$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.application.submitted","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reasonCode":"application_submitted","reason":"Acme Coffee Ltd applied for ad accounts by Zernio. Zernio is checking the application.","application":{"status":"pending","legalName":"Acme Coffee Ltd","needs":null,"decidedAt":null}}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
 
 try {
     $apiInstance->onManagedAdsApplicationSubmitted($webhook_payload_managed_ads_workspace);
@@ -7124,7 +7426,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.balance.low","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reason":"The ads balance lasts about 1.5 days at the current pace. Add funds before it reaches the run line, where ads pause.","balance":{"level":"low","remainingUsdCents":4200,"runwayDays":1.5,"runLineUsdCents":1500,"autoTopUp":false,"autoTopUpBelowUsdCents":null},"fundingUrl":"https://zernio.com/dashboard/billing?funding=1"}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
+$webhook_payload_managed_ads_workspace = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.balance.low","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":null,"platform":null,"platformAdAccountId":null,"accountId":null,"profileId":null,"reasonCode":"balance_low","reason":"The ads balance lasts about 1.5 days at the current pace. Add funds before it reaches the run line, where ads pause.","balance":{"level":"low","remainingUsdCents":4200,"runwayDays":1.5,"runLineUsdCents":1500,"autoTopUp":false,"autoTopUpBelowUsdCents":null},"fundingUrl":"https://zernio.com/dashboard/billing?funding=1"}; // \Zernio\Model\WebhookPayloadManagedAdsWorkspace
 
 try {
     $apiInstance->onManagedAdsBalanceLow($webhook_payload_managed_ads_workspace);
@@ -7183,12 +7485,130 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.verification.action_needed","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reason":"Google asks the business owner to verify their identity. Open the link and follow Google's steps before the deadline, or Google pauses the account.","verification":{"state":"action_needed","action":"verify_with_google","actionUrl":"https://ads.google.com/aw/verification/client?ocid=1234567890","documents":[],"deadline":"2026-02-14T10:00:00.000Z"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.verification.action_needed","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"verification_identity_required","reason":"Google asks the business owner to verify their identity. Open the link and follow Google's steps before the deadline, or Google pauses the account.","verification":{"state":"action_needed","action":"verify_with_google","actionUrl":"https://ads.google.com/aw/verification/client?ocid=1234567890","documents":[],"deadline":"2026-02-14T10:00:00.000Z"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
 
 try {
     $apiInstance->onManagedAdsVerificationActionNeeded($webhook_payload_managed_ads);
 } catch (Exception $e) {
     echo 'Exception when calling WebhookEventsApi->onManagedAdsVerificationActionNeeded: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_managed_ads** | [**\Zernio\Model\WebhookPayloadManagedAds**](../Model/WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onManagedAdsVerificationFailed()`
+
+```php
+onManagedAdsVerificationFailed($webhook_payload_managed_ads)
+```
+
+Verification failed event
+
+Google did not accept the advertiser verification submission for an ad account by Zernio (`verification.state: failed`).  ### When it fires  When Zernio observes Google's verification state move to `failed`.  ### Deduplication  The event `id` follows the ad account and the read timestamp. Deduplicate on it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.verification.failed","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"verification_failed","reason":"Google did not accept the advertiser verification for this ad account. Zernio is reviewing what Google needs next.","verification":{"state":"failed","action":null,"actionUrl":null,"documents":[],"deadline":"2026-02-14T10:00:00.000Z"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+
+try {
+    $apiInstance->onManagedAdsVerificationFailed($webhook_payload_managed_ads);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onManagedAdsVerificationFailed: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhook_payload_managed_ads** | [**\Zernio\Model\WebhookPayloadManagedAds**](../Model/WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `onManagedAdsVerificationInReview()`
+
+```php
+onManagedAdsVerificationInReview($webhook_payload_managed_ads)
+```
+
+Verification in review event
+
+Google received the advertiser verification submission for an ad account by Zernio and is reviewing it.  ### When it fires  When Zernio observes Google's verification state move to `in_review`.  ### Deduplication  The event `id` follows the ad account and the read timestamp. Deduplicate on it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Zernio\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Zernio\Api\WebhookEventsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.verification.in_review","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"verification_in_review","reason":"Google is reviewing the advertiser verification for this ad account.","verification":{"state":"in_review","action":null,"actionUrl":null,"documents":[],"deadline":"2026-02-14T10:00:00.000Z"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+
+try {
+    $apiInstance->onManagedAdsVerificationInReview($webhook_payload_managed_ads);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhookEventsApi->onManagedAdsVerificationInReview: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -7242,7 +7662,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.verification.verified","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reason":"Google verified the advertiser of this ad account.","verification":{"state":"verified","action":null,"actionUrl":null,"documents":[],"deadline":null},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.verification.verified","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"verification_verified","reason":"Google verified the advertiser of this ad account.","verification":{"state":"verified","action":null,"actionUrl":null,"documents":[],"deadline":null},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
 
 try {
     $apiInstance->onManagedAdsVerificationVerified($webhook_payload_managed_ads);

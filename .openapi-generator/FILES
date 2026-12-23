@@ -4524,6 +4524,7 @@ docs/Model/WebhookPayloadManagedAdsAccount.md
 docs/Model/WebhookPayloadManagedAdsAd.md
 docs/Model/WebhookPayloadManagedAdsApplication.md
 docs/Model/WebhookPayloadManagedAdsBalance.md
+docs/Model/WebhookPayloadManagedAdsDailyBudgetLimit.md
 docs/Model/WebhookPayloadManagedAdsReview.md
 docs/Model/WebhookPayloadManagedAdsVerification.md
 docs/Model/WebhookPayloadManagedAdsWorkspace.md
@@ -9232,6 +9233,7 @@ lib/Model/WebhookPayloadManagedAdsAccount.php
 lib/Model/WebhookPayloadManagedAdsAd.php
 lib/Model/WebhookPayloadManagedAdsApplication.php
 lib/Model/WebhookPayloadManagedAdsBalance.php
+lib/Model/WebhookPayloadManagedAdsDailyBudgetLimit.php
 lib/Model/WebhookPayloadManagedAdsReview.php
 lib/Model/WebhookPayloadManagedAdsVerification.php
 lib/Model/WebhookPayloadManagedAdsWorkspace.php
@@ -9415,3 +9417,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/WebhookPayloadManagedAdsDailyBudgetLimitTest.php
