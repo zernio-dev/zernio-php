@@ -577,6 +577,8 @@ final class OperationTable
         ['operationId' => 'getCampaignLocationBidAdjustments', 'method' => 'GET', 'path' => '/campaigns/{campaignId}/location-bid-adjustments', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateCampaignLocationBidAdjustments', 'method' => 'PATCH', 'path' => '/campaigns/{campaignId}/location-bid-adjustments', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getCampaignBidding', 'method' => 'GET', 'path' => '/campaigns/{campaignId}/bidding', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getCampaignTextGuidelines', 'method' => 'GET', 'path' => '/campaigns/{campaignId}/text-guidelines', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'updateCampaignTextGuidelines', 'method' => 'PATCH', 'path' => '/campaigns/{campaignId}/text-guidelines', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listCampaignBrandLists', 'method' => 'GET', 'path' => '/campaigns/{campaignId}/brand-lists', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateCampaignBrandLists', 'method' => 'PATCH', 'path' => '/campaigns/{campaignId}/brand-lists', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listCampaignExclusions', 'method' => 'GET', 'path' => '/campaigns/{campaignId}/exclusions', 'idempotencyRequired' => false, 'cursor' => 'query'],
