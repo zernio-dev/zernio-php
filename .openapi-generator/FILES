@@ -2512,6 +2512,7 @@ docs/Model/InitiateWhatsAppCallRequest.md
 docs/Model/InlineObject.md
 docs/Model/InlineObject1.md
 docs/Model/InlineObject10.md
+docs/Model/InlineObject11.md
 docs/Model/InlineObject2.md
 docs/Model/InlineObject3.md
 docs/Model/InlineObject3Data.md
@@ -7243,6 +7244,7 @@ lib/Model/InitiateWhatsAppCallRequest.php
 lib/Model/InlineObject.php
 lib/Model/InlineObject1.php
 lib/Model/InlineObject10.php
+lib/Model/InlineObject11.php
 lib/Model/InlineObject2.php
 lib/Model/InlineObject3.php
 lib/Model/InlineObject3Data.php
@@ -9463,3 +9465,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/InlineObject11Test.php

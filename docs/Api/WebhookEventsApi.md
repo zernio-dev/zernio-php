@@ -11419,7 +11419,7 @@ onWorkflowRunCompleted($webhook_payload_workflow_run)
 
 Workflow run completed event
 
-A workflow run ended, with `execution.status` `completed`, or `exited` when it ended on purpose before its last node.  ### Exits  An exit is a handoff, or a button that switched the contact to another workflow.
+A workflow run ended, with `execution.status` `completed`, or `exited` when it ended on purpose before its last node.  ### Exits  An exit is a handoff, a human reply when the trigger has `exitOnHumanReply`, or a button that switched the contact to another workflow.
 
 ### Example
 
