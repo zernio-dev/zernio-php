@@ -387,7 +387,7 @@ updateCommentAutomation($automation_id, $update_comment_automation_request): \Ze
 
 Update automation settings
 
-Update an automation's keywords, DM message, inline buttons, comment reply, post binding, or active status.  ### Buttons  - Pass `buttons: []` to clear all buttons. - When `buttons` is non-empty, `dmMessage` (the new one if you're changing it, otherwise the stored one) must be 640 characters or less.  ### Public-reply-only platforms  On a TikTok, Threads, LinkedIn or YouTube automation (public reply only):  - The DM fields are rejected with a 400 naming the field (`code` invalid_field_value, `param` the field). - `commentReply` cannot be cleared.
+Update an automation's keywords, DM message, inline buttons, comment reply, post binding, or active status.  An edit also applies to people already waiting for their DM: their next step uses the new settings. A DM delay already started keeps its length, and an added `audience` may not be checked.  ### Buttons  - Pass `buttons: []` to clear all buttons. - When `buttons` is non-empty, `dmMessage` (the new one if you're changing it, otherwise the stored one) must be 640 characters or less.  ### Public-reply-only platforms  On a TikTok, Threads, LinkedIn or YouTube automation (public reply only):  - The DM fields are rejected with a 400 naming the field (`code` invalid_field_value, `param` the field). - `commentReply` cannot be cleared.
 
 ### Example
 
