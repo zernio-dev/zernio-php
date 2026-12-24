@@ -3095,6 +3095,7 @@ docs/Model/ManagedAdAccountStatus.md
 docs/Model/ManagedAdReview.md
 docs/Model/ManagedAdReviewState.md
 docs/Model/ManagedAdsEnrollment.md
+docs/Model/ManagedAdsEnrollmentDnsProof.md
 docs/Model/ManagedAdsEnrollmentInfoRequest.md
 docs/Model/ManagedConversions.md
 docs/Model/ManagedConversionsDestinationsInner.md
@@ -7827,6 +7828,7 @@ lib/Model/ManagedAdAccountStatus.php
 lib/Model/ManagedAdReview.php
 lib/Model/ManagedAdReviewState.php
 lib/Model/ManagedAdsEnrollment.php
+lib/Model/ManagedAdsEnrollmentDnsProof.php
 lib/Model/ManagedAdsEnrollmentInfoRequest.php
 lib/Model/ManagedConversions.php
 lib/Model/ManagedConversionsDestinationsInner.php
@@ -9465,3 +9467,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ManagedAdsEnrollmentDnsProofTest.php
