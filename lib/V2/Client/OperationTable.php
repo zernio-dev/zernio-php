@@ -741,6 +741,7 @@ final class OperationTable
         ['operationId' => 'getWhatsAppTemplate', 'method' => 'GET', 'path' => '/channels/whatsapp/{accountId}/templates/{templateId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateWhatsAppTemplate', 'method' => 'PATCH', 'path' => '/channels/whatsapp/{accountId}/templates/{templateId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteWhatsAppTemplate', 'method' => 'DELETE', 'path' => '/channels/whatsapp/{accountId}/templates/{templateId}', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listWhatsAppLibraryTemplates', 'method' => 'GET', 'path' => '/channels/whatsapp/{accountId}/template-library', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'getWhatsAppLibraryTemplate', 'method' => 'GET', 'path' => '/channels/whatsapp/{accountId}/template-library/{name}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getWhatsAppFlowsEncryptionKey', 'method' => 'GET', 'path' => '/channels/whatsapp/{accountId}/flows/encryption-key', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateWhatsAppFlowsEncryptionKey', 'method' => 'PATCH', 'path' => '/channels/whatsapp/{accountId}/flows/encryption-key', 'idempotencyRequired' => false, 'cursor' => null],
