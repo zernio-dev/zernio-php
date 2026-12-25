@@ -232,6 +232,8 @@ final class OperationTable
         ['operationId' => 'deleteCalendarEvent', 'method' => 'DELETE', 'path' => '/calendars/events/{eventId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listCalendarEventInstances', 'method' => 'GET', 'path' => '/calendars/events/{eventId}/instances', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createCalendarEventRsvp', 'method' => 'POST', 'path' => '/calendars/events/{eventId}/rsvps', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'getAppStoreListing', 'method' => 'GET', 'path' => '/accounts/{accountId}/apps/{appId}/listing', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'updateAppStoreListing', 'method' => 'PATCH', 'path' => '/accounts/{accountId}/apps/{appId}/listing', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getGoogleBusinessLocation', 'method' => 'GET', 'path' => '/accounts/{accountId}/locations/{locationId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateGoogleBusinessLocation', 'method' => 'PATCH', 'path' => '/accounts/{accountId}/locations/{locationId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listGoogleBusinessMedia', 'method' => 'GET', 'path' => '/accounts/{accountId}/locations/{locationId}/media', 'idempotencyRequired' => false, 'cursor' => 'query'],
