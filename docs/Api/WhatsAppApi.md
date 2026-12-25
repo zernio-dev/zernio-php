@@ -435,7 +435,7 @@ createWhatsAppTemplate($create_whats_app_template_request): \Zernio\Model\Create
 
 Create template
 
-Create a new message template. Supports two modes:  Custom template: Provide components with your own content. Submitted to Meta for review (can take up to 24h).  Library template: Provide library_template_name instead of components to use a pre-built template from Meta's template library. Library templates are pre-approved (no review wait). You can optionally customize parameters and buttons via library_template_body_inputs and library_template_button_inputs.  Browse available library templates at: https://business.facebook.com/wa/manage/message-templates/
+Create a new message template. Supports two modes:  Custom template: Provide components with your own content. Submitted to Meta for review (can take up to 24h). Meta refuses a text that starts or ends with a variable such as {{1}}, or that has too many variables for its length.  Library template: Provide library_template_name instead of components to use a pre-built template from Meta's template library. Library templates are pre-approved (no review wait). You can optionally customize parameters and buttons via library_template_body_inputs and library_template_button_inputs.  Browse available library templates at: https://business.facebook.com/wa/manage/message-templates/
 
 ### Example
 
@@ -454,7 +454,7 @@ $apiInstance = new Zernio\Api\WhatsAppApi(
     new GuzzleHttp\Client(),
     $config
 );
-$create_whats_app_template_request = {"accountId":"507f1f77bcf86cd799439011","name":"order_confirmation","category":"UTILITY","language":"en_US","components":[{"type":"header","format":"image","example":{"header_handle":["https://example.com/header.jpg"]}},{"type":"body","text":"Your order {{1}} has been confirmed. Expected delivery: {{2}}","example":{"body_text":[["ORD-12345","March 31"]]}},{"type":"footer","text":"Thank you for your purchase"},{"type":"buttons","buttons":[{"type":"quick_reply","text":"Track Order"}]}]}; // \Zernio\Model\CreateWhatsAppTemplateRequest
+$create_whats_app_template_request = {"accountId":"507f1f77bcf86cd799439011","name":"order_confirmation","category":"UTILITY","language":"en_US","components":[{"type":"header","format":"image","example":{"header_handle":["https://example.com/header.jpg"]}},{"type":"body","text":"Your order {{1}} has been confirmed. It should arrive on {{2}}, and we will message you when it ships.","example":{"body_text":[["ORD-12345","March 31"]]}},{"type":"footer","text":"Thank you for your purchase"},{"type":"buttons","buttons":[{"type":"quick_reply","text":"Track Order"}]}]}; // \Zernio\Model\CreateWhatsAppTemplateRequest
 
 try {
     $result = $apiInstance->createWhatsAppTemplate($create_whats_app_template_request);
@@ -2857,7 +2857,7 @@ $apiInstance = new Zernio\Api\WhatsAppApi(
     $config
 );
 $template_name = 'template_name_example'; // string | Template name (the family).
-$update_whats_app_template_request = {"accountId":"507f1f77bcf86cd799439011","language":"es","components":[{"type":"body","text":"Actualizado: tu pedido {{1}} está confirmado. Entrega el {{2}}","example":{"body_text":[["ORD-12345","1 de abril"]]}},{"type":"buttons","buttons":[{"type":"quick_reply","text":"Seguir pedido"}]}]}; // \Zernio\Model\UpdateWhatsAppTemplateRequest
+$update_whats_app_template_request = {"accountId":"507f1f77bcf86cd799439011","language":"es","components":[{"type":"body","text":"Actualizado: tu pedido {{1}} está confirmado. Llega el {{2}} y te avisaremos cuando salga.","example":{"body_text":[["ORD-12345","1 de abril"]]}},{"type":"buttons","buttons":[{"type":"quick_reply","text":"Seguir pedido"}]}]}; // \Zernio\Model\UpdateWhatsAppTemplateRequest
 
 try {
     $result = $apiInstance->updateWhatsAppTemplate($template_name, $update_whats_app_template_request);
