@@ -1,6 +1,6 @@
 ## v2
 
-The package also ships a client for the Zernio API v2 (`https://api.zernio.com/v2`) under the `Zernio\V2` namespace. It uses the same API key as v1, and the v1 classes above are unchanged.
+Use the Zernio API v2 (`https://api.zernio.com/v2`) under the `Zernio\V2` namespace. It uses the same API key as v1, and the v1 classes below are unchanged.
 
 ### Create the client
 
@@ -26,7 +26,9 @@ use Zernio\V2\Client\Pages;
 $accounts = $v2->api(AccountsApi::class);
 
 $page = $accounts->listAccounts(limit: 50);
-$next = $accounts->listAccounts(limit: 50, cursor: $page->getPagination()->getNextCursor());
+if ($page->getPagination()->getHasMore()) {
+    $next = $accounts->listAccounts(limit: 50, cursor: $page->getPagination()->getNextCursor());
+}
 
 foreach (Pages::items(fn (?string $cursor) => $accounts->listAccounts(limit: 100, cursor: $cursor)) as $account) {
     echo $account->getId(), PHP_EOL;
