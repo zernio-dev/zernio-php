@@ -234,6 +234,8 @@ final class OperationTable
         ['operationId' => 'createCalendarEventRsvp', 'method' => 'POST', 'path' => '/calendars/events/{eventId}/rsvps', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getAppStoreListing', 'method' => 'GET', 'path' => '/accounts/{accountId}/apps/{appId}/listing', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateAppStoreListing', 'method' => 'PATCH', 'path' => '/accounts/{accountId}/apps/{appId}/listing', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'listAppStoreProductPageTests', 'method' => 'GET', 'path' => '/accounts/{accountId}/apps/{appId}/product-page-tests', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getAppStoreProductPageTest', 'method' => 'GET', 'path' => '/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getGoogleBusinessLocation', 'method' => 'GET', 'path' => '/accounts/{accountId}/locations/{locationId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'updateGoogleBusinessLocation', 'method' => 'PATCH', 'path' => '/accounts/{accountId}/locations/{locationId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listGoogleBusinessMedia', 'method' => 'GET', 'path' => '/accounts/{accountId}/locations/{locationId}/media', 'idempotencyRequired' => false, 'cursor' => 'query'],
