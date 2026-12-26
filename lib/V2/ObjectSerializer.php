@@ -523,7 +523,7 @@ class ObjectSerializer
                 }
 
                 if (!isset($data->{$instance::attributeMap()[$property]})) {
-                    if ($instance::isNullable($property)) {
+                    if ($instance::isNullable($property) && property_exists($data, $instance::attributeMap()[$property])) {
                         $instance->$propertySetter(null);
                     }
 
@@ -532,7 +532,11 @@ class ObjectSerializer
 
                 if (isset($data->{$instance::attributeMap()[$property]})) {
                     $propertyValue = $data->{$instance::attributeMap()[$property]};
-                    $instance->$propertySetter(self::deserialize($propertyValue, $type, null));
+                    if (is_scalar($propertyValue) && is_subclass_of($type, ModelInterface::class) && !$type::openAPITypes()) {
+                        $instance->$propertySetter($propertyValue);
+                    } else {
+                        $instance->$propertySetter(self::deserialize($propertyValue, $type, null));
+                    }
                 }
             }
             return $instance;

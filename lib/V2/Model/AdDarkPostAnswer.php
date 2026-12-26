@@ -57,7 +57,7 @@ class AdDarkPostAnswer implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'ad' => 'Null',
+        'ad' => 'mixed',
         'dark_post' => '\Zernio\V2\Model\DiscoveredDarkPost'
     ];
 
@@ -79,7 +79,7 @@ class AdDarkPostAnswer implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'ad' => false,
+        'ad' => true,
         'dark_post' => false
     ];
 
@@ -281,8 +281,8 @@ class AdDarkPostAnswer implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['ad'] === null) {
-            $invalidProperties[] = "'ad' can't be null";
+        if ($this->container['ad'] === null && !$this->isNullableSetToNull('ad')) {
+            $invalidProperties[] = "'ad' is required";
         }
         if ($this->container['dark_post'] === null) {
             $invalidProperties[] = "'dark_post' can't be null";
@@ -305,7 +305,7 @@ class AdDarkPostAnswer implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets ad
      *
-     * @return Null
+     * @return mixed|null
      */
     public function getAd()
     {
@@ -315,14 +315,21 @@ class AdDarkPostAnswer implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ad
      *
-     * @param Null $ad ad
+     * @param mixed|null $ad ad
      *
      * @return self
      */
     public function setAd($ad)
     {
         if (is_null($ad)) {
-            throw new \InvalidArgumentException('non-nullable ad cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'ad');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ad', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['ad'] = $ad;
 

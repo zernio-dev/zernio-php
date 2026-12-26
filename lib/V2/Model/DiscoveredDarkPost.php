@@ -61,7 +61,7 @@ class DiscoveredDarkPost implements ModelInterface, ArrayAccess, \JsonSerializab
         'platform_post_id' => 'string',
         'page_id' => 'string',
         'is_dark_post' => 'bool',
-        'ad_id' => 'Null',
+        'ad_id' => 'mixed',
         'account_id' => 'string',
         'facebook_account_id' => 'string',
         'platform_ad_account_ids' => 'string[]',
@@ -99,7 +99,7 @@ class DiscoveredDarkPost implements ModelInterface, ArrayAccess, \JsonSerializab
         'platform_post_id' => false,
         'page_id' => false,
         'is_dark_post' => false,
-        'ad_id' => false,
+        'ad_id' => true,
         'account_id' => true,
         'facebook_account_id' => false,
         'platform_ad_account_ids' => false,
@@ -283,7 +283,7 @@ class DiscoveredDarkPost implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     public const PLATFORM_FACEBOOK = 'facebook';
-    public const IS_DARK_POST_TRUE = 'true';
+    public const IS_DARK_POST_TRUE = true;
 
     /**
      * Gets allowable values of the enum
@@ -393,8 +393,8 @@ class DiscoveredDarkPost implements ModelInterface, ArrayAccess, \JsonSerializab
             );
         }
 
-        if ($this->container['ad_id'] === null) {
-            $invalidProperties[] = "'ad_id' can't be null";
+        if ($this->container['ad_id'] === null && !$this->isNullableSetToNull('ad_id')) {
+            $invalidProperties[] = "'ad_id' is required";
         }
         if ($this->container['account_id'] === null && !$this->isNullableSetToNull('account_id')) {
             $invalidProperties[] = "'account_id' is required";
@@ -557,7 +557,7 @@ class DiscoveredDarkPost implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets ad_id
      *
-     * @return Null
+     * @return mixed|null
      */
     public function getAdId()
     {
@@ -567,14 +567,21 @@ class DiscoveredDarkPost implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets ad_id
      *
-     * @param Null $ad_id Always null: Zernio stores no ad for this post.
+     * @param mixed|null $ad_id ad_id
      *
      * @return self
      */
     public function setAdId($ad_id)
     {
         if (is_null($ad_id)) {
-            throw new \InvalidArgumentException('non-nullable ad_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'ad_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ad_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['ad_id'] = $ad_id;
 

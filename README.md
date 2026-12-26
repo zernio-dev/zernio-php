@@ -1,38 +1,6 @@
 # Zernio
 
-Marketing infrastructure for products and agents: posting, DMs and comments inbox,
-ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
-through one API and MCP.
-
-API reference for Zernio. Authenticate with a Bearer API key, or with an
-OAuth 2.1 access token when your app acts on another Zernio user's workspace
-(see the OAuth Server operations and https://docs.zernio.com/oauth).
-Base URL: https://zernio.com/api
-
-Versioning and deprecation: all endpoints are versioned in the URL path
-(current version: /v1). Breaking changes only ship in a new path version;
-existing versions keep working. Deprecated operations are marked
-'deprecated: true' in this spec and announced in the changelog
-(https://zernio.com/changelog) before removal.
-
-Errors: every 4xx/5xx response is application/json with a machine-readable
-'code' and a human-readable 'error' message (see the ErrorResponse schema).
-
-Gates that run before an operation: 402 'PAYMENT_REQUIRED' while the
-account is paused, 402 'workspace_billing_required' on a write by an API
-key or OAuth token in a workspace with no billing set up, and 403
-'insufficient_permissions' when the key, OAuth grant or member may not do it.
-
-A missing payment method answers 402 with 'code' spelled either
-'PAYMENT_REQUIRED' or 'payment_required', depending on the check that
-refused it. Compare it case-insensitively.
-
-Request ids: responses carry an X-Request-Id header with the id we log the
-request under. Quote it when reporting a problem. A valid x-request-id you
-send is reused as that id.
-
-
-For more information, please visit [https://zernio.com](https://zernio.com).
+Use [API v2](https://api.zernio.com/v2) for new integrations. See the [v2 operations](https://zernio.com/openapi-v2.json).
 
 ## Installation
 
@@ -48,10 +16,9 @@ composer require zernio-dev/zernio-php
 
 Use the `Zernio\` namespace. The legacy `Late\` namespace is auto-aliased on load for backwards compatibility.
 
-
 ## v2
 
-The package also ships a client for the Zernio API v2 (`https://api.zernio.com/v2`) under the `Zernio\V2` namespace. It uses the same API key as v1, and the v1 classes above are unchanged.
+Use the Zernio API v2 (`https://api.zernio.com/v2`) under the `Zernio\V2` namespace. It uses the same API key as v1, and the v1 classes below are unchanged.
 
 ### Create the client
 
@@ -77,7 +44,9 @@ use Zernio\V2\Client\Pages;
 $accounts = $v2->api(AccountsApi::class);
 
 $page = $accounts->listAccounts(limit: 50);
-$next = $accounts->listAccounts(limit: 50, cursor: $page->getPagination()->getNextCursor());
+if ($page->getPagination()->getHasMore()) {
+    $next = $accounts->listAccounts(limit: 50, cursor: $page->getPagination()->getNextCursor());
+}
 
 foreach (Pages::items(fn (?string $cursor) => $accounts->listAccounts(limit: 100, cursor: $cursor)) as $account) {
     echo $account->getId(), PHP_EOL;
@@ -120,7 +89,7 @@ try {
 
 Network failures and timeouts throw the same class with `status` 0 and `errorCode` `network_error` or `timeout`. If you build a `Zernio\V2\Api\*` class with your own Guzzle client instead of `ZernioV2Client`, convert the generated `Zernio\V2\ApiException` with `ZernioV2Error::fromApiException($exception)`.
 
-## Getting Started
+## Getting Started with the legacy v1 client
 
 Please follow the [installation procedure](#installation--usage) and then run the following:
 
@@ -151,7 +120,7 @@ try {
 
 ```
 
-## API Endpoints
+## API v1 endpoints
 
 All URIs are relative to *https://zernio.com/api*
 

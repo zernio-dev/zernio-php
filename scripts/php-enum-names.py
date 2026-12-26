@@ -1,4 +1,4 @@
-"""Supply PHP identifiers for standalone string enums without changing wire values."""
+"""Prepare the PHP generator input without changing the published spec."""
 import hashlib
 import json
 import re
@@ -22,8 +22,22 @@ def enum_names(values):
         yield name
 
 
+def prepare_schema(schema):
+    # A null-only property otherwise becomes a non-nullable PHP class "Null".
+    # An unconstrained property generates a nullable mixed field instead.
+    for field in schema.get("properties", {}).values():
+        if field.get("type") == "null":
+            del field["type"]
+        prepare_schema(field)
+    for branch in schema.get("oneOf", []) + schema.get("anyOf", []):
+        prepare_schema(branch)
+    if isinstance(schema.get("items"), dict):
+        prepare_schema(schema["items"])
+
+
 spec = json.load(sys.stdin)
 for schema in spec["components"]["schemas"].values():
+    prepare_schema(schema)
     if schema.get("type") == "string" and "enum" in schema:
         schema["x-enum-varnames"] = list(enum_names(schema["enum"]))
 json.dump(spec, sys.stdout, ensure_ascii=False)

@@ -95,10 +95,10 @@ class OrganizationConnectionSetup implements ModelInterface, ArrayAccess, \JsonS
         'type' => false,
         'dns_record' => false,
         'admin_console_url' => false,
-        'client_id' => false,
+        'client_id' => true,
         'scopes' => false,
         'directory_scope' => false,
-        'admin_consent_url' => false,
+        'admin_consent_url' => true,
         'application_permissions' => false
     ];
 
@@ -498,7 +498,7 @@ class OrganizationConnectionSetup implements ModelInterface, ArrayAccess, \JsonS
     public function setClientId($client_id)
     {
         if (is_null($client_id)) {
-            throw new \InvalidArgumentException('non-nullable client_id cannot be null');
+            $this->openAPINullablesSetToNull[] = 'client_id';
         }
         $this->container['client_id'] = $client_id;
 
@@ -579,7 +579,7 @@ class OrganizationConnectionSetup implements ModelInterface, ArrayAccess, \JsonS
     public function setAdminConsentUrl($admin_consent_url)
     {
         if (is_null($admin_consent_url)) {
-            throw new \InvalidArgumentException('non-nullable admin_consent_url cannot be null');
+            $this->openAPINullablesSetToNull[] = 'admin_consent_url';
         }
         $this->container['admin_consent_url'] = $admin_consent_url;
 

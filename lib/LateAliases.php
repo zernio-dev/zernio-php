@@ -15,8 +15,8 @@ spl_autoload_register(function (string $class): void {
     }
     $zernioClass = 'Zernio\\' . substr($class, 5);
     if (class_exists($zernioClass, true)
-        || interface_exists($zernioClass, true)
-        || trait_exists($zernioClass, true)) {
+        || interface_exists($zernioClass, false)
+        || trait_exists($zernioClass, false)) {
         class_alias($zernioClass, $class);
     }
 }, true, true);
