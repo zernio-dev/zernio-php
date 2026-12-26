@@ -69,57 +69,57 @@ class GoogleStructuredSnippetHeader
 
     public const TYPES = 'Types';
 
-    public const  = 'العلامات التجارية';
+    public const VALUE_C7389128304_B = 'العلامات التجارية';
 
-    public const 2 = 'وسائل الراحة';
+    public const VALUE_BAF8_C957_EB82 = 'وسائل الراحة';
 
-    public const 3 = 'الأنماط';
+    public const VALUE_ED9_A09503188 = 'الأنماط';
 
-    public const 4 = 'الأنواع';
+    public const VALUE_47374_A295741 = 'الأنواع';
 
-    public const 5 = 'الوجهات';
+    public const VALUE_B8_A8_A5_BED8_CE = 'الوجهات';
 
-    public const 6 = 'الخدمات';
+    public const VALUE_EF65641761_C2 = 'الخدمات';
 
-    public const 7 = 'الدورات التدريبية';
+    public const VALUE_45_E83_E5_BAE40 = 'الدورات التدريبية';
 
-    public const 8 = 'الأحياء';
+    public const VALUE_87_CD0504_C952 = 'الأحياء';
 
-    public const 9 = 'العروض';
+    public const VALUE_C33_DC1_A31_D21 = 'العروض';
 
-    public const 10 = 'التغطية التأمينية';
+    public const VALUE_233_F6925_E748 = 'التغطية التأمينية';
 
-    public const 11 = 'برامج الشهادات';
+    public const VALUE_AEDC508924_F8 = 'برامج الشهادات';
 
-    public const 12 = 'الفنادق المميّزة';
+    public const VALUE_0_F49_A4_AE0_C14 = 'الفنادق المميّزة';
 
-    public const 13 = 'النماذج';
+    public const VALUE_D56_C34_A4_D13_F = 'النماذج';
 
-    public const 14 = 'Марки';
+    public const VALUE_83755_DA980_C3 = 'Марки';
 
-    public const 15 = 'Удобства';
+    public const VALUE_B457_D34_BE745 = 'Удобства';
 
-    public const 16 = 'Стилове';
+    public const VALUE_0_DED7_D3_BFE7_A = 'Стилове';
 
-    public const 17 = 'Типове';
+    public const VALUE_56589327_D065 = 'Типове';
 
-    public const 18 = 'Дестинации';
+    public const VALUE_8_A2_FD81_DB28_F = 'Дестинации';
 
-    public const 19 = 'Услуги';
+    public const VALUE_D6_F31_E4_BE09_F = 'Услуги';
 
-    public const 20 = 'Курсове';
+    public const VALUE_241_A424_DC078 = 'Курсове';
 
-    public const 21 = 'Квартали';
+    public const VALUE_C19_ED6910_EE4 = 'Квартали';
 
-    public const 22 = 'Предавания';
+    public const VALUE_560_FCF4_F72_E9 = 'Предавания';
 
-    public const 23 = 'Застраховка';
+    public const VALUE_C5_F88705_DC79 = 'Застраховка';
 
-    public const 24 = 'Специалности';
+    public const VALUE_44666778843_E = 'Специалности';
 
-    public const 25 = 'Представени хотели';
+    public const VALUE_50_FE21_AFF857 = 'Представени хотели';
 
-    public const 26 = 'Модели';
+    public const VALUE_78_A19_A5_D2_B59 = 'Модели';
 
     public const MARQUES = 'Marques';
 
@@ -145,57 +145,57 @@ class GoogleStructuredSnippetHeader
 
     public const HOTELS_DESTACATS = 'Hotels destacats';
 
-    public const 27 = '品牌';
+    public const VALUE_FB9_B835_C28_EE = '品牌';
 
-    public const 28 = '設施';
+    public const VALUE_F56_A7_A388_DD9 = '設施';
 
-    public const 29 = '款式';
+    public const VALUE_CDE71_EF470_F2 = '款式';
 
-    public const 30 = '類型';
+    public const VALUE_1588_DD8_C9_E73 = '類型';
 
-    public const 31 = '目的地';
+    public const VALUE_372_C251_E3_B24 = '目的地';
 
-    public const 32 = '服務';
+    public const VALUE_318_BC18_E562_D = '服務';
 
-    public const 33 = '課程';
+    public const VALUE_7_BCABFFDB29_F = '課程';
 
-    public const 34 = '社區';
+    public const VALUE_F6_CA4_CF5_A0_FB = '社區';
 
-    public const 35 = '節目';
+    public const VALUE_9737_E29_FB461 = '節目';
 
-    public const 36 = '保障範圍';
+    public const VALUE_B9_CE6444_A051 = '保障範圍';
 
-    public const 37 = '學位課程';
+    public const VALUE_FE80_CB0951_C7 = '學位課程';
 
-    public const 38 = '特色酒店';
+    public const VALUE_34056317_C6_BC = '特色酒店';
 
-    public const 39 = '型號';
+    public const VALUE_131123684_D0_B = '型號';
 
-    public const 40 = '设施';
+    public const VALUE_C07_A25617518 = '设施';
 
-    public const 41 = '样式';
+    public const VALUE_C8_FFBDF15754 = '样式';
 
-    public const 42 = '类型';
+    public const VALUE_BA40014_FF496 = '类型';
 
-    public const 43 = '服务';
+    public const VALUE_EC309_AB207_EF = '服务';
 
-    public const 44 = '课程';
+    public const VALUE_60_DB1_AFB4022 = '课程';
 
-    public const 45 = '社区';
+    public const VALUE_5_BCD0_DDCDD69 = '社区';
 
-    public const 46 = '节目';
+    public const VALUE_817_E8_D3_ABD68 = '节目';
 
-    public const 47 = '险种';
+    public const VALUE_286043_D9_A57_C = '险种';
 
-    public const 48 = '学位课程';
+    public const VALUE_095_BD72797_B2 = '学位课程';
 
-    public const 49 = '精选酒店';
+    public const VALUE_DB876_DC623_C1 = '精选酒店';
 
-    public const 50 = '型号';
+    public const VALUE_322408_C53_BED = '型号';
 
-    public const 51 = '承保範圍';
+    public const VALUE_29_FB621_E643_E = '承保範圍';
 
-    public const 52 = '精選飯店';
+    public const VALUE_994123_CCFB0_F = '精選飯店';
 
     public const ROBNE_MARKE = 'Robne marke';
 
@@ -415,83 +415,83 @@ class GoogleStructuredSnippetHeader
 
     public const MODELLE = 'Modelle';
 
-    public const 53 = 'Επωνυμίες';
+    public const VALUE_FE0367_A2_D520 = 'Επωνυμίες';
 
-    public const 54 = 'Παροχές';
+    public const VALUE_1_D415775_A0_CA = 'Παροχές';
 
-    public const 55 = 'Στυλ';
+    public const VALUE_9_B9_CFB80_CC8_D = 'Στυλ';
 
-    public const 56 = 'Τύποι';
+    public const VALUE_2_D577_BDD08_C4 = 'Τύποι';
 
-    public const 57 = 'Προορισμοί';
+    public const VALUE_619_D920180_C1 = 'Προορισμοί';
 
-    public const 58 = 'Υπηρεσίες';
+    public const VALUE_DC2_E36010687 = 'Υπηρεσίες';
 
-    public const 59 = 'Μαθήματα';
+    public const VALUE_48_B63362_C425 = 'Μαθήματα';
 
-    public const 60 = 'Γειτονιές';
+    public const VALUE_C451_D82_A5_C43 = 'Γειτονιές';
 
-    public const 61 = 'Εκπομπές';
+    public const VALUE_8_B6_A2_CFD320_E = 'Εκπομπές';
 
-    public const 62 = 'Ασφαλιστική κάλυψη';
+    public const VALUE_05_DE95_FFED92 = 'Ασφαλιστική κάλυψη';
 
-    public const 63 = 'Προγράμματα πτυχίων';
+    public const VALUE_52_FF09178_D80 = 'Προγράμματα πτυχίων';
 
-    public const 64 = 'Ξενοδοχεία';
+    public const VALUE_9_FC50988_C496 = 'Ξενοδοχεία';
 
-    public const 65 = 'Μοντέλα';
+    public const VALUE_C406_E4_AFEF0_D = 'Μοντέλα';
 
-    public const 66 = 'מותגים';
+    public const VALUE_FE264_B1_CE407 = 'מותגים';
 
-    public const 67 = 'שירותי המקום';
+    public const VALUE_D974_F826523_C = 'שירותי המקום';
 
-    public const 68 = 'סגנונות';
+    public const VALUE_255_D7_CFCC22_D = 'סגנונות';
 
-    public const 69 = 'סוגים';
+    public const VALUE_7_C2_A0776_A3_AE = 'סוגים';
 
-    public const 70 = 'יעדים גיאוגרפיים';
+    public const VALUE_C791591_E0_C75 = 'יעדים גיאוגרפיים';
 
-    public const 71 = 'שירותים';
+    public const VALUE_1_CEB28_B7_BD9_F = 'שירותים';
 
-    public const 72 = 'קורסים';
+    public const VALUE_ADE538996_D20 = 'קורסים';
 
-    public const 73 = 'שכונות';
+    public const VALUE_AA1_AF3_A2_BAAE = 'שכונות';
 
-    public const 74 = 'הופעות ותוכניות';
+    public const VALUE_79_BB24_E1_C66_A = 'הופעות ותוכניות';
 
-    public const 75 = 'כיסוי ביטוחי';
+    public const VALUE_198675_F9667_F = 'כיסוי ביטוחי';
 
-    public const 76 = 'תוכניות ללימודי תואר';
+    public const VALUE_639_E9_F864080 = 'תוכניות ללימודי תואר';
 
-    public const 77 = 'מלונות מומלצים';
+    public const VALUE_ABA7_BD00_F063 = 'מלונות מומלצים';
 
-    public const 78 = 'דגמים';
+    public const VALUE_1_E9179_F8_E60_C = 'דגמים';
 
-    public const 79 = 'ब्रैंड';
+    public const VALUE_D644_AF8_E438_B = 'ब्रैंड';
 
-    public const 80 = 'सुविधाएं';
+    public const VALUE_32_B7244_B879_D = 'सुविधाएं';
 
-    public const 81 = 'शैलियां';
+    public const VALUE_E43846_B11_C66 = 'शैलियां';
 
-    public const 82 = 'प्रकार';
+    public const VALUE_3856_EA3_D91_AF = 'प्रकार';
 
-    public const 83 = 'गंतव्य';
+    public const VALUE_363_D524752_D8 = 'गंतव्य';
 
-    public const 84 = 'सेवाएं';
+    public const VALUE_AC5_E2_D17_A545 = 'सेवाएं';
 
-    public const 85 = 'पाठ्‍यक्रम';
+    public const VALUE_0_DD6_EB398669 = 'पाठ्‍यक्रम';
 
-    public const 86 = 'आस-पड़ोस';
+    public const VALUE_6757_E177166_E = 'आस-पड़ोस';
 
-    public const 87 = 'कार्यक्रम';
+    public const VALUE_9_EEBEC4_D1_CE0 = 'कार्यक्रम';
 
-    public const 88 = 'बीमा कवरेज';
+    public const VALUE_8_F2_C6_F943_E24 = 'बीमा कवरेज';
 
-    public const 89 = 'डिग्री कार्यक्रम';
+    public const VALUE_0220604305_BF = 'डिग्री कार्यक्रम';
 
-    public const 90 = 'प्रदर्शित होटल';
+    public const VALUE_75_E91021890_C = 'प्रदर्शित होटल';
 
-    public const 91 = 'मॉडल';
+    public const VALUE_681561437_FC5 = 'मॉडल';
 
     public const MRKK = 'Márkák';
 
@@ -567,57 +567,57 @@ class GoogleStructuredSnippetHeader
 
     public const MODELLI = 'Modelli';
 
-    public const 92 = 'ブランド';
+    public const VALUE_897_C67_F9027_F = 'ブランド';
 
-    public const 93 = '設備';
+    public const VALUE_91905_AE52_A53 = '設備';
 
-    public const 94 = 'スタイル';
+    public const VALUE_42_A665629249 = 'スタイル';
 
-    public const 95 = 'タイプ';
+    public const VALUE_572_A6_A52_E9_A6 = 'タイプ';
 
-    public const 96 = '到着地';
+    public const VALUE_B53_B0268_B712 = '到着地';
 
-    public const 97 = 'サービス';
+    public const VALUE_061256_EE80_E9 = 'サービス';
 
-    public const 98 = 'コース';
+    public const VALUE_46681_AA7_FDEC = 'コース';
 
-    public const 99 = '周辺地域';
+    public const VALUE_E2_E70_CE17579 = '周辺地域';
 
-    public const 100 = '番組';
+    public const VALUE_6_CB497_B287_B6 = '番組';
 
-    public const 101 = '保険の保障';
+    public const VALUE_EEDA42_EA7_ACC = '保険の保障';
 
-    public const 102 = '学位プログラム';
+    public const VALUE_0_E8_C5_F4203_FF = '学位プログラム';
 
-    public const 103 = 'おすすめのホテル';
+    public const VALUE_81_AFA5_F3_F888 = 'おすすめのホテル';
 
-    public const 104 = 'モデル';
+    public const VALUE_94591749_A325 = 'モデル';
 
-    public const 105 = '브랜드';
+    public const VALUE_559380_A1_CEA8 = '브랜드';
 
-    public const 106 = '편의 시설';
+    public const VALUE_3_CFB947682_E3 = '편의 시설';
 
-    public const 107 = '스타일';
+    public const VALUE_CE5_EF961_E69_E = '스타일';
 
-    public const 108 = '유형';
+    public const VALUE_5_CF2792_B3_FAB = '유형';
 
-    public const 109 = '목적지';
+    public const VALUE_4_E02_E650_E4_BC = '목적지';
 
-    public const 110 = '서비스';
+    public const VALUE_06_AFF97_F69_DC = '서비스';
 
-    public const 111 = '과정';
+    public const VALUE_6712_BDE78_EAA = '과정';
 
-    public const 112 = '인근 지역';
+    public const VALUE_C3_AC7_A965_B4_F = '인근 지역';
 
-    public const 113 = '프로그램';
+    public const VALUE_F5044_B9_BA865 = '프로그램';
 
-    public const 114 = '보험 보상 범위';
+    public const VALUE_F8_F926_DDCFA9 = '보험 보상 범위';
 
-    public const 115 = '학위 취득 프로그램';
+    public const VALUE_F7066_A8_B67_D4 = '학위 취득 프로그램';
 
-    public const 116 = '추천 호텔';
+    public const VALUE_C9_E7_C7_AB92_B9 = '추천 호텔';
 
-    public const 117 = '모델';
+    public const VALUE_F9_F4_D4113_AA1 = '모델';
 
     public const ZMOLI = 'Zīmoli';
 
@@ -787,51 +787,51 @@ class GoogleStructuredSnippetHeader
 
     public const HOTELURI_PREZENTATE = 'Hoteluri prezentate';
 
-    public const 118 = 'Бренды';
+    public const VALUE_4_D16_D5_E4_EB8_E = 'Бренды';
 
-    public const 119 = 'Стили';
+    public const VALUE_01_EF4734_F6_A7 = 'Стили';
 
-    public const 120 = 'Типы';
+    public const VALUE_9_FCBC23_F890_E = 'Типы';
 
-    public const 121 = 'Места';
+    public const VALUE_9_C7_C106_BAC26 = 'Места';
 
-    public const 122 = 'Курсы';
+    public const VALUE_0_A168_CA18555 = 'Курсы';
 
-    public const 123 = 'Кварталы';
+    public const VALUE_2_EBD4_B689323 = 'Кварталы';
 
-    public const 124 = 'Шоу';
+    public const VALUE_0_A886_A4979_F1 = 'Шоу';
 
-    public const 125 = 'Страховая защита';
+    public const VALUE_E94_FF2_D6772_A = 'Страховая защита';
 
-    public const 126 = 'Программы обучения';
+    public const VALUE_2_DCDC5_F7_F22_A = 'Программы обучения';
 
-    public const 127 = 'Рекомендуемые отели';
+    public const VALUE_9440349_D7785 = 'Рекомендуемые отели';
 
-    public const 128 = 'брендови';
+    public const VALUE_34_C4_ED6980_C8 = 'брендови';
 
-    public const 129 = 'садржаји';
+    public const VALUE_00408658_E231 = 'садржаји';
 
-    public const 130 = 'стилови';
+    public const VALUE_51_AAF53_DDD6_E = 'стилови';
 
-    public const 131 = 'типови';
+    public const VALUE_1_BD478_EE36_FC = 'типови';
 
-    public const 132 = 'дестинације';
+    public const VALUE_216_CBAB830_B5 = 'дестинације';
 
-    public const 133 = 'услуге';
+    public const VALUE_AD12_C5_CD1_A88 = 'услуге';
 
-    public const 134 = 'курсеви';
+    public const VALUE_937_B2_A80_C4_DB = 'курсеви';
 
-    public const 135 = 'делови града';
+    public const VALUE_BB21_C7901_C38 = 'делови града';
 
-    public const 136 = 'емисије';
+    public const VALUE_4_B264_EC7_EF35 = 'емисије';
 
-    public const 137 = 'осигурање';
+    public const VALUE_33_D200_C51_FCB = 'осигурање';
 
-    public const 138 = 'дипломе';
+    public const VALUE_D32_A2_BEF4_F6_D = 'дипломе';
 
-    public const 139 = 'истакнути хотели';
+    public const VALUE_65_C8776_BD14_D = 'истакнути хотели';
 
-    public const 140 = 'модели';
+    public const VALUE_1_CD610_C0_E518 = 'модели';
 
     public const VYBAVENIE = 'Vybavenie';
 
@@ -905,31 +905,31 @@ class GoogleStructuredSnippetHeader
 
     public const BILMODELLER = 'Bilmodeller';
 
-    public const 141 = 'แบรนด์';
+    public const VALUE_801_E93360_C43 = 'แบรนด์';
 
-    public const 142 = 'สิ่งอำนวยความสะดวก';
+    public const VALUE_8_D0026_C1127_D = 'สิ่งอำนวยความสะดวก';
 
-    public const 143 = 'สไตล์';
+    public const VALUE_677_A56_B952_BC = 'สไตล์';
 
-    public const 144 = 'ประเภท';
+    public const VALUE_0778076_B36_C6 = 'ประเภท';
 
-    public const 145 = 'ปลายทาง';
+    public const VALUE_ED27_E6_DFCC9_F = 'ปลายทาง';
 
-    public const 146 = 'บริการ';
+    public const VALUE_3_A221_C686_DEA = 'บริการ';
 
-    public const 147 = 'หลักสูตร';
+    public const VALUE_5_FFBE81_E1739 = 'หลักสูตร';
 
-    public const 148 = 'ย่านใกล้เคียง';
+    public const VALUE_920_BE3_C61_C78 = 'ย่านใกล้เคียง';
 
-    public const 149 = 'โชว์';
+    public const VALUE_BC026_FFEFBA9 = 'โชว์';
 
-    public const 150 = 'ความคุ้มครองในประกัน';
+    public const VALUE_91_F2_B800_DDE8 = 'ความคุ้มครองในประกัน';
 
-    public const 151 = 'หลักสูตรปริญญา';
+    public const VALUE_A6859_D9_F412_D = 'หลักสูตรปริญญา';
 
-    public const 152 = 'โรงแรมเด่น';
+    public const VALUE_CECC3_F8_FA6_B0 = 'โรงแรมเด่น';
 
-    public const 153 = 'รุ่น';
+    public const VALUE_D19_B4_C366884 = 'รุ่น';
 
     public const MARKALAR = 'Markalar';
 
@@ -955,27 +955,27 @@ class GoogleStructuredSnippetHeader
 
     public const NE_IKAN_OTELLER = 'Öne çıkan oteller';
 
-    public const 154 = 'Бренди';
+    public const VALUE_82587_E4081_CC = 'Бренди';
 
-    public const 155 = 'Зручності';
+    public const VALUE_75614_CA006_E8 = 'Зручності';
 
-    public const 156 = 'Стилі';
+    public const VALUE_A7_B1_DADE9_AF5 = 'Стилі';
 
-    public const 157 = 'Типи';
+    public const VALUE_39_FD8_FEF5_C08 = 'Типи';
 
-    public const 158 = 'Місця';
+    public const VALUE_40_E92006_CAB9 = 'Місця';
 
-    public const 159 = 'Послуги';
+    public const VALUE_FB9715917_A2_D = 'Послуги';
 
-    public const 160 = 'Курси';
+    public const VALUE_193_D3522_BBF3 = 'Курси';
 
-    public const 161 = 'Страховий захист';
+    public const VALUE_163_D22_B2_AF9_B = 'Страховий захист';
 
-    public const 162 = 'Освітні програми';
+    public const VALUE_D74_BBDC3_D4_BE = 'Освітні програми';
 
-    public const 163 = 'Рекомендовані готелі';
+    public const VALUE_20_F35699_C268 = 'Рекомендовані готелі';
 
-    public const 164 = 'Моделі';
+    public const VALUE_3_B1_CB1_A6_E1_CC = 'Моделі';
 
     public const THNG_HIU = 'Thương hiệu';
 
@@ -1021,32 +1021,32 @@ class GoogleStructuredSnippetHeader
             self::SHOWS,
             self::STYLES,
             self::TYPES,
-            self::,
-            self::2,
-            self::3,
-            self::4,
-            self::5,
-            self::6,
-            self::7,
-            self::8,
-            self::9,
-            self::10,
-            self::11,
-            self::12,
-            self::13,
-            self::14,
-            self::15,
-            self::16,
-            self::17,
-            self::18,
-            self::19,
-            self::20,
-            self::21,
-            self::22,
-            self::23,
-            self::24,
-            self::25,
-            self::26,
+            self::VALUE_C7389128304_B,
+            self::VALUE_BAF8_C957_EB82,
+            self::VALUE_ED9_A09503188,
+            self::VALUE_47374_A295741,
+            self::VALUE_B8_A8_A5_BED8_CE,
+            self::VALUE_EF65641761_C2,
+            self::VALUE_45_E83_E5_BAE40,
+            self::VALUE_87_CD0504_C952,
+            self::VALUE_C33_DC1_A31_D21,
+            self::VALUE_233_F6925_E748,
+            self::VALUE_AEDC508924_F8,
+            self::VALUE_0_F49_A4_AE0_C14,
+            self::VALUE_D56_C34_A4_D13_F,
+            self::VALUE_83755_DA980_C3,
+            self::VALUE_B457_D34_BE745,
+            self::VALUE_0_DED7_D3_BFE7_A,
+            self::VALUE_56589327_D065,
+            self::VALUE_8_A2_FD81_DB28_F,
+            self::VALUE_D6_F31_E4_BE09_F,
+            self::VALUE_241_A424_DC078,
+            self::VALUE_C19_ED6910_EE4,
+            self::VALUE_560_FCF4_F72_E9,
+            self::VALUE_C5_F88705_DC79,
+            self::VALUE_44666778843_E,
+            self::VALUE_50_FE21_AFF857,
+            self::VALUE_78_A19_A5_D2_B59,
             self::MARQUES,
             self::SERVEIS_ADDICIONALS,
             self::ESTILS,
@@ -1059,32 +1059,32 @@ class GoogleStructuredSnippetHeader
             self::ASSEGURANA,
             self::TITULACIONS,
             self::HOTELS_DESTACATS,
-            self::27,
-            self::28,
-            self::29,
-            self::30,
-            self::31,
-            self::32,
-            self::33,
-            self::34,
-            self::35,
-            self::36,
-            self::37,
-            self::38,
-            self::39,
-            self::40,
-            self::41,
-            self::42,
-            self::43,
-            self::44,
-            self::45,
-            self::46,
-            self::47,
-            self::48,
-            self::49,
-            self::50,
-            self::51,
-            self::52,
+            self::VALUE_FB9_B835_C28_EE,
+            self::VALUE_F56_A7_A388_DD9,
+            self::VALUE_CDE71_EF470_F2,
+            self::VALUE_1588_DD8_C9_E73,
+            self::VALUE_372_C251_E3_B24,
+            self::VALUE_318_BC18_E562_D,
+            self::VALUE_7_BCABFFDB29_F,
+            self::VALUE_F6_CA4_CF5_A0_FB,
+            self::VALUE_9737_E29_FB461,
+            self::VALUE_B9_CE6444_A051,
+            self::VALUE_FE80_CB0951_C7,
+            self::VALUE_34056317_C6_BC,
+            self::VALUE_131123684_D0_B,
+            self::VALUE_C07_A25617518,
+            self::VALUE_C8_FFBDF15754,
+            self::VALUE_BA40014_FF496,
+            self::VALUE_EC309_AB207_EF,
+            self::VALUE_60_DB1_AFB4022,
+            self::VALUE_5_BCD0_DDCDD69,
+            self::VALUE_817_E8_D3_ABD68,
+            self::VALUE_286043_D9_A57_C,
+            self::VALUE_095_BD72797_B2,
+            self::VALUE_DB876_DC623_C1,
+            self::VALUE_322408_C53_BED,
+            self::VALUE_29_FB621_E643_E,
+            self::VALUE_994123_CCFB0_F,
             self::ROBNE_MARKE,
             self::SADRAJI,
             self::STILOVI,
@@ -1194,45 +1194,45 @@ class GoogleStructuredSnippetHeader
             self::STUDIENGNGE,
             self::VORGESTELLTE_HOTELS,
             self::MODELLE,
-            self::53,
-            self::54,
-            self::55,
-            self::56,
-            self::57,
-            self::58,
-            self::59,
-            self::60,
-            self::61,
-            self::62,
-            self::63,
-            self::64,
-            self::65,
-            self::66,
-            self::67,
-            self::68,
-            self::69,
-            self::70,
-            self::71,
-            self::72,
-            self::73,
-            self::74,
-            self::75,
-            self::76,
-            self::77,
-            self::78,
-            self::79,
-            self::80,
-            self::81,
-            self::82,
-            self::83,
-            self::84,
-            self::85,
-            self::86,
-            self::87,
-            self::88,
-            self::89,
-            self::90,
-            self::91,
+            self::VALUE_FE0367_A2_D520,
+            self::VALUE_1_D415775_A0_CA,
+            self::VALUE_9_B9_CFB80_CC8_D,
+            self::VALUE_2_D577_BDD08_C4,
+            self::VALUE_619_D920180_C1,
+            self::VALUE_DC2_E36010687,
+            self::VALUE_48_B63362_C425,
+            self::VALUE_C451_D82_A5_C43,
+            self::VALUE_8_B6_A2_CFD320_E,
+            self::VALUE_05_DE95_FFED92,
+            self::VALUE_52_FF09178_D80,
+            self::VALUE_9_FC50988_C496,
+            self::VALUE_C406_E4_AFEF0_D,
+            self::VALUE_FE264_B1_CE407,
+            self::VALUE_D974_F826523_C,
+            self::VALUE_255_D7_CFCC22_D,
+            self::VALUE_7_C2_A0776_A3_AE,
+            self::VALUE_C791591_E0_C75,
+            self::VALUE_1_CEB28_B7_BD9_F,
+            self::VALUE_ADE538996_D20,
+            self::VALUE_AA1_AF3_A2_BAAE,
+            self::VALUE_79_BB24_E1_C66_A,
+            self::VALUE_198675_F9667_F,
+            self::VALUE_639_E9_F864080,
+            self::VALUE_ABA7_BD00_F063,
+            self::VALUE_1_E9179_F8_E60_C,
+            self::VALUE_D644_AF8_E438_B,
+            self::VALUE_32_B7244_B879_D,
+            self::VALUE_E43846_B11_C66,
+            self::VALUE_3856_EA3_D91_AF,
+            self::VALUE_363_D524752_D8,
+            self::VALUE_AC5_E2_D17_A545,
+            self::VALUE_0_DD6_EB398669,
+            self::VALUE_6757_E177166_E,
+            self::VALUE_9_EEBEC4_D1_CE0,
+            self::VALUE_8_F2_C6_F943_E24,
+            self::VALUE_0220604305_BF,
+            self::VALUE_75_E91021890_C,
+            self::VALUE_681561437_FC5,
             self::MRKK,
             self::SZOLGLTATSOK,
             self::STLUSOK,
@@ -1270,32 +1270,32 @@ class GoogleStructuredSnippetHeader
             self::CORSI_DI_STUDIO,
             self::HOTEL_CONSIGLIATI,
             self::MODELLI,
-            self::92,
-            self::93,
-            self::94,
-            self::95,
-            self::96,
-            self::97,
-            self::98,
-            self::99,
-            self::100,
-            self::101,
-            self::102,
-            self::103,
-            self::104,
-            self::105,
-            self::106,
-            self::107,
-            self::108,
-            self::109,
-            self::110,
-            self::111,
-            self::112,
-            self::113,
-            self::114,
-            self::115,
-            self::116,
-            self::117,
+            self::VALUE_897_C67_F9027_F,
+            self::VALUE_91905_AE52_A53,
+            self::VALUE_42_A665629249,
+            self::VALUE_572_A6_A52_E9_A6,
+            self::VALUE_B53_B0268_B712,
+            self::VALUE_061256_EE80_E9,
+            self::VALUE_46681_AA7_FDEC,
+            self::VALUE_E2_E70_CE17579,
+            self::VALUE_6_CB497_B287_B6,
+            self::VALUE_EEDA42_EA7_ACC,
+            self::VALUE_0_E8_C5_F4203_FF,
+            self::VALUE_81_AFA5_F3_F888,
+            self::VALUE_94591749_A325,
+            self::VALUE_559380_A1_CEA8,
+            self::VALUE_3_CFB947682_E3,
+            self::VALUE_CE5_EF961_E69_E,
+            self::VALUE_5_CF2792_B3_FAB,
+            self::VALUE_4_E02_E650_E4_BC,
+            self::VALUE_06_AFF97_F69_DC,
+            self::VALUE_6712_BDE78_EAA,
+            self::VALUE_C3_AC7_A965_B4_F,
+            self::VALUE_F5044_B9_BA865,
+            self::VALUE_F8_F926_DDCFA9,
+            self::VALUE_F7066_A8_B67_D4,
+            self::VALUE_C9_E7_C7_AB92_B9,
+            self::VALUE_F9_F4_D4113_AA1,
             self::ZMOLI,
             self::RTBAS,
             self::VEIDI,
@@ -1380,29 +1380,29 @@ class GoogleStructuredSnippetHeader
             self::ASIGURARE,
             self::PROGRAME_DE_STUDIU,
             self::HOTELURI_PREZENTATE,
-            self::118,
-            self::119,
-            self::120,
-            self::121,
-            self::122,
-            self::123,
-            self::124,
-            self::125,
-            self::126,
-            self::127,
-            self::128,
-            self::129,
-            self::130,
-            self::131,
-            self::132,
-            self::133,
-            self::134,
-            self::135,
-            self::136,
-            self::137,
-            self::138,
-            self::139,
-            self::140,
+            self::VALUE_4_D16_D5_E4_EB8_E,
+            self::VALUE_01_EF4734_F6_A7,
+            self::VALUE_9_FCBC23_F890_E,
+            self::VALUE_9_C7_C106_BAC26,
+            self::VALUE_0_A168_CA18555,
+            self::VALUE_2_EBD4_B689323,
+            self::VALUE_0_A886_A4979_F1,
+            self::VALUE_E94_FF2_D6772_A,
+            self::VALUE_2_DCDC5_F7_F22_A,
+            self::VALUE_9440349_D7785,
+            self::VALUE_34_C4_ED6980_C8,
+            self::VALUE_00408658_E231,
+            self::VALUE_51_AAF53_DDD6_E,
+            self::VALUE_1_BD478_EE36_FC,
+            self::VALUE_216_CBAB830_B5,
+            self::VALUE_AD12_C5_CD1_A88,
+            self::VALUE_937_B2_A80_C4_DB,
+            self::VALUE_BB21_C7901_C38,
+            self::VALUE_4_B264_EC7_EF35,
+            self::VALUE_33_D200_C51_FCB,
+            self::VALUE_D32_A2_BEF4_F6_D,
+            self::VALUE_65_C8776_BD14_D,
+            self::VALUE_1_CD610_C0_E518,
             self::VYBAVENIE,
             self::TLY,
             self::DESTINCIE,
@@ -1439,19 +1439,19 @@ class GoogleStructuredSnippetHeader
             self::UTBILDNINGAR,
             self::HOTELLVAL,
             self::BILMODELLER,
-            self::141,
-            self::142,
-            self::143,
-            self::144,
-            self::145,
-            self::146,
-            self::147,
-            self::148,
-            self::149,
-            self::150,
-            self::151,
-            self::152,
-            self::153,
+            self::VALUE_801_E93360_C43,
+            self::VALUE_8_D0026_C1127_D,
+            self::VALUE_677_A56_B952_BC,
+            self::VALUE_0778076_B36_C6,
+            self::VALUE_ED27_E6_DFCC9_F,
+            self::VALUE_3_A221_C686_DEA,
+            self::VALUE_5_FFBE81_E1739,
+            self::VALUE_920_BE3_C61_C78,
+            self::VALUE_BC026_FFEFBA9,
+            self::VALUE_91_F2_B800_DDE8,
+            self::VALUE_A6859_D9_F412_D,
+            self::VALUE_CECC3_F8_FA6_B0,
+            self::VALUE_D19_B4_C366884,
             self::MARKALAR,
             self::SUNULAN_OLANAKLAR,
             self::STILLER,
@@ -1464,17 +1464,17 @@ class GoogleStructuredSnippetHeader
             self::SIGORTA_KAPSAMI,
             self::LISANS_PROGRAMLARI,
             self::NE_IKAN_OTELLER,
-            self::154,
-            self::155,
-            self::156,
-            self::157,
-            self::158,
-            self::159,
-            self::160,
-            self::161,
-            self::162,
-            self::163,
-            self::164,
+            self::VALUE_82587_E4081_CC,
+            self::VALUE_75614_CA006_E8,
+            self::VALUE_A7_B1_DADE9_AF5,
+            self::VALUE_39_FD8_FEF5_C08,
+            self::VALUE_40_E92006_CAB9,
+            self::VALUE_FB9715917_A2_D,
+            self::VALUE_193_D3522_BBF3,
+            self::VALUE_163_D22_B2_AF9_B,
+            self::VALUE_D74_BBDC3_D4_BE,
+            self::VALUE_20_F35699_C268,
+            self::VALUE_3_B1_CB1_A6_E1_CC,
             self::THNG_HIU,
             self::TIN_NGHI,
             self::KIU,

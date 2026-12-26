@@ -8,14 +8,18 @@ java_bin="${JAVA_BIN:-java}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
+python3 "$repo_root/scripts/php-enum-names.py" < "$spec" > "$work/php-spec.json"
+
 ${GENERATOR_LOCK:+flock "$GENERATOR_LOCK"} "$java_bin" ${GENERATOR_JAVA_OPTS:--Xmx2500m} -jar "$jar" generate \
-  -i "$spec" \
+  -i "$work/php-spec.json" \
   -g php \
   -o "$work/out" \
   --skip-validate-spec \
   --global-property apiTests=false,modelTests=false,apiDocs=false,modelDocs=false \
   --additional-properties='invokerPackage=Zernio\V2,apiPackage=Api,modelPackage=Model,srcBasePath=lib' \
   > "$work/generate.log" 2>&1 || { tail -50 "$work/generate.log"; exit 1; }
+
+python3 "$repo_root/scripts/fix-v2-models.py" "$work/out/lib"
 
 target="$repo_root/lib/V2"
 mkdir -p "$target"

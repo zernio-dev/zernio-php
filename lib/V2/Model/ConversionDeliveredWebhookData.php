@@ -62,7 +62,7 @@ class ConversionDeliveredWebhookData implements ModelInterface, ArrayAccess, \Js
         'status' => 'string',
         'stage' => 'string',
         'attempts' => 'int',
-        'error' => 'Null',
+        'error' => 'mixed',
         'occurred_at' => 'string',
         'object' => '\Zernio\V2\Model\ConversionDeliveryFailedWebhookDataObject',
         'leg_id' => 'string'
@@ -98,7 +98,7 @@ class ConversionDeliveredWebhookData implements ModelInterface, ArrayAccess, \Js
         'status' => false,
         'stage' => false,
         'attempts' => false,
-        'error' => false,
+        'error' => true,
         'occurred_at' => false,
         'object' => false,
         'leg_id' => false
@@ -397,8 +397,8 @@ class ConversionDeliveredWebhookData implements ModelInterface, ArrayAccess, \Js
             $invalidProperties[] = "invalid value for 'attempts', must be bigger than or equal to 1.";
         }
 
-        if ($this->container['error'] === null) {
-            $invalidProperties[] = "'error' can't be null";
+        if ($this->container['error'] === null && !$this->isNullableSetToNull('error')) {
+            $invalidProperties[] = "'error' is required";
         }
         if ($this->container['occurred_at'] === null) {
             $invalidProperties[] = "'occurred_at' can't be null";
@@ -587,7 +587,7 @@ class ConversionDeliveredWebhookData implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets error
      *
-     * @return Null
+     * @return mixed|null
      */
     public function getError()
     {
@@ -597,14 +597,21 @@ class ConversionDeliveredWebhookData implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets error
      *
-     * @param Null $error error
+     * @param mixed|null $error error
      *
      * @return self
      */
     public function setError($error)
     {
         if (is_null($error)) {
-            throw new \InvalidArgumentException('non-nullable error cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'error');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('error', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['error'] = $error;
 
