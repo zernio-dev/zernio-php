@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **string** | ISO 3166-1 alpha-2 | [optional]
 **tier** | **int** |  | [optional]
-**monthly_cents** | **int** | Price a NEW number in this country costs per month, in cents, for the default (first) type. 1.5x the carrier&#39;s monthly cost, rounded up to a whole dollar, minimum $3. | [optional]
+**monthly_cents** | **int** | Monthly price in cents for a new number of the default (first) type. See types for each option. Prices range from $3 to $30 per month. | [optional]
 **needs_kyc** | **bool** |  | [optional]
 **calls_available** | **bool** | Regular phone (PSTN) calling on the number, inbound + outbound. Available on every offerable country. | [optional]
 **whatsapp_available** | **bool** | WhatsApp can be enabled on at least one number type from this country; types[].whatsappAvailable says which. | [optional]
