@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **meta_cost_usd** | **float** | Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio. | [optional]
-**telnyx_cost_usd** | **float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional]
-**recording_cost_usd** | **float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional]
+**telnyx_cost_usd** | **float** | Your price for the connection. | [optional]
+**recording_cost_usd** | **float** | Your price for recording. | [optional]
 **billable_cost_usd** | **float** | The amount Zernio charges you. Meta bills its fees separately. | [optional]
 **total_cost_usd** | **float** | Full cost incl. the Meta portion you pay directly. Display only. | [optional]
 **currency** | **string** |  | [optional]

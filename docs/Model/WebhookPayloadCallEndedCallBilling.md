@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **meta_cost_usd** | **float** | Meta per-minute charge. Billed by Meta DIRECTLY to your WhatsApp Business Account payment method (your separate Meta invoice). Zernio does NOT charge this. Display only. | [optional]
-**telnyx_cost_usd** | **float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional]
-**recording_cost_usd** | **float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional]
+**telnyx_cost_usd** | **float** | Your charge for everything except recording and separate Meta fees. | [optional]
+**recording_cost_usd** | **float** | Your price for recording. | [optional]
 **billable_cost_usd** | **float** | The amount Zernio charges you. Meta bills its fees separately. | [optional]
 **total_cost_usd** | **float** | Combined total of the Zernio charge and any fees billed directly by Meta. | [optional]
 
