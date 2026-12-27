@@ -6758,7 +6758,7 @@ onManagedAdsAccountOpened($webhook_payload_managed_ads)
 
 Ad account opened event
 
-Google or Meta created an ad account Zernio owns for the business. It runs ads once `managed_ads.account.ready` fires.  ### When it fires  Once per ad account, when the network returns its id (`platformAdAccountId`). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it.
+Google or Meta created an ad account Zernio owns for the business. Billing may still be in progress.  ### When it fires  Once per ad account, when the network returns its id (`platformAdAccountId`). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it.
 
 ### Example
 
@@ -6876,7 +6876,7 @@ onManagedAdsAccountReady($webhook_payload_managed_ads)
 
 Ad account ready event
 
-An ad account by Zernio can run ads: it is connected (`accountId`), billing is set up, and on Google no advertiser verification waits on the business.  ### When it fires  Once per ad account, from whichever of those steps finishes last (often `managed_ads.verification.verified` on Google). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it.
+The ad account is connected (`accountId`) and billing is set up. Google may still request advertiser verification.  ### When it fires  Once per account when the connection and billing are ready and no known verification request blocks opening. If the business needs to take action later, we send `managed_ads.verification.action_needed`.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it.
 
 ### Example
 
@@ -6895,7 +6895,7 @@ $apiInstance = new Zernio\Api\WebhookEventsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.ready","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"account_ready","reason":"The ad account is ready: billing is set up and nothing waits on verification. Ads can run.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
+$webhook_payload_managed_ads = {"id":"00000000-0000-4000-8000-000000000000","event":"managed_ads.account.ready","timestamp":"2026-01-15T10:00:00Z","workspaceId":"6720f1c2a9b3c4d5e6f70901","enrollmentId":"6720f1c2a9b3c4d5e6f70902","managedAdAccountId":"6720f1c2a9b3c4d5e6f70903","platform":"googleads","platformAdAccountId":"1234567890","accountId":"507f1f77bcf86cd799439011","profileId":"507f1f77bcf86cd799439012","reasonCode":"account_ready","reason":"The ad account is open and billing is set up. Google may still ask you to verify the advertiser. We will notify you through managed_ads.verification.action_needed if you need to act.","account":{"name":"Acme Coffee Ltd","status":"active","currency":"USD"},"profiles":[{"id":"507f1f77bcf86cd799439012","externalId":"cus_8f3a2"}]}; // \Zernio\Model\WebhookPayloadManagedAds
 
 try {
     $apiInstance->onManagedAdsAccountReady($webhook_payload_managed_ads);
