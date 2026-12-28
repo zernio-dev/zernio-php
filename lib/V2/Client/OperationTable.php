@@ -146,6 +146,7 @@ final class OperationTable
         ['operationId' => 'listAccountDestinations', 'method' => 'GET', 'path' => '/accounts/{accountId}/destinations', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createAccountDestination', 'method' => 'POST', 'path' => '/accounts/{accountId}/destinations', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'updateDefaultAccountDestination', 'method' => 'PATCH', 'path' => '/accounts/{accountId}/destinations/default', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'updateAccountDestination', 'method' => 'PATCH', 'path' => '/accounts/{accountId}/destinations/{destinationId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listBusinessAgentFaqs', 'method' => 'GET', 'path' => '/accounts/{accountId}/business-agent/faqs', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createBusinessAgentFaq', 'method' => 'POST', 'path' => '/accounts/{accountId}/business-agent/faqs', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getBusinessAgentFaq', 'method' => 'GET', 'path' => '/accounts/{accountId}/business-agent/faqs/{itemId}', 'idempotencyRequired' => false, 'cursor' => null],
