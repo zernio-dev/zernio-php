@@ -1286,6 +1286,7 @@ final class OperationTable
         ['operationId' => 'updateBillingDetails', 'method' => 'PATCH', 'path' => '/billing/details', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getBillingInvoiceReceipt', 'method' => 'GET', 'path' => '/billing/invoices/{invoiceId}/receipt', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createFeedback', 'method' => 'POST', 'path' => '/feedback', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'getFeedback', 'method' => 'GET', 'path' => '/feedback/{feedbackId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listConnectedApps', 'method' => 'GET', 'path' => '/connected-apps', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'deleteConnectedApp', 'method' => 'DELETE', 'path' => '/connected-apps/{clientId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listSupportRuns', 'method' => 'GET', 'path' => '/support/runs', 'idempotencyRequired' => false, 'cursor' => 'query'],
