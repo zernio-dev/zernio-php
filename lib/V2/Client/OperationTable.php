@@ -968,6 +968,8 @@ final class OperationTable
         ['operationId' => 'deleteComment', 'method' => 'DELETE', 'path' => '/comments/{commentId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'likePost', 'method' => 'POST', 'path' => '/accounts/{accountId}/posts/{postId}/like', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'unlikePost', 'method' => 'DELETE', 'path' => '/accounts/{accountId}/posts/{postId}/like', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'reportComment', 'method' => 'POST', 'path' => '/comments/{commentId}/reports', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'reportPost', 'method' => 'POST', 'path' => '/accounts/{accountId}/posts/{postId}/reports', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'listMentions', 'method' => 'GET', 'path' => '/mentions', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'syncMentions', 'method' => 'POST', 'path' => '/mentions/syncs', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createMentionReply', 'method' => 'POST', 'path' => '/mentions/{mentionId}/replies', 'idempotencyRequired' => true, 'cursor' => null],
