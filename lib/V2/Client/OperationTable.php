@@ -431,6 +431,7 @@ final class OperationTable
         ['operationId' => 'listAdAccountLiveCampaigns', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/live-campaigns', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountLiveAdSets', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/live-ad-sets', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountActivity', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/activity', 'idempotencyRequired' => false, 'cursor' => 'query'],
+        ['operationId' => 'listAdAccountCharges', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/charges', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'listAdAccountValueRuleSets', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/value-rule-sets', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'createAdAccountValueRuleSet', 'method' => 'POST', 'path' => '/ad-accounts/{adAccountId}/value-rule-sets', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'getAdAccountValueRuleSet', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/value-rule-sets/{valueRuleSetId}', 'idempotencyRequired' => false, 'cursor' => null],
