@@ -402,6 +402,8 @@ final class OperationTable
         ['operationId' => 'cancelManagedAdAccountPageShare', 'method' => 'DELETE', 'path' => '/ads/managed-ad-accounts/{managedAdAccountId}/page', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getManagedAdAccountMerchantCenter', 'method' => 'GET', 'path' => '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'startManagedAdAccountMerchantCenter', 'method' => 'POST', 'path' => '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center', 'idempotencyRequired' => true, 'cursor' => null],
+        ['operationId' => 'getManagedAdAccountMerchantCenterConnection', 'method' => 'GET', 'path' => '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'connectManagedAdAccountMerchantCenter', 'method' => 'POST', 'path' => '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'getAdAccountAppAuthorization', 'method' => 'GET', 'path' => '/ad-accounts/{adAccountId}/app-authorizations/{appId}', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createManagedAdReviewRecheck', 'method' => 'POST', 'path' => '/ads/managed-reviews/{adId}/rechecks', 'idempotencyRequired' => true, 'cursor' => null],
         ['operationId' => 'createManagedAdReviewDispute', 'method' => 'POST', 'path' => '/ads/managed-reviews/{adId}/disputes', 'idempotencyRequired' => false, 'cursor' => null],
