@@ -60,7 +60,7 @@ activateCreatorCampaign($campaign_id): \Zernio\Model\CreateCreatorCampaign201Res
 
 Activate creator campaign
 
-Moves a `draft` or `paused` campaign to `active`, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On `per_post` and `retainer` campaigns the budget must cover at least one payout (`perApprovedPostCents`, or the first `viewBonuses` tier when `perApprovedPostCents` is `0`, or `amountCents`), otherwise 409.
+Moves a `draft` or `paused` campaign to `active`, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero. Any other starting state answers 409.  At or after `endsAt`, activation and resume return 409 `invalid_resource_state`. To go live, set a future end date or clear it with `endsAt: null`, then retry. To finish a paused campaign without reopening submissions, approve or reject each `pending_review` post and close the campaign.  On `per_post` and `retainer` campaigns the budget must cover at least one payout (`perApprovedPostCents`, or the first `viewBonuses` tier when `perApprovedPostCents` is `0`, or `amountCents`), otherwise 409.
 
 ### Example
 
@@ -312,7 +312,7 @@ approveCampaignSubmission($campaign_id, $submission_id, $idempotency_key): \Zern
 
 Approve campaign submission
 
-Approves a `tracking` or `pending_review` submission of an active campaign and fires `campaign_submission.approved`.  The Zernio dashboard offers Approve only on `pending_review` (a post that needs a decision) and waits for `tracking` posts to get there. The API accepts `tracking` so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign's `holdDays`. - Later earnings post straight to owed. - A per-post campaign pays `perApprovedPostCents` here when above zero.  ### Errors  - 409: the submission is in any other state. - 409 (`invalid_resource_state`, \"This post is already approved in another campaign of yours.\"): the same post was approved in another of your campaigns, so one post never earns twice.
+Approves a `tracking` or `pending_review` submission of an active campaign and fires `campaign_submission.approved`.  A paused campaign also allows approval of `pending_review` posts at or after `endsAt`. It stays paused and accepts no new submissions. Early approval of `tracking` posts requires an active campaign.  The Zernio dashboard offers Approve only on `pending_review` (a post that needs a decision) and waits for `tracking` posts to get there. The API accepts `tracking` so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign's `holdDays`. - Later earnings post straight to owed. - A per-post campaign pays `perApprovedPostCents` here when above zero.  ### Errors  - 409: the campaign or submission is in any other state. - 409 (`invalid_resource_state`, \"This post is already approved in another campaign of yours.\"): the same post was approved in another of your campaigns, so one post never earns twice.
 
 ### Example
 
@@ -376,7 +376,7 @@ closeCreatorCampaign($campaign_id): \Zernio\Model\CreateCreatorCampaign201Respon
 
 Close creator campaign
 
-Closes an `active` or `paused` campaign for good and fires `creator_campaign.closed`. Open tracking windows are cancelled.  A pool campaign is split among participants at this moment by their approved eligible views. Closing a pool campaign therefore answers 409 while any post still awaits review.  A campaign also closes by itself once `endsAt` passed and every tracking window had its final read.
+Closes an `active` or `paused` campaign for good and fires `creator_campaign.closed`. Open tracking windows are cancelled.  Closing any campaign returns 409 while a post awaits review. At or after `endsAt`, you can approve or reject `pending_review` posts and close a paused campaign without resuming it or changing its end date. A pool campaign is split among participants at close by their approved eligible views.  An active campaign also closes automatically once it reaches `endsAt`, no post awaits review and every tracking window has had its final read.
 
 ### Example
 
@@ -1992,7 +1992,7 @@ pauseCreatorCampaign($campaign_id): \Zernio\Model\CreateCreatorCampaign201Respon
 
 Pause creator campaign
 
-Moves an `active` campaign to `paused`: no new submissions, and approvals answer 409 until the campaign is activated again.
+Moves an `active` campaign to `paused`. New submissions stop. Approvals return 409 unless the campaign has reached `endsAt` and the post is `pending_review`. You can still reject posts.
 
 ### Example
 
