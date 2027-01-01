@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**pin_metric** | **string** | Pinterest counting unit. Unknown counts zero until Pinterest confirms the type. | [optional]
+**impressions** | [**\Zernio\Model\CampaignSubmissionImpressions**](CampaignSubmissionImpressions.md) |  | [optional]
 **id** | **string** |  |
 **campaign_id** | **string** |  |
 **participant_id** | **string** |  |

@@ -742,6 +742,7 @@ docs/Model/CampaignSubmissionCounts.md
 docs/Model/CampaignSubmissionDetail.md
 docs/Model/CampaignSubmissionDetailAllOfSamples.md
 docs/Model/CampaignSubmissionFlag.md
+docs/Model/CampaignSubmissionImpressions.md
 docs/Model/CampaignSubmissionPost.md
 docs/Model/CampaignSubmissionWindow.md
 docs/Model/CancelBroadcast200Response.md
@@ -5475,6 +5476,7 @@ lib/Model/CampaignSubmissionCounts.php
 lib/Model/CampaignSubmissionDetail.php
 lib/Model/CampaignSubmissionDetailAllOfSamples.php
 lib/Model/CampaignSubmissionFlag.php
+lib/Model/CampaignSubmissionImpressions.php
 lib/Model/CampaignSubmissionPost.php
 lib/Model/CampaignSubmissionWindow.php
 lib/Model/CancelBroadcast200Response.php
@@ -9467,3 +9469,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/CampaignSubmissionImpressionsTest.php
