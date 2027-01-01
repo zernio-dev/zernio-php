@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **checked_at** | **\DateTime** |  |
 **outcome** | **string** | &#x60;paused&#x60;: the team used its free automation runs with no payment method on file, so the check did not run. &#x60;error&#x60; says why. |
 **evaluated** | **int** | Posts judged. |
+**old_numbers_from** | **\DateTime** | When the numbers were last read from the ad network. Present only when that was over 24 hours before the check: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit. | [optional]
 **subjects** | [**\Zernio\Model\AdRuleAutomationCheckSubjectsInner[]**](AdRuleAutomationCheckSubjectsInner.md) |  |
 **actions** | [**\Zernio\Model\ScheduledAutomationCheckActionsInner[]**](ScheduledAutomationCheckActionsInner.md) |  |
 **notification** | [**\Zernio\Model\AdRuleAutomationCheckNotification**](AdRuleAutomationCheckNotification.md) |  |
