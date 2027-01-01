@@ -214,6 +214,7 @@ final class OperationTable
         ['operationId' => 'listAccountBlockedUsers', 'method' => 'GET', 'path' => '/accounts/{accountId}/blocked-users', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'blockAccountUser', 'method' => 'POST', 'path' => '/accounts/{accountId}/blocked-users', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'unblockAccountUser', 'method' => 'DELETE', 'path' => '/accounts/{accountId}/blocked-users', 'idempotencyRequired' => false, 'cursor' => null],
+        ['operationId' => 'createCatalogAccess', 'method' => 'POST', 'path' => '/accounts/{accountId}/catalog-access', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'createPickerSession', 'method' => 'POST', 'path' => '/files/picker-sessions', 'idempotencyRequired' => false, 'cursor' => null],
         ['operationId' => 'listFiles', 'method' => 'GET', 'path' => '/files', 'idempotencyRequired' => false, 'cursor' => 'query'],
         ['operationId' => 'uploadFile', 'method' => 'POST', 'path' => '/files', 'idempotencyRequired' => true, 'cursor' => null],
