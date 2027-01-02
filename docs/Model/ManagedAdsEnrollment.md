@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **representative_id_uploaded** | **bool** | Whether the photo ID of the business&#39;s authorized representative is on file. |
 **brand_name** | **string** | The brand or trading name the ads show, when it differs from the legal name. Null when not given. | [optional]
 **applying_for** | **string** | &#x60;own&#x60;: the applicant&#39;s own business; &#x60;client&#x60;: an agency or freelancer applying for a client&#39;s business. Null on applications made before it was asked. | [optional]
-**replace_on_suspension** | **bool** | Whether a Meta or Google account closed for inactivity should be replaced automatically. |
+**replace_on_suspension** | **bool** | Whether a Google account closed for inactivity should be replaced automatically. Meta is not available yet. |
 **client_note** | **string** | With &#x60;applyingFor: client&#x60;: how the applicant works with that client. | [optional]
 **info_request** | [**\Zernio\Model\ManagedAdsEnrollmentInfoRequest**](ManagedAdsEnrollmentInfoRequest.md) |  | [optional]
 **dns_proof** | [**\Zernio\Model\ManagedAdsEnrollmentDnsProof**](ManagedAdsEnrollmentDnsProof.md) |  | [optional]
