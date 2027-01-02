@@ -2943,6 +2943,7 @@ docs/Model/ListLogs200ResponseLogsInner.md
 docs/Model/ListLogs200ResponsePagination.md
 docs/Model/ListManagedAdReviews200Response.md
 docs/Model/ListManagedAdReviews200ResponseReviewsInner.md
+docs/Model/ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInner.md
 docs/Model/ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md
 docs/Model/ListMetaBusinessUsers200Response.md
 docs/Model/ListMetaBusinesses200Response.md
@@ -7677,6 +7678,7 @@ lib/Model/ListLogs200ResponseLogsInner.php
 lib/Model/ListLogs200ResponsePagination.php
 lib/Model/ListManagedAdReviews200Response.php
 lib/Model/ListManagedAdReviews200ResponseReviewsInner.php
+lib/Model/ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInner.php
 lib/Model/ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.php
 lib/Model/ListMetaBusinessUsers200Response.php
 lib/Model/ListMetaBusinesses200Response.php
@@ -9469,3 +9471,4 @@ lib/Model/YouTubeVideoRetentionResponse.php
 lib/Model/YouTubeVideoRetentionResponseRetentionCurveInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
+test/Model/ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInnerTest.php
